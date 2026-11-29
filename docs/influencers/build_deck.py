@@ -138,13 +138,14 @@ def logo_card(s, path, x, y, size):
 
 # ---------- 1. cover ----------
 s = new_slide()
+s.shapes.add_picture(os.path.join(os.path.dirname(__file__), 'assets/cover_creators.jpg'), 0, 0, W, H)   # AI visual (fictional people), phone logos removed
 box(s, 0, 0, int(0.09 * IN), H, PU)                                                         # the accent: a thin purple edge
 picture_fit(s, SYMBOL, int(0.9 * IN), int(0.85 * IN), int(0.9 * IN), int(1.08 * IN))
-text(s, int(0.9 * IN), int(2.55 * IN), int(9 * IN), int(0.4 * IN), 'SAY TAMM  ·  PORTFOLIO', size=13, color=MU, bold=True)
-text(s, int(0.9 * IN), int(3.0 * IN), int(11 * IN), int(2.2 * IN), ['Influencer', 'marketing.'], size=72, bold=True, line=0.92)
-text(s, int(0.9 * IN), int(5.35 * IN), int(8.5 * IN), int(0.6 * IN),
-     'Selected creator campaigns: launches, openings, rebrands and buzz, from a handful of voices to thousands.', size=16, color=MU)
-text(s, W - int(3.4 * IN), int(6.55 * IN), int(2.5 * IN), int(0.4 * IN), 'saytamm.com', size=12, bold=True, align=PP_ALIGN.RIGHT)
+text(s, int(0.9 * IN), int(2.55 * IN), int(4.5 * IN), int(0.4 * IN), 'SAY TAMM  ·  PORTFOLIO', size=13, color=MU, bold=True)
+text(s, int(0.9 * IN), int(3.0 * IN), int(4.6 * IN), int(2.0 * IN), ['Influencer', 'marketing.'], size=60, bold=True, line=0.92)
+text(s, int(0.9 * IN), int(5.05 * IN), int(4.2 * IN), int(0.9 * IN),
+     'Selected creator campaigns: launches, openings, rebrands and buzz, from a handful of voices to thousands.', size=15, color=MU, line=1.15)
+text(s, int(0.9 * IN), int(6.55 * IN), int(3 * IN), int(0.4 * IN), 'saytamm.com', size=12, bold=True)
 
 # ---------- 2. how we run a creator campaign ----------
 s = new_slide(); brand_head(s, 'Influencer marketing', '02')
