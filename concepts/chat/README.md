@@ -10,3 +10,5 @@ IBM Plex Sans Arabic for both scripts (no Satoshi). Separate from the Astro site
 `index.html` is the page source; `data.json` is extracted from `site/src/data` (services, cases) and the built home page (client logos).
 To publish: inline `data.json` at `__DATA__`, and copy beside it `media/` = `site/public/media/showreel-*`, `site/public/media/studio/*`,
 `site/public/media/tamm-cut.webp`, the client logos under `media/clients/…`, and the two symbol SVGs from `brand/production/logo/`.
+
+**Influencer & creator marketing (owner 2026-11-29):** the block from `concepts/shared/creators.js` (numbers, creator clips, six case studies, the 21 brands), fed by `influencers` in `concepts/chat/data.json`. Build for publishing with `python3 concepts/build.py <out>`, which inlines the data and the block, and copies `site/public/media/influencers/` beside each page. The track-record line is removed (owner 2026-11-29).

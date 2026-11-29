@@ -30,3 +30,5 @@ Arabic first with an English switch. One dark look. IBM Plex Sans Arabic, with I
 Reduced motion turns everything static. No libraries. Separate from the Astro site.
 
 Publish like `concepts/chat`: the same `data.json`, now with `bar` per case, goes in at `__DATA__`, beside the same `media/` folder.
+
+**Influencer & creator marketing (owner 2026-11-29):** the block from `concepts/shared/creators.js` (numbers, creator clips, six case studies, the 21 brands), fed by `influencers` in `concepts/chat/data.json`. Build for publishing with `python3 concepts/build.py <out>`, which inlines the data and the block, and copies `site/public/media/influencers/` beside each page. The track-record line is removed (owner 2026-11-29).

@@ -10,3 +10,5 @@ rotating tips and opens the composer. On phones it becomes a home screen and app
 Arabic first with an English switch, one dark look, IBM Plex Sans Arabic only. No libraries; separate from the Astro site.
 
 Publish like `concepts/chat` (same `data.json` at `__DATA__`, same `media/` folder).
+
+**Influencer & creator marketing (owner 2026-11-29):** the block from `concepts/shared/creators.js` (numbers, creator clips, six case studies, the 21 brands), fed by `influencers` in `concepts/chat/data.json`. Build for publishing with `python3 concepts/build.py <out>`, which inlines the data and the block, and copies `site/public/media/influencers/` beside each page. The track-record line is removed (owner 2026-11-29).

@@ -25,3 +25,5 @@ the composer, Tamm reacts to its state, a service can pass a topic hint to the l
 
 Publish like the other concepts: inline `concepts/chat/data.json` at `__DATA__`, with the same `media/` folder beside it, and declare
 the `sample` capability so live answers work inside claude.ai.
+
+**Influencer & creator marketing (owner 2026-11-29):** the block from `concepts/shared/creators.js` (numbers, creator clips, six case studies, the 21 brands), fed by `influencers` in `concepts/chat/data.json`. Build for publishing with `python3 concepts/build.py <out>`, which inlines the data and the block, and copies `site/public/media/influencers/` beside each page. The track-record line is removed (owner 2026-11-29).

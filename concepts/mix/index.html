@@ -423,12 +423,13 @@ h2.rv.on .w { transform: none; }
     <p class="fine" data-t="reelNote"></p></div>
   </section>
 
+  <section class="creators" id="creators" style="padding-inline:clamp(12px,3vw,32px)"><div data-creators></div></section>
+
   <section class="nums" id="numbers"><div class="in">
     <span class="eyebrow rv" data-t="numE"></span>
     <h2 class="rv" data-t="numH"></h2>
     <p class="lead rv" data-t="numP"></p>
     <div class="cases" id="cases"></div>
-    <p class="fine" data-t="track"></p>
   </div></section>
 
   <section class="clsec" id="clients"><div class="in">
@@ -465,6 +466,7 @@ h2.rv.on .w { transform: none; }
 <div class="viewer" id="viewer" hidden><video id="vv" controls playsinline></video><button type="button" id="vx" aria-label="Close">×</button></div>
 
 <script id="data" type="application/json">__DATA__</script>
+<!--CREATORS-->
 <script>
 "use strict";
 const D = JSON.parse(document.getElementById('data').textContent);
@@ -489,7 +491,7 @@ const T = {
     sound: 'شغّل الصوت', mute: 'اكتم الصوت', reelNote: '«قولها… تمّت»: أعمال حقيقية لعملائنا (Altopiano وZahid Electra وClean Basket وExodus). البريفات صياغة توضيحية.',
     films: [['ep-01_discounts', 'قالوا لك… الخصومات'], ['ep-02_prettypicture', 'قالوا لك… الصورة الحلوة'], ['ep-03_budget', 'قالوا لك… الميزانية'], ['ep-04_audience', 'قالوا لك… الجمهور'], ['sector-food', 'المطاعم · Altopiano'], ['sector-homeappliances', 'الأجهزة المنزلية · Zahid Electra'], ['sector-electronics', 'الإلكترونيات · Tech Hive'], ['sector-apps', 'الأبلكيشنز · Clean Basket'], ['sector-travel', 'السفر · Exodus']],
     numE: 'دراسات حالة', numH: 'العمل، بالأرقام.', numP: 'كل رقم يذكر ما يقيسه ومن أين جاء. العائد على الإنفاق الإعلاني (ROAS) هو الإيراد مقسومًا على الإنفاق، وليس ربحًا.', measured: 'كيف قيس الرقم',
-    track: 'مشاريع قادها أعضاء من فريق قول تم، ومنها أعمال نُفّذت في وكالات أخرى.',
+    track: '',
     clE: 'العملاء', clH: 'عملاء وثقوا بفريق قول تم.',
     startE: 'ابدأ', startH: 'أخبرنا بالهدف. والباقي علينا.', startP: 'نكتب رسالتك هنا، ثم ترسلها أنت إلى بريدنا.', fName: 'اسمك', fCo: 'الشركة', fGoal: 'ما الذي تريد تحريكه؟', fMsg: 'أخبرنا أكثر', fSend: 'جهّز رسالتي',
     outH: 'رسالتك جاهزة. أرسلها إلى:', mOpen: 'افتح البريد', mCopy: 'انسخ الرسالة', need: 'اكتب اسمك حتى نعرف لمن نرد.', fromAdv: 'قرأت إجابة Tamm عن سؤالي، وأريد أن نطبّقها على أرقامنا.', subj: 'مشروع جديد مع قول تم',
@@ -518,7 +520,7 @@ const T = {
     sound: 'Turn sound on', mute: 'Mute', reelNote: '«Say it. Done.»: real client work (Altopiano, Zahid Electra, Clean Basket, Exodus). The briefs are illustrative.',
     films: [['ep-01_discounts', 'They told you… Discounts'], ['ep-02_prettypicture', 'They told you… The pretty picture'], ['ep-03_budget', 'They told you… Budget'], ['ep-04_audience', 'They told you… Audience'], ['sector-food', 'Food · Altopiano'], ['sector-homeappliances', 'Home appliances · Zahid Electra'], ['sector-electronics', 'Electronics · Tech Hive'], ['sector-apps', 'Apps · Clean Basket'], ['sector-travel', 'Travel · Exodus']],
     numE: 'Case studies', numH: 'The work, measured.', numP: 'Each figure says what it measures and where it comes from. ROAS is revenue divided by ad spend, not profit.', measured: 'How it was measured',
-    track: 'Results from projects led by members of the SayTamm team, including work delivered at other agencies.',
+    track: '',
     clE: 'Clients', clH: 'Clients who trusted the SayTamm team.',
     startE: 'Start', startH: 'Tell us the goal. We take it from there.', startP: 'We write your message here; you send it to our inbox.', fName: 'Your name', fCo: 'Company', fGoal: 'What do you want to move?', fMsg: 'Tell us a little more', fSend: 'Prepare my message',
     outH: 'Your message is ready. Send it to:', mOpen: 'Open email', mCopy: 'Copy message', need: 'Add your name so we know who to reply to.', fromAdv: 'I read Tamm’s answer to my question and would like to apply it to our numbers.', subj: 'A new project with SayTamm',
@@ -547,7 +549,7 @@ const nz = (s) => String(s).toLowerCase().replace(/[ً-ْـ]/g, '').replace(/[أ
 const HD = { ar: ['الصورة باختصار', 'ماذا تفعل الآن', 'ما الذي تقيسه', 'أخطاء تتجنبها', 'أين يدخل فريق قول تم', 'أسئلة قد تسألها بعدها'],
   en: ['In short', 'What to do now', 'What to measure', 'Mistakes to avoid', 'Where the SayTamm team comes in', 'You might ask next'] };
 const S_STR = 'Digital Marketing Strategy', S_PERF = 'Performance Marketing', S_WEB = 'Website Development & CRO', S_AN = 'Analytics & Growth', S_CON = 'Content Marketing',
-  S_SOC = 'Social Media Marketing', S_MED = 'Media Production', S_BR = 'Branding & Identity', S_SEO = 'SEO';
+  S_SOC = 'Social Media Marketing', S_MED = 'Media Production', S_BR = 'Branding & Identity', S_SEO = 'SEO', S_INF = 'Influencer & Creator Marketing';
 const KB = [
   { id: 'sales', kw: 'مبيع|بيع|ابيع|متجر|ستور|طلبات|زياده المبيعات|ecommerce|e-commerce|online store|store|shop|sell|sales|orders',
     q: { ar: 'كيف أزيد مبيعات متجري الإلكتروني؟', en: 'How do I grow my online store’s sales?' },
@@ -649,7 +651,17 @@ const KB = [
       en: ['**Tracked order share**: orders recorded by the platform ÷ actual store orders.', '**Event match quality** in Events Manager.', '**Revenue by source** in GA4.'] },
     x: { ar: ['الاعتماد على رقم المنصة وحده.', 'أحداث مكررة تضاعف التحويلات.'], en: ['Relying on the platform’s number alone.', 'Duplicate events that double-count conversions.'] },
     sv: [S_AN, S_WEB, S_PERF], f: ['roas', 'leads', 'budget'] },
-  { id: 'social', kw: 'social|content|engagement|follower|reels|post|influencer|creator|سوشيال|سوشال|محتوي|تفاعل|متابع|منشور|بوست|ريلز|مؤثر|انفلونسر|صناع المحتوي',
+  { id: 'influencer', kw: 'influencer|influencers|creator|creators|ugc|micro|blogger|مؤثر|مؤثرين|المؤثرين|انفلونسر|انفلونسرز|بلوجر|بلوقر|صناع المحتوي|صانع محتوي|مشاهير',
+    q: { ar: 'كيف أعمل حملة مؤثرين تجيب نتيجة؟', en: 'How do I run an influencer campaign that works?' },
+    d: { ar: 'حملة المؤثرين الناجحة تُبنى حول لحظة تجارية واحدة: افتتاح، أو إطلاق، أو منتج جديد. ورسالة واحدة يقولها كل صانع محتوى بأسلوبه. العدد والملاءمة أهم من اسم واحد كبير.',
+      en: 'A creator campaign that works is built around one business moment, an opening, a launch or a new product, with one message each creator says in their own voice. Number and fit matter more than one big name.' },
+    s: { ar: ['**حدّد اللحظة والرسالة**: ما الذي تريد أن يعرفه الناس هذا الأسبوع؟ جملة واحدة.', '**اختر بالملاءمة لا بالشهرة**: جمهور قريب من عميلك في السوق الصحيح، وتفاعل حقيقي.', '**فكّر في العدد**: مئات من صنّاع المحتوى الصغار في أيام قليلة تصنع حديثاً لا يصنعه اسم واحد.', '**أعطِ موجزاً واضحاً وحرية في الأسلوب**: المحتوى الذي يشبه صاحبه يُصدَّق.', '**تابع كل محتوى حتى النشر**: وراجعه قبل أن يخرج.'],
+      en: ['**Set the moment and the message**: what should people know this week? One sentence.', '**Choose by fit, not fame**: an audience close to your customer, in the right market, with real engagement.', '**Think in numbers**: hundreds of micro-creators over a few days create buzz one name cannot.', '**Give a clear brief and freedom of style**: content that sounds like its creator is believed.', '**Follow every piece through to delivery**: and check it before it goes out.'] },
+    m: { ar: ['**عدد المحتوى المنشور** مقابل المتفق عليه.', '**الوصول والمشاهدات** لكل صانع محتوى.', '**الزيارات أو الطلبات** في أيام الحملة مقارنة بما قبلها.', '**تكلفة كل محتوى منشور**: الميزانية ÷ عدد المحتوى.'],
+      en: ['**Content published** against what was agreed.', '**Reach and views** per creator.', '**Visits or orders** during the campaign against the weeks before.', '**Cost per published piece**: budget ÷ pieces published.'] },
+    x: { ar: ['اختيار مؤثر واحد مشهور بجمهور لا يشبه عميلك.', 'نص واحد مكتوب يُقرأ حرفياً من الجميع.', 'لا قياس قبل الحملة ولا بعدها.'], en: ['One famous name whose audience doesn’t match your customer.', 'One script read word for word by everyone.', 'No baseline before the campaign and no measurement after.'] },
+    sv: [S_INF, S_SOC, S_MED], f: ['social', 'brand', 'seasonal'] },
+  { id: 'social', kw: 'social|content|engagement|follower|reels|post|سوشيال|سوشال|محتوي|تفاعل|متابع|منشور|بوست|ريلز',
     q: { ar: 'كيف أرفع التفاعل على حساباتنا؟', en: 'How do I lift engagement on our accounts?' },
     d: { ar: 'المحتوى الذي ينجح لا يتحدث عن العلامة طوال الوقت، بل عن عالم عميلها: مشكلته، وأسئلته، وما يهمه. والمتابعون رقم جميل، لكن الأهم من يتفاعل ثم يشتري.',
       en: 'Content that works doesn’t talk about the brand all the time; it talks about the customer’s world: their problem, their questions, what they care about. Followers are a nice number, but what matters is who engages and then buys.' },

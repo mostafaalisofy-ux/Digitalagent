@@ -191,10 +191,12 @@ button, input, textarea { font: inherit; color: inherit; }
 <nav class="dock" id="dock" aria-label="Dock"></nav>
 
 <script id="data" type="application/json">__DATA__</script>
+<!--CREATORS-->
 <script>
 "use strict";
 const D = JSON.parse(document.getElementById('data').textContent);
 const I = { // line icons (stroke only)
+  inf: '<svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.4"/><path d="M10.5 9.5v5l4-2.5z"/></svg>',
   about: '<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.2"/><path d="M5 20c1.2-3.6 3.9-5.4 7-5.4s5.8 1.8 7 5.4"/></svg>',
   svc: '<svg viewBox="0 0 24 24"><path d="M3 7h7l2 2h9v10H3z"/></svg>',
   reel: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4.5-2.5z"/></svg>',
@@ -206,12 +208,12 @@ const I = { // line icons (stroke only)
 };
 const T = {
   ar: { lang: 'English', hint: 'اضغط على أي أيقونة', boot: 'قولها… جارٍ تشغيل تم', wall: 'قول. تم.',
-    apps: { about: 'من نحن', svc: 'الخدمات', reel: 'ريل الأعمال', studio: 'الاستوديو', num: 'الأرقام', cl: 'العملاء', mail: 'ابدأ مشروعاً', read: 'اقرأني' },
+    apps: { about: 'من نحن', svc: 'الخدمات', reel: 'ريل الأعمال', studio: 'الاستوديو', num: 'الأرقام', inf: 'المؤثرون', cl: 'العملاء', mail: 'ابدأ مشروعاً', read: 'اقرأني' },
     tips: ['أهلاً، أنا <b>تم</b>. افتح أي برنامج، أو اضغط عليّ لنبدأ مشروعك.', 'جرّب «الأرقام»: كل رقم يذكر كيف قيس.', 'في «الاستوديو» أفلامنا القصيرة، شغّلها بالصوت.', 'قولها… <b>تم.</b>'],
     close: 'إغلاق', min: 'تصغير', back: 'رجوع',
     whoH: 'وكالة تسويق رقمي وأداء، تحوّل الأفكار إلى تأثير.', whoP: 'في قول تم، نجمع الاستراتيجية والإبداع والإعلانات والتقنية في منظومة واحدة. نفهم أهداف الأعمال، ونبني خطط التسويق، ونحوّلها إلى تنفيذ واضح ونتائج قابلة للقياس.',
     facts: [['2021', 'سنة التأسيس'], ['30', 'شخصًا في الفريق'], ['20+', 'قطاعًا في سجل الفريق'], ['5', 'أسواق في سجل الفريق']],
-    svcH: 'تسع خدمات. هدف واحد.', svcP: 'أربعة تخصصات تعمل كخطة واحدة.',
+    svcH: 'عشر خدمات. هدف واحد.', svcP: 'أربعة تخصصات تعمل كخطة واحدة.',
     reelH: 'أربعة بريفات. أربع مرات تمّت.', reelP: 'أعمال حقيقية لعملائنا: Altopiano وZahid Electra وClean Basket وExodus. البريفات صياغة توضيحية.', sound: 'شغّل الصوت', mute: 'اكتم الصوت', replay: 'من البداية',
     studioH: 'أفلام قصيرة من داخل الفريق.', studioP: 'اختر فيلماً لتشغيله بالصوت.', backList: 'كل الأفلام',
     films: [['ep-01_discounts', 'قالوا لك… الخصومات'], ['ep-02_prettypicture', 'قالوا لك… الصورة الحلوة'], ['ep-03_budget', 'قالوا لك… الميزانية'], ['ep-04_audience', 'قالوا لك… الجمهور'], ['sector-food', 'المطاعم · Altopiano'], ['sector-homeappliances', 'الأجهزة المنزلية · Zahid Electra'], ['sector-electronics', 'الإلكترونيات · Tech Hive'], ['sector-apps', 'الأبلكيشنز · Clean Basket'], ['sector-travel', 'السفر · Exodus']],
@@ -219,14 +221,14 @@ const T = {
     clH: 'عملاء وثقوا بفريق قول تم.',
     mailH: 'أخبرنا بالهدف. والباقي علينا.', to: 'إلى', from: 'من', co: 'الشركة', subj: 'الموضوع', subjV: 'مشروع جديد', goals: ['مبيعات أكثر', 'عملاء محتملون مؤهَّلون', 'إطلاق علامة أو إعادة بنائها', 'شيء آخر'], body: 'أخبرنا أكثر…', prep: 'جهّز الرسالة', copy: 'انسخ', copied: 'نُسخت', need: 'اكتب اسمك حتى نعرف لمن نرد.', note: 'انسخ الرسالة وأرسلها من بريدك.',
     mailT: (o) => `مرحباً فريق قول تم،\n\nأنا ${o.n}${o.c ? ' من ' + o.c : ''}.\nالهدف: ${o.g || '—'}\n\n${o.m || ''}\n`,
-    readH: 'اقرأني', read: ['هذه نسخة تجريبية للمراجعة، وليست الموقع المنشور.', 'مشاريع قادها أعضاء من فريق قول تم، ومنها أعمال نُفّذت في وكالات أخرى.', 'السعودية ومصر والإمارات، إلى جانب أعمال في الكويت وعُمان: أسواق يعرفها الفريق، لا مكاتب.', 'info@saytamm.com · saytamm.com'] },
+    readH: 'اقرأني', read: ['هذه نسخة تجريبية للمراجعة، وليست الموقع المنشور.', 'السعودية ومصر والإمارات، إلى جانب أعمال في الكويت وعُمان: أسواق يعرفها الفريق، لا مكاتب.', 'info@saytamm.com · saytamm.com'] },
   en: { lang: 'العربية', hint: 'Click any icon', boot: 'Say it… starting Tamm', wall: 'Say it. Tamm it.',
-    apps: { about: 'About', svc: 'Services', reel: 'Showreel', studio: 'Studio', num: 'Numbers', cl: 'Clients', mail: 'Start a project', read: 'Read me' },
+    apps: { about: 'About', svc: 'Services', reel: 'Showreel', studio: 'Studio', num: 'Numbers', inf: 'Influencers', cl: 'Clients', mail: 'Start a project', read: 'Read me' },
     tips: ['Hi, I’m <b>Tamm</b>. Open any app, or click me to start a project.', 'Try “Numbers”: every figure says how it was measured.', '“Studio” has our short films. Play them with sound.', 'Say it… <b>Tamm it.</b>'],
     close: 'Close', min: 'Minimise', back: 'Back',
     whoH: 'A digital marketing & performance agency built to move brands forward.', whoP: 'SayTamm brings strategy, creative, media and technology together under one connected approach to growth.',
     facts: [['2021', 'Founded'], ['30', 'People on the team'], ['20+', 'Industries in the team’s track record'], ['5', 'Markets in the team’s track record']],
-    svcH: 'Nine services. One objective.', svcP: 'Four disciplines working as one plan.',
+    svcH: 'Ten services. One objective.', svcP: 'Four disciplines working as one plan.',
     reelH: 'Four briefs. Four times done.', reelP: 'Real client work: Altopiano, Zahid Electra, Clean Basket, Exodus. The briefs are illustrative.', sound: 'Turn sound on', mute: 'Mute', replay: 'From the start',
     studioH: 'Short films, made in-house.', studioP: 'Pick a film to play it with sound.', backList: 'All films',
     films: [['ep-01_discounts', 'They told you… Discounts'], ['ep-02_prettypicture', 'They told you… The pretty picture'], ['ep-03_budget', 'They told you… Budget'], ['ep-04_audience', 'They told you… Audience'], ['sector-food', 'Food · Altopiano'], ['sector-homeappliances', 'Home appliances · Zahid Electra'], ['sector-electronics', 'Electronics · Tech Hive'], ['sector-apps', 'Apps · Clean Basket'], ['sector-travel', 'Travel · Exodus']],
@@ -234,10 +236,10 @@ const T = {
     clH: 'Clients who trusted the SayTamm team.',
     mailH: 'Tell us the goal. We take it from there.', to: 'To', from: 'From', co: 'Company', subj: 'Subject', subjV: 'A new project', goals: ['More sales', 'More qualified leads', 'Launch or rebuild a brand', 'Something else'], body: 'Tell us a little more…', prep: 'Prepare message', copy: 'Copy', copied: 'Copied', need: 'Add your name so we know who to reply to.', note: 'Copy the message and send it from your email.',
     mailT: (o) => `Hello SayTamm,\n\nI’m ${o.n}${o.c ? ' from ' + o.c : ''}.\nGoal: ${o.g || '—'}\n\n${o.m || ''}\n`,
-    readH: 'Read me', read: ['This is a review preview, not the live site.', 'Results from projects led by members of the SayTamm team, including work delivered at other agencies.', 'Saudi Arabia, Egypt and the UAE, with work in Kuwait and Oman: markets the team knows first-hand, not offices.', 'info@saytamm.com · saytamm.com'] },
+    readH: 'Read me', read: ['This is a review preview, not the live site.', 'Saudi Arabia, Egypt and the UAE, with work in Kuwait and Oman: markets the team knows first-hand, not offices.', 'info@saytamm.com · saytamm.com'] },
 };
-const ORDER = ['about', 'svc', 'reel', 'studio', 'num', 'cl', 'mail', 'read'];
-const SIZE = { about: [640, 600], svc: [720, 520], reel: [760, 560], studio: [640, 640], num: [820, 520], cl: [620, 520], mail: [560, 600], read: [420, 340] };
+const ORDER = ['about', 'svc', 'reel', 'studio', 'num', 'inf', 'cl', 'mail', 'read'];
+const SIZE = { about: [640, 600], svc: [720, 520], reel: [760, 560], studio: [640, 640], num: [820, 520], inf: [960, 660], cl: [620, 520], mail: [560, 600], read: [420, 340] };
 let L = 'ar'; try { L = localStorage.getItem('tos-lang') || 'ar'; } catch (e) {}
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -264,8 +266,8 @@ const BODY = {
   num: () => { const t = T[L], c = D.cases[sel]; return `<h2>${esc(t.numH)}</h2><p class="mu">${esc(t.numP)}</p>
     <div class="tbl"><table class="sheet"><thead><tr>${t.cols.map((x) => `<th>${x}</th>`).join('')}</tr></thead><tbody>${D.cases.map((x, i) => `<tr data-r="${i}" class="${i === sel ? 'sel' : ''}" tabindex="0"><td>${esc(k(x.client))}</td><td>${esc(k(x.sector))}</td><td>${esc(k(x.period))}</td><td class="n">${esc(x.kpis[0].value)}</td><td>${esc(k(x.kpis[0].label))}</td></tr>`).join('')}</tbody></table></div>
     <div class="cell"><div class="fx">=${esc(c.kpis.map((x) => x.value).join(' · '))}</div><b>${esc(k(c.client))}</b><p>${esc(k(c.headline))}</p>
-    <p class="mu">${c.kpis.slice(1).map((x) => `${esc(x.value)} ${esc(k(x.label))}`).join(' · ')}</p><div class="lab">${t.measured}</div><p class="mu">${esc(k(c.measured))}${c.note ? ' ' + esc(k(c.note)) : ''}</p></div>
-    <p class="mu" style="margin-top:10px">${esc(T[L].read[1])}</p>`; },
+    <p class="mu">${c.kpis.slice(1).map((x) => `${esc(x.value)} ${esc(k(x.label))}`).join(' · ')}</p><div class="lab">${t.measured}</div><p class="mu">${esc(k(c.measured))}${c.note ? ' ' + esc(k(c.note)) : ''}</p></div>`; },
+  inf: () => `<div data-creators style="margin:0;border-radius:16px"></div>`,
   cl: () => `<h2>${esc(T[L].clH)}</h2><div class="gal" style="margin-top:12px">${D.clients.map((c) => `<div title="${esc(k(c.name))}"><img src="media${(L === 'ar' && c.logoAr) || c.logo}" alt="${esc(k(c.name))}" loading="lazy"></div>`).join('')}</div>`,
   mail: () => { const t = T[L]; return `<h2>${esc(t.mailH)}</h2><form class="mail" id="mf" novalidate style="margin-top:12px">
     <label>${t.to}<span class="to">info@saytamm.com</span></label>
@@ -276,7 +278,7 @@ const BODY = {
     <textarea id="mb" placeholder="${esc(t.body)}"></textarea>
     <div class="foot"><button class="btn pri" type="submit">${t.prep}</button><span class="mu">${t.note}</span></div></form>
     <div class="out" id="mo" hidden></div><div class="ctrl" id="mcp" hidden><button class="btn" type="button" data-copy>${t.copy}</button></div>`; },
-  read: () => `<h2>${esc(T[L].readH)}</h2>${T[L].read.map((x, i) => `<p class="${i === 3 ? '' : 'mu'}"${i === 3 ? ' style="direction:ltr;unicode-bidi:isolate;user-select:all"' : ''}>${esc(x)}</p>`).join('')}`,
+  read: () => `<h2>${esc(T[L].readH)}</h2>${T[L].read.map((x, i) => `<p class="${i === 2 ? '' : 'mu'}"${i === 2 ? ' style="direction:ltr;unicode-bidi:isolate;user-select:all"' : ''}>${esc(x)}</p>`).join('')}`,
 };
 
 function chrome(id) {
@@ -292,12 +294,12 @@ function open(id) {
   const x = Math.max(12, Math.min(vw - ww - 12, (vw - ww) / 2 + (cascade % 5) * 28 - 56)), y = Math.max(46, Math.min(vh - hh - 80, 70 + (cascade % 5) * 26));
   cascade++;
   Object.assign(el.style, { left: x + 'px', top: y + 'px', width: ww + 'px', height: hh + 'px' });
-  el.innerHTML = chrome(id); $('wins').append(el); W[id] = el; wire(el); focus(el); dock();
+  el.innerHTML = chrome(id); $('wins').append(el); W[id] = el; wire(el); focus(el); dock(); window.SayTammCreators?.draw();
   if (id === 'mail') tamm(2);
 }
 function close(id) { const el = W[id]; if (!el) return; el.querySelectorAll('video').forEach((v) => v.pause()); el.remove(); delete W[id]; if (id === 'studio') film = null; dock(); }
 function focus(el) { document.querySelectorAll('.win').forEach((w) => w.classList.remove('focus')); el.classList.add('focus'); el.style.zIndex = ++Z; }
-function refresh(id) { const el = W[id]; if (!el) return; const wb = el.querySelector('.wb'), y = wb.scrollTop; el.innerHTML = chrome(id); wire(el); el.querySelector('.wb').scrollTop = y; }
+function refresh(id) { const el = W[id]; if (!el) return; const wb = el.querySelector('.wb'), y = wb.scrollTop; el.innerHTML = chrome(id); wire(el); window.SayTammCreators?.draw(); el.querySelector('.wb').scrollTop = y; }
 function wire(el) {
   const id = el.dataset.app, t = T[L];
   el.addEventListener('pointerdown', () => focus(el));
@@ -329,7 +331,7 @@ function wire(el) {
 }
 function dock() {
   const t = T[L]; document.body.classList.toggle('has-win', Object.values(W).some((w) => !w.classList.contains('min')));
-  $('dock').innerHTML = ['about', 'reel', 'studio', 'num', 'mail'].map((id) => `<button type="button" data-o="${id}" class="${id === 'mail' ? 'hot' : ''} ${W[id] ? 'open' : ''}" aria-label="${t.apps[id]}">${I[id]}<span class="tip">${esc(t.apps[id])}</span></button>`).join('');
+  $('dock').innerHTML = ['about', 'reel', 'studio', 'num', 'inf', 'mail'].map((id) => `<button type="button" data-o="${id}" class="${id === 'mail' ? 'hot' : ''} ${W[id] ? 'open' : ''}" aria-label="${t.apps[id]}">${I[id]}<span class="tip">${esc(t.apps[id])}</span></button>`).join('');
 }
 let tipI = 0, tipT;
 function tamm(i) { clearTimeout(tipT); if (i !== undefined) tipI = i; $('tammSay').innerHTML = T[L].tips[tipI % T[L].tips.length]; $('tammSay').style.animation = 'none'; void $('tammSay').offsetWidth; $('tammSay').style.animation = ''; tipT = setTimeout(() => tamm(tipI + 1), 7000); }
