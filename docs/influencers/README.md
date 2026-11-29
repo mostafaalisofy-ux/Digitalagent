@@ -13,8 +13,7 @@ Structure (51 slides):
   creator-content slides
 - closing
 
-Copy is rewritten as SayTamm's, and the track-record line appears on the cover, the method slide and the closing slide:
-"Results from projects led by members of the SayTamm team, including work delivered at other agencies."
+Copy is rewritten as SayTamm's. The owner asked (2026-11-29) for no track-record line in this deck.
 
 ## Build
 

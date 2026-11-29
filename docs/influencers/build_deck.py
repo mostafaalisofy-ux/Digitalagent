@@ -22,7 +22,7 @@ OB, GR, G2, SOFT, MU, PU = (RGBColor.from_string(c) for c in ('09090D', '17171E'
 EN = 'Satoshi'
 IN = 914400
 W, H = int(13.333 * IN), int(7.5 * IN)
-TRACK = 'Results from projects led by members of the SayTamm team, including work delivered at other agencies.'
+
 
 # ---------- the campaigns (copy rewritten for SayTamm; figures as in the source deck) ----------
 CASES = [
@@ -144,7 +144,6 @@ text(s, int(0.9 * IN), int(2.55 * IN), int(9 * IN), int(0.4 * IN), 'SAY TAMM  ·
 text(s, int(0.9 * IN), int(3.0 * IN), int(11 * IN), int(2.2 * IN), ['Influencer', 'marketing.'], size=72, bold=True, line=0.92)
 text(s, int(0.9 * IN), int(5.35 * IN), int(8.5 * IN), int(0.6 * IN),
      'Selected creator campaigns: launches, openings, rebrands and buzz, from a handful of voices to thousands.', size=16, color=MU)
-text(s, int(0.9 * IN), int(6.55 * IN), int(9 * IN), int(0.4 * IN), TRACK, size=10, color=MU)
 text(s, W - int(3.4 * IN), int(6.55 * IN), int(2.5 * IN), int(0.4 * IN), 'saytamm.com', size=12, bold=True, align=PP_ALIGN.RIGHT)
 
 # ---------- 2. how we run a creator campaign ----------
@@ -161,7 +160,6 @@ for i, (h1, d) in enumerate(steps):
     y = y0 + i * (ch + gap); box(s, x0, y, cw, ch, GR, MSO_SHAPE.ROUNDED_RECTANGLE, 0.08)
     text(s, x0 + int(0.3 * IN), y + int(0.17 * IN), int(0.6 * IN), int(0.4 * IN), f'0{i + 1}', size=12, color=PU, bold=True)
     text(s, x0 + int(0.95 * IN), y + int(0.13 * IN), cw - int(1.2 * IN), int(0.8 * IN), [[(h1, {'bold': True, 'size': 16})], [(d, {'size': 12, 'color': MU})]], spacing=2)
-text(s, int(0.6 * IN), int(6.55 * IN), int(5.8 * IN), int(0.5 * IN), TRACK, size=10, color=MU)
 
 # ---------- 3. the brands in this portfolio ----------
 s = new_slide(); brand_head(s, 'Influencer marketing', '03')
@@ -222,7 +220,6 @@ ar = text(s, 0, int(3.75 * IN), W, int(0.7 * IN), 'قول. تم.', size=34, bold
 ar.text_frame.paragraphs[0]._p.get_or_add_pPr().set('rtl', '1')   # right-to-left, so the full stops sit where Arabic puts them
 text(s, 0, int(4.75 * IN), W, int(0.5 * IN), 'A digital marketing & performance agency', size=16, color=MU, align=PP_ALIGN.CENTER)
 text(s, 0, int(5.3 * IN), W, int(0.5 * IN), [[('saytamm.com', {'bold': True}), ('    ·    ', {'color': MU}), ('info@saytamm.com', {'bold': True})]], size=16, align=PP_ALIGN.CENTER)
-text(s, 0, int(6.55 * IN), W, int(0.4 * IN), TRACK, size=10, color=MU, align=PP_ALIGN.CENTER)
 
 prs.core_properties.title = 'SayTamm · Influencer marketing portfolio'; prs.core_properties.author = 'SayTamm'
 prs.save(OUT); print('wrote', OUT, len(prs.slides.__iter__.__self__._sldIdLst), 'slides')
