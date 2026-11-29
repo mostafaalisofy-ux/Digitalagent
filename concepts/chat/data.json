@@ -1239,5 +1239,325 @@
     }
    }
   ]
+ },
+ "motion": {
+  "total": 81,
+  "clients": 10,
+  "chapters": [
+   {
+    "id": "altopiano",
+    "name": {
+     "en": "Altopiano",
+     "ar": "ألتوبيانو"
+    },
+    "sector": {
+     "en": "Restaurants · Italian dining",
+     "ar": "المطاعم · مطبخ إيطالي"
+    },
+    "logo": "/clients/altopiano-2.webp",
+    "clips": [
+     {
+      "slug": "from-the-grill",
+      "title": {
+       "en": "From the Grill",
+       "ar": "من الشواية"
+      }
+     },
+     {
+      "slug": "pasta",
+      "title": {
+       "en": "Pasta",
+       "ar": "الباستا"
+      }
+     },
+     {
+      "slug": "fine-dining",
+      "title": {
+       "en": "Fine Dining",
+       "ar": "تجربة راقية"
+      }
+     },
+     {
+      "slug": "fire",
+      "title": {
+       "en": "Fire",
+       "ar": "النار"
+      }
+     },
+     {
+      "slug": "reel-10",
+      "title": {
+       "en": "Reel 10",
+       "ar": "ريل 10"
+      }
+     },
+     {
+      "slug": "iftar",
+      "title": {
+       "en": "Iftar",
+       "ar": "الإفطار"
+      }
+     }
+    ]
+   },
+   {
+    "id": "techhive",
+    "name": {
+     "en": "TechHive",
+     "ar": "تيك هايف"
+    },
+    "sector": {
+     "en": "E-commerce · PC hardware",
+     "ar": "التجارة الإلكترونية · أجهزة الكمبيوتر"
+    },
+    "logo": "/clients/techhive-en.webp",
+    "clips": [
+     {
+      "slug": "mission-upgrade-ar",
+      "title": {
+       "en": "Mission: Upgrade (AR)",
+       "ar": "مهمة الترقية (عربي)"
+      }
+     },
+     {
+      "slug": "hook-a",
+      "title": {
+       "en": "15 s ad · hook A",
+       "ar": "إعلان 15ث · هوك A"
+      }
+     },
+     {
+      "slug": "hook-b",
+      "title": {
+       "en": "15 s ad · hook B",
+       "ar": "إعلان 15ث · هوك B"
+      }
+     },
+     {
+      "slug": "the-build",
+      "title": {
+       "en": "The build, by hand",
+       "ar": "التجميع باليد"
+      }
+     },
+     {
+      "slug": "white-friday",
+      "title": {
+       "en": "White Friday",
+       "ar": "الجمعة البيضاء"
+      }
+     }
+    ]
+   },
+   {
+    "id": "jora",
+    "name": {
+     "en": "Jora",
+     "ar": "جورا"
+    },
+    "sector": {
+     "en": "Restaurants",
+     "ar": "المطاعم"
+    },
+    "logo": "/clients/jora.webp",
+    "clips": [
+     {
+      "slug": "jora-9198",
+      "title": {
+       "en": "Italian pizza",
+       "ar": "بيتزا إيطالية"
+      }
+     },
+     {
+      "slug": "jora-0605",
+      "title": {
+       "en": "The chef",
+       "ar": "الشيف"
+      }
+     }
+    ]
+   },
+   {
+    "id": "niimee",
+    "name": {
+     "en": "Niimee",
+     "ar": "نيمي"
+    },
+    "sector": {
+     "en": "E-commerce · Fashion",
+     "ar": "التجارة الإلكترونية · الأزياء"
+    },
+    "logo": "/clients/niimee.svg",
+    "clips": [
+     {
+      "slug": "the-dot",
+      "title": {
+       "en": "The Dot",
+       "ar": "النقطة"
+      },
+      "ratio": "4/5"
+     },
+     {
+      "slug": "week",
+      "title": {
+       "en": "A week of looks",
+       "ar": "أسبوع من الإطلالات"
+      }
+     }
+    ]
+   },
+   {
+    "id": "chery",
+    "name": {
+     "en": "Chery",
+     "ar": "شيري"
+    },
+    "sector": {
+     "en": "Automotive",
+     "ar": "السيارات"
+    },
+    "logo": "/clients/chery.svg",
+    "clips": [
+     {
+      "slug": "chery-a2",
+      "title": {
+       "en": "The city",
+       "ar": "المدينة"
+      }
+     },
+     {
+      "slug": "chery-a",
+      "title": {
+       "en": "Inside",
+       "ar": "من الداخل"
+      }
+     }
+    ]
+   },
+   {
+    "id": "kheir-zaman",
+    "name": {
+     "en": "Kheir Zaman",
+     "ar": "خير زمان"
+    },
+    "sector": {
+     "en": "Retail · Supermarkets",
+     "ar": "التجزئة · السوبرماركت"
+    },
+    "logo": "/clients/kheir-zaman.webp",
+    "clips": [
+     {
+      "slug": "kz-11",
+      "title": {
+       "en": "The aisles",
+       "ar": "بين الأرفف"
+      }
+     },
+     {
+      "slug": "kz-2",
+      "title": {
+       "en": "Fresh produce",
+       "ar": "الخضار والفاكهة"
+      }
+     }
+    ]
+   },
+   {
+    "id": "botella",
+    "name": {
+     "en": "Botella",
+     "ar": "بوتيلا"
+    },
+    "sector": {
+     "en": "Retail · Gifts and events",
+     "ar": "التجزئة · الهدايا والمناسبات"
+    },
+    "clips": [
+     {
+      "slug": "store-tour",
+      "title": {
+       "en": "Inside Botella",
+       "ar": "داخل بوتيلا"
+      }
+     }
+    ]
+   },
+   {
+    "id": "dilava",
+    "name": {
+     "en": "Di Lava",
+     "ar": "دي لافا"
+    },
+    "sector": {
+     "en": "Cafés · Specialty coffee",
+     "ar": "المقاهي · القهوة المختصة"
+    },
+    "clips": [
+     {
+      "slug": "cold-coffee",
+      "title": {
+       "en": "Cold coffee",
+       "ar": "القهوة الباردة"
+      }
+     },
+     {
+      "slug": "croissant",
+      "title": {
+       "en": "Coffee and croissants",
+       "ar": "قهوة وكرواسون"
+      }
+     }
+    ]
+   },
+   {
+    "id": "nana",
+    "name": {
+     "en": "Nana",
+     "ar": "نعناع"
+    },
+    "sector": {
+     "en": "Quick commerce",
+     "ar": "التوصيل السريع"
+    },
+    "clips": [
+     {
+      "slug": "nana-here",
+      "title": {
+       "en": "Nana is here",
+       "ar": "نعناع صار عندك"
+      }
+     }
+    ]
+   },
+   {
+    "id": "logos",
+    "name": {
+     "en": "Logo motion",
+     "ar": "تحريك الشعارات"
+    },
+    "sector": {
+     "en": "Branding & identity",
+     "ar": "الهوية والعلامة التجارية"
+    },
+    "clips": [
+     {
+      "slug": "face",
+      "title": {
+       "en": "Face Logo Artistry",
+       "ar": "Face Logo Artistry"
+      },
+      "ratio": "16/9"
+     },
+     {
+      "slug": "arkan",
+      "title": {
+       "en": "Arkan",
+       "ar": "أركان"
+      },
+      "ratio": "1/1"
+     }
+    ]
+   }
+  ]
  }
 }
