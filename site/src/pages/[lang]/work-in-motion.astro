@@ -1,0 +1,115 @@
+---
+// «Work in motion» (owner 2026-11-29): the client video work, chapter by chapter. Data: src/data/motion.ts.
+// Each clip is a muted loop that plays while on screen; the sound button plays it from the start with sound (one at a time).
+import fs from 'node:fs';
+import path from 'node:path';
+import Base from '../../layouts/Base.astro';
+import { CHAPTERS, motionSrc } from '../../data/motion';
+import { type Lang } from '../../config/site';
+import { staticLangPaths, href } from '../../i18n/paths';
+export const getStaticPaths = staticLangPaths;
+const lang = Astro.params.lang as Lang;
+const have = (ch: string, slug: string) => fs.existsSync(path.join(process.cwd(), 'public', motionSrc(ch, slug, 'mp4'))) && fs.existsSync(path.join(process.cwd(), 'public', motionSrc(ch, slug, 'webp')));
+const chapters = CHAPTERS.map((ch) => ({ ...ch, groups: ch.groups.map((g) => ({ ...g, clips: g.clips.filter((x) => have(ch.id, x.slug)) })).filter((g) => g.clips.length) })).filter((ch) => ch.groups.length);
+const total = chapters.reduce((a, ch) => a + ch.groups.reduce((b, g) => b + g.clips.length, 0), 0);
+const T = {
+  en: { title: 'Work in motion — SayTamm', desc: 'Client video work by SayTamm: restaurant films, ads, reels, motion posts and logo animation.', eyebrow: 'Work in motion', h1: ['Made to be', 'watched.'],
+    intro: 'Films, ads, reels and motion we made for our clients, shot, cut and animated for the platforms they run on.', clips: 'videos', clients: 'clients', sound: 'Sound on', mute: 'Sound off', cta: 'Start a project', end: 'Your brand, in motion.', endBody: 'Tell us what you need to move: a launch, an offer, a season. We will tell you what to film.' },
+  ar: { title: 'أعمالنا بالفيديو — قول تم', desc: 'أعمال فيديو لعملاء قول تم: أفلام مطاعم، وإعلانات، وريلز، ومنشورات متحركة، وتحريك شعارات.', eyebrow: 'أعمالنا بالفيديو', h1: ['صُنعت', 'لتُشاهَد.'],
+    intro: 'أفلام وإعلانات وريلز وموشن صنعناها لعملائنا، صُوّرت وقُطّعت وحُرّكت للمنصات التي تُعرض عليها.', clips: 'فيديو', clients: 'عملاء', sound: 'شغّل الصوت', mute: 'اكتم الصوت', cta: 'ابدأ مشروعك', end: 'علامتك، بالحركة.', endBody: 'أخبرنا بما تريد تحريكه: إطلاق، أو عرض، أو موسم. ونخبرك بما نصوّره.' },
+}[lang];
+---
+<Base lang={lang} page="motion" title={T.title} description={T.desc}>
+  <section class="mh">
+    <div class="container">
+      <p class="eyebrow" data-reveal><span class="t-rule" aria-hidden="true"></span>{T.eyebrow}</p>
+      <h1 class="mh__t" data-reveal>{T.h1[0]}<br /><em>{T.h1[1]}</em></h1>
+      <p class="mh__p" data-reveal>{T.intro}</p>
+      <p class="mh__n" data-reveal><b class="num latin"><bdi>{total}</bdi></b> {T.clips} · <b class="num latin"><bdi>{chapters.length}</bdi></b> {T.clients}</p>
+    </div>
+  </section>
+  <nav class="mnav" aria-label={T.eyebrow}><div class="container mnav__in">
+    {chapters.map((ch) => <a href={`#${ch.id}`}>{ch.name[lang]}</a>)}
+  </div></nav>
+
+  {chapters.map((ch, ci) => (
+    <section class:list={['mc', { 'mc--alt': ci % 2 === 1 }]} id={ch.id} aria-labelledby={`h-${ch.id}`}>
+      <div class="container">
+        <header class="mc__head" data-reveal>
+          {ch.logo && <span class="mc__logo"><img src={ch.logo} alt="" loading="lazy" /></span>}
+          <div><p class="mc__sector">{ch.sector[lang]}</p><h2 id={`h-${ch.id}`}>{ch.name[lang]}</h2></div>
+          <p class="mc__intro">{ch.intro[lang]}</p>
+        </header>
+        {ch.groups.map((g) => (
+          <div class="mg">
+            <h3 class="mg__t">{g.title[lang]} <span class="num latin">{g.clips.length}</span></h3>
+            <ul role="list" class="rail">
+              {g.clips.map((x) => (
+                <li class="tile" style={`--ar:${x.ratio ?? '9/16'}`}>
+                  <video class="js-inview" muted loop playsinline preload="none" poster={motionSrc(ch.id, x.slug, 'webp')} src={motionSrc(ch.id, x.slug, 'mp4')} aria-label={`${ch.name[lang]} · ${x.title[lang]}`}></video>
+                  <div class="tile__bar"><span>{x.title[lang]}</span><button type="button" class="snd" data-on={T.sound} data-off={T.mute} aria-pressed="false"><span class="sr-only">{T.sound}</span></button></div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+  ))}
+
+  <section class="section me"><div class="container me__in">
+    <h2 data-reveal>{T.end}</h2><p data-reveal>{T.endBody}</p>
+    <a class="btn btn--primary" href={href(lang, 'contact')} data-track="cta_click" data-cta-id="motion_end" data-cta-location="motion" data-reveal>{T.cta}</a>
+  </div></section>
+</Base>
+
+<script>
+  // one video with sound at a time; the button restarts the clip with sound, a second press mutes it again
+  const all = () => [...document.querySelectorAll<HTMLVideoElement>('.tile video')];
+  document.querySelectorAll<HTMLButtonElement>('.snd').forEach((b) => {
+    const v = b.closest('.tile')!.querySelector('video')!;
+    b.addEventListener('click', () => {
+      const on = v.muted;
+      all().forEach((o) => { if (o !== v) { o.muted = true; o.closest('.tile')!.querySelector('.snd')!.setAttribute('aria-pressed', 'false'); } });
+      v.muted = !on; if (on) { v.currentTime = 0; v.play().catch(() => {}); }
+      b.setAttribute('aria-pressed', String(on)); b.querySelector('.sr-only')!.textContent = on ? b.dataset.off! : b.dataset.on!;
+    });
+  });
+</script>
+
+<style>
+  .eyebrow .t-rule { color: var(--accent); width: 32px; height: 4px; }
+  .mh { padding-block: calc(var(--s-12) + 30px) var(--s-8); }
+  .mh__t { font-size: var(--fs-display); line-height: .95; letter-spacing: var(--track-tight); margin-top: var(--s-4); }
+  :global([dir='rtl']) .mh__t { letter-spacing: 0; line-height: 1.2; }
+  .mh__t em { font-style: normal; color: var(--accent-text); }
+  .mh__p { max-width: 52ch; color: var(--text-muted); font-size: var(--fs-lead); margin-top: var(--s-5); }
+  .mh__n { margin-top: var(--s-5); color: var(--text-muted); }
+  .mh__n b { font-size: 2.2rem; color: var(--text-strong); letter-spacing: -0.03em; }
+  .mnav { position: sticky; top: 64px; z-index: 5; background: color-mix(in srgb, var(--c-obsidian) 88%, transparent); backdrop-filter: blur(8px); border-block: 1px solid var(--line); }
+  .mnav__in { display: flex; gap: var(--s-2); overflow-x: auto; padding-block: var(--s-3); scrollbar-width: none; }
+  .mnav a { flex: none; padding: 6px 14px; border: 1px solid var(--line-strong); border-radius: 99px; font-size: var(--fs-small); font-weight: 700; text-decoration: none; color: var(--text); }
+  .mnav a:hover { border-color: var(--accent); color: var(--accent-text); }
+  .mc { padding-block: var(--s-10); scroll-margin-top: 120px; }
+  .mc--alt { background: var(--surface); }
+  .mc__head { display: grid; gap: var(--s-4); align-items: center; grid-template-columns: auto 1fr; }
+  .mc__logo { width: 76px; height: 76px; border-radius: 18px; background: var(--c-soft-white); display: grid; place-items: center; padding: 10px; }
+  .mc__logo img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .mc__sector { color: var(--accent-text); font-weight: 700; font-size: var(--fs-small); }
+  .mc__head h2 { font-size: var(--fs-h1); line-height: 1.05; letter-spacing: var(--track-tight); }
+  .mc__intro { grid-column: 1 / -1; color: var(--text-muted); max-width: 64ch; font-size: var(--fs-lead); }
+  .mg { margin-top: var(--s-7); }
+  .mg__t { font-size: var(--fs-h3); display: flex; align-items: baseline; gap: var(--s-2); }
+  .mg__t span { color: var(--text-muted); font-size: var(--fs-small); }
+  .rail { display: flex; gap: 14px; overflow-x: auto; padding-block: var(--s-4) var(--s-3); scroll-snap-type: x mandatory; scrollbar-width: thin; }
+  .tile { flex: none; height: clamp(320px, 52vh, 520px); aspect-ratio: var(--ar); position: relative; border-radius: 16px; overflow: hidden; background: var(--c-graphite); scroll-snap-align: start; border: 1px solid var(--line); }
+  .tile video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .tile__bar { position: absolute; inset-inline: 0; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px; background: linear-gradient(0deg, rgba(9,9,13,.85), transparent); }
+  .tile__bar span { font-size: 13px; font-weight: 700; color: var(--c-white); }
+  .snd { width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255,255,255,.4); background: rgba(9,9,13,.6); cursor: pointer; position: relative; flex: none; }
+  .snd::before { content: ''; position: absolute; inset: 0; margin: auto; width: 14px; height: 14px; background: var(--c-white); clip-path: polygon(0 35%, 30% 35%, 70% 0, 70% 100%, 30% 65%, 0 65%); }
+  .snd[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); }
+  .me__in { display: grid; gap: var(--s-5); justify-items: start; }
+  .me h2 { font-size: var(--fs-h1); }
+  .me p { color: var(--text-muted); max-width: 56ch; font-size: var(--fs-lead); }
+</style>

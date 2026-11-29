@@ -15,6 +15,7 @@ import HomeServices from '../../components/home/HomeServices.astro';
 import Clients from '../../components/home/Clients.astro';
 import End from '../../components/v1/End.astro';
 import Creators from '../../components/v1/Creators.astro';
+import Motion from '../../components/v1/Motion.astro';
 import { staticLangPaths } from '../../i18n/paths';
 import { t } from '../../i18n/ui';
 import type { Lang } from '../../config/site';
@@ -30,6 +31,7 @@ const d = t(lang);
   <HomeServices lang={lang} />
   <Cases lang={lang} />
   <Creators lang={lang} />
+  <Motion lang={lang} />
   <Studio lang={lang} />
   <Journey lang={lang} />
   <Clients lang={lang} />

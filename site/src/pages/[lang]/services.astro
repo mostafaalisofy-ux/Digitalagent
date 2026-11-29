@@ -52,7 +52,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: d
                 </div>
               )}
               {s.scopePending && SITE.preview && <span class="tag-pending">{d.services.pending}</span>}
-              {s.page && <a class="btn btn--primary svc__page" href={href(lang, s.page)} data-track="cta_click" data-cta-id={`service_page_${s.id}`} data-cta-location="services">{inf(lang).svc}</a>}
+              {s.page && <a class="btn btn--primary svc__page" href={href(lang, s.page)} data-track="cta_click" data-cta-id={`service_page_${s.id}`} data-cta-location="services">{s.page === 'motion' ? (lang === 'ar' ? 'شاهد أعمالنا بالفيديو' : 'Watch the video work') : inf(lang).svc}</a>}
               <a class="link-diag svc__cta" href={`${href(lang, 'contact')}?service=${g.id}`} data-track="cta_click" data-cta-id={`service_${s.id}`} data-cta-location="services">{d.services.cta}<span class="sr-only">: {s.name[lang]}</span></a>
             </li>
           ))}

@@ -8,6 +8,7 @@ const { lang, page, altHref } = Astro.props;
 const d = t(lang);
 const links: { key: PageKey; label: string; to: string }[] = [
   { key: 'work', label: d.nav.work, to: href(lang, 'work') },
+  { key: 'motion', label: d.nav.motion, to: href(lang, 'motion') },
   { key: 'services', label: d.nav.services, to: href(lang, 'services') },
   { key: 'about', label: d.nav.about, to: href(lang, 'about') },
   { key: 'contact', label: d.nav.contact, to: href(lang, 'contact') },

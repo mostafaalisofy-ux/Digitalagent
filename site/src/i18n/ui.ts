@@ -17,7 +17,7 @@ export const UI = {
       aboutDesc: 'Who SayTamm is, how we think and how we work: one team connecting strategy, creative, media and technology to each brand’s business objective.',
       caseSuffix: 'Case study | SayTamm',
     },
-    nav: { about: 'About', work: 'Work', services: 'Services', contact: 'Contact', cta: 'Start a project', switch: 'العربية', switchLabel: 'Switch to Arabic', menu: 'Menu', close: 'Close', home: 'SayTamm — home' },
+    nav: { about: 'About', work: 'Work', motion: 'Videos', services: 'Services', contact: 'Contact', cta: 'Start a project', switch: 'العربية', switchLabel: 'Switch to Arabic', menu: 'Menu', close: 'Close', home: 'SayTamm — home' },
     preview: 'Preview build · not yet live',
     hero: {
       eyebrow: 'Digital marketing & performance agency',
@@ -63,7 +63,7 @@ export const UI = {
       aboutDesc: 'من نحن وكيف نفكر وكيف نعمل: فريق واحد يربط الاستراتيجية والإبداع والإعلانات والتقنية بأهداف أعمال كل علامة.',
       caseSuffix: 'دراسة حالة | قول تم',
     },
-    nav: { about: 'من نحن', work: 'أعمالنا', services: 'خدماتنا', contact: 'تواصل معنا', cta: 'ابدأ مشروعك', switch: 'English', switchLabel: 'التبديل إلى الإنجليزية', menu: 'القائمة', close: 'إغلاق', home: 'قول تم — الرئيسية' },
+    nav: { about: 'من نحن', work: 'أعمالنا', motion: 'فيديوهات', services: 'خدماتنا', contact: 'تواصل معنا', cta: 'ابدأ مشروعك', switch: 'English', switchLabel: 'التبديل إلى الإنجليزية', menu: 'القائمة', close: 'إغلاق', home: 'قول تم — الرئيسية' },
     preview: 'نسخة معاينة · لم يُطلق الموقع بعد',
     hero: {
       eyebrow: 'وكالة تسويق رقمي وأداء',

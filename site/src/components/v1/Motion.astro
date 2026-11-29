@@ -1,0 +1,39 @@
+---
+// Home: a strip of client video work, linking to «Work in motion» (owner 2026-11-29).
+import fs from 'node:fs';
+import path from 'node:path';
+import { type Lang } from '../../config/site';
+import { href } from '../../i18n/paths';
+import { CHAPTERS, motionSrc } from '../../data/motion';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const PICK: [string, string][] = [['altopiano', 'from-the-grill'], ['techhive', 'mission-upgrade-' + lang], ['altopiano', 'fire'], ['niimee', 'week'], ['chery', 'chery-a2'], ['altopiano', 'iftar'], ['kheir-zaman', 'kz-11'], ['jora', 'jora-9198']];
+const ok = (ch: string, s: string) => fs.existsSync(path.join(process.cwd(), 'public', motionSrc(ch, s, 'webp')));
+const items = PICK.filter(([ch, s]) => ok(ch, s)).map(([ch, s]) => ({ ch, s, name: CHAPTERS.find((c) => c.id === ch)!.name[lang] }));
+const T = lang === 'ar' ? { e: 'أعمالنا بالفيديو', h: 'صُنعت لتُشاهَد.', p: 'أفلام وإعلانات وريلز وموشن لعملائنا، من المطاعم إلى السيارات.', a: 'شاهد كل الفيديوهات' }
+  : { e: 'Work in motion', h: 'Made to be watched.', p: 'Films, ads, reels and motion for our clients, from restaurants to cars.', a: 'Watch all the videos' };
+---
+{items.length > 0 && (
+<section class="section mo" aria-labelledby="mo-title">
+  <div class="container mo__head">
+    <div><p class="eyebrow" data-reveal><span class="t-rule" aria-hidden="true"></span>{T.e}</p>
+    <h2 class="mo__t" id="mo-title" data-reveal>{T.h}</h2><p class="mo__p" data-reveal>{T.p}</p></div>
+    <a class="btn btn--primary" href={href(lang, 'motion')} data-track="cta_click" data-cta-id="home_motion" data-cta-location="home" data-reveal>{T.a}</a>
+  </div>
+  <ul role="list" class="mo__rail" aria-hidden="true">
+    {items.map((x) => <li><video class="js-inview" muted loop playsinline preload="none" poster={motionSrc(x.ch, x.s, 'webp')} src={motionSrc(x.ch, x.s, 'mp4')}></video><span>{x.name}</span></li>)}
+  </ul>
+</section>)}
+<style>
+  .mo { overflow: hidden; }
+  .mo .eyebrow .t-rule { color: var(--accent); width: 32px; height: 4px; }
+  .mo__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s-5); }
+  .mo__t { font-size: var(--fs-h1); line-height: 1.05; letter-spacing: var(--track-tight); margin-top: var(--s-3); }
+  :global([dir='rtl']) .mo__t { letter-spacing: 0; line-height: 1.25; }
+  .mo__p { color: var(--text-muted); max-width: 52ch; margin-top: var(--s-3); }
+  .mo__rail { display: flex; gap: 14px; overflow-x: auto; padding: var(--s-7) var(--margin, 24px) var(--s-3); scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .mo__rail li { flex: none; width: clamp(190px, 22vw, 280px); aspect-ratio: 9 / 16; position: relative; border-radius: 16px; overflow: hidden; background: var(--c-graphite); scroll-snap-align: start; }
+  .mo__rail li:nth-child(even) { margin-top: 40px; }
+  .mo__rail video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .mo__rail span { position: absolute; inset-inline-start: 10px; bottom: 10px; font-size: 12px; font-weight: 700; background: rgba(9,9,13,.78); color: var(--c-white); padding: 3px 10px; border-radius: 99px; }
+</style>

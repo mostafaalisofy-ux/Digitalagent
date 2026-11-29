@@ -6,7 +6,7 @@
 // capability here (a studio, a certification, a tool partnership) without evidence.
 import type { Lang } from '../config/site';
 type T = Record<Lang, string>;
-export interface Service { id: string; name: T; summary: T; includes: Record<Lang, string[]>; scopePending?: boolean; page?: 'influencers' }
+export interface Service { id: string; name: T; summary: T; includes: Record<Lang, string[]>; scopePending?: boolean; page?: 'influencers' | 'motion' }
 export interface Discipline { id: string; n: string; name: T; value: T; services: Service[] }
 
 export const DISCIPLINES: Discipline[] = [
@@ -57,7 +57,7 @@ export const DISCIPLINES: Discipline[] = [
           en: ['Content plan built around the questions buyers ask before they decide', 'Bilingual campaign and product content, written natively in Arabic and English, including local dialects such as Saudi and Gulf Arabic where they suit the brand', 'One clear message per piece: a product benefit, a service or an offer', 'Seasonal and occasion content, such as Ramadan, Saudi National Day and Founding Day', 'A review of what each piece moved, feeding the next content plan'],
           ar: ['خطة محتوى مبنية على الأسئلة التي يطرحها المشتري قبل قراره', 'محتوى للحملات والمنتجات يُكتب أصلاً بالعربية والإنجليزية، وباللهجات المحلية مثل السعودية والخليجية حين تناسب العلامة', 'رسالة واحدة واضحة في كل قطعة: ميزة منتج أو خدمة أو عرض', 'محتوى المواسم والمناسبات مثل رمضان واليوم الوطني ويوم التأسيس', 'مراجعة ما حققته كل قطعة، لتبنى عليها خطة المحتوى التالية'],
         } },
-      { id: 'media-production',
+      { id: 'media-production', page: 'motion',
         name: { en: 'Media Production', ar: 'الإنتاج الإعلامي' },
         summary: { en: 'Photography, video and motion produced for the feed it will run in.', ar: 'تصوير وفيديو وموشن يُنتج للمنصة التي سيُعرض عليها.' },
         includes: {
