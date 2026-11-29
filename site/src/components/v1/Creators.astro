@@ -1,0 +1,64 @@
+---
+// Home: influencer & creator marketing (owner 2026-11-29). The headline number, four real creator clips, the brands, a link.
+import { type Lang } from '../../config/site';
+import { href } from '../../i18n/paths';
+import { inf } from '../../i18n/influencers';
+import { INFLUENCER_CASES, INF_TOTALS, infMedia } from '../../data/influencers';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = inf(lang);
+const clips = ['tim-hortons', 'mcdonalds', 'bath-body-works', 'talabat'].map((s) => INFLUENCER_CASES.find((x) => x.slug === s)!);
+const logos = INFLUENCER_CASES.slice(0, 12);
+---
+<section class="section cr" aria-labelledby="cr-title">
+  <div class="container cr__grid">
+    <div class="cr__text">
+      <p class="eyebrow" data-reveal><span class="t-rule" aria-hidden="true"></span>{c.home.eyebrow}</p>
+      <h2 class="cr__title" id="cr-title" data-reveal>{c.home.title[0]}<br /><em>{c.home.title[1]}</em></h2>
+      <p class="cr__body" data-reveal>{c.home.body}</p>
+      <dl class="cr__stats" data-reveal>
+        <div><dt>{c.stats.campaigns}</dt><dd class="num latin"><bdi>{INF_TOTALS.campaigns}</bdi></dd></div>
+        <div><dt>{c.stats.fast}</dt><dd class="num latin"><bdi>1,000</bdi></dd></div>
+        <div><dt>{c.stats.followers}</dt><dd class="num latin"><bdi>{Math.floor(INF_TOTALS.followers / 1e6)}M+</bdi></dd></div>
+      </dl>
+      <a class="btn btn--primary cr__cta" href={href(lang, 'influencers')} data-track="cta_click" data-cta-id="home_influencers" data-cta-location="home" data-reveal>{c.home.link}</a>
+    </div>
+    <div class="cr__phones" aria-hidden="true">
+      {clips.map((x, i) => (
+        <figure class:list={['cr__ph', `cr__ph--${i}`]}>
+          <video class="js-inview" muted loop playsinline preload="none" poster={infMedia(`${x.clip}.webp`)} src={infMedia(`${x.clip}.mp4`)}></video>
+          <figcaption>{x.name[lang]}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+  <div class="cr__logos" aria-hidden="true"><div class="cr__track">{[...logos, ...logos].map((x) => <span><img src={infMedia(`logos/${x.logo}.webp`)} alt="" loading="lazy" /></span>)}</div></div>
+</section>
+<style>
+  .cr { overflow: hidden; }
+  .cr .eyebrow .t-rule { color: var(--accent); width: 32px; height: 4px; }
+  .cr__grid { display: grid; gap: var(--s-8); align-items: center; }
+  .cr__title { font-size: var(--fs-h1); line-height: 1.02; letter-spacing: var(--track-tight); margin-top: var(--s-3); }
+  :global([dir='rtl']) .cr__title { letter-spacing: 0; line-height: 1.25; }
+  .cr__title em { font-style: normal; color: var(--accent-text); }
+  .cr__body { color: var(--text-muted); max-width: 48ch; margin-top: var(--s-4); }
+  .cr__stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); margin-top: var(--s-6); border-top: 1px solid var(--line-strong); padding-top: var(--s-4); }
+  .cr__stats dd { font-size: clamp(1.8rem, 1.2rem + 1.8vw, 2.8rem); font-weight: 700; letter-spacing: -0.04em; color: var(--text-strong); order: -1; }
+  .cr__stats div { display: flex; flex-direction: column; gap: var(--s-1); }
+  .cr__stats dt { font-size: var(--fs-caption); color: var(--text-muted); }
+  .cr__cta { margin-top: var(--s-6); }
+  .cr__phones { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; align-items: start; }
+  .cr__ph { margin: 0; position: relative; }
+  .cr__ph--1, .cr__ph--3 { margin-top: 48px; }
+  .cr__ph video { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 16px; display: block; background: var(--surface); border: 1px solid var(--line); }
+  .cr__ph figcaption { position: absolute; inset-inline-start: 8px; bottom: 8px; font-size: 11px; font-weight: 700; background: rgba(9,9,13,.75); color: var(--c-white); padding: 3px 8px; border-radius: 99px; }
+  .cr__ph--0 video { border-color: var(--accent); }
+  .cr__logos { margin-top: var(--s-9); border-block: 1px solid var(--line); padding-block: var(--s-4); overflow: hidden; }
+  .cr__track { display: flex; gap: var(--s-6); width: max-content; animation: cr-drift 50s linear infinite; }
+  :global([dir='rtl']) .cr__track { animation-direction: reverse; }
+  .cr__track span { width: 64px; height: 64px; border-radius: 14px; background: var(--c-soft-white); display: grid; place-items: center; padding: 7px; flex: none; }
+  .cr__track img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  @keyframes cr-drift { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .cr__track { animation: none; } }
+  @media (min-width: 1024px) { .cr__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } }
+</style>

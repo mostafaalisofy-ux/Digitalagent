@@ -34,7 +34,7 @@ export const HOME = {
       permission: 'Display permission pending',
     },
     services: {
-      eyebrow: 'Services', title: 'Nine services. One objective.',
+      eyebrow: 'Services', title: 'Ten services. One objective.',
       intro: 'Organised in four disciplines. Hire us for one service or for the full plan — either way, the work is planned around your business objective.',
       cta: 'Explore all services',
     },
@@ -122,7 +122,7 @@ export const HOME = {
           'We plan, activate and optimise campaigns around the right audiences, platforms and commercial objectives, so every investment works harder.',
           'We connect the platforms, digital experiences, tracking and analytics that help marketing perform as one measurable system.',
         ],
-        servicesLink: 'See the nine services',
+        servicesLink: 'See the ten services',
       },
       philosophy: {
         eyebrow: 'Our philosophy', title: ['Marketing should move', 'business forward.'],
@@ -189,7 +189,7 @@ export const HOME = {
       permission: 'بانتظار إذن العرض',
     },
     services: {
-      eyebrow: 'خدماتنا', title: 'تسع خدمات. هدف واحد.',
+      eyebrow: 'خدماتنا', title: 'عشر خدمات. هدف واحد.',
       intro: 'في أربعة تخصصات. اطلب خدمة واحدة أو الخطة كاملة، ففي الحالتين يُخطَّط العمل حول هدفك التجاري.',
       cta: 'استكشف كل الخدمات',
     },
@@ -275,7 +275,7 @@ export const HOME = {
           'نخطط الحملات ونطلقها ونحسّنها حول الجمهور والمنصات والأهداف التجارية المناسبة، لتعمل كل ميزانية بكفاءة أعلى.',
           'نربط المنصات والتجارب الرقمية والقياس والتحليلات، ليعمل التسويق كمنظومة واحدة يمكن قياسها.',
         ],
-        servicesLink: 'تعرّف على الخدمات التسع',
+        servicesLink: 'تعرّف على الخدمات العشر',
       },
       philosophy: {
         eyebrow: 'فلسفتنا', title: ['التسويق يجب أن يدفع', 'العمل إلى الأمام.'],

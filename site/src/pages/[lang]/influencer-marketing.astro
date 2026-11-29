@@ -1,0 +1,224 @@
+---
+// Influencer & creator marketing (owner 2026-11-29): the service, its numbers, creator videos and 21 campaigns.
+// Data: src/data/influencers.ts (from the owner's influencer portfolio). Videos are real campaign content, muted, playing on screen.
+import Base from '../../layouts/Base.astro';
+import { INFLUENCER_CASES, INF_TOTALS, infMedia } from '../../data/influencers';
+import { SITE, type Lang } from '../../config/site';
+import { staticLangPaths, href } from '../../i18n/paths';
+import { inf } from '../../i18n/influencers';
+export const getStaticPaths = staticLangPaths;
+const lang = Astro.params.lang as Lang;
+const c = inf(lang);
+const n = (v: number) => v.toLocaleString('en-US');
+const featured = INFLUENCER_CASES.filter((x) => x.featured);
+const clips = INFLUENCER_CASES.filter((x) => x.clip);
+const cols = [clips.slice(0, 4), clips.slice(4, 7), clips.slice(7, 10)];
+const schema = [{ '@context': 'https://schema.org', '@type': 'Service', name: c.eyebrow, description: c.desc, serviceType: 'Influencer marketing',
+  provider: { '@type': 'Organization', name: SITE.name, url: SITE.url } }];
+---
+<Base lang={lang} page="influencers" title={c.title} description={c.desc} schema={schema}>
+  <!-- hero: the words over a slow wall of creator videos -->
+  <section class="ih" aria-labelledby="ih-title">
+    <div class="ih__wall" aria-hidden="true">
+      {cols.map((col, i) => (
+        <div class:list={['ih__col', `ih__col--${i}`]}>
+          {[...col, ...col].map((x) => <video class="js-inview" muted loop playsinline preload="none" poster={infMedia(`${x.clip}.webp`)} src={infMedia(`${x.clip}.mp4`)}></video>)}
+        </div>
+      ))}
+    </div>
+    <div class="container ih__in">
+      <p class="eyebrow" data-reveal><span class="t-rule" aria-hidden="true"></span>{c.eyebrow}</p>
+      <h1 class="ih__title" id="ih-title" data-reveal>{c.h1[0]}<br /><em>{c.h1[1]}</em></h1>
+      <p class="ih__intro" data-reveal>{c.intro}</p>
+      <div class="ih__ctas" data-reveal>
+        <a class="btn btn--primary" href={`${href(lang, 'contact')}?service=creative`} data-track="cta_click" data-cta-id="influencers_hero" data-cta-location="influencers">{c.cta}</a>
+        <a class="link-diag" href="#all">{c.seeAll}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- the numbers -->
+  <section class="section is" aria-label={c.eyebrow}>
+    <div class="container is__grid">
+      <div class="is__cell is__cell--hero" data-reveal>
+        <p class="is__v num latin"><bdi>{n(INF_TOTALS.creators)}</bdi><span class="is__acc">+</span></p>
+        <p class="is__k">{c.stats.creators}</p>
+      </div>
+      <div class="is__cell" data-reveal>
+        <p class="is__v num latin"><bdi>{INF_TOTALS.campaigns}</bdi></p>
+        <p class="is__k">{c.stats.campaigns}</p>
+      </div>
+      <div class="is__cell" data-reveal>
+        <p class="is__v num latin"><bdi>{Math.floor(INF_TOTALS.followers / 1e6)}M</bdi><span class="is__acc">+</span></p>
+        <p class="is__k">{c.stats.followers}</p><p class="is__note">{c.stats.followersNote(INF_TOTALS.followerCampaigns)}</p>
+      </div>
+      <div class="is__cell" data-reveal>
+        <p class="is__v num latin"><bdi>1,000</bdi></p>
+        <p class="is__k">{c.stats.fast}</p><p class="is__note">{c.stats.fastNote}</p>
+      </div>
+      <div class="is__cell" data-reveal>
+        <p class="is__v num latin"><bdi>3,000</bdi><span class="is__acc">+</span></p>
+        <p class="is__k">{c.stats.big}</p><p class="is__note">{c.stats.bigNote}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- how we run it -->
+  <section class="section section--surface im" aria-labelledby="im-title">
+    <div class="container">
+      <p class="eyebrow" data-reveal><span class="t-rule" aria-hidden="true"></span>{c.method}</p>
+      <h2 class="ihd" id="im-title" data-reveal>{c.methodTitle}</h2>
+      <ol role="list" class="im__steps">
+        {c.steps.map(([h, p], i) => (
+          <li class="im__step" data-reveal style={`--delay:${i * 70}ms`}><span class="im__n num latin">0{i + 1}</span><h3>{h}</h3><p>{p}</p></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- case studies: a phone of real content beside each story -->
+  <section class="section if" aria-labelledby="if-title">
+    <div class="container">
+      <p class="eyebrow" data-reveal><span class="t-rule" aria-hidden="true"></span>{c.featured}</p>
+      <h2 class="ihd" id="if-title" data-reveal>{c.featuredTitle}</h2>
+      <div class="if__list">
+        {featured.map((x, i) => (
+          <article class:list={['if__case', { 'if__case--flip': i % 2 === 1 }]} data-reveal>
+            <div class="if__phone">
+              <video class="js-inview" muted loop playsinline preload="none" poster={infMedia(`${x.clip}.webp`)} src={infMedia(`${x.clip}.mp4`)} aria-label={x.name[lang]}></video>
+            </div>
+            <div class="if__body">
+              <div class="if__brand"><span class="if__logo"><img src={infMedia(`logos/${x.logo}.webp`)} alt="" width="96" height="96" loading="lazy" /></span>
+                <div><h3>{x.name[lang]}</h3><p class="if__goal">{x.goal[lang]}{x.market ? ` · ${x.market[lang]}` : ''}</p></div></div>
+              <p class="if__big num latin"><bdi>{n(x.creators)}</bdi>{x.plus && <span class="is__acc">+</span>}</p>
+              <p class="if__bigk">{c.k.creators}</p>
+              {x.message && <blockquote class="if__msg"><span>{c.k.message}</span>“{x.message[lang]}”</blockquote>}
+              <p class="if__story">{x.story[lang]}</p>
+              <dl class="if__kpis">
+                <div><dt>{c.k.duration}</dt><dd>{x.duration[lang]}</dd></div>
+                {x.followers && <div><dt>{c.k.followers}</dt><dd class="num latin"><bdi>{n(x.followers)}</bdi></dd></div>}
+              </dl>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- every campaign -->
+  <section class="section section--surface ia" id="all" aria-labelledby="ia-title">
+    <div class="container">
+      <p class="eyebrow" data-reveal><span class="t-rule" aria-hidden="true"></span>{c.all}</p>
+      <h2 class="ihd" id="ia-title" data-reveal>{c.allTitle(INF_TOTALS.campaigns)}</h2>
+      <ul role="list" class="ia__grid">
+        {INFLUENCER_CASES.map((x, i) => (
+          <li class="ia__card" data-reveal style={`--delay:${(i % 4) * 60}ms`}>
+            <span class="ia__logo"><img src={infMedia(`logos/${x.logo}.webp`)} alt="" width="72" height="72" loading="lazy" /></span>
+            <h3>{x.name[lang]}</h3>
+            <p class="ia__goal">{x.goal[lang]}</p>
+            <p class="ia__v"><bdi class="num latin">{n(x.creators)}{x.plus ? '+' : ''}</bdi> <span>{c.k.creators}</span></p>
+            <p class="ia__d">{x.duration[lang]}{x.market ? ` · ${x.market[lang]}` : ''}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="ia__note">{c.note}</p>
+    </div>
+  </section>
+
+  <!-- the ask -->
+  <section class="section ie" aria-labelledby="ie-title">
+    <div class="container ie__in">
+      <h2 class="ihd" id="ie-title" data-reveal>{c.end}</h2>
+      <p class="ie__body" data-reveal>{c.endBody}</p>
+      <a class="btn btn--primary" href={`${href(lang, 'contact')}?service=creative`} data-track="cta_click" data-cta-id="influencers_end" data-cta-location="influencers" data-reveal>{c.cta}</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .eyebrow .t-rule { color: var(--accent); width: 32px; height: 4px; }
+  .ihd { font-size: var(--fs-h1); line-height: 1.05; letter-spacing: var(--track-tight); margin-top: var(--s-3); max-width: 18ch; }
+  :global([dir='rtl']) .ihd { letter-spacing: 0; line-height: 1.3; }
+
+  /* hero */
+  .ih { position: relative; overflow: hidden; min-height: min(92vh, 900px); display: grid; align-items: end; padding-block: calc(var(--s-12) + 40px) var(--s-10); background: var(--c-obsidian); }
+  .ih__wall { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding-inline: 14px; transform: rotate(-6deg) scale(1.25); opacity: .55; }
+  @media (min-width: 900px) { .ih__wall { inset-inline-start: 38%; } :global([dir='rtl']) .ih__wall { inset-inline-start: 0; inset-inline-end: 38%; } }
+  .ih__col { display: grid; gap: 14px; align-content: start; animation: ih-up 60s linear infinite; }
+  .ih__col--1 { animation-direction: reverse; animation-duration: 70s; }
+  .ih__col--2 { animation-duration: 80s; }
+  .ih__col video { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 14px; background: var(--surface); display: block; }
+  @keyframes ih-up { to { transform: translateY(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .ih__col { animation: none; } }
+  .ih::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, var(--c-obsidian) 0%, rgba(9,9,13,.9) 38%, rgba(9,9,13,.35) 70%, rgba(9,9,13,.6) 100%), linear-gradient(0deg, var(--c-obsidian) 0%, transparent 35%); pointer-events: none; }
+  :global([dir='rtl']) .ih::after { background: linear-gradient(270deg, var(--c-obsidian) 0%, rgba(9,9,13,.9) 38%, rgba(9,9,13,.35) 70%, rgba(9,9,13,.6) 100%), linear-gradient(0deg, var(--c-obsidian) 0%, transparent 35%); }
+  .ih__in { position: relative; z-index: 1; }
+  .ih__title { font-size: var(--fs-display); line-height: .95; letter-spacing: var(--track-tight); margin-top: var(--s-4); }
+  :global([dir='rtl']) .ih__title { letter-spacing: 0; line-height: 1.2; }
+  .ih__title em { font-style: normal; color: var(--accent-text); }
+  .ih__intro { max-width: 52ch; color: var(--text-muted); font-size: var(--fs-lead); margin-top: var(--s-5); }
+  .ih__ctas { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-5); margin-top: var(--s-6); }
+
+  /* numbers */
+  .is__grid { display: grid; gap: 1px; background: var(--line); border-block: 1px solid var(--line); }
+  .is__cell { background: var(--c-obsidian); padding: var(--s-6) var(--s-4) var(--s-6) 0; display: grid; align-content: start; gap: var(--s-2); }
+  .is__v { font-size: clamp(3rem, 2rem + 4vw, 5.6rem); font-weight: 700; line-height: .9; letter-spacing: -0.05em; color: var(--text-strong); }
+  .is__cell--hero .is__v { font-size: clamp(4.4rem, 2.4rem + 8vw, 10rem); }
+  .is__acc { color: var(--accent); }
+  .is__k { font-weight: 700; color: var(--text-strong); }
+  .is__note { font-size: var(--fs-caption); color: var(--text-muted); }
+  @media (min-width: 900px) { .is__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } .is__cell--hero { grid-column: 1 / -1; } .is__cell { padding-inline: var(--s-4); } }
+
+  /* method */
+  .im__steps { display: grid; gap: var(--s-4); margin-top: var(--s-7); }
+  .im__step { border-top: 1px solid var(--line-strong); padding-top: var(--s-4); display: grid; gap: var(--s-2); align-content: start; }
+  .im__n { color: var(--accent-text); font-weight: 700; font-size: var(--fs-small); }
+  .im__step h3 { font-size: var(--fs-h3); }
+  .im__step p { color: var(--text-muted); font-size: var(--fs-small); }
+  @media (min-width: 900px) { .im__steps { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+
+  /* featured cases */
+  .if__list { display: grid; gap: var(--s-10); margin-top: var(--s-8); }
+  .if__case { display: grid; gap: var(--s-6); align-items: center; }
+  .if__phone { justify-self: center; width: min(300px, 78vw); aspect-ratio: 9 / 16; border-radius: 34px; padding: 10px; background: var(--c-graphite); border: 1px solid var(--line-strong); position: relative; }
+  .if__phone::before { content: ''; position: absolute; inset-inline-end: -14px; top: 18%; width: 6px; height: 64%; background: var(--accent); clip-path: polygon(0 3px, 100% 0, 100% calc(100% - 3px), 0 100%); }
+  .if__phone video { width: 100%; height: 100%; object-fit: cover; border-radius: 26px; display: block; background: var(--surface); }
+  .if__brand { display: flex; align-items: center; gap: var(--s-4); }
+  .if__logo { width: 72px; height: 72px; border-radius: 16px; background: var(--c-soft-white); display: grid; place-items: center; padding: 8px; flex: none; }
+  .if__logo img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .if__brand h3 { font-size: var(--fs-h2); line-height: 1.1; }
+  .if__goal { color: var(--accent-text); font-weight: 700; font-size: var(--fs-small); margin-top: var(--s-1); }
+  .if__big { font-size: clamp(4rem, 2.6rem + 5vw, 7.5rem); font-weight: 700; line-height: .9; letter-spacing: -0.05em; margin-top: var(--s-6); }
+  .if__bigk { color: var(--text-muted); font-weight: 700; }
+  .if__msg { margin-top: var(--s-5); border-inline-start: 4px solid var(--accent); padding-inline-start: var(--s-4); font-size: var(--fs-lead); font-weight: 700; color: var(--text-strong); }
+  .if__msg span { display: block; font-size: var(--fs-caption); color: var(--text-muted); letter-spacing: .08em; text-transform: uppercase; margin-bottom: var(--s-1); }
+  :global([dir='rtl']) .if__msg span { letter-spacing: 0; }
+  .if__story { color: var(--text-muted); margin-top: var(--s-4); max-width: 52ch; }
+  .if__kpis { display: flex; flex-wrap: wrap; gap: var(--s-6); margin-top: var(--s-5); border-top: 1px solid var(--line); padding-top: var(--s-4); }
+  .if__kpis dt { font-size: var(--fs-caption); color: var(--text-muted); }
+  .if__kpis dd { font-weight: 700; color: var(--text-strong); font-size: var(--fs-lead); }
+  @media (min-width: 900px) {
+    .if__case { grid-template-columns: 360px minmax(0, 1fr); gap: var(--s-9); }
+    .if__case--flip { grid-template-columns: minmax(0, 1fr) 360px; }
+    .if__case--flip .if__phone { order: 2; }
+    .if__case--flip .if__phone::before { inset-inline-end: auto; inset-inline-start: -14px; }
+  }
+
+  /* all campaigns */
+  .ia__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--s-3); margin-top: var(--s-7); }
+  .ia__card { background: var(--c-obsidian); border: 1px solid var(--line); border-radius: 14px; padding: var(--s-4); display: grid; gap: var(--s-1); align-content: start; transition: border-color .3s, transform .3s; }
+  .ia__card:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .ia__logo { width: 56px; height: 56px; border-radius: 12px; background: var(--c-soft-white); display: grid; place-items: center; padding: 6px; margin-bottom: var(--s-2); }
+  .ia__logo img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .ia__card h3 { font-size: var(--fs-lead); }
+  .ia__goal { color: var(--text-muted); font-size: var(--fs-small); }
+  .ia__v { margin-top: var(--s-2); }
+  .ia__v bdi { font-size: 1.9rem; font-weight: 700; letter-spacing: -0.03em; color: var(--text-strong); }
+  .ia__v span { color: var(--text-muted); font-size: var(--fs-caption); }
+  .ia__d { font-size: var(--fs-caption); color: var(--accent-text); font-weight: 700; }
+  .ia__note { margin-top: var(--s-5); font-size: var(--fs-caption); color: var(--text-muted); max-width: 80ch; }
+
+  /* end */
+  .ie__in { display: grid; gap: var(--s-5); justify-items: start; }
+  .ie__body { color: var(--text-muted); max-width: 56ch; font-size: var(--fs-lead); }
+</style>

@@ -8,6 +8,7 @@ import { DISCIPLINES } from '../../data/services';
 import { SITE, type Lang } from '../../config/site';
 import { staticLangPaths, href } from '../../i18n/paths';
 import { t } from '../../i18n/ui';
+import { inf } from '../../i18n/influencers';
 export const getStaticPaths = staticLangPaths;
 const lang = Astro.params.lang as Lang;
 const d = t(lang);
@@ -51,6 +52,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: d
                 </div>
               )}
               {s.scopePending && SITE.preview && <span class="tag-pending">{d.services.pending}</span>}
+              {s.page && <a class="btn btn--primary svc__page" href={href(lang, s.page)} data-track="cta_click" data-cta-id={`service_page_${s.id}`} data-cta-location="services">{inf(lang).svc}</a>}
               <a class="link-diag svc__cta" href={`${href(lang, 'contact')}?service=${g.id}`} data-track="cta_click" data-cta-id={`service_${s.id}`} data-cta-location="services">{d.services.cta}<span class="sr-only">: {s.name[lang]}</span></a>
             </li>
           ))}
@@ -62,6 +64,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: d
 </Base>
 <style>
   .dix { padding-block: var(--s-7) 0; }
+  .svc__page { justify-self: start; margin-top: var(--s-3); }
   .dix__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--line-strong); }
   .dix__a { display: grid; gap: var(--s-1); padding: var(--s-4) var(--s-3) var(--s-4) 0; border-bottom: 1px solid var(--line); text-decoration: none; color: inherit; height: 100%; }
   .dix__n { font-size: var(--fs-small); font-weight: 700; color: var(--accent-text); }
