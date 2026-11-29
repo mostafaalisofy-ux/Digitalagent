@@ -27,7 +27,7 @@ export const UI = {
       scroll: 'Selected work below',
     },
     services: { eyebrow: 'Services', title: ['Nine services.', 'One objective.'], intro: 'Every engagement is planned around one business objective. Hire us for a single service, or for the connected plan.', includes: 'Includes', pending: 'Scope to be confirmed', cta: 'Discuss this service', index: 'Disciplines', count: (n: number) => (n === 1 ? '1 service' : `${n} services`) },
-    workPage: { eyebrow: 'Work', title: ['Work that', 'moved the number.'], intro: 'Client work across seven industries, and case studies from e-commerce campaigns in Saudi Arabia and Egypt. Each case shows what was measured and where the figure comes from.', label: 'Team track record: projects led by members of the SayTamm team, including work delivered at other agencies.' },
+    workPage: { eyebrow: 'Work', title: ['Work that', 'moved the number.'], intro: 'Client work across seven industries, and case studies from e-commerce campaigns in Saudi Arabia and Egypt. Each case shows what was measured and where the figure comes from.' },
     contact: {
       eyebrow: 'Start a project', title: ['Tell us about', 'the project.'],
       intro: 'Share your objective, your market and your timeline. We’ll reply with how we would approach it and what we would need from you to start.',
@@ -73,7 +73,7 @@ export const UI = {
       scroll: 'تعرّف إلى أعمال مختارة',
     },
     services: { eyebrow: 'خدماتنا', title: ['تسع خدمات.', 'هدف واحد.'], intro: 'نخطط كل تعاون حول هدف تجاري واحد. اطلب خدمة واحدة، أو الخطة المتكاملة.', includes: 'تشمل', pending: 'النطاق بانتظار التأكيد', cta: 'ناقش هذه الخدمة', index: 'التخصصات', count: (n: number) => (n === 1 ? 'خدمة واحدة' : n === 2 ? 'خدمتان' : `${n} خدمات`) },
-    workPage: { eyebrow: 'أعمالنا', title: ['أعمال', 'صنعت فرقاً.'], intro: 'أعمال لعملائنا في سبعة قطاعات، ودراسات حالة لحملات تجارة إلكترونية في السعودية ومصر. تذكر كل دراسة ما قيس ومن أين جاء الرقم.', label: 'سجل إنجاز الفريق: مشاريع قادها أعضاء من فريق قول تم، ومنها أعمال نُفّذت في وكالات أخرى.' },
+    workPage: { eyebrow: 'أعمالنا', title: ['أعمال', 'صنعت فرقاً.'], intro: 'أعمال لعملائنا في سبعة قطاعات، ودراسات حالة لحملات تجارة إلكترونية في السعودية ومصر. تذكر كل دراسة ما قيس ومن أين جاء الرقم.' },
     contact: {
       eyebrow: 'ابدأ مشروعك', title: ['حدّثنا', 'عن مشروعك.'],
       intro: 'شاركنا هدفك وسوقك وجدولك الزمني، وسنرد عليك بالطريقة التي نقترحها للعمل، وبما نحتاجه منك لنبدأ.',

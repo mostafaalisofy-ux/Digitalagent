@@ -21,7 +21,6 @@ const r = h(lang).results;
   <Industries lang={lang} stacked />
   <section class="section idx" aria-label={d.workPage.eyebrow}>
     <div class="container">
-      <p class="idx__label">{d.workPage.label}</p>
       <ol role="list" class="idx__list">
         {CASES.map((c, i) => {
           const lead = c.kpis.find((k) => k.accent) ?? c.kpis[0];

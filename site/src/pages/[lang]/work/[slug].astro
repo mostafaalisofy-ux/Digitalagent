@@ -96,7 +96,6 @@ const schema = [{
     </section>
 
     <footer class="container case__foot">
-      <p class="case__attr">{p.attribution}</p>
       <nav class="pager" aria-label={lang === 'ar' ? 'دراسات الحالة' : 'Case studies'}>
         <a class="pager__a pager__a--prev" href={caseHref(lang, prev.slug)} rel="prev"><span class="pager__k">{p.prev}</span><span class="pager__v">{prev.client[lang]}</span></a>
         <a class="pager__a pager__a--next" href={caseHref(lang, next.slug)} rel="next" data-track="case_study_view" data-cta-id={next.slug} data-cta-location="case_next"><span class="pager__k">{p.next}</span><span class="pager__v">{next.client[lang]}</span></a>

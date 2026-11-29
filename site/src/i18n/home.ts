@@ -9,7 +9,6 @@ export const HOME = {
     selected: {
       eyebrow: 'Selected work', title: 'Work that moved the number.',
       intro: 'Selected projects that bring strategy, creative execution and measurable results together.',
-      label: 'Team track record: projects led by members of the SayTamm team, including work delivered at other agencies.',
       all: 'Explore all work', read: 'Read the full case',
       f: { client: 'Client', industry: 'Industry', market: 'Market', period: 'Period', context: 'Context', objective: 'Objective', challenge: 'Challenge', strategy: 'Approach', execution: 'Execution', outcome: 'Outcome', channels: 'Channels', services: 'Services' },
       dataCaption: 'Media budget against reported sales revenue, drawn to scale.',
@@ -158,7 +157,6 @@ export const HOME = {
       source: 'Source', measured: 'What was measured', status: 'Status', open: 'Still to confirm',
       statusPending: 'Pending confirmation against original data', statusApproved: 'Confirmed',
       channels: 'Channels', services: 'Services involved',
-      attribution: 'Led by members of the SayTamm team, including work delivered at other agencies. Shown as the team’s track record.',
       next: 'Next case', withheld: 'Results for this project will be published once confirmed against the original platform data.',
     },
   },
@@ -166,7 +164,6 @@ export const HOME = {
     selected: {
       eyebrow: 'أعمال مختارة', title: 'أعمال صنعت فرقاً.',
       intro: 'مشاريع تعكس كيف تتحول الاستراتيجية والتنفيذ الإبداعي إلى نتائج يمكن قياسها.',
-      label: 'سجل إنجاز الفريق: مشاريع قادها أعضاء من فريق قول تم، ومنها أعمال نُفّذت في وكالات أخرى.',
       all: 'استكشف كل الأعمال', read: 'اقرأ دراسة الحالة كاملة',
       f: { client: 'العميل', industry: 'القطاع', market: 'السوق', period: 'الفترة', context: 'السياق', objective: 'الهدف', challenge: 'التحدي', strategy: 'المنهج', execution: 'التنفيذ', outcome: 'النتيجة', channels: 'القنوات', services: 'الخدمات' },
       dataCaption: 'الميزانية الإعلانية مقابل الإيرادات المُبلّغ عنها، بمقياسها الحقيقي.',
@@ -310,7 +307,6 @@ export const HOME = {
       source: 'المصدر', measured: 'ما الذي قيس', status: 'الحالة', open: 'ما يلزم تأكيده',
       statusPending: 'بانتظار التأكيد من البيانات الأصلية', statusApproved: 'مؤكد',
       channels: 'القنوات', services: 'الخدمات',
-      attribution: 'قادها أعضاء من فريق قول تم، ومنها أعمال نُفّذت في وكالات أخرى، وتُعرض بوصفها سجل إنجاز الفريق.',
       next: 'الحالة التالية', withheld: 'تُنشر نتائج هذا المشروع بعد تأكيدها من بيانات المنصات الأصلية.',
     },
   },
