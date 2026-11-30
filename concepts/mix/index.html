@@ -882,7 +882,7 @@ function render() {
   const t = T[L], who = D.who[L]; document.documentElement.lang = L; document.documentElement.dir = L === 'ar' ? 'rtl' : 'ltr';
   document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = t[el.dataset.t]; });
   document.querySelectorAll('h2.rv').forEach(words);
-  $('nm').textContent = t.nm; $('lang').textContent = t.lang; $('pin').placeholder = t.ph; $('bootTxt').textContent = t.boot;
+  $('nm').textContent = t.nm; $('lang').textContent = t.lang; $('pin').placeholder = t.ph; if ($('bootTxt')) $('bootTxt').textContent = t.boot;
   $('h1').innerHTML = L === 'ar' ? t.h1.map((w) => `<span class="ln"><span class="ch" style="--i:0">${esc(w)}</span></span>`).join('')   // Arabic letters stay joined: the line rises as one
     : t.h1.map((w) => `<span class="ln">${[...w].map((c, i) => `<span class="ch" style="--i:${i}">${c === ' ' ? '&nbsp;' : esc(c)}</span>`).join('')}</span>`).join('');
   $('chips').innerHTML = t.chips.map((c) => `<button type="button">${esc(c)}</button>`).join('');

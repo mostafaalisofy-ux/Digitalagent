@@ -347,7 +347,7 @@ function render() {
 document.addEventListener('click', (e) => { const b = e.target.closest('[data-o]'); if (b) open(b.dataset.o); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { const top = [...document.querySelectorAll('.win:not(.min)')].sort((a, b) => b.style.zIndex - a.style.zIndex)[0]; if (top) close(top.dataset.app); } });
 $('tammImg').addEventListener('click', () => open('mail'));
-$('lang').addEventListener('click', () => { L = L === 'ar' ? 'en' : 'ar'; try { localStorage.setItem('tos-lang', L); } catch (e) {} render(); });
+$('lang').addEventListener('click', () => { L = L === 'ar' ? 'en' : 'ar'; try { localStorage.setItem('tos-lang', L); } catch (e) {} render(); clock(); });
 const clock = () => { $('clock').textContent = new Date().toLocaleTimeString(L === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB', { hour: '2-digit', minute: '2-digit' }); };
 setInterval(clock, 15000); clock();
 render();
