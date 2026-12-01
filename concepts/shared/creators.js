@@ -54,7 +54,7 @@
       <p class="cx__e">${esc(t.e)}</p><h2 class="cx__h">${esc(t.h[0])}<br><em>${esc(t.h[1])}</em></h2><p class="cx__p">${esc(t.p)}</p>
       <div class="cx__st">${t.st.map(([v, l]) => `<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('')}</div>
       <p class="cx__k">${esc(t.reel)}</p>
-      <div class="cx__reel">${clipCases.map((c) => `<figure><video muted loop playsinline preload="none" poster="${M(c.clip + '.webp')}" src="${M(c.clip + '.mp4')}" aria-label="${esc(k(c.name))}"></video><figcaption>${esc(k(c.name))}</figcaption></figure>`).join('')}</div>
+      <div class="cx__reel">${clipCases.map((c) => `<figure><video muted loop playsinline preload="none" data-poster="${M(c.clip + '.webp')}" src="${M(c.clip + '.mp4')}" aria-label="${esc(k(c.name))}"></video><figcaption>${esc(k(c.name))}</figcaption></figure>`).join('')}</div>
       <p class="cx__k">${esc(t.cases)}</p>
       <div class="cx__cases">${feat.map((c) => `<article class="cx__c"><div class="cx__b"><span class="cx__l"><img src="${M('logos/' + c.logo + '.webp')}" alt="" loading="lazy"></span><div><h3>${esc(k(c.name))}</h3><p class="cx__g">${esc(k(c.goal))}${c.market ? ' · ' + esc(k(c.market)) : ''}</p></div></div>
         <p class="cx__n">${n(c.creators)}${c.plus ? '+' : ''}<small>${esc(t.cr)}</small></p>${c.message ? `<p class="cx__m">“${esc(k(c.message))}”</p>` : ''}<p class="cx__s">${esc(k(c.story))}</p>
@@ -68,7 +68,9 @@
     const L = document.documentElement.lang === 'en' ? 'en' : 'ar';
     document.querySelectorAll('[data-creators]').forEach((el) => {
       if (el.dataset.lang === L) return; el.dataset.lang = L; el.classList.add('cx'); el.innerHTML = html(L);
-      if (!reduce && 'IntersectionObserver' in window) {
+      const pio = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.poster = e.target.dataset.poster; pio.unobserve(e.target); } }), { rootMargin: '900px' }) : null;
+      el.querySelectorAll('video[data-poster]').forEach((v) => (pio ? pio.observe(v) : (v.poster = v.dataset.poster)));
+            if (!reduce && 'IntersectionObserver' in window) {
         const io = new IntersectionObserver((es) => es.forEach((e) => { const v = e.target; if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); }), { threshold: 0.4 });
         el.querySelectorAll('video').forEach((v) => io.observe(v));
       }

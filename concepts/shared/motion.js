@@ -31,13 +31,15 @@
   let filter = 'all';
   function html(L) {
     const t = T[L], k = (o) => (o ? o[L] : '');
-    const tiles = D.chapters.flatMap((ch) => ch.clips.map((c) => `<figure class="mx__t" data-ch="${ch.id}"${filter !== 'all' && filter !== ch.id ? ' hidden' : ''}><video muted loop playsinline preload="none" poster="${M(ch.id, c.slug, 'webp')}" src="${M(ch.id, c.slug, 'mp4')}" aria-label="${esc(k(ch.name))} · ${esc(k(c.title))}"></video><figcaption class="mx__bar"><span>${esc(k(c.title))}<small>${esc(k(ch.name))}</small></span><button type="button" class="mx__s" aria-pressed="false" aria-label="${esc(t.snd)}"></button></figcaption></figure>`)).join('');
+    const tiles = D.chapters.flatMap((ch) => ch.clips.map((c) => `<figure class="mx__t" data-ch="${ch.id}"${filter !== 'all' && filter !== ch.id ? ' hidden' : ''}><video muted loop playsinline preload="none" data-poster="${M(ch.id, c.slug, 'webp')}" src="${M(ch.id, c.slug, 'mp4')}" aria-label="${esc(k(ch.name))} · ${esc(k(c.title))}"></video><figcaption class="mx__bar"><span>${esc(k(c.title))}<small>${esc(k(ch.name))}</small></span><button type="button" class="mx__s" aria-pressed="false" aria-label="${esc(t.snd)}"></button></figcaption></figure>`)).join('');
     return `<p class="mx__e">${esc(t.e)}</p><h2 class="mx__h">${esc(t.h[0])} <em>${esc(t.h[1])}</em></h2><p class="mx__p">${esc(t.p)}</p><p class="mx__n">${esc(t.n(D.total, D.clients))}</p>
       <div class="mx__chips" role="group">${[['all', t.all], ...D.chapters.map((c) => [c.id, k(c.name)])].map(([id, n]) => `<button type="button" data-f="${id}" aria-pressed="${id === filter}">${esc(n)}</button>`).join('')}</div>
       <div class="mx__rail">${tiles}</div>`;
   }
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   function wire(el) {
+    const pio = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.poster = e.target.dataset.poster; pio.unobserve(e.target); } }), { rootMargin: '900px' }) : null;
+    el.querySelectorAll('video[data-poster]').forEach((v) => (pio ? pio.observe(v) : (v.poster = v.dataset.poster)));
     if (!reduce && 'IntersectionObserver' in window) {
       const io = new IntersectionObserver((es) => es.forEach((e) => { const v = e.target; if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); }), { threshold: 0.4 });
       el.querySelectorAll('video').forEach((v) => io.observe(v));

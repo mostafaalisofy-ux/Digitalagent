@@ -236,6 +236,7 @@ main, .top, .end { position: relative; z-index: 1; }
     <strong><span data-t="tagA"></span> <em data-t="tagB"></em></strong>
     <div style="display:grid;gap:6px">
       <span><span class="mail">info@saytamm.com</span> · <span class="mail">saytamm.com</span></span>
+      <div data-wa></div>
       <small data-t="foot"></small>
     </div>
   </div>
@@ -312,7 +313,7 @@ function render() {
     <div class="svc"><p class="val">${esc(k(d.value))}</p><ul>${d.services.map((s) => `<li><span><b>${esc(k(s.name))}</b><span>${esc(k(s.summary))}</span></span></li>`).join('')}</ul></div>`, true);
   // 3 · work
   h += me(t.q[2], 'q2') + them(`<h3>${esc(t.workH)}</h3><p>${esc(t.workP)}</p>
-    <div class="film"><video class="iv" muted loop playsinline preload="metadata" poster="media/showreel-${L}.jpg" src="media/showreel-${L}.mp4"></video><button type="button" class="vbtn" data-on="${t.sound}" data-off="${t.mute}"><i></i><span>${t.sound}</span></button></div>
+    <div class="film"><video class="iv" muted loop playsinline preload="none" poster="media/showreel-${L}.jpg" src="media/showreel-${L}${innerWidth < 760 ? '-m' : ''}.mp4"></video><button type="button" class="vbtn" data-on="${t.sound}" data-off="${t.mute}"><i></i><span>${t.sound}</span></button></div>
     <p style="margin-top:14px">${esc(t.notesP)}</p>
     <div class="notes">${t.films.map(([id, cap]) => `<div class="note"><div class="clip"><video class="iv" muted loop playsinline preload="none" poster="media/studio/${id}-${L}.jpg" src="media/studio/${id}-${L}.mp4"></video><button type="button" class="vbtn" data-on="${t.play}" data-off="${t.pause}"><i></i><span>${t.play}</span></button></div><small>${esc(cap)}</small></div>`).join('')}</div>`, true);
   // 4 · numbers: the approved cases, verbatim, as receipts

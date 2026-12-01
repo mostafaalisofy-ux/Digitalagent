@@ -138,6 +138,7 @@ button, input, textarea { font: inherit; color: inherit; }
 .out { white-space: pre-wrap; font-size: 13.5px; background: var(--ob); border-radius: 10px; padding: 10px; margin-top: 10px; border: 1px dashed var(--line2); }
 
 /* Tamm, the assistant */
+.waf { inset-inline-end: auto !important; inset-inline-start: 20px; --wa-bottom: 92px; }
 .tamm { position: fixed; z-index: 60; bottom: 76px; inset-inline-end: max(14px, env(safe-area-inset-right, 0px)); display: flex; align-items: flex-end; gap: 8px; pointer-events: none; }
 .tamm img { width: 92px; height: auto; filter: drop-shadow(0 16px 22px rgb(0 0 0 / .5)); pointer-events: auto; cursor: pointer; animation: float 5s ease-in-out infinite; }
 @keyframes float { 50% { transform: translateY(-8px); } }
@@ -278,7 +279,7 @@ const BODY = {
     <label>${t.subj}<span>${t.subjV}</span></label>
     <div class="chips" role="group">${t.goals.map((g) => `<button type="button" data-g="${esc(g)}" aria-pressed="${g === goal}">${esc(g)}</button>`).join('')}</div>
     <textarea id="mb" placeholder="${esc(t.body)}"></textarea>
-    <div class="foot"><button class="btn pri" type="submit">${t.prep}</button><span class="mu">${t.note}</span></div></form>
+    <div class="foot"><button class="btn pri" type="submit">${t.prep}</button><span class="mu">${t.note}</span></div></form><div data-wa></div>
     <div class="out" id="mo" hidden></div><div class="ctrl" id="mcp" hidden><button class="btn" type="button" data-copy>${t.copy}</button></div>`; },
   read: () => `<h2>${esc(T[L].readH)}</h2>${T[L].read.map((x, i) => `<p class="${i === 2 ? '' : 'mu'}"${i === 2 ? ' style="direction:ltr;unicode-bidi:isolate;user-select:all"' : ''}>${esc(x)}</p>`).join('')}`,
 };
@@ -296,12 +297,12 @@ function open(id) {
   const x = Math.max(12, Math.min(vw - ww - 12, (vw - ww) / 2 + (cascade % 5) * 28 - 56)), y = Math.max(46, Math.min(vh - hh - 80, 70 + (cascade % 5) * 26));
   cascade++;
   Object.assign(el.style, { left: x + 'px', top: y + 'px', width: ww + 'px', height: hh + 'px' });
-  el.innerHTML = chrome(id); $('wins').append(el); W[id] = el; wire(el); focus(el); dock(); window.SayTammCreators?.draw(); window.SayTammMotion?.draw();
+  el.innerHTML = chrome(id); $('wins').append(el); W[id] = el; wire(el); focus(el); dock(); window.SayTammCreators?.draw(); window.SayTammMotion?.draw(); window.SayTammWA?.draw();
   if (id === 'mail') tamm(2);
 }
 function close(id) { const el = W[id]; if (!el) return; el.querySelectorAll('video').forEach((v) => v.pause()); el.remove(); delete W[id]; if (id === 'studio') film = null; dock(); }
 function focus(el) { document.querySelectorAll('.win').forEach((w) => w.classList.remove('focus')); el.classList.add('focus'); el.style.zIndex = ++Z; }
-function refresh(id) { const el = W[id]; if (!el) return; const wb = el.querySelector('.wb'), y = wb.scrollTop; el.innerHTML = chrome(id); wire(el); window.SayTammCreators?.draw(); window.SayTammMotion?.draw(); el.querySelector('.wb').scrollTop = y; }
+function refresh(id) { const el = W[id]; if (!el) return; const wb = el.querySelector('.wb'), y = wb.scrollTop; el.innerHTML = chrome(id); wire(el); window.SayTammCreators?.draw(); window.SayTammMotion?.draw(); window.SayTammWA?.draw(); el.querySelector('.wb').scrollTop = y; }
 function wire(el) {
   const id = el.dataset.app, t = T[L];
   el.addEventListener('pointerdown', () => focus(el));

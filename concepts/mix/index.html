@@ -311,6 +311,7 @@ h2 { margin: 14px 0 0; font-weight: 700; font-size: clamp(36px, 5.2vw, 76px); li
 .dock button:hover .tip, .dock button:focus-visible .tip { opacity: 1; }
 
 /* Tamm in the corner (Tamm OS): he appears once the hero is behind you, with a tip for the section you are in */
+.waf { inset-inline-end: auto !important; inset-inline-start: 16px; --wa-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
 .mini { position: fixed; z-index: 800; bottom: calc(84px + env(safe-area-inset-bottom, 0px)); inset-inline-end: max(14px, env(safe-area-inset-right, 0px)); display: flex; align-items: flex-end; gap: 8px; pointer-events: none; opacity: 0; transform: translateY(20px); transition: opacity .35s, transform .35s var(--ease); }
 .mini.on { opacity: 1; transform: none; }
 .mini button { pointer-events: auto; border: 0; background: none; padding: 0; cursor: pointer; }
@@ -419,7 +420,7 @@ h2.rv.on .w { transform: none; }
   </div>
     <div class="stage3d" id="rstage"><div class="ring" id="ring"></div></div>
     <p class="ringhint" data-t="ringHint"></p>
-    <div class="in"><div class="wipe" id="wipe"><div class="reel" id="reelBox"><video id="reelV" muted loop playsinline preload="metadata"></video><button type="button" id="reelSnd"></button></div></div>
+    <div class="in"><div class="wipe" id="wipe"><div class="reel" id="reelBox"><video id="reelV" muted loop playsinline preload="none"></video><button type="button" id="reelSnd"></button></div></div>
     <p class="fine" data-t="reelNote"></p></div>
   </section>
 
@@ -444,6 +445,7 @@ h2.rv.on .w { transform: none; }
       <span class="eyebrow rv" data-t="startE"></span>
       <h2 class="rv" data-t="startH"></h2>
       <p class="lead rv" data-t="startP"></p>
+      <div data-wa></div>
       <img class="tamm" src="media/tamm-cut.webp" alt="" loading="lazy">
     </div>
     <form class="form" id="brief" novalidate>
@@ -953,7 +955,7 @@ $('viewer').addEventListener('click', (e) => { if (e.target === $('viewer')) $('
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('viewer').hidden) $('vx').click(); });
 
 /* ---------- showreel ---------- */
-function reel() { const t = T[L], v = $('reelV'); v.poster = `media/showreel-${L}.jpg`; v.src = `media/showreel-${L}.mp4`; v.muted = true; $('reelSnd').textContent = t.sound; }
+function reel() { const t = T[L], v = $('reelV'); v.poster = `media/showreel-${L}.jpg`; v.src = `media/showreel-${L}${innerWidth < 760 ? '-m' : ''}.mp4`; v.muted = true; $('reelSnd').textContent = t.sound; }
 $('reelSnd').addEventListener('click', () => { const v = $('reelV'), t = T[L]; v.muted = !v.muted; if (!v.muted) { v.currentTime = 0; v.play().catch(() => {}); } $('reelSnd').textContent = v.muted ? t.sound : t.mute; });
 
 /* ---------- services answered as replies ---------- */

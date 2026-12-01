@@ -255,7 +255,7 @@ h2 { margin: 14px 0 0; font-weight: 700; font-size: clamp(36px, 5.2vw, 76px); li
   </div>
     <div class="stage3d" id="stage"><div class="ring" id="ring"></div></div>
     <p class="ringhint" data-t="ringHint"></p>
-    <div class="in"><div class="reel rv" id="reelBox"><video id="reelV" muted loop playsinline preload="metadata"></video><button type="button" id="reelSnd"></button></div>
+    <div class="in"><div class="reel rv" id="reelBox"><video id="reelV" muted loop playsinline preload="none"></video><button type="button" id="reelSnd"></button></div>
     <p class="fine" data-t="reelNote"></p></div>
   </section>
 
@@ -278,6 +278,7 @@ h2 { margin: 14px 0 0; font-weight: 700; font-size: clamp(36px, 5.2vw, 76px); li
   <section class="endsec"><div class="in">
     <div class="big rv"><span data-t="endA"></span><br><em data-t="endB"></em></div>
     <div class="row"><span class="mail">info@saytamm.com</span><span class="mail">saytamm.com</span><a href="#top" class="pri" style="color:#fff;background:var(--pu);border-radius:999px;padding:10px 18px;text-decoration:none;font-weight:600" data-t="navStart"></a></div>
+    <div data-wa></div>
     <small data-t="foot"></small>
   </div></section>
 </main>
@@ -687,7 +688,7 @@ $('viewer').addEventListener('click', (e) => { if (e.target === $('viewer')) $('
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('viewer').hidden) $('vx').click(); });
 
 /* ---------- showreel ---------- */
-function reel() { const t = T[L], v = $('reelV'); v.poster = `media/showreel-${L}.jpg`; v.src = `media/showreel-${L}.mp4`; v.muted = true; $('reelSnd').textContent = t.sound; }
+function reel() { const t = T[L], v = $('reelV'); v.poster = `media/showreel-${L}.jpg`; v.src = `media/showreel-${L}${innerWidth < 760 ? '-m' : ''}.mp4`; v.muted = true; $('reelSnd').textContent = t.sound; }
 $('reelSnd').addEventListener('click', () => { const v = $('reelV'), t = T[L]; v.muted = !v.muted; if (!v.muted) { v.currentTime = 0; v.play().catch(() => {}); } $('reelSnd').textContent = v.muted ? t.sound : t.mute; });
 
 /* ---------- scroll: reveals, counters, bars, the clients plane, the reel zoom ---------- */
