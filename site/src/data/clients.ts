@@ -45,10 +45,6 @@ export interface Client { name: T; sector?: T; logo?: Logo; logoAr?: Logo; tile?
 // 2026-11-26 owner: logos whose source file is under 200 px on its long side were removed (they print blurry).
 export const CLIENTS: Client[] = [
   { name: { en: 'Xiaomi', ar: 'شاومي' }, sector: { en: 'Consumer electronics', ar: 'إلكترونيات استهلاكية' }, logo: { src: '/clients/xiaomi.svg', w: 512, h: 512 } },
-  { name: { en: 'GIG', ar: 'جي آي جي' }, sector: { en: 'Insurance', ar: 'تأمين' }, logo: { src: '/clients/gig.webp', w: 354, h: 176 } },
-  { name: { en: 'Marriott', ar: 'ماريوت' }, sector: { en: 'Hospitality', ar: 'ضيافة' }, logo: { src: '/clients/marriott.webp', w: 314, h: 256 } },
-  { name: { en: 'TECSPRO', ar: 'التقنيات الاحترافية' }, sector: { en: 'Business technology', ar: 'حلول تقنية للأعمال' }, logo: { src: '/clients/tecspro.webp', w: 282, h: 254 } },
-  { name: { en: 'SIEFCO', ar: 'سفكو' }, sector: { en: 'Concrete products', ar: 'منتجات خرسانية' }, logo: { src: '/clients/siefco.webp', w: 280, h: 186 } },
   { name: { en: 'Chery Saudi', ar: 'شيري السعودية' }, sector: { en: 'Automotive', ar: 'سيارات' }, logo: { src: '/clients/chery.svg', w: 500, h: 192 } },
   { name: { en: 'JORA', ar: 'JORA' }, sector: { en: 'Restaurants · Street food', ar: 'مطاعم · أكل شارع' }, logo: { src: '/clients/jora.webp', w: 512, h: 512 }, tile: '#dcd2c3' }, // official logo, owner upload 2026-11-15
   { name: { en: 'Al Bustan', ar: 'البستان' }, sector: { en: 'Food · Nuts', ar: 'أغذية · مكسرات' } }, // logo file pending
@@ -101,12 +97,7 @@ export interface WallClient { name: T; logo: Logo; permission?: 'pending' }
 // Removed 2026-11-05 for logo quality (owner: "delete logos that look off or are low quality"):
 // vov, leap, mamnon, smart-touch-solutions, darb-al-omda, chicken-spot, ohi, al-majed-oud, amex-auto, bin-al-basha, cleopatra, abo-el-kheir, alia, ministry-of-education, ministry-public-works, five-little-monkeys, sahara, saudi-falcons-club. Originals stay in brand/client-work/steps-selected-work/.
 export const CLIENT_WALL: WallClient[] = [
-  { name: { en: 'Shawarmer', ar: 'شاورمر' }, logo: { src: '/clients/wall/shawarmer.webp', w: 452, h: 520 } },
-  { name: { en: 'Jahez', ar: 'جاهز' }, logo: { src: '/clients/wall/jahez.webp', w: 520, h: 165 } },
-  { name: { en: 'Ford', ar: 'فورد' }, logo: { src: '/clients/wall/ford.webp', w: 520, h: 187 } },
-  { name: { en: 'National Geographic', ar: 'ناشيونال جيوغرافيك' }, logo: { src: '/clients/wall/national-geographic.webp', w: 520, h: 153 } },
   { name: { en: 'Quick Lane', ar: 'كويك لين' }, logo: { src: '/clients/wall/quick-lane.webp', w: 520, h: 114 } },
-  { name: { en: 'Azimut', ar: 'أزيموت' }, logo: { src: '/clients/wall/azimut.webp', w: 520, h: 149 } },
   { name: { en: 'Eucerin', ar: 'يوسرين' }, logo: { src: '/clients/wall/eucerin.webp', w: 520, h: 210 } },
   { name: { en: 'Naqel Express', ar: 'ناقل إكسبرس' }, logo: { src: '/clients/wall/naqel.webp', w: 520, h: 179 } },
   { name: { en: 'Polaris', ar: 'بولاريس' }, logo: { src: '/clients/wall/polaris.webp', w: 520, h: 65 } },
@@ -143,10 +134,8 @@ export const CLIENT_WALL: WallClient[] = [
   { name: { en: 'Neuro Espitalia', ar: 'نيورو إسبيتاليا' }, logo: { src: '/clients/wall/neuro-espitalia.webp', w: 520, h: 318 } },
   { name: { en: 'Ministry of Education', ar: 'وزارة التعليم' }, logo: { src: '/clients/wall/ministry-of-education.webp', w: 520, h: 388 }, permission: 'pending' },
   { name: { en: 'KIPIC', ar: 'كيبك' }, logo: { src: '/clients/wall/kipic.webp', w: 520, h: 144 }, permission: 'pending' },
-  { name: { en: 'Genena Mall', ar: 'جنينة مول' }, logo: { src: '/clients/wall/genena-mall.webp', w: 520, h: 329 } },
   { name: { en: 'Kabbani Furniture', ar: 'قباني للأثاث' }, logo: { src: '/clients/wall/kabbani.webp', w: 520, h: 102 } },
   { name: { en: 'Bluebell', ar: 'بلوبيل' }, logo: { src: '/clients/wall/bluebell.webp', w: 520, h: 253 } },
-  { name: { en: 'Costa Coffee', ar: 'كوستا كوفي' }, logo: { src: '/clients/wall/costa.webp', w: 520, h: 512 } },
   { name: { en: 'Five Little Monkeys', ar: 'فايف ليتل منكيز' }, logo: { src: '/clients/wall/five-little-monkeys.webp', w: 520, h: 152 } },
   { name: { en: 'Zara', ar: 'زارا' }, logo: { src: '/clients/wall/zara.webp', w: 520, h: 219 } },
   { name: { en: 'Ministry of Public Works', ar: 'وزارة الأشغال العامة' }, logo: { src: '/clients/wall/ministry-of-public-works.webp', w: 520, h: 374 }, permission: 'pending' },

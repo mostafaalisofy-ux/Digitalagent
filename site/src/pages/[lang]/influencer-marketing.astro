@@ -153,6 +153,8 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'Service', name: c.
   .ih::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, var(--c-obsidian) 0%, rgba(9,9,13,.9) 38%, rgba(9,9,13,.35) 70%, rgba(9,9,13,.6) 100%), linear-gradient(0deg, var(--c-obsidian) 0%, transparent 35%); pointer-events: none; }
   :global([dir='rtl']) .ih::after { background: linear-gradient(270deg, var(--c-obsidian) 0%, rgba(9,9,13,.9) 38%, rgba(9,9,13,.35) 70%, rgba(9,9,13,.6) 100%), linear-gradient(0deg, var(--c-obsidian) 0%, transparent 35%); }
   .ih__in { position: relative; z-index: 1; }
+  /* The hero stays dark in the light theme too (video wall on Obsidian), so its text keeps the dark-theme colours. */
+  :global(:root[data-st-theme='light']) .ih { --text: #F5F3FA; --text-strong: #F5F3FA; --text-muted: #B9B6C3; --accent-text: #A78BFA; --line: rgb(245 243 250 / .14); --line-strong: rgb(245 243 250 / .28); color: var(--text); }
   .ih__title { font-size: var(--fs-display); line-height: .95; letter-spacing: var(--track-tight); margin-top: var(--s-4); }
   :global([dir='rtl']) .ih__title { letter-spacing: 0; line-height: 1.2; }
   .ih__title em { font-style: normal; color: var(--accent-text); }

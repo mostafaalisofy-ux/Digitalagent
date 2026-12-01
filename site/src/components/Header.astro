@@ -29,6 +29,12 @@ const alt = other(lang);
       </ul>
     </nav>
     <div class="hdr__actions">
+      <button class="hdr__theme" type="button" data-theme-toggle data-track="theme_switch"
+        data-l-light={lang === 'ar' ? 'التبديل إلى الوضع الفاتح' : 'Switch to light mode'} data-l-dark={lang === 'ar' ? 'التبديل إلى الوضع الداكن' : 'Switch to dark mode'}
+        aria-label={lang === 'ar' ? 'التبديل إلى الوضع الفاتح' : 'Switch to light mode'}>
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </button>
       <a class="hdr__lang" href={altHref ?? href(alt, page)} hreflang={alt} lang={alt} data-track="language_switch">{d.nav.switch}<span class="sr-only" lang={lang}> — {d.nav.switchLabel}</span></a>
       <a class="btn btn--primary hdr__cta" href={href(lang, 'contact')} data-track="cta_click" data-cta-id="start_project" data-cta-location="header">{d.nav.cta}</a>
       <button class="hdr__burger" type="button" aria-expanded="false" aria-controls="menu" data-menu-open>
@@ -53,7 +59,30 @@ const alt = other(lang);
   </div>
 </div>
 
+<script>
+  // Light / dark switch: flips the root attribute the whole theme hangs on (styles/motion.css) and remembers it in this browser.
+  const root = document.documentElement;
+  const sync = () => {
+    const light = root.getAttribute('data-st-theme') === 'light';
+    document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((b) => b.setAttribute('aria-label', (light ? b.dataset.lDark : b.dataset.lLight) || ''));
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', light ? '#F5F3FA' : '#09090D');
+  };
+  document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((b) => b.addEventListener('click', () => {
+    const next = root.getAttribute('data-st-theme') === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-st-theme', next);
+    try { localStorage.setItem('st-theme', next); } catch { /* private mode: the switch still works for this page */ }
+    sync();
+  }));
+  sync();
+</script>
+
 <style>
+  .hdr__theme { display: inline-grid; place-items: center; width: 44px; height: 44px; background: none; border: 1px solid var(--line-strong); color: var(--text-strong); cursor: pointer; border-radius: 50%; transition: border-color var(--d-2) var(--ease-out); }
+  .hdr__theme:hover { border-color: var(--accent); }
+  .hdr__theme svg { width: 20px; height: 20px; }
+  .hdr__theme .i-moon { display: none; }
+  :global(:root[data-st-theme='light']) .hdr__theme .i-sun { display: none; }
+  :global(:root[data-st-theme='light']) .hdr__theme .i-moon { display: block; }
   .hdr { position: sticky; top: 0; z-index: var(--z-header); transition: background-color var(--d-3) var(--ease-out), border-color var(--d-3) var(--ease-out); border-bottom: 1px solid transparent; }
   .hdr.is-solid { background: rgb(10 10 13 / 0.92); border-color: var(--line); backdrop-filter: saturate(140%) blur(10px); }
   .hdr__in { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); height: 76px; }

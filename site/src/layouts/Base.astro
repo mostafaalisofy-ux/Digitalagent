@@ -66,6 +66,8 @@ const jsonLd = [{
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content={new URL(`/og/saytamm-og-${lang}.png`, SITE.url).href} />
   <meta name="theme-color" content={SITE.theme === 'light' ? '#F5F3FA' : '#09090D'} />
+  <!-- Light / dark switch (owner 2026-12-01): the visitor's choice is kept in this browser and applied before first paint. -->
+  <script is:inline>try{var st=localStorage.getItem('st-theme');if(st==='light'||st==='dark'){document.documentElement.setAttribute('data-st-theme',st);var mt=document.querySelector('meta[name="theme-color"]');if(mt)mt.setAttribute('content',st==='light'?'#F5F3FA':'#09090D');}}catch(e){}</script>
   <link rel="icon" href="/brand/SayTamm_Symbol_Signature_Black-Purple.svg" type="image/svg+xml" media="(prefers-color-scheme: light)" />
   <link rel="icon" href="/brand/SayTamm_Symbol_Signature_White-Purple.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)" />
   {lang === 'en' && <link rel="preload" href="/fonts/satoshi/Satoshi-700.woff2" as="font" type="font/woff2" crossorigin />}

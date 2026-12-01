@@ -84,6 +84,11 @@
 :root[data-st-theme='light'] .ph:has(.ph__img) { --text: #F5F3FA; --text-strong: #F5F3FA; --text-muted: #C9C6D2; --line: rgb(245 243 250 / .12); background: #0b0a10; color: var(--text); }
 :root[data-st-theme='light'] .ph:has(.ph__img) .ph__img img { opacity: .8 !important; }
 :root[data-st-theme='light'] .ph:has(.ph__img) .ph__blade { fill: var(--c-graphite) !important; }
+/* light (2026-12-01, visitor switch): influencer numbers and campaign cards become white panels; labels laid over video keep light type */
+:root[data-st-theme='light'] .is__cell { background: var(--bg); }
+:root[data-st-theme='light'] .ia__card { background: #fff; }
+:root[data-st-theme='light'] .mnav { background: rgb(245 243 250 / .9); }
+:root[data-st-theme='light'] .reel__sound, :root[data-st-theme='light'] .svcs__film figcaption { --text: #F5F3FA; --text-strong: #F5F3FA; --text-muted: #C9C6D2; color: var(--text-strong); }
 /* light: client tiles get an edge so white logo plates do not dissolve into the page */
 :root[data-st-theme='light'] .cl__tile, :root[data-st-theme='light'] .cl__mtile { background: #fff !important; box-shadow: inset 0 0 0 1px var(--line); }
 
