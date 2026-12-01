@@ -26,7 +26,7 @@ const logos = INFLUENCER_CASES.slice(0, 12);
     <div class="cr__phones" aria-hidden="true">
       {clips.map((x, i) => (
         <figure class:list={['cr__ph', `cr__ph--${i}`]}>
-          <video class="js-inview" muted loop playsinline preload="none" poster={infMedia(`${x.clip}.webp`)} src={infMedia(`${x.clip}.mp4`)}></video>
+          <video class="js-inview" muted loop playsinline preload="none" data-poster={infMedia(`${x.clip}.webp`)} data-src={infMedia(`${x.clip}.mp4`)}></video>
           <figcaption>{x.name[lang]}</figcaption>
         </figure>
       ))}

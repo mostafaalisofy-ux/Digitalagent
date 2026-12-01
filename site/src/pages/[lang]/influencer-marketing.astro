@@ -22,7 +22,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'Service', name: c.
     <div class="ih__wall" aria-hidden="true">
       {cols.map((col, i) => (
         <div class:list={['ih__col', `ih__col--${i}`]}>
-          {[...col, ...col].map((x) => <video class="js-inview" muted loop playsinline preload="none" poster={infMedia(`${x.clip}.webp`)} src={infMedia(`${x.clip}.mp4`)}></video>)}
+          {[...col, ...col].map((x) => <video class="js-inview" data-wide muted loop playsinline preload="none" data-poster={infMedia(`${x.clip}.webp`)} data-src={infMedia(`${x.clip}.mp4`)}></video>)}
         </div>
       ))}
     </div>
@@ -85,7 +85,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'Service', name: c.
         {featured.map((x, i) => (
           <article class:list={['if__case', { 'if__case--flip': i % 2 === 1 }]} data-reveal>
             <div class="if__phone">
-              <video class="js-inview" muted loop playsinline preload="none" poster={infMedia(`${x.clip}.webp`)} src={infMedia(`${x.clip}.mp4`)} aria-label={x.name[lang]}></video>
+              <video class="js-inview" muted loop playsinline preload="none" data-poster={infMedia(`${x.clip}.webp`)} data-src={infMedia(`${x.clip}.mp4`)} aria-label={x.name[lang]}></video>
             </div>
             <div class="if__body">
               <div class="if__brand"><span class="if__logo"><img src={infMedia(`logos/${x.logo}.webp`)} alt="" width="96" height="96" loading="lazy" /></span>

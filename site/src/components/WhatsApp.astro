@@ -1,0 +1,59 @@
+---
+// WhatsApp contact (owner 2026-12-01). Two numbers: Egypt and Saudi Arabia.
+//  variant="float": one round button on every page. It opens the Saudi number by default and the Egyptian number when the
+//    visitor's device is set to Egypt's time zone (Africa/Cairo); no location lookup, no cookies, nothing sent anywhere.
+//  variant="list": both numbers, labelled by market, for the footer and the contact page.
+import { SITE, type Lang } from '../config/site';
+interface Props { lang: Lang; variant: 'float' | 'list'; location?: string }
+const { lang, variant, location = variant } = Astro.props;
+const W = SITE.whatsapp;
+const msg = lang === 'ar' ? 'مرحباً قول تم، أودّ الحديث عن مشروع.' : 'Hello SayTamm, I’d like to talk about a project.';
+const link = (n: string) => `https://wa.me/${n}?text=${encodeURIComponent(msg)}`;
+const T = lang === 'ar'
+  ? { chat: 'تواصل عبر واتساب', label: 'واتساب', eg: 'مصر', sa: 'السعودية' }
+  : { chat: 'Chat on WhatsApp', label: 'WhatsApp', eg: 'Egypt', sa: 'Saudi Arabia' };
+const icon = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.23 8.24Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></svg>';
+---
+{variant === 'float' ? (
+  <a class="wa-float" href={link(W.sa.wa)} data-wa-eg={link(W.eg.wa)} target="_blank" rel="noopener" aria-label={T.chat}
+     data-track="whatsapp_click" data-cta-location={location} data-wa-market="sa">
+    <span class="wa-float__ico" set:html={icon} />
+  </a>
+) : (
+  <ul class="wa-list" role="list">
+    {(['eg', 'sa'] as const).map((k) => (
+      <li><a class="wa-list__a" href={link(W[k].wa)} target="_blank" rel="noopener" data-track="whatsapp_click" data-cta-location={location} data-wa-market={k}>
+        <span class="wa-list__ico" set:html={icon} /><span class="wa-list__m">{T[k]}</span><bdi class="wa-list__n latin" dir="ltr">{W[k].show}</bdi>
+      </a></li>
+    ))}
+  </ul>
+)}
+
+<script>
+  // Visitors whose device is on Egypt's time zone get the Egyptian number on the floating button.
+  try {
+    if (Intl.DateTimeFormat().resolvedOptions().timeZone === 'Africa/Cairo') {
+      document.querySelectorAll<HTMLAnchorElement>('.wa-float[data-wa-eg]').forEach((a) => { a.href = a.dataset.waEg!; a.dataset.waMarket = 'eg'; });
+    }
+  } catch { /* keep the default */ }
+</script>
+
+<style>
+  .wa-float {
+    position: fixed; inset-block-end: max(20px, env(safe-area-inset-bottom)); inset-inline-end: 20px; z-index: 80;
+    display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%;
+    background: var(--surface, #17171E); color: var(--text-strong, #F5F3FA);
+    border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+    transition: transform .2s ease, border-color .2s ease;
+  }
+  .wa-float:hover, .wa-float:focus-visible { transform: translateY(-2px); border-color: var(--accent, #6C35FF); }
+  .wa-float:focus-visible { outline: 2px solid var(--accent, #6C35FF); outline-offset: 3px; }
+  .wa-float__ico, .wa-list__ico { display: inline-grid; }
+  .wa-float__ico :global(svg) { width: 26px; height: 26px; }
+  .wa-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2, 8px); }
+  .wa-list__a { display: inline-flex; align-items: center; gap: 10px; color: var(--text-strong, #F5F3FA); text-decoration: none; }
+  .wa-list__a:hover .wa-list__n, .wa-list__a:focus-visible .wa-list__n { text-decoration: underline; text-underline-offset: 4px; }
+  .wa-list__ico :global(svg) { width: 18px; height: 18px; color: var(--text-muted, #96939F); }
+  .wa-list__m { color: var(--text-muted, #96939F); min-width: 6.5em; }
+  @media print { .wa-float { display: none; } }
+</style>

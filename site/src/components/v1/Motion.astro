@@ -21,7 +21,7 @@ const T = lang === 'ar' ? { e: 'أعمالنا بالفيديو', h: 'صُنعت
     <a class="btn btn--primary" href={href(lang, 'motion')} data-track="cta_click" data-cta-id="home_motion" data-cta-location="home" data-reveal>{T.a}</a>
   </div>
   <ul role="list" class="mo__rail" aria-hidden="true">
-    {items.map((x) => <li><video class="js-inview" muted loop playsinline preload="none" poster={motionSrc(x.ch, x.s, 'webp')} src={motionSrc(x.ch, x.s, 'mp4')}></video><span>{x.name}</span></li>)}
+    {items.map((x) => <li><video class="js-inview" muted loop playsinline preload="none" data-poster={motionSrc(x.ch, x.s, 'webp')} data-src={motionSrc(x.ch, x.s, 'mp4')}></video><span>{x.name}</span></li>)}
   </ul>
 </section>)}
 <style>

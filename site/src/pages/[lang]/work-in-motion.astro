@@ -46,7 +46,7 @@ const T = {
             <ul role="list" class="rail">
               {g.clips.map((x) => (
                 <li class="tile" style={`--ar:${x.ratio ?? '9/16'}`}>
-                  <video class="js-inview" muted loop playsinline preload="none" poster={motionSrc(ch.id, x.slug, 'webp')} src={motionSrc(ch.id, x.slug, 'mp4')} aria-label={`${ch.name[lang]} · ${x.title[lang]}`}></video>
+                  <video class="js-inview" muted loop playsinline preload="none" data-poster={motionSrc(ch.id, x.slug, 'webp')} data-src={motionSrc(ch.id, x.slug, 'mp4')} aria-label={`${ch.name[lang]} · ${x.title[lang]}`}></video>
                   <div class="tile__bar"><span>{x.title[lang]}</span><button type="button" class="snd" data-on={T.sound} data-off={T.mute} aria-pressed="false"><span class="sr-only">{T.sound}</span></button></div>
                 </li>
               ))}
@@ -71,7 +71,7 @@ const T = {
     b.addEventListener('click', () => {
       const on = v.muted;
       all().forEach((o) => { if (o !== v) { o.muted = true; o.closest('.tile')!.querySelector('.snd')!.setAttribute('aria-pressed', 'false'); } });
-      v.muted = !on; if (on) { v.currentTime = 0; v.play().catch(() => {}); }
+      v.muted = !on; if (on) { (window as any).stArm?.(v); v.currentTime = 0; v.play().catch(() => {}); }
       b.setAttribute('aria-pressed', String(on)); b.querySelector('.sr-only')!.textContent = on ? b.dataset.off! : b.dataset.on!;
     });
   });

@@ -28,7 +28,7 @@ const s = v1(lang).motion.studio;
       <li class="studio__item">
         <figure>
           <div class="studio__frame">
-            <video class="js-inview" muted loop playsinline preload="none" poster={`/media/studio/${id}-${lang}.jpg`} src={`/media/studio/${id}-${lang}.mp4`} aria-label={title}></video>
+            <video class="js-inview" muted loop playsinline preload="none" data-poster={`/media/studio/${id}-${lang}.jpg`} data-src={`/media/studio/${id}-${lang}.mp4`} aria-label={title}></video>
             <button type="button" class="studio__play" data-play={s.play} data-pause={s.pause}><span aria-hidden="true" class="studio__ico"></span><span class="studio__lbl">{s.play}</span></button>
           </div>
           <figcaption>{title}</figcaption>
@@ -51,7 +51,7 @@ const s = v1(lang).motion.studio;
       b.addEventListener('click', () => {
         const on = v.muted || v.paused;
         row.querySelectorAll<HTMLVideoElement>('video').forEach((o) => { if (o !== v && !o.muted) { o.muted = true; const ob = o.parentElement!.querySelector<HTMLButtonElement>('.studio__play')!; ob.classList.remove('is-on'); ob.querySelector('.studio__lbl')!.textContent = ob.dataset.play!; } });
-        if (on) { v.muted = false; v.currentTime = 0; v.play(); } else { v.muted = true; }
+        if (on) { v.muted = false; (window as any).stArm?.(v); v.currentTime = 0; v.play(); } else { v.muted = true; }
         b.classList.toggle('is-on', on); lbl.textContent = on ? b.dataset.pause! : b.dataset.play!;
       });
     });

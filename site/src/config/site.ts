@@ -6,7 +6,12 @@ export const SITE = {
   email: 'info@saytamm.com', // D-010 — public contact
   emailPrimary: 'tamm@saytamm.com', // D-010
   phone: null as string | null, // OQ-08
-  whatsapp: null as string | null, // OQ-08 — WhatsApp CTA renders only when set
+  /** WhatsApp (owner 2026-12-01): one number for visitors in Egypt, one for Saudi Arabia (also the default elsewhere).
+   *  `wa` is the wa.me form (digits only); `show` is how it is printed. */
+  whatsapp: {
+    eg: { wa: '201069690040', show: '+20 106 969 0040' },
+    sa: { wa: '966568355046', show: '+966 56 835 5046' },
+  },
   address: null as string | null, // OQ-09
   legal: { entity: null, cr: null, vat: null } as Record<string, string | null>, // OQ-09
   /** Legal review completion was confirmed by the project owner on 2026-11-07 (docs/LEGAL_AND_PRIVACY_REVIEW.md). */

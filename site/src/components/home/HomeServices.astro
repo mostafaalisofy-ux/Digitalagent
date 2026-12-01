@@ -20,7 +20,7 @@ const d = h(lang).services; const film = v1(lang).motion.svcFilm;
       <p class="svcs__intro" data-reveal>{d.intro}</p>
     </header>
     <figure class="svcs__film" data-reveal>
-      <video class="js-inview" muted loop playsinline preload="none" poster="/media/services.jpg" src="/media/services.mp4" aria-label={film}></video>
+      <video class="js-inview" muted loop playsinline preload="none" data-poster="/media/services.jpg" data-src="/media/services.mp4" aria-label={film}></video>
       <figcaption>{film}</figcaption>
     </figure>
     <ol role="list" class="disc">

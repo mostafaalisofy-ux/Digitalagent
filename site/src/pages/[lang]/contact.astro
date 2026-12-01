@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ContactForm from '../../components/ContactForm.astro';
+import WhatsApp from '../../components/WhatsApp.astro';
 import { V1, v1src } from '../../data/v1assets';
 import { SITE, type Lang } from '../../config/site';
 import { staticLangPaths } from '../../i18n/paths';
@@ -21,6 +22,8 @@ const c = d.contact;
         <div class="contact__direct" data-reveal style="--delay:300ms">
           <p class="eyebrow">{c.direct}</p>
           <a class="link-diag latin contact__mail" href={`mailto:${SITE.email}`} data-track="email_click" data-cta-location="contact">{SITE.email}</a>
+          <p class="eyebrow contact__wa-h">{lang === 'ar' ? 'أو واتساب' : 'Or WhatsApp'}</p>
+          <WhatsApp lang={lang} variant="list" location="contact" />
         </div>
         <figure class="contact__tamm" aria-hidden="true" data-reveal="mask"><img src={v1src('tamm_welcomecard')} width={V1['tamm_welcomecard'][0]} height={V1['tamm_welcomecard'][1]} alt="" loading="lazy" decoding="async" /></figure>
       </div>
@@ -36,6 +39,7 @@ const c = d.contact;
   .contact .eyebrow .t-rule { color: var(--accent); width: 32px; height: 4px; }
   .contact__title { font-size: var(--fs-display); line-height: var(--lh-tight); letter-spacing: var(--track-tight); }
   .contact__direct { display: grid; gap: var(--s-2); margin-top: var(--s-4); }
+  .contact__wa-h { margin-top: var(--s-3); }
   .contact__mail { font-size: var(--fs-h3); color: var(--text-strong); justify-self: start; }
   .contact__mark { display: none; }
   .contact__tamm { margin: var(--s-4) 0 0; max-width: 260px; border-radius: 14px; overflow: hidden; background: var(--surface); }
