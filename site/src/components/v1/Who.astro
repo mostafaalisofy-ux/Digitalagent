@@ -22,7 +22,9 @@ const [w, h] = V1['tamm_capcard'];
       </div>
     </div>
     <figure class="who__card" data-reveal="mask">
-      <img src={v1src('tamm_capcard')} width={w} height={h} alt="" loading="lazy" decoding="async" />
+      <!-- owner 2026-12-01: Tamm closes the gap (a Gemini/Veo clip from the approved Tamm image, cut to an 8 s loop); the still is the poster and the fallback -->
+      <video class="js-inview" muted loop playsinline preload="none" width="720" height="1080" data-poster="/media/tamm-gap.jpg" data-src="/media/tamm-gap.mp4" aria-hidden="true"></video>
+      <noscript><img src={v1src('tamm_capcard')} width={w} height={h} alt="" loading="lazy" decoding="async" /></noscript>
       <figcaption>{c.card}</figcaption>
     </figure>
   </div>
@@ -56,7 +58,7 @@ const [w, h] = V1['tamm_capcard'];
   :global([dir='rtl']) .who__story h3 { letter-spacing: 0; }
   .who__story p { color: var(--text-muted); max-width: 60ch; font-size: var(--fs-body); line-height: 1.65; }
   .who__card { position: relative; margin: 0; border-radius: 14px; overflow: hidden; background: var(--surface); max-width: 380px; justify-self: end; }
-  .who__card img { display: block; width: 100%; height: auto; }
+  .who__card img, .who__card video { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; }
   .who__card figcaption { position: absolute; inset-inline: 0; bottom: 0; padding: 48px 20px 18px; font-size: var(--fs-small); background: linear-gradient(transparent, rgb(9 9 13 / .92)); }
   .who__mv { display: grid; gap: var(--s-4); margin-top: var(--s-8, 96px); }
   .who__box { background: var(--surface); border-radius: 14px; padding: var(--s-5); display: grid; gap: var(--s-3); align-content: start; }
