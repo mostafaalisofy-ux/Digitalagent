@@ -1,11 +1,11 @@
 /* SayTamm concepts: WhatsApp (owner 2026-12-01, D-028), shared by chat, os, engine and mix — same numbers and rule as the site.
    A floating button opens the Egyptian number when the device is on Egypt's time zone (Africa/Cairo), the Saudi number otherwise;
-   [data-wa] placeholders get both numbers labelled by market. Follows <html lang>. No location lookup, no cookies. */
+   [data-wa] placeholders get one link per market, no number shown (owner 2026-12-01). Follows <html lang>. No location lookup, no cookies. */
 (() => {
   const N = { eg: ['201069690040', '+20 106 969 0040'], sa: ['966568355046', '+966 56 835 5046'] };
   const T = {
-    ar: { chat: 'تواصل عبر واتساب', head: 'أو واتساب', eg: 'مصر', sa: 'السعودية', msg: 'مرحباً قول تم، أودّ الحديث عن مشروع.' },
-    en: { chat: 'Chat on WhatsApp', head: 'Or WhatsApp', eg: 'Egypt', sa: 'Saudi Arabia', msg: 'Hello SayTamm, I’d like to talk about a project.' },
+    ar: { chat: 'تواصل عبر واتساب', head: 'أو راسلنا مباشرة', eg: 'واتساب مصر', sa: 'واتساب السعودية', msg: 'مرحباً قول تم، أودّ الحديث عن مشروع.' },
+    en: { chat: 'Chat on WhatsApp', head: 'Or message us directly', eg: 'WhatsApp Egypt', sa: 'WhatsApp Saudi Arabia', msg: 'Hello SayTamm, I’d like to talk about a project.' },
   };
   let home = 'sa'; try { if (Intl.DateTimeFormat().resolvedOptions().timeZone === 'Africa/Cairo') home = 'eg'; } catch (e) {}
   const link = (k, L) => `https://wa.me/${N[k][0]}?text=${encodeURIComponent(T[L].msg)}`;
@@ -16,7 +16,7 @@
   .waf:hover,.waf:focus-visible{transform:translateY(-2px);border-color:#6C35FF}.waf:focus-visible{outline:2px solid #6C35FF;outline-offset:3px}.waf svg{width:26px;height:26px}
   .wal{display:grid;gap:8px;margin-top:14px;text-align:start}.wal b{font-size:13px;font-weight:600;color:#96939F}
   .wal a{display:inline-flex;align-items:center;gap:10px;color:inherit;text-decoration:none}.wal a:hover .n,.wal a:focus-visible .n{text-decoration:underline;text-underline-offset:4px}
-  .wal svg{width:18px;height:18px;color:#96939F;flex:none}.wal .m{color:#96939F;min-width:6.5em}.wal .n{direction:ltr;unicode-bidi:isolate}
+  .wal svg{width:18px;height:18px;color:#96939F;flex:none}.wal .m{color:#96939F;font-size:.85em}[dir=rtl] .wal .m{transform:scaleX(-1)}
   @media print{.waf{display:none}}`;
   document.head.appendChild(st);
   const f = document.createElement('a'); f.className = 'waf'; f.target = '_blank'; f.rel = 'noopener'; f.innerHTML = ico; f.dataset.waMarket = home;
@@ -26,7 +26,7 @@
     f.href = link(home, L); f.setAttribute('aria-label', t.chat);
     document.querySelectorAll('[data-wa]').forEach((el) => {
       if (el.dataset.waLang === L) return; el.dataset.waLang = L; el.classList.add('wal');
-      el.innerHTML = `<b>${t.head}</b>` + ['eg', 'sa'].map((k) => `<a href="${link(k, L)}" target="_blank" rel="noopener" data-wa-market="${k}">${ico}<span class="m">${t[k]}</span><span class="n">${N[k][1]}</span></a>`).join('');
+      el.innerHTML = `<b>${t.head}</b>` + ['eg', 'sa'].map((k) => `<a href="${link(k, L)}" target="_blank" rel="noopener" data-wa-market="${k}">${ico}<span class="n">${t[k]}</span><span class="m" aria-hidden="true">↗</span></a>`).join('');
     });
   }
   window.SayTammWA = { draw };

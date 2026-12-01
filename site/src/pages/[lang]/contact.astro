@@ -22,7 +22,7 @@ const c = d.contact;
         <div class="contact__direct" data-reveal style="--delay:300ms">
           <p class="eyebrow">{c.direct}</p>
           <a class="link-diag latin contact__mail" href={`mailto:${SITE.email}`} data-track="email_click" data-cta-location="contact">{SITE.email}</a>
-          <p class="eyebrow contact__wa-h">{lang === 'ar' ? 'أو واتساب' : 'Or WhatsApp'}</p>
+          <p class="eyebrow contact__wa-h">{lang === 'ar' ? 'أو راسلنا مباشرة' : 'Or message us directly'}</p>
           <WhatsApp lang={lang} variant="list" location="contact" />
         </div>
         <figure class="contact__tamm" aria-hidden="true" data-reveal="mask"><img src={v1src('tamm_welcomecard')} width={V1['tamm_welcomecard'][0]} height={V1['tamm_welcomecard'][1]} alt="" loading="lazy" decoding="async" /></figure>
