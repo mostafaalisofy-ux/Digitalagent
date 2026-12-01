@@ -10,14 +10,22 @@ import { v1 } from '../../i18n/v1';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const d = t(lang).hero; const c = v1(lang); const m = c.motion;
+// v1.3 (owner 2026-12-01): «Say it.» is typed; the caret tilts to 45°, becomes the blade and «Tamm it.» lands. Behind it, a slow
+// wall of real client work (posters only, ~270 KB). Without JavaScript or with reduced motion the headline is simply there.
+const WALL = ['altopiano/fire', 'techhive/hook-a', 'niimee/week', 'jora/jora-0605', 'kheir-zaman/kz-2', 'dilava/croissant', 'altopiano/pasta', 'techhive/white-friday',
+  'nana/nana-here', 'dilava/cold-coffee', 'botella/store-tour', 'altopiano/iftar'];
+const cols = [0, 1, 2].map((k) => WALL.filter((_, i) => i % 3 === k));
 ---
 <section class="vh" aria-labelledby="vh-title">
+  <div class="vh__wall" aria-hidden="true">
+    {cols.map((col, k) => <div class={`vh__col vh__col--${k}`}>{[...col, ...col].map((p) => <img src={`/media/work-motion/${p}.webp`} width="270" height="480" alt="" decoding="async" fetchpriority="low" />)}</div>)}
+  </div>
   <div class="container vh__grid">
     <div class="vh__copy">
       <p class="eyebrow" data-reveal style="--delay:80ms"><span class="t-rule" aria-hidden="true"></span>{d.eyebrow}</p>
       <h1 class="vh__title" id="vh-title" data-reveal-group>
-        <span class="line" style="--delay:160ms"><span>{d.l1}</span></span>
-        <span class="line vh__accent" style="--delay:280ms"><span>{d.l2}</span></span>
+        <span class="line" style="--delay:160ms"><span><span class="vh__typed" id="vhTyped">{d.l1}</span><i class="vh__caret" id="vhCaret" aria-hidden="true"></i><span class="vh__rest" id="vhRest" aria-hidden="true"></span></span></span>
+        <span class="line vh__accent" id="vhL2" style="--delay:280ms"><span>{d.l2}</span></span>
       </h1>
       <p class="vh__sub" data-reveal style="--delay:460ms">{d.sub}</p>
       <div class="vh__ctas" data-reveal style="--delay:560ms">
@@ -39,6 +47,15 @@ const d = t(lang).hero; const c = v1(lang); const m = c.motion;
   // Tamm leans toward the pointer; his bubble cycles. Both stop when the tab is hidden or motion is reduced.
   const st = document.getElementById('stage'); const tm = document.getElementById('stageTamm'); const bb = document.getElementById('stageBubble');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // the headline: type line one, turn the caret into the blade, land line two
+  const ty = document.getElementById('vhTyped'), rest = document.getElementById('vhRest'), caret = document.getElementById('vhCaret'), l2 = document.getElementById('vhL2');
+  if (ty && rest && caret && l2 && !still) {
+    const full = [...(ty.textContent || '')]; let n = 0;
+    ty.textContent = ''; rest.textContent = full.join(''); l2.classList.add('is-wait'); caret.classList.add('is-on');
+    const step = () => { n++; ty.textContent = full.slice(0, n).join(''); rest.textContent = full.slice(n).join('');
+      if (n < full.length) setTimeout(step, 85); else setTimeout(() => { caret.classList.add('is-blade'); setTimeout(() => { l2.classList.remove('is-wait'); l2.classList.add('is-land'); }, 380); setTimeout(() => caret.classList.add('is-gone'), 900); }, 420); };
+    setTimeout(step, 650);
+  }
   if (st && tm && bb && !still) {
     const lines: string[] = JSON.parse(bb.dataset.lines || '[]'); let i = 0;
     st.parentElement!.addEventListener('pointermove', (e) => {
@@ -62,6 +79,27 @@ const d = t(lang).hero; const c = v1(lang); const m = c.motion;
   .vh__title { font-size: min(var(--fs-mega), 15vh); line-height: .88; letter-spacing: -0.05em; font-weight: 700; }
   .vh__title .line { display: block; }
   .vh__accent { color: var(--accent); }
+  .vh__rest { visibility: hidden; }
+  .vh__caret { display: inline-block; width: .07em; height: .82em; margin-inline: .04em; vertical-align: -.04em; background: currentColor; border-radius: .03em; opacity: 0;
+    transform-origin: 50% 60%; transition: transform .38s cubic-bezier(.2, .8, .2, 1), background-color .2s, opacity .3s; }
+  .vh__caret.is-on { opacity: 1; animation: vh-blink 1s steps(1) infinite; }
+  .vh__caret.is-blade { animation: none; opacity: 1; background: var(--accent); transform: rotate(45deg) scaleY(1.35) scaleX(1.6); }
+  .vh__caret.is-gone { opacity: 0; transform: rotate(45deg) scaleY(2.6) scaleX(.4) translateY(30%); }
+  @keyframes vh-blink { 50% { opacity: 0; } }
+  .vh__title .line.is-wait > span { transform: translateY(105%); }
+  .vh__title .line.is-land > span { animation: vh-land .7s cubic-bezier(.2, 1.15, .35, 1) both; }
+  @keyframes vh-land { from { transform: translateY(105%); } to { transform: none; } }
+  /* the wall of real work behind the hero: three slow columns, faded towards the words */
+  .vh__wall { position: absolute; inset: -10% -5%; z-index: -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; width: min(780px, 62%); margin-inline-start: auto;
+    transform: rotate(-6deg); opacity: .2; pointer-events: none;
+    -webkit-mask-image: linear-gradient(to left, #000 35%, transparent 95%); mask-image: linear-gradient(to left, #000 35%, transparent 95%); }
+  :global([dir='rtl']) .vh__wall { margin-inline-start: 0; margin-inline-end: auto; -webkit-mask-image: linear-gradient(to right, #000 35%, transparent 95%); mask-image: linear-gradient(to right, #000 35%, transparent 95%); }
+  .vh__col { display: grid; gap: 16px; align-content: start; animation: vh-up 70s linear infinite; }
+  .vh__col--1 { animation-direction: reverse; animation-duration: 85s; }
+  .vh__col--2 { animation-duration: 95s; }
+  .vh__col img { width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 16px; display: block; }
+  @keyframes vh-up { to { transform: translateY(-50%); } }
+  :global(:root[data-st-theme='light']) .vh__wall { opacity: .16; }
   :global([dir='rtl']) .vh__title { line-height: 1.05; letter-spacing: 0; font-size: min(var(--fs-mega), 12vh); }
   .vh__sub { font-size: var(--fs-lead); max-width: 36ch; line-height: 1.5; }
   .vh__ctas { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-6); }
@@ -100,7 +138,9 @@ const d = t(lang).hero; const c = v1(lang); const m = c.motion;
     .vh__title { font-size: clamp(3.2rem, 15vw, 5.5rem); }
     .stage { max-width: 440px; }
   }
+  @media (max-width: 1023px) { .vh__wall { width: 100%; opacity: .09; } }
   @media (prefers-reduced-motion: reduce) {
+    .vh__col { animation: none; }
     .stage__blade { animation: none; transform: translateX(-50%) rotate(45deg); }
     .stage__tamm, .stage__bubble, .stage__chip { animation: none; }
   }

@@ -1,0 +1,214 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Every brief. Done.</title>
+<style>
+  @font-face { font-family: Sat; src: url(__SAT__/Satoshi-500.woff2); font-weight: 500; }
+  @font-face { font-family: Sat; src: url(__SAT__/Satoshi-700.woff2); font-weight: 700; }
+  @font-face { font-family: Plex; src: url(__PLEX__/ibm-plex-sans-arabic-arabic-500-normal.woff2); font-weight: 500; }
+  @font-face { font-family: Plex; src: url(__PLEX__/ibm-plex-sans-arabic-arabic-700-normal.woff2); font-weight: 700; }
+  @font-face { font-family: PlexL; src: url(__PLEX__/ibm-plex-sans-arabic-latin-700-normal.woff2); font-weight: 700; }
+  html, body { margin: 0; background: #09090D; overflow: hidden; } canvas { display: block; }
+</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script>
+'use strict';
+// «Every brief. Done.» — the home showreel, 16:9, 36 s, 120 BPM, English or Arabic (LANG). Replaces «Four briefs» (owner 2026-12-01:
+// broader, not four clients). Eight briefs from eight sectors, each answered by a different client's real work, then «Done».
+// The briefs are illustrative (said on the end card). Everything is computed from t inside window.seek(t).
+const CFG = __CFG__, W = 1920, H = 1080, DUR = 36, BEAT = 0.5, AR = CFG.lang === 'ar'; window.DUR_S = DUR;
+const cv = document.getElementById('c'); const ctx = cv.getContext('2d');
+const SEQS = __SEQS__;   // id → [base url, frame count, digits]
+const C = { ob: '#09090D', gr: '#17171E', g2: '#211F2A', soft: '#F5F3FA', mu: '#96939F', pu: '#6C35FF', pi: '#A78BFA' };
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lerp = (a, b, u) => a + (b - a) * u, seg = (t, a, b) => clamp((t - a) / (b - a));
+const expo = (u) => (u <= 0 ? 0 : u >= 1 ? 1 : 1 - Math.pow(2, -10 * u)), cub = (u) => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
+const spring = (dt, w = 17, z = 0.72) => { if (dt <= 0) return 0; const wd = w * Math.sqrt(1 - z * z); return 1 - Math.exp(-z * w * dt) * (Math.cos(wd * dt) + (z * w / wd) * Math.sin(wd * dt)); };
+const FAM = AR ? 'Plex' : 'Sat', font = (wt, px, fam = FAM) => `${wt} ${px}px ${fam}`;
+const X = (x) => (AR ? W - x : x), AL = (a) => (AR ? (a === 'left' ? 'right' : a === 'right' ? 'left' : a) : a);
+
+// ---------- the eight briefs (illustrative wording, real work) ----------
+const B = [
+  { c: ['Altopiano', 'ألتوبيانو'], sec: ['Restaurants', 'مطاعم'], svc: ['Production & photography', 'الإنتاج والتصوير'], brief: ['Food that looks as good as it tastes.', 'نريد أن يبدو الطعام بطعمه الحقيقي.'], clips: ['a_steak', 'a_pour', 'a_pizza', 'a_plate', 'a_oil', 'a_choc', 'a_flame'] },
+  { c: ['Tech Hive', 'تيك هايف'], sec: ['Electronics retail', 'تجزئة إلكترونيات'], svc: ['Ads & content', 'الإعلانات والمحتوى'], brief: ['Make PC upgrades easy to buy.', 'اجعلوا ترقية الكمبيوتر سهلة الشراء.'], clips: ['p_hookA', 'p_cool', 'p_bf', 'p_th2'] },
+  { c: ['Niimee', 'نيمي'], sec: ['Fashion', 'أزياء'], svc: ['Social & motion', 'السوشيال والموشن'], brief: ['One brand, every style.', 'علامة واحدة لكل الأذواق.'], clips: ['p_niimee', 'w_week'] },
+  { c: ['Jora', 'جورا'], sec: ['Street food', 'مطاعم الشارع'], svc: ['Branding & content', 'الهوية والمحتوى'], brief: ['A place people come back to.', 'مكان يعود إليه الناس.'], clips: ['w_jora', 'w_jora2'] },
+  { c: ['Kheir Zaman', 'خير زمان'], sec: ['Supermarkets', 'سوبرماركت'], svc: ['Content & social', 'المحتوى والسوشيال'], brief: ['Offers people actually notice.', 'عروض يلاحظها الناس فعلاً.'], clips: ['w_kz', 'w_kz2'] },
+  { c: ['Di Lava', 'دي لافا'], sec: ['Cafés', 'مقاهٍ'], svc: ['Social content', 'محتوى السوشيال'], brief: ['A café worth the visit.', 'مقهى يستحق الزيارة.'], clips: ['w_croissant', 'w_cold'] },
+  { c: ['Zahid Electra', 'الزاهد إلكترا'], sec: ['Home appliances', 'أجهزة منزلية'], svc: ['3D motion', 'موشن ثلاثي الأبعاد'], brief: ['Let the product explain itself.', 'دعوا المنتج يشرح نفسه.'], clips: ['z_wash', 'z_fridge'], square: true },
+  { c: ['Clean Basket', 'كلين باسكت'], sec: ['Apps & services', 'تطبيقات وخدمات'], svc: ['2D motion', 'موشن ثنائي الأبعاد'], brief: ['The whole idea, in one tap.', 'الفكرة كلها في ضغطة.'], clips: ['c_app'] },
+].map((b) => ({ ...b, c: b.c[AR ? 1 : 0], sec: b.sec[AR ? 1 : 0], svc: b.svc[AR ? 1 : 0], brief: b.brief[AR ? 1 : 0] }));
+const T = AR ? {
+  open: ['كل مشروع', 'يبدأ بجملة.'], open2: 'والباقي علينا.', brief: 'البريف', done: 'تمّت', wall: ['كل بريف.', 'تمّت.'],
+  facts: '+200 علامة في سجل المؤسس · +20 قطاعاً', note: 'صياغة البريفات توضيحية، والأعمال حقيقية.', line: 'وكالة تسويق رقمي وأداء',
+} : {
+  open: ['Every project', 'starts with one line.'], open2: 'Leave the rest to us.', brief: 'The brief', done: 'Done', wall: ['Every brief.', 'Done.'],
+  facts: '200+ brands in the founder’s track record · 20+ industries', note: 'The briefs are illustrative. The work is real.', line: 'A digital marketing & performance agency',
+};
+const OP = 3, BL = 3.5, WALL = OP + B.length * BL;   // 3 → 31: the briefs; 31 → 33.5: the wall; 33.5 → 36: the end card
+const WIPE = 0.34;
+
+// ---------- images ----------
+const CACHE = new Map();
+function load(src) { let p = CACHE.get(src); if (!p) { const im = new Image(); im.src = src; p = im.decode().then(() => im); CACHE.set(src, p); if (CACHE.size > 220) CACHE.delete(CACHE.keys().next().value); } return p; }
+const fr = (id, lt) => { const [u, n, d] = SEQS[id], k = ((Math.floor(Math.max(0, lt) * 30)) % n) + 1; return `${u}/${String(k).padStart(d, '0')}.jpg`; };   // clips loop
+
+// ---------- drawing helpers ----------
+function rr(c, x, y, w, h, r) { r = Math.min(r, w / 2, h / 2); c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+function cover(im, x, y, w, h) { const s = Math.max(w / im.width, h / im.height), iw = im.width * s, ih = im.height * s; ctx.drawImage(im, x + (w - iw) / 2, y + (h - ih) / 2, iw, ih); }
+function card(im, x, y, w, h, r = 18) { ctx.save(); rr(ctx, x, y, w, h, r); ctx.clip(); cover(im, x, y, w, h); ctx.restore(); }
+function side(a = 0.85, w = 0.62) { const g = AR ? ctx.createLinearGradient(W, 0, W * (1 - w), 0) : ctx.createLinearGradient(0, 0, W * w, 0); g.addColorStop(0, `rgba(9,9,13,${a})`); g.addColorStop(1, 'rgba(9,9,13,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
+function line(s, x, y, size, t, tin, tout, o = {}) {
+  const pin = spring(t - tin, 16), pout = tout == null ? 0 : expo(seg(t, tout, tout + 0.22)); if (pin <= 0.001 || pout >= 1) return;
+  ctx.save(); ctx.font = font(o.wt || 700, size, o.fam); ctx.letterSpacing = o.ls ?? (AR ? '0px' : `${-size * 0.025}px`); ctx.textAlign = AL(o.align || 'left'); ctx.direction = o.dir || (AR ? 'rtl' : 'ltr');
+  const m = ctx.measureText(s), asc = Math.max(m.actualBoundingBoxAscent, size * 0.78), hgt = asc + Math.max(m.actualBoundingBoxDescent, size * 0.3) + size * 0.18;
+  ctx.beginPath(); ctx.rect(-50, y - asc - size * 0.12, W + 100, hgt + size * 0.06); ctx.clip();
+  const dy = (1 - pin) * hgt * 1.05 - pout * hgt * 1.05;
+  if (o.shadow !== false) { ctx.shadowColor = 'rgba(0,0,0,0.5)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 6; }
+  ctx.fillStyle = o.color || C.soft; ctx.fillText(s, o.abs ? x : X(x), y + dy); ctx.restore();
+}
+function chip(s, x, y, t, tin, tout, o = {}) {
+  const a = spring(t - tin, 18), out = tout == null ? 0 : expo(seg(t, tout, tout + 0.2)); if (a <= 0.001 || out >= 1) return;
+  ctx.save(); ctx.font = font(700, o.size || 26); ctx.letterSpacing = AR ? '0px' : '0.5px'; const w = ctx.measureText(s).width + 44, h = (o.size || 26) * 1.9, xx = AR ? W - x - w : x;
+  ctx.globalAlpha = a * (1 - out); ctx.translate(0, (1 - a) * 18); rr(ctx, xx, y, w, h, h / 2); ctx.fillStyle = o.fill || 'rgba(9,9,13,0.78)'; ctx.fill();
+  if (o.stroke) { ctx.strokeStyle = o.stroke; ctx.lineWidth = 2; ctx.stroke(); }
+  ctx.fillStyle = o.color || C.soft; ctx.textAlign = 'center'; ctx.direction = AR ? 'rtl' : 'ltr'; ctx.fillText(s, xx + w / 2, y + h * 0.66); ctx.restore();
+}
+function wrap(text, maxW) { const words = text.split(' '), out = []; let cur = ''; for (const w of words) { const n = cur ? cur + ' ' + w : w; if (ctx.measureText(n).width > maxW && cur) { out.push(cur); cur = w; } else cur = n; } if (cur) out.push(cur); return out; }
+
+// ---------- the opening: three briefs arrive as messages, the line lands ----------
+const OPEN_BUBBLES = [B[0].brief, B[6].brief, B[1].brief];
+async function opening(t) {
+  ctx.fillStyle = C.ob; ctx.fillRect(0, 0, W, H);
+  const g = ctx.createRadialGradient(X(1400), 460, 0, X(1400), 460, 900); g.addColorStop(0, '#191430'); g.addColorStop(1, C.ob); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  OPEN_BUBBLES.forEach((s, i) => { const t0 = 0.25 + i * 0.55, a = spring(t - t0, 16); if (a <= 0) return; ctx.save(); ctx.font = font(500, 38); const w = Math.min(760, ctx.measureText(s).width + 70), h = 92, x = AR ? 180 : W - 180 - w, y = 300 + i * 130;
+    ctx.globalAlpha = clamp(a * 1.4) * (1 - expo(seg(t, 2.6, 2.95))); ctx.translate(0, (1 - a) * 40); rr(ctx, x, y, w, h, 26); ctx.fillStyle = C.soft; ctx.fill();
+    ctx.fillStyle = C.ob; ctx.textAlign = AL('left'); ctx.direction = AR ? 'rtl' : 'ltr'; ctx.fillText(s, AR ? x + w - 35 : x + 35, y + 58); ctx.restore(); });
+  line(T.open[0], 120, 470, 110, t, 0.15, 2.7); line(T.open[1], 120, 590, 110, t, 0.3, 2.75);
+  line(T.open2, 122, 690, 46, t, 1.4, 2.8, { color: C.pi, wt: 500 });
+}
+
+// ---------- one brief: the type column + the client's real work ----------
+async function brief(i, t) {
+  const b = B[i], s0 = OP + i * BL, lt = t - s0, beat = Math.floor(lt / 0.5), clips = b.clips;
+  // the backdrop: the current clip, blurred and dark
+  const cur = clips[beat % clips.length], bg = await load(fr(cur, lt + beat * 0.2));
+  ctx.save(); ctx.filter = 'blur(46px) brightness(0.38) saturate(1.1)'; cover(bg, -100, -100, W + 200, H + 200); ctx.restore();
+  // the work: two 9:16 panels cutting on alternate beats (or one square for the 3D product films)
+  if (b.square) {
+    const s = 820, x = AR ? 140 : W - 140 - s, y = 130, id = clips[Math.floor(lt / 1.75) % clips.length], im = await load(fr(id, lt % 1.75 + 0.3)), a = spring(lt - 0.05, 14);
+    ctx.save(); ctx.globalAlpha = clamp(a * 1.4); ctx.translate(0, (1 - a) * 80); ctx.shadowColor = 'rgba(0,0,0,.6)'; ctx.shadowBlur = 60; rr(ctx, x, y, s, s, 28); ctx.fillStyle = '#000'; ctx.fill(); ctx.shadowBlur = 0; card(im, x, y, s, s, 28); ctx.restore();
+  } else {
+    const h = 840, w = h * 9 / 16, gap = 34, x2 = AR ? 140 : W - 140 - w, x1 = AR ? x2 + w + gap : x2 - w - gap;
+    for (const [k, x, dy] of [[0, x1, 0], [1, x2, 60]]) {
+      const n = clips.length, idx = clips.length === 1 ? 0 : (Math.floor((lt + k * 0.5) / 1.0) * 2 + k) % n, off = clips.length === 1 ? k * 3.2 : 0;
+      const im = await load(fr(clips[idx], lt + off + k * 0.4)), a = spring(lt - 0.05 - k * 0.12, 14), y = 70 + dy + (1 - a) * 90;
+      ctx.save(); ctx.globalAlpha = clamp(a * 1.4); ctx.shadowColor = 'rgba(0,0,0,.6)'; ctx.shadowBlur = 60; rr(ctx, x, y, w, h, 26); ctx.fillStyle = '#000'; ctx.fill(); ctx.shadowBlur = 0; card(im, x, y, w, h, 26); ctx.restore();
+    }
+  }
+  side(0.92, 0.6);
+  // counter and sector
+  line(`${String(i + 1).padStart(2, '0')} / 08`, 120, 210, 30, t, s0 + 0.08, s0 + BL - 0.25, { color: C.mu, fam: 'Sat', ls: '2px', shadow: false, dir: 'ltr' });
+  chip(b.sec, 300, 176, t, s0 + 0.15, s0 + BL - 0.25, { size: 22, stroke: 'rgba(245,243,250,.3)' });
+  // the brief, typed into a bubble
+  ctx.save(); ctx.font = font(500, 52); const lines = wrap(b.brief, 700), bw = Math.min(800, Math.max(...lines.map((s) => ctx.measureText(s).width)) + 84), bh = 78 + lines.length * 66, bx = AR ? W - 120 - bw : 120, by = 300, a = spring(t - s0 - 0.15, 16);
+  if (a > 0) {
+    ctx.globalAlpha = clamp(a * 1.5) * (1 - expo(seg(t, s0 + BL - 0.25, s0 + BL))); ctx.translate(0, (1 - a) * 30); rr(ctx, bx, by, bw, bh, 28); ctx.fillStyle = C.soft; ctx.fill();
+    ctx.beginPath(); const tx = AR ? bx + bw - 40 : bx + 40; ctx.moveTo(tx, by + bh - 2); ctx.lineTo(tx + (AR ? 10 : -10), by + bh + 26); ctx.lineTo(tx + (AR ? -28 : 28), by + bh - 2); ctx.fill();
+    ctx.font = font(500, 22); ctx.fillStyle = '#6A6676'; ctx.textAlign = AL('left'); ctx.direction = AR ? 'rtl' : 'ltr'; ctx.fillText(T.brief, AR ? bx + bw - 40 : bx + 40, by + 44);
+    const total = [...b.brief].length, n = Math.floor(clamp((t - s0 - 0.3) / 0.9) * total); let used = 0; ctx.font = font(500, 52); ctx.fillStyle = C.ob;
+    lines.forEach((ln, j) => { const ch = [...ln], take = clamp(n - used, 0, ch.length); used += ch.length + 1; ctx.fillText(ch.slice(0, take).join(''), AR ? bx + bw - 40 : bx + 40, by + 116 + j * 66); });
+  }
+  ctx.restore();
+  // «Done», then the service and the client
+  const dt = s0 + 1.55, d = spring(t - dt, 20);
+  if (d > 0) { ctx.save(); ctx.globalAlpha = clamp(d * 1.5) * (1 - expo(seg(t, s0 + BL - 0.25, s0 + BL))); ctx.font = font(700, 54); const w = ctx.measureText(T.done).width + 150, h = 96, x = AR ? W - 120 - w : 120, y = by + bh + 70;
+    ctx.translate(x + w / 2, y + h / 2); ctx.scale(lerp(1.35, 1, d), lerp(1.35, 1, d)); ctx.translate(-x - w / 2, -y - h / 2); rr(ctx, x, y, w, h, h / 2); ctx.fillStyle = C.pu; ctx.fill();
+    ctx.strokeStyle = C.soft; ctx.lineWidth = 7; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; const cx = AR ? x + w - 62 : x + 50, cy = y + h / 2; ctx.beginPath(); ctx.moveTo(cx, cy + 2); ctx.lineTo(cx + 12, cy + 14); ctx.lineTo(cx + 34, cy - 12); ctx.stroke();
+    ctx.fillStyle = C.soft; ctx.textAlign = AL('left'); ctx.direction = AR ? 'rtl' : 'ltr'; ctx.fillText(T.done, AR ? x + w - 98 : x + 98, y + 66); ctx.restore(); }
+  const ly = by + bh + 70 + 96 + 90;
+  line(b.svc, 120, ly, 50, t, s0 + 1.85, s0 + BL - 0.2); line(b.c, 122, ly + 58, 34, t, s0 + 2.0, s0 + BL - 0.18, { wt: 500, color: C.pi });
+}
+
+// ---------- the wall: all eight, then the line and the approved facts ----------
+async function wall(t) {
+  const s0 = WALL; ctx.fillStyle = C.ob; ctx.fillRect(0, 0, W, H);
+  const cols = 8, w = 210, h = 373, gap = 18, x0 = (W - (cols * w + (cols - 1) * gap)) / 2;
+  for (let i = 0; i < 8; i++) { const b = B[i], id = b.clips[0], a = spring(t - (s0 + i * 0.06), 16), x = x0 + i * (w + gap), y = 250 + (i % 2 ? 40 : 0) + (1 - a) * 120;
+    const im = await load(fr(id, t - s0 + i * 0.3)); ctx.save(); ctx.globalAlpha = clamp(a * 1.4) * 0.55; card(im, x, y, w, h, 18); ctx.restore(); }
+  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, 'rgba(9,9,13,.2)'); g.addColorStop(0.5, 'rgba(9,9,13,.82)'); g.addColorStop(1, 'rgba(9,9,13,.2)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  line(T.wall[0], W / 2, 500, 150, t, s0 + 0.3, null, { align: 'center', abs: true }); line(T.wall[1], W / 2, 660, 150, t, s0 + 0.8, null, { align: 'center', abs: true, color: C.pu });
+  line(T.facts, W / 2, 790, 36, t, s0 + 1.3, null, { align: 'center', abs: true, wt: 500, color: '#D9D6E2' });
+}
+let SYM = null;
+function end(t, s0) {
+  ctx.fillStyle = C.ob; ctx.fillRect(0, 0, W, H);
+  const a = spring(t - s0 - 0.05, 14), lh = 280, lw = lh * SYM.width / SYM.height;
+  ctx.save(); ctx.globalAlpha = clamp(a * 1.4); ctx.translate(W / 2, 330); ctx.scale(lerp(0.85, 1, a), lerp(0.85, 1, a)); ctx.drawImage(SYM, -lw / 2, -lh / 2, lw, lh); ctx.restore();
+  const c = (s, y, f, tin, o = {}) => { const k = spring(t - tin, 16); if (k <= 0) return; ctx.save(); ctx.globalAlpha = k; ctx.translate(0, (1 - k) * 24); ctx.textAlign = 'center'; ctx.direction = o.dir || 'ltr'; ctx.font = font(o.wt || 700, f, o.fam || 'Sat'); ctx.letterSpacing = o.ls || '0px'; ctx.fillStyle = o.color || C.soft; ctx.fillText(s, W / 2, y); ctx.restore(); };
+  c('Say it. Tamm it.', 600, 74, s0 + 0.3, { ls: '-2px' }); c('قول. تم.', 686, 58, s0 + 0.5, { fam: 'Plex', dir: 'rtl' });
+  c(T.line, 772, 32, s0 + 0.7, { fam: FAM, dir: AR ? 'rtl' : 'ltr', wt: 500, color: C.mu }); c('saytamm.com', 836, 32, s0 + 0.85, { ls: '1px' });
+  c(T.note, 1010, 22, s0 + 1.0, { fam: FAM, dir: AR ? 'rtl' : 'ltr', wt: 500, color: '#6A6676' });
+}
+const GR = document.createElement('canvas'); GR.width = GR.height = 256; { const g = GR.getContext('2d'), d = g.createImageData(256, 256); let s = 7; for (let i = 0; i < d.data.length; i += 4) { s = (s * 1103515245 + 12345) & 0x7fffffff; const v = s % 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 12; } g.putImageData(d, 0, 0); }
+function grain(t) { const f = Math.floor(t * 30), ox = (f * 97) % 256, oy = (f * 61) % 256; ctx.save(); ctx.globalCompositeOperation = 'overlay'; for (let x = -ox; x < W; x += 256) for (let y = -oy; y < H; y += 256) ctx.drawImage(GR, x, y); ctx.restore(); }
+
+const SC = [[0, OP, 'open'], ...B.map((_, i) => [OP + i * BL, OP + (i + 1) * BL, 'b' + i]), [WALL, WALL + 2.5, 'wall'], [WALL + 2.5, DUR, 'end']];
+async function scene(i, t) { ctx.save(); const [s0, , id] = SC[i]; if (id === 'open') await opening(t); else if (id === 'wall') await wall(t); else if (id === 'end') end(t, s0); else await brief(Number(id.slice(1)), t); ctx.restore(); }
+function bladeMask(u) { const d = lerp(-1700, 1700, u); ctx.beginPath(); ctx.save(); ctx.translate(W / 2, H / 2); ctx.rotate(Math.PI / 4); ctx.rect(-3000, -3000, 3000 + d, 6000); ctx.restore(); }
+window.seek = async (t) => {
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.filter = 'none'; ctx.fillStyle = C.ob; ctx.fillRect(0, 0, W, H);
+  let i = SC.findIndex(([a, b]) => t >= a && t < b); if (i < 0) i = SC.length - 1;
+  const u = (t - SC[i][0]) / WIPE;
+  if (i > 0 && u < 1 && SC[i][2] !== 'end') {
+    await scene(i - 1, t); const e = expo(clamp(u)); ctx.save(); bladeMask(e); ctx.clip(); await scene(i, t); ctx.restore();
+    ctx.save(); ctx.translate(W / 2, H / 2); ctx.rotate(Math.PI / 4); ctx.fillStyle = C.pu; ctx.fillRect(lerp(-1700, 1700, e) - 26, -3000, 26, 6000); ctx.restore();
+  } else await scene(i, t);
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.filter = 'none'; ctx.globalAlpha = 1; grain(t);
+};
+
+// ---------- the score: 120 BPM, generated in code (no music licence) ----------
+window.renderAudio = async () => {
+  const SR = 48000, A = new OfflineAudioContext(2, SR * DUR, SR), OUT = A.createGain(); OUT.gain.value = 0.7; OUT.connect(A.destination);
+  const NB = A.createBuffer(1, SR * 2, SR); { const d = NB.getChannelData(0); let s = 31; for (let i = 0; i < d.length; i++) { s = (s * 1103515245 + 12345) & 0x7fffffff; d[i] = s / 0x3fffffff - 1; } }
+  const env = (g, t, at, pk, dec) => { g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(pk, t + at); g.gain.exponentialRampToValueAtTime(0.0001, t + at + dec); };
+  const route = (n, pan) => { if (pan) { const p = A.createStereoPanner(); p.pan.value = pan; n.connect(p).connect(OUT); } else n.connect(OUT); };
+  function osc(type, f0, f1, t, dec, pk, at = 0.002, pan = 0, lp = 0) { if (t < 0 || t >= DUR) return; const o = A.createOscillator(); o.type = type; o.frequency.setValueAtTime(f0, t); if (f1 !== f0) o.frequency.exponentialRampToValueAtTime(f1, t + Math.max(0.02, dec * 0.6));
+    const g = A.createGain(); env(g, t, at, pk, dec); let n = o; if (lp) { const f = A.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = lp; n = n.connect(f); } route(n.connect(g), pan); o.start(t); o.stop(t + at + dec + 0.05); }
+  function noise(t, dec, type, fr2, q, pk, at = 0.001, pan = 0, f1 = 0) { if (t < 0 || t >= DUR) return; const s = A.createBufferSource(); s.buffer = NB; const f = A.createBiquadFilter(); f.type = type; f.frequency.setValueAtTime(fr2, t); if (f1) f.frequency.exponentialRampToValueAtTime(f1, t + at + dec); f.Q.value = q;
+    const g = A.createGain(); env(g, t, at, pk, dec); route(s.connect(f).connect(g), pan); s.start(t, (t * 0.613) % 1.5); s.stop(t + at + dec + 0.05); }
+  const CH = { a: [220, 261.63, 329.63], f: [174.61, 220, 261.63], c: [196, 261.63, 329.63], g: [196, 246.94, 293.66] }, RT = { a: 55, f: 43.65, c: 65.41, g: 49 };
+  const stab = (t, ch, p = 0.05, dec = 0.35) => CH[ch].forEach((f, i) => { for (const dt of [-0.005, 0.005]) osc('sawtooth', f * (1 + dt), f * (1 + dt), t, dec, p, 0.003, (i - 1) * 0.4, 3400); });
+  const pad = (t, ch, len, p = 0.02) => CH[ch].forEach((f, i) => osc('triangle', f, f, t, len, p, len * 0.3, (i - 1) * 0.5, 2000));
+  const whoosh = (t, k = 1) => noise(t - 0.14, 0.26, 'bandpass', 420, 1.1, 0.3 * k, 0.14, 0, 6500);
+  for (let b = 0; b < DUR / BEAT; b++) {
+    const t = b * BEAT, bar = Math.floor(t / 2), ch = ['a', 'f', 'c', 'g'][bar % 4], intro = t < OP, out = t >= WALL + 2.5;
+    if (!out) {
+      osc('sine', 165, 44, t, 0.3, intro ? (b % 2 ? 0 : 0.6) : 0.95);
+      noise(t + 0.25, 0.02, 'highpass', 7600, 0.7, intro ? 0.05 : 0.1, 0.001, 0.2);
+      if (!intro) { noise(t + 0.125, 0.01, 'highpass', 9500, 0.7, 0.035, 0.001, 0.3); noise(t + 0.375, 0.01, 'highpass', 9500, 0.7, 0.035, 0.001, -0.3); if (b % 2 === 1) { for (const d of [0, 0.011, 0.022]) noise(t + d, 0.012, 'bandpass', 1500, 0.9, 0.28); noise(t + 0.02, 0.15, 'bandpass', 1300, 0.8, 0.2); } }
+      const f = RT[ch]; osc('sawtooth', f, f, t + 0.25, 0.17, intro ? 0.12 : 0.24, 0.004, 0, 760); osc('sine', f, f, t + 0.25, 0.19, 0.24, 0.004);
+      if (b % 4 === 0) { stab(t, ch, 0.045, 0.4); pad(t, ch, 1.9, 0.016); }
+    }
+  }
+  for (let k = 0; k < 3; k++) { osc('sine', 900, 1500, 0.25 + k * 0.55, 0.08, 0.1, 0.003); osc('sine', 1800, 1800, 0.28 + k * 0.55, 0.06, 0.04); }   // message pops
+  B.forEach((b, i) => { const s0 = OP + i * BL;
+    whoosh(s0, 0.8); osc('sine', 110, 36, s0, 0.45, 0.4);
+    for (let k = 0; k < 9; k++) noise(s0 + 0.3 + k * 0.1, 0.012, 'bandpass', 2800 + (k % 4) * 260, 2, 0.1, 0.001, (k % 2 ? 0.2 : -0.2));   // typing
+    osc('sine', 95, 32, s0 + 1.55, 0.5, 0.85); noise(s0 + 1.55, 0.06, 'highpass', 3000, 0.7, 0.22); osc('sine', 1046.5, 1046.5, s0 + 1.57, 0.25, 0.07); osc('sine', 1568, 1568, s0 + 1.69, 0.35, 0.06);   // Done
+  });
+  whoosh(WALL, 1); noise(WALL - 1.6, 1.6, 'bandpass', 300, 0.9, 0.25, 1.55, 0, 8000); osc('sine', 100, 30, WALL + 0.3, 0.8, 0.9); stab(WALL + 0.3, 'a', 0.09, 0.6); osc('sine', 95, 30, WALL + 0.8, 0.7, 0.9); stab(WALL + 0.8, 'f', 0.09, 0.6);
+  osc('sine', 80, 30, WALL + 2.5, 1.0, 0.8); [220, 261.63, 329.63, 440].forEach((f, i) => osc('triangle', f, f, WALL + 2.55 + i * 0.03, 2.4, 0.06, 0.02, (i - 1.5) * 0.3));
+  const buf = await A.startRendering();
+  let pk = 0; for (let ch = 0; ch < 2; ch++) { const d = buf.getChannelData(ch); for (let i = 0; i < d.length; i++) pk = Math.max(pk, Math.abs(d[i])); }
+  const g = 0.89 / pk, n = buf.length, ab2 = new ArrayBuffer(44 + n * 4), v = new DataView(ab2), ws = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+  ws(0, 'RIFF'); v.setUint32(4, 36 + n * 4, true); ws(8, 'WAVE'); ws(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 2, true);
+  v.setUint32(24, SR, true); v.setUint32(28, SR * 4, true); v.setUint16(32, 4, true); v.setUint16(34, 16, true); ws(36, 'data'); v.setUint32(40, n * 4, true);
+  const Lc = buf.getChannelData(0), Rc = buf.getChannelData(1); let o = 44;
+  for (let i = 0; i < n; i++) for (const d of [Lc, Rc]) { const s = Math.max(-1, Math.min(1, d[i] * g)); v.setInt16(o, s < 0 ? s * 0x8000 : s * 0x7fff, true); o += 2; }
+  const u8 = new Uint8Array(ab2); let bin = ''; for (let i = 0; i < u8.length; i += 0x8000) bin += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000));
+  return btoa(bin);
+};
+window.ready = (async () => {
+  await Promise.all([document.fonts.load('500 40px Sat', 'Aa'), document.fonts.load('700 40px Sat', 'Aa'), document.fonts.load('700 40px Plex', 'قول تم'), document.fonts.load('500 40px Plex', 'قول تم'), document.fonts.load('700 40px PlexL', '200')]);
+  const svg = __SYMBOL_SVG__, im = new Image(); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); await im.decode(); SYM = im;
+  await window.seek(0); return true;
+})();
+</script></body></html>
