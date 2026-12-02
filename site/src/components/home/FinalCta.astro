@@ -35,4 +35,10 @@ const d = h(lang).contact;
   .final__or a { color: var(--text-strong); }
   @media (min-width: 1024px) { .final__title { font-size: clamp(3rem, 1.6rem + 3vw, 5rem); } }
   @media (max-width: 767px) { .final__img img { opacity: 0.4; object-position: 90% 100%; } }
+  /* one screen per section (owner 2026-12-02) */
+  @media (min-width: 1024px) and (min-height: 520px) {
+    .final { min-height: var(--fit); padding-block: var(--section); display: flex; flex-direction: column; justify-content: center; }
+    .final__title { font-size: min(clamp(3rem, 1.6rem + 3vw, 5rem), 8.5svh); }
+    .final__in { gap: var(--s-4); }
+  }
 </style>

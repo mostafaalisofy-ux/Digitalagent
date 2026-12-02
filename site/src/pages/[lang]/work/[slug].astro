@@ -169,4 +169,26 @@ const schema = [{
     .ev { grid-column: 10 / -1; }
     .case__withheld { max-width: 60ch; }
   }
+  /* one screen per section (owner 2026-12-02) */
+  @media (min-width: 1024px) and (min-height: 520px) {
+    .case__head { min-height: var(--fit); padding-block: var(--section); align-content: center; gap: var(--s-3); scroll-snap-align: start; }
+    .case__title { font-size: min(var(--fs-display), 10svh); }
+    .case__intro { gap: var(--s-3); }
+    .case__context { font-size: var(--fs-small); line-height: 1.55; }
+    .case__facts { margin-top: var(--s-3); padding-top: var(--s-3); }
+    .case__media { min-height: var(--fit); padding-block: var(--section); display: flex; flex-direction: column; justify-content: center; scroll-snap-align: start; }
+    .case__work { min-height: var(--fit); padding-block: var(--section); align-content: center; gap: var(--s-5); scroll-snap-align: start; }
+    .case__objective { font-size: var(--fs-body); }
+    .steps { row-gap: var(--s-4); grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter); }
+    .steps h3 { font-size: var(--fs-body); }
+    .steps p { font-size: var(--fs-small); line-height: 1.5; }
+    .case__results { min-height: var(--fit); padding-block: var(--section); display: flex; flex-direction: column; justify-content: center; }
+    .case__outcome { font-size: var(--fs-body); }
+    .kpis div { padding: var(--s-3) var(--s-4); }
+    .case__rgrid { row-gap: var(--s-4); }
+    .ev__list { gap: var(--s-2); }
+    .ev__list dd { font-size: var(--fs-caption); line-height: 1.45; }
+    .kpis dd .num { font-size: min(var(--fs-h1), 6svh); }
+    .case__foot { padding-block: var(--section); gap: var(--s-5); scroll-snap-align: start; }
+  }
 </style>

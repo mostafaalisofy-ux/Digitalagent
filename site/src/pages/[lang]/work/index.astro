@@ -84,4 +84,16 @@ const r = h(lang).results;
     .item__go { grid-column: 12; justify-self: end; }
     .item__go { font-size: 0; gap: 0; }
   }
+  /* one screen per section (owner 2026-12-02): the case list fits one screen */
+  @media (min-width: 1024px) and (min-height: 520px) {
+    .idx { min-height: var(--fit); padding-block: var(--section); display: flex; flex-direction: column; justify-content: center; }
+    .idx__list { margin-top: 0; }
+    .item__link { padding-block: min(var(--s-4), 1.4svh); }
+    .item__main { gap: 4px; }
+    .item__client { font-size: min(var(--fs-h2), 4.4svh); }
+    .item__thumb { aspect-ratio: auto; height: calc((var(--fit) - 2 * var(--section) - 120px) / 3 - 2 * min(var(--s-4), 1.4svh)); }
+    .item__v { font-size: min(var(--fs-h1), 6svh); }
+    .item__headline { font-size: var(--fs-small); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .idx__note { margin-top: var(--s-3); }
+  }
 </style>

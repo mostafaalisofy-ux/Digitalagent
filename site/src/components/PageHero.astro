@@ -40,4 +40,12 @@ const { x, y, w, h } = SYMBOL.bladeBox;
   @media (min-width: 1024px) { .ph { padding-block: var(--s-11) var(--s-10); } }
   .ph__intros { display: grid; gap: var(--s-3); }
   .ph__intro--more { color: var(--text-muted); font-size: var(--fs-body, 1rem); line-height: 1.65; max-width: 60ch; }
+  /* one screen per section (owner 2026-12-02) */
+  @media (min-width: 1024px) and (min-height: 520px) {
+    .ph { min-height: min(var(--fit), 720px); padding-block: var(--section); display: flex; flex-direction: column; justify-content: center; }
+    .ph__title { font-size: min(var(--fs-display), 12svh); }
+    .ph__intro { font-size: var(--fs-body); line-height: 1.55; }
+    .ph__intro.lead { font-size: var(--fs-lead); }
+    .ph__intros { gap: var(--s-2); }
+  }
 </style>

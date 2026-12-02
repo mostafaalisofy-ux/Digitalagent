@@ -28,7 +28,7 @@ const c = v1(lang).work;
       ))}
     </div>
     {INDUSTRIES.map((x, i) => (
-      <div class={`ind__panel ind--${x.layout}`} data-reveal={stacked ? '' : undefined} role="tabpanel" id={`panel-${x.id}`} aria-labelledby={`tab-${x.id}`} data-first={i === 0 ? '' : undefined}>
+      <div class={`ind__panel ind--${x.layout}`} data-fit data-reveal={stacked ? '' : undefined} role="tabpanel" id={`panel-${x.id}`} aria-labelledby={`tab-${x.id}`} data-first={i === 0 ? '' : undefined}>
         <div class="ind__text">
           <h3>{x.name[lang]}</h3>
           <p class="ind__made">{x.made[lang]}</p>
@@ -112,4 +112,14 @@ const c = v1(lang).work;
   }
   /* work page: every industry in turn, with an index to jump between them */
   .ind[data-stacked] .ind__tabs { display: flex; flex-wrap: wrap; overflow: visible; }
+  /* one screen per section (owner 2026-12-02): each industry fills one screen, its pictures sized to it */
+  @media (min-width: 1024px) and (min-height: 520px) {
+    .ind__panel { --ih: calc(var(--fit) - 2 * var(--section)); min-height: var(--fit); padding-block: var(--section); align-items: center; }
+    .ind__text { align-self: stretch; }
+    .ind__imgs { height: var(--ih); overflow: hidden; }
+    .ind--tri .ind__imgs figure { height: var(--ih); }
+    .ind--mix .ind__imgs { height: var(--ih); }
+    .ind--ge .ind__imgs, .ind--gf .ind__imgs { grid-auto-rows: calc((var(--ih) - 10px) / 2); }
+    .ind--ge .ind__imgs figure, .ind--gf .ind__imgs figure, .ind--gf .ind__imgs figure:nth-child(2) { aspect-ratio: auto; }
+  }
 </style>

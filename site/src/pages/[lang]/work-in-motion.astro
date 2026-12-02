@@ -41,7 +41,7 @@ const T = {
           <p class="mc__intro">{ch.intro[lang]}</p>
         </header>
         {ch.groups.map((g) => (
-          <div class="mg">
+          <div class="mg" data-fit>
             <h3 class="mg__t">{g.title[lang]} <span class="num latin">{g.clips.length}</span></h3>
             <ul role="list" class="rail">
               {g.clips.map((x) => (
@@ -112,4 +112,23 @@ const T = {
   .me__in { display: grid; gap: var(--s-5); justify-items: start; }
   .me h2 { font-size: var(--fs-h1); }
   .me p { color: var(--text-muted); max-width: 56ch; font-size: var(--fs-lead); }
+  /* one screen per section (owner 2026-12-02): a client's header and its first row share a screen, further rows get their own;
+     the chapter bar stays under the header, so screens are measured below it */
+  @media (min-width: 1024px) and (min-height: 520px) {
+    :global(html:has(.mnav)) { scroll-padding-top: calc(var(--hdr) + var(--mnav, 58px)); }
+    .mh { min-height: calc(var(--fit) - var(--mnav, 58px)); padding-block: var(--section); display: flex; flex-direction: column; justify-content: center; }
+    .mh__t { font-size: min(var(--fs-display), 11svh); }
+    .mnav { top: var(--hdr); }
+    .mc { --fit: calc(100svh - var(--hdr) - var(--mnav, 58px)); padding-block: 0; scroll-margin-top: 0; }
+    .mc__head { padding-top: var(--section); gap: var(--s-2) var(--s-4); }
+    .mc__logo { width: 56px; height: 56px; border-radius: 14px; }
+    .mc__head h2 { font-size: min(var(--fs-h1), 6svh); }
+    .mc__intro { font-size: var(--fs-small); }
+    .mg { margin-top: var(--s-3); padding-bottom: var(--section); }
+    .mg + .mg { min-height: var(--fit); margin-top: 0; padding-top: var(--section); display: flex; flex-direction: column; justify-content: center; }
+    .rail { padding-block: var(--s-3) var(--s-2); }
+    .tile { height: calc(var(--fit) - 2 * var(--section) - 6svh - 170px); }
+    .mg + .mg .tile { height: calc(var(--fit) - 2 * var(--section) - 70px); }
+    .me { min-height: min(var(--fit), 560px); display: flex; flex-direction: column; justify-content: center; }
+  }
 </style>
