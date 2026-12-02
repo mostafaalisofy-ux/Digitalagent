@@ -18,6 +18,7 @@ _cache = {}
 PRINT = os.environ.get('PROFILE_PRINT') == '1'   # print master: larger, higher-quality images (never upscaled past the source)
 def img(name, w=1400, q=78, sat=None):
     if PRINT: w, q = int(w * 1.8), 92
+    if os.environ.get('PROFILE_WEB') == '1': w, q = int(w * 0.6), 60   # the site download: lighter pictures, same pages
     key = (name, w, sat)
     if key not in _cache:
         p = name if os.path.isabs(name) else os.path.join(A, name + '.jpg')
@@ -226,7 +227,7 @@ page('next', '<p class="kick">Start a project</p><h2 class="xl">Tell us the goal
      ''.join(f'<li><span>{i + 1:02d}</span><b>{a}</b><p>{esc(b)}</p></li>' for i, (a, b) in enumerate(NEXT)) + f'</ol><figure class="tcard wel"><img src="{img("tamm_welcomecard", 900)}" alt="Tamm"></figure>', 'What happens next')
 page('close', f'''<div class="mosaic faint" aria-hidden="true">{''.join(f'<img src="{img(m, 700)}" alt="">' for m in mosaic[::-1])}</div>
 <div class="cov-text"><div class="cov-sym">{SYMBOL}</div><h1>You say it.<br><em>We Tamm it.</em></h1>
-<div class="cont"><span>info@saytamm.com</span><span>www.saytamm.com</span><a href="https://wa.me/201069690040">WhatsApp Egypt</a><a href="https://wa.me/966568355046">WhatsApp Saudi Arabia</a></div></div>{skyline('sky faint')}''')
+<div class="cont"><span>info@saytamm.com</span><span>www.saytamm.com</span><a href="https://wa.me/201069690040">WhatsApp</a></div></div>{skyline('sky faint')}''')
 
 CSS = open(os.path.join(HERE, 'profile_v2.css'), encoding='utf-8').read() + open(os.path.join(HERE, 'profile_v3.css'), encoding='utf-8').read()
 doc = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

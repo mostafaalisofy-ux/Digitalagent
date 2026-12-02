@@ -589,7 +589,7 @@ footer(sl, 'What happens next')
 sl = new(); mosaic(sl, MOSAIC[::-1], alpha=.55); logo(sl)
 T(sl, 6.4, 29, 60, 16, [[('You say it.', {})], [('We Tamm it.', {'color': 'pu'})]], 8, bold=True, head=True, sp=-.04, ls=.92, name='Title')
 T(sl, 6.4, 46.4, 18, 2.6, 'info@saytamm.com', 1.6, name='Email'); T(sl, 24.4, 46.4, 17, 2.6, 'www.saytamm.com', 1.6, name='Website')
-for x_, lab_, num_ in ((42.4, 'WhatsApp Egypt', '201069690040'), (57.4, 'WhatsApp Saudi Arabia', '966568355046')):   # links, the number is not printed (D-028)
+for x_, lab_, num_ in ((42.4, 'WhatsApp', '201069690040'),):   # one link, the number is not printed (D-028, owner 2026-12-02)
     wa = T(sl, x_, 46.4, 22, 2.6, lab_, 1.6, name=lab_); wa.text_frame.paragraphs[0].runs[0].hyperlink.address = f'https://wa.me/{num_}'
 skyline(sl, 0, H - 9.3, 37, alpha=.35, name='Markets skyline (faint)')
 

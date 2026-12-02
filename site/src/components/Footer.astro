@@ -23,6 +23,7 @@ const nav: [PageKey, string][] = [['work', d.nav.work], ['services', d.nav.servi
         <h2 class="ftr__h">{d.footer.contact}</h2>
         <a class="link-diag latin ftr__mail" href={`mailto:${SITE.email}`} data-track="email_click" data-cta-location="footer">{SITE.email}</a>
         <WhatsApp lang={lang} variant="list" location="footer" />
+        <a class="ftr__pdf" href="/media/SayTamm-Company-Profile.pdf" download="SayTamm-Company-Profile.pdf" data-track="profile_download" data-cta-location="footer">{lang === 'ar' ? 'الملف التعريفي (PDF)' : 'Company profile (PDF)'}<span aria-hidden="true"> ↓</span></a>
         <a class="ftr__start" href={href(lang, 'contact')} data-track="cta_click" data-cta-id="start_project" data-cta-location="footer">{d.nav.cta}<span class="arrow" aria-hidden="true"></span></a>
       </div>
       <nav class="ftr__col ftr__nav" aria-label={d.footer.nav}>
@@ -42,6 +43,8 @@ const nav: [PageKey, string][] = [['work', d.nav.work], ['services', d.nav.servi
 </footer>
 
 <style>
+  .ftr__pdf { color: var(--text-strong); text-decoration: none; border-bottom: 1px solid var(--accent); justify-self: start; padding-bottom: 2px; }
+  .ftr__pdf:hover { color: var(--accent-text); }
   .ftr { border-top: 1px solid var(--line); padding-block: var(--s-10) var(--s-6); background: var(--bg); }
   .ftr__top { display: grid; gap: var(--s-7) var(--gutter); grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ftr__brand { grid-column: 1 / -1; display: grid; gap: var(--s-3); justify-items: start; }
