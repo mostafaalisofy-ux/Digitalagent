@@ -11,7 +11,7 @@ const c = v1(lang).who; const facts = v1(lang).facts;
 const [w, h] = V1['tamm_capcard'];
 ---
 <section class="section who" aria-labelledby="who-title">
-  <div class="container who__top">
+  <div class="container who__top" data-fit>
     <div class="who__copy">
       <p class="eyebrow" data-reveal><span class="t-rule" aria-hidden="true"></span>{c.eyebrow}</p>
       <h2 class="who__title" id="who-title" data-reveal>{c.title}</h2>
@@ -28,6 +28,7 @@ const [w, h] = V1['tamm_capcard'];
       <figcaption>{c.card}</figcaption>
     </figure>
   </div>
+  <div class="who__more" data-fit>
   <div class="container who__mv">
     {[c.mission, c.vision].map(([k, v], i) => (
       <article class={`who__box${i ? '' : ' who__box--m'}`} data-reveal style={`--delay:${i * 100}ms`}>
@@ -44,6 +45,7 @@ const [w, h] = V1['tamm_capcard'];
     <dl class="who__facts">
       {facts.map(([v, k], i) => <div data-reveal style={`--delay:${i * 60}ms`}><dt class="latin">{v}</dt><dd>{k}</dd></div>)}
     </dl>
+  </div>
   </div>
 </section>
 <style>
@@ -79,4 +81,18 @@ const [w, h] = V1['tamm_capcard'];
     .who__facts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   }
   @media (max-width: 1023px) { .who__card { justify-self: start; max-width: 300px; } }
+  /* one screen per section (owner 2026-12-02) */
+  @media (min-width: 1024px) and (min-height: 520px) {
+    .who { padding-block: 0; }
+    .who__top, .who__more { min-height: var(--fit); padding-block: var(--section); }
+    .who__top { align-items: center; }
+    .who__more { display: flex; flex-direction: column; justify-content: center; }
+    .who__lead { font-size: var(--fs-body); }
+    .who__story { padding-top: var(--s-3); margin-top: 0; }
+    .who__story p { font-size: var(--fs-small); line-height: 1.55; }
+    .who__card { width: min(380px, calc((var(--fit) - 2 * var(--section)) * 0.6)); }
+    .who__mv { margin-top: 0; }
+    .who__facts { margin-top: min(var(--s-8, 96px), 7svh); }
+    .who__facts dt { font-size: min(clamp(2.6rem, 1.6rem + 3.6vw, 5rem), 9svh); }
+  }
 </style>

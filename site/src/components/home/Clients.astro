@@ -35,7 +35,7 @@ const moreTitle = lang === 'ar' ? 'ومن عملائنا أيضاً' : 'Also amo
     </header>
     <ul role="list" class="cl__list" data-reveal-group>
       {list.map((c, i) => (
-        <li class="cl__item" style={`--delay:${Math.min(i, 8) * 60}ms`}>
+        <li class="cl__item" title={c.name[lang]} style={`--delay:${Math.min(i, 8) * 60}ms`}>
           <div class:list={['cl__tile', { 'cl__tile--fill': c.fill }]} style={c.tile ? `background:${c.tile}` : undefined}>
             {(lang === 'ar' && c.logoAr) || c.logo
               ? (() => { const l = (lang === 'ar' && c.logoAr) || c.logo!; return <img src={l.src} width={l.w} height={l.h} alt={c.name[lang]} loading="lazy" decoding="async" />; })()
@@ -47,7 +47,7 @@ const moreTitle = lang === 'ar' ? 'ومن عملائنا أيضاً' : 'Also amo
       ))}
     </ul>
     {wall.length > 0 && (
-      <div class="clw">
+      <div class="clw" data-fit>
         <h3 class="clw__h">{moreTitle} <bdi class="num latin clw__n">{wall.length + named.length}</bdi></h3>
         <ul role="list" class="clw__list">
           {wall.map((c) => (
@@ -121,4 +121,17 @@ const moreTitle = lang === 'ar' ? 'ومن عملائنا أيضاً' : 'Also amo
   @media (min-width: 1440px) { .cl__list { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
   }
   @media (prefers-reduced-motion: reduce) { :global(.js) .cl__item { opacity: 1; transform: none; } }
+  /* one screen per section (owner 2026-12-02) */
+  @media (min-width: 1024px) and (min-height: 520px) {
+    .cl { padding-block: 0; }
+    .cl__marq { display: none; }
+    .cl__grid { row-gap: 0; }
+    .cl__head, .cl__list { min-height: var(--fit); padding-block: var(--section); align-content: center; }
+    .cl__list { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 10px; align-content: center; }
+    .cl__item { gap: 0; }
+    /* names stay for screen readers and as a hover title; the logos carry the wall on one screen */
+    .cl__name, .cl__case { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .clw { min-height: var(--fit); margin-top: 0; padding-block: var(--section); align-content: center; }
+    .clw__list { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+  }
 </style>

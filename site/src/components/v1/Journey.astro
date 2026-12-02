@@ -46,4 +46,12 @@ const c = v1(lang).journey;
   .jr__list h3 { font-size: var(--fs-h3); }
   .jr__list p { color: var(--text-muted); font-size: var(--fs-small); }
   @media (min-width: 1024px) { .jr__list { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  /* one screen per section (owner 2026-12-02) */
+  @media (min-width: 1024px) and (min-height: 520px) {
+    .jr { min-height: var(--fit); display: flex; flex-direction: column; justify-content: center; }
+    .jr__line { margin-block: var(--s-4) var(--s-4); }
+    .jr__list { row-gap: var(--s-4); }
+    .jr__list figure { aspect-ratio: auto; height: clamp(56px, calc((var(--fit) - 2 * var(--section) - 7.2svh - 360px) / 2), 170px); margin-bottom: 4px; }
+    .jr__n { font-size: 2rem; }
+  }
 </style>

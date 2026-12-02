@@ -12,6 +12,7 @@ const d = h(lang).services; const film = v1(lang).motion.svcFilm;
 ---
 <section class="section section--surface svcs" id="services" aria-labelledby="svcs-title">
   <div class="container">
+    <div class="svcs__screen">
     <header class="svcs__head">
       <div class="svcs__headl">
         <p class="eyebrow" data-reveal><span class="t-rule" aria-hidden="true"></span>{d.eyebrow}</p>
@@ -24,6 +25,8 @@ const d = h(lang).services; const film = v1(lang).motion.svcFilm;
       <video class="js-inview" muted loop playsinline preload="none" data-poster={`/media/services-${lang}.jpg`} data-src={`/media/services-${lang}.mp4`} data-src-m={`/media/services-${lang}-m.mp4`} aria-label={film}></video>
       <figcaption class="sr-only">{film}</figcaption>
     </figure>
+    </div>
+    <div class="svcs__list" data-fit>
     <ol role="list" class="disc">
       {DISCIPLINES.map((g) => (
         <li class="disc__row" data-reveal>
@@ -38,6 +41,7 @@ const d = h(lang).services; const film = v1(lang).motion.svcFilm;
     </ol>
     <div class="svcs__foot" data-reveal>
       <a class="btn" href={href(lang, 'services')} data-track="cta_click" data-cta-id="all_services" data-cta-location="home_services">{d.cta}<span class="arrow" aria-hidden="true"></span></a>
+    </div>
     </div>
   </div>
 </section>
@@ -75,5 +79,23 @@ const d = h(lang).services; const film = v1(lang).motion.svcFilm;
     .disc__name { grid-column: 2 / span 4; }
     .disc__value { grid-column: 6 / span 4; }
     .disc__svcs { grid-column: 10 / -1; flex-direction: column; gap: var(--s-2); }
+  }
+  /* one screen per section (owner 2026-12-02) */
+  @media (min-width: 1024px) and (min-height: 520px) {
+    .svcs { padding-block: 0; }
+    .svcs__screen, .svcs__list { min-height: var(--fit); padding-block: var(--section); display: flex; flex-direction: column; justify-content: center; }
+    .svcs__head { row-gap: 0; }
+    .svcs__intro { font-size: var(--fs-body); }
+    .svcs__title { font-size: var(--fs-h1); }
+    .svcs__film { margin-top: var(--s-4); height: calc(var(--fit) - 2 * var(--section) - 14.4svh - 64px); width: auto; max-width: 100%; margin-inline: auto; }
+    .disc { margin-top: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); border-top: 0; }
+    .disc__row { grid-template-columns: auto minmax(0, 1fr); column-gap: var(--s-4); row-gap: var(--s-2); border-top: 1px solid var(--line-strong); }
+    .disc__n, .disc__name, .disc__value, .disc__svcs { grid-column: auto; }
+    .disc__value, .disc__svcs { grid-column: 2; }
+    .disc__row { padding-block: min(var(--s-5), 2.6svh); }
+    .disc__value { font-size: var(--fs-small); line-height: 1.5; }
+    .disc__svcs { flex-direction: row; flex-wrap: wrap; gap: 4px var(--s-3); }
+    .disc__row { align-items: start; }
+    .svcs__foot { margin-top: min(var(--s-5), 3svh); }
   }
 </style>

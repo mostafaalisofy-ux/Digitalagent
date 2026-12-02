@@ -57,4 +57,25 @@ const SHOW: [string, string][] = [['ks-furniture', 'stk_ks_cushion'], ['fashion-
   .cs__link { justify-self: start; margin-top: var(--s-3); font-size: var(--fs-small); }
   .cs__note { margin-top: var(--s-4); font-size: var(--fs-caption); color: var(--text-muted); }
   @media (min-width: 1024px) { .cs__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  /* one screen per section (owner 2026-12-02) */
+  @media (min-width: 1024px) and (min-height: 520px) {
+    .cs { min-height: var(--fit); display: flex; flex-direction: column; justify-content: center; }
+    .cs > .container { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gutter); }
+    .cs .eyebrow, .cs__title { grid-column: 1; }
+    .cs__lead { grid-column: 2; grid-row: 1 / span 2; align-self: end; justify-self: end; }
+    .cs__grid, .cs__note { grid-column: 1 / -1; }
+    .cs__title { margin-top: var(--s-2); }
+    .cs__lead { margin-top: var(--s-2); font-size: var(--fs-small); }
+    .cs__grid { margin-top: var(--s-4); }
+    /* the photo shrinks first on short screens and disappears below ~620 px of usable height */
+    .cs__card img { aspect-ratio: auto; height: clamp(0px, calc(var(--fit) - 640px), 180px); }
+    .cs__meta { font-size: 0.7rem; }
+    .cs__body { padding: var(--s-3) var(--s-4); gap: 3px; }
+    .cs__fig { font-size: min(clamp(2.8rem, 1.8rem + 3vw, 4.4rem), 7svh); margin-top: 2px; }
+    .cs__card h3 { margin-top: var(--s-2); font-size: var(--fs-body); }
+    .cs__head { font-size: var(--fs-small); line-height: 1.45; }
+    .cs__how { padding-top: var(--s-2); margin-top: 4px; font-size: 0.75rem; line-height: 1.45; }
+    .cs__link { margin-top: var(--s-2); }
+    .cs__note { margin-top: var(--s-2); }
+  }
 </style>

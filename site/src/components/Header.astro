@@ -122,6 +122,9 @@ const alt = other(lang);
 
 <script>
   const hdr = document.querySelector<HTMLElement>('[data-header]')!;
+  // One screen per section: sections size themselves to the screen minus this sticky header (styles/global.css, --fit).
+  const setHdr = () => document.documentElement.style.setProperty('--hdr', `${Math.round(hdr.getBoundingClientRect().height)}px`);
+  setHdr(); addEventListener('resize', setHdr, { passive: true });
   const onScroll = () => hdr.classList.toggle('is-solid', window.scrollY > 12);
   onScroll(); addEventListener('scroll', onScroll, { passive: true });
 

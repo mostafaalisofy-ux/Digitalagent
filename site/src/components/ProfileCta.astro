@@ -66,4 +66,11 @@ const T = lang === 'ar' ? {
   .pcta__meta { font-size: var(--fs-small); color: var(--text-muted); }
   @media (min-width: 1024px) { .pcta__in { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--s-9, 96px); } }
   @media (prefers-reduced-motion: reduce) { .pcta__pg { transition: none; } .pcta__act .btn:hover .pcta__dl { animation: none; } }
+  /* one screen per section (owner 2026-12-02) */
+  @media (min-width: 1024px) and (min-height: 520px) {
+    .pcta { min-height: var(--fit); display: flex; flex-direction: column; justify-content: center; }
+    .pcta__fan { max-width: min(640px, calc((var(--fit) - 2 * var(--section)) * 16 / 11 * 0.9)); }
+    .pcta__copy { gap: var(--s-3); }
+    .pcta__body { font-size: var(--fs-body); }
+  }
 </style>

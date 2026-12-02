@@ -48,4 +48,13 @@ const [w, hh] = V1['tamm_welcomecard'];
     .end__tamm { grid-column: 9 / -1; }
   }
   @media (max-width: 767px) { .end__tamm { max-width: 240px; } }
+  /* one screen per section (owner 2026-12-02) */
+  @media (min-width: 1024px) and (min-height: 520px) {
+    .end { min-height: var(--fit); display: flex; flex-direction: column; justify-content: center; }
+    .end__title { font-size: min(clamp(2.6rem, 1.4rem + 3.6vw, 5rem), 8.5svh); }
+    .end__copy { gap: var(--s-4); }
+    .end__tamm { max-width: min(340px, calc((var(--fit) - 2 * var(--section)) * 0.42)); }
+    .end__sky { margin-top: var(--s-4); max-width: min(1100px, calc((var(--fit) - 2 * var(--section) - 330px) * 4.05)); }
+    .end__body { font-size: var(--fs-body); }
+  }
 </style>

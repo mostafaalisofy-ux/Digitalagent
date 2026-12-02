@@ -36,4 +36,11 @@ const T = lang === 'ar' ? { e: 'أعمالنا بالفيديو', h: 'صُنعت
   .mo__rail li:nth-child(even) { margin-top: 40px; }
   .mo__rail video { width: 100%; height: 100%; object-fit: cover; display: block; }
   .mo__rail span { position: absolute; inset-inline-start: 10px; bottom: 10px; font-size: 12px; font-weight: 700; background: rgba(9,9,13,.78); color: var(--c-white); padding: 3px 10px; border-radius: 99px; }
+  /* one screen per section (owner 2026-12-02) */
+  @media (min-width: 1024px) and (min-height: 520px) {
+    .mo { min-height: var(--fit); display: flex; flex-direction: column; justify-content: center; }
+    .mo__rail { padding-top: var(--s-5); }
+    .mo__rail li { width: min(clamp(190px, 22vw, 280px), calc((var(--fit) - 2 * var(--section) - 250px) * 9 / 16)); }
+    .mo__rail li:nth-child(even) { margin-top: 24px; }
+  }
 </style>

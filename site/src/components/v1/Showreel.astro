@@ -49,4 +49,10 @@ const m = v1(lang).motion;
   .reel__sound[aria-pressed='true'] .reel__ico { background: var(--text-strong); }
   .reel__note { margin-top: var(--s-4); color: var(--text-muted); font-size: var(--fs-caption); }
   @media (max-width: 767px) { .reel__film { clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 28px 100%, 0 calc(100% - 28px)); border-radius: 12px; } }
+  /* one screen per section (owner 2026-12-02) */
+  @media (min-width: 1024px) and (min-height: 520px) {
+    .reel__head { margin-bottom: var(--s-4); gap: var(--s-2); }
+    .reel__film { height: calc(var(--fit) - 2 * var(--section) - 15.5svh - 76px); width: auto; max-width: 100%; margin-inline: auto; }
+    .reel__note { margin-top: var(--s-2); }
+  }
 </style>

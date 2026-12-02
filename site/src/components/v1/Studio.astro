@@ -89,4 +89,11 @@ const s = v1(lang).motion.studio;
     .studio__headl { grid-column: 1 / span 7; }
     .studio__side { grid-column: 9 / -1; }
   }
+  /* one screen per section (owner 2026-12-02) */
+  @media (min-width: 1024px) and (min-height: 520px) {
+    .studio { min-height: var(--fit); display: flex; flex-direction: column; justify-content: center; }
+    .studio__head { margin-bottom: var(--s-4); }
+    .studio__title { font-size: var(--fs-h1); max-width: 22ch; }
+    .studio__item { flex-basis: min(clamp(220px, 24vw, 300px), calc((var(--fit) - 2 * var(--section) - 7.2svh * 2.3 - 175px) * 9 / 16)); }
+  }
 </style>

@@ -144,4 +144,9 @@ const cols = [0, 1, 2].map((k) => WALL.filter((_, i) => i % 3 === k));
     .stage__blade { animation: none; transform: translateX(-50%) rotate(45deg); }
     .stage__tamm, .stage__bubble, .stage__chip { animation: none; }
   }
+  /* one screen per section (owner 2026-12-02) */
+  @media (min-width: 1024px) and (min-height: 520px) {
+    .vh { min-height: var(--fit); padding-block: var(--section); }
+    .stage { width: min(100%, calc((var(--fit) - 2 * var(--section)) * 5 / 6)); }
+  }
 </style>
