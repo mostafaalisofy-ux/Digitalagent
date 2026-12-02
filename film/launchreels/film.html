@@ -1,0 +1,223 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Launch reels</title>
+<style>
+  @font-face { font-family: Sat; src: url(__SAT__/Satoshi-500.woff2); font-weight: 500; }
+  @font-face { font-family: Sat; src: url(__SAT__/Satoshi-700.woff2); font-weight: 700; }
+  @font-face { font-family: Plex; src: url(__PLEX__/ibm-plex-sans-arabic-arabic-500-normal.woff2); font-weight: 500; }
+  @font-face { font-family: Plex; src: url(__PLEX__/ibm-plex-sans-arabic-arabic-700-normal.woff2); font-weight: 700; }
+  @font-face { font-family: Plex; src: url(__PLEX__/ibm-plex-sans-arabic-latin-700-normal.woff2); font-weight: 700; unicode-range: U+0000-00FF; }
+  html, body { margin: 0; background: #09090D; overflow: hidden; } canvas { display: block; }
+</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+'use strict';
+// SayTamm launch reels, 9:16, English or Arabic. Real footage: the owner's two Gemini clips (ink → ribbon, sphere → purple ring),
+// no people, no text in the footage; all words, the blade and the end card are drawn here. Everything is a function of t (window.seek).
+//   push   «قولها. تمّت.» / Say it. Done.          — the sphere run as brief → plan → work, «Done» on the drop
+//   ink    «فكرة. خطة. تنفيذ.» / Idea. Plan. Done.   — a drop of ink becomes a line, the line becomes a ribbon
+//   launch both, as one story
+const CFG = __CFG__, W = 1080, H = 1920, AR = CFG.lang === 'ar', RL = CFG.reel;
+const cv = document.getElementById('c'); const ctx = cv.getContext('2d');
+const SEQS = __SEQS__;   // id → [base url, frame count]
+const C = { ob: '#09090D', gr: '#17171E', soft: '#F5F3FA', mu: '#96939F', pu: '#6C35FF', pi: '#A78BFA' };
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lerp = (a, b, u) => a + (b - a) * u, seg = (t, a, b) => clamp((t - a) / (b - a));
+const expo = (u) => (u <= 0 ? 0 : u >= 1 ? 1 : 1 - Math.pow(2, -10 * u));
+const spring = (dt, w = 17, z = 0.72) => { if (dt <= 0) return 0; const wd = w * Math.sqrt(1 - z * z); return 1 - Math.exp(-z * w * dt) * (Math.cos(wd * dt) + (z * w / wd) * Math.sin(wd * dt)); };
+const FAM = AR ? 'Plex' : 'Sat', font = (wt, px, fam = FAM) => `${wt} ${px}px ${fam}`, DIR = AR ? 'rtl' : 'ltr';
+const X = (x) => (AR ? W - x : x), AL = AR ? 'right' : 'left';
+
+// ---------- copy ----------
+const T = AR ? {
+  hook: 'قولها.', steps: ['البريف', 'الخطة', 'التنفيذ'], done: 'تمّت.', sub: ['من البريف إلى النتيجة،', 'بفريق واحد.'],
+  ask: 'عندك فكرة؟', words: ['فكرة.', 'خطة.', 'تنفيذ.'], open: ['كل شيء', 'يبدأ بفكرة.'],
+  line: 'وكالة تسويق رقمي وأداء', cta: 'ابدأ مشروعك',
+} : {
+  hook: 'Say it.', steps: ['The brief', 'The plan', 'The work'], done: 'Done.', sub: ['From brief to result,', 'one team.'],
+  ask: 'Got an idea?', words: ['Idea.', 'Plan.', 'Done.'], open: ['Everything', 'starts with an idea.'],
+  line: 'A digital marketing & performance agency', cta: 'Start a project',
+};
+
+// ---------- the reels: footage segments [from, to, clip, clip time at `from`], text cues, sound cues ----------
+// clip landmarks (seconds into the source): ink — drop lands 2.25, line runs 4.4, ribbon lifts 7.0, rest 8.4;
+// push — sphere rolls from 0, new angle 2.5, ring 6.0, drops in 7.4, settles 8.2.
+const R = {
+  push:   { dur: 15.0, segs: [[1.25, 10.7, 'push', 0]], hook: [0, 1.25], steps: [1.45, 3.75, 6.95], landing: 8.65, end: 10.7 },
+  ink:    { dur: 14.0, segs: [[0, 9.8, 'ink', 0.35]], ask: [0.15, 1.6], words: [1.9, 4.05, 6.65], end: 9.8 },
+  launch: { dur: 22.5, segs: [[1.6, 9.2, 'ink', 1.6], [9.2, 17.9, 'push', 0.1]], open: [0, 1.6], words: [2.25, 4.4, 7.0], wordsOut: 8.9, steps: [9.45, 11.6, 14.8], landing: 16.6, end: 17.9 },
+}[RL];
+const DUR = R.dur; window.DUR_S = DUR; window.SEGS = R.segs;
+const WIPE = 0.42;
+
+// ---------- images ----------
+const CACHE = new Map();
+function load(src) { let p = CACHE.get(src); if (!p) { const im = new Image(); im.src = src; p = im.decode().then(() => im); CACHE.set(src, p); if (CACHE.size > 160) CACHE.delete(CACHE.keys().next().value); } return p; }
+const fr = (id, ct) => { const [u, n] = SEQS[id], k = clamp(Math.floor(ct * 24) + 1, 1, n); return `${u}/${String(k).padStart(4, '0')}.jpg`; };
+function cover(im, s = 1) { const k = Math.max(W / im.width, H / im.height) * s, iw = im.width * k, ih = im.height * k; ctx.drawImage(im, (W - iw) / 2, (H - ih) / 2, iw, ih); }
+async function footage(t, i) { const [a, , id, c0] = R.segs[i], lt = t - a, im = await load(fr(id, c0 + lt)); cover(im, 1 + 0.035 * seg(t, a, R.segs[i][1])); }
+function topShade(k = 0.9, to = 0.5) { const g = ctx.createLinearGradient(0, 0, 0, H * to); g.addColorStop(0, `rgba(9,9,13,${k})`); g.addColorStop(0.55, `rgba(9,9,13,${k * 0.55})`); g.addColorStop(1, 'rgba(9,9,13,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H * to);
+  const b = ctx.createLinearGradient(0, H, 0, H * 0.8); b.addColorStop(0, 'rgba(9,9,13,.55)'); b.addColorStop(1, 'rgba(9,9,13,0)'); ctx.fillStyle = b; ctx.fillRect(0, H * 0.8, W, H * 0.2); }
+
+// a line of type that rises out of a mask (spring in, quick out)
+function rise(s, x, y, size, t, tin, tout, o = {}) {
+  const pin = spring(t - tin, o.w || 15), pout = tout == null ? 0 : expo(seg(t, tout, tout + 0.25)); if (pin <= 0.001 || pout >= 1) return;
+  ctx.save(); ctx.font = font(o.wt || 700, size, o.fam); ctx.letterSpacing = AR || o.fam === 'Plex' ? '0px' : `${-size * 0.03}px`; ctx.textAlign = o.align || AL; ctx.direction = o.dir || DIR;
+  const asc = size * (AR ? 1.0 : 0.82), hgt = asc + size * (AR ? 0.55 : 0.32);
+  ctx.beginPath(); ctx.rect(-60, y - asc - size * 0.1, W + 120, hgt + size * 0.12); ctx.clip();
+  const dy = (1 - pin) * hgt * 1.05 - pout * hgt * 1.05;
+  ctx.shadowColor = 'rgba(0,0,0,0.55)'; ctx.shadowBlur = 40; ctx.shadowOffsetY = 8;
+  ctx.fillStyle = o.color || C.soft; ctx.fillText(s, o.abs ? x : X(x), y + dy); ctx.restore();
+}
+// typed text with a caret (the hook)
+function typed(s, x, y, size, t, t0, cps, o = {}) {
+  const ch = [...s], n = Math.floor(clamp((t - t0) * cps, 0, ch.length)); ctx.save(); ctx.font = font(700, size, o.fam); ctx.textAlign = 'center'; ctx.direction = o.dir || DIR; ctx.letterSpacing = AR ? '0px' : `${-size * 0.03}px`;
+  ctx.fillStyle = o.color || C.soft; const shown = ch.slice(0, n).join(''); ctx.fillText(shown, x, y);
+  const wdt = ctx.measureText(shown).width, blink = Math.floor((t - t0) * 2.4) % 2 === 0 || n < ch.length, cx = AR ? x - wdt / 2 - 22 : x + wdt / 2 + 14;
+  if (t >= t0 && blink && !o.noCaret) { ctx.fillStyle = C.pu; ctx.fillRect(cx, y - size * 0.78, size * 0.075, size * 0.92); }
+  ctx.restore();
+}
+// the three steps: chips joined by a line that fills as the work moves
+function steps(t, ts, until) {
+  const y = 250, x0 = 110, x1 = W - 110, span = x1 - x0, k = clamp((t - ts[0]) / (until - ts[0]));
+  const vis = spring(t - ts[0] + 0.1, 14); if (vis <= 0) return;
+  ctx.save(); ctx.globalAlpha = clamp(vis * 1.3);
+  ctx.fillStyle = 'rgba(245,243,250,.22)'; ctx.fillRect(x0, y - 2, span, 4);
+  ctx.fillStyle = C.pu; if (AR) ctx.fillRect(x1 - span * k, y - 2, span * k, 4); else ctx.fillRect(x0, y - 2, span * k, 4);
+  ts.forEach((tt, i) => { const p = spring(t - tt, 18), on = t >= tt, cx = AR ? x1 - (span * i) / 2 : x0 + (span * i) / 2;
+    ctx.beginPath(); ctx.arc(cx, y, lerp(9, 15, p), 0, Math.PI * 2); ctx.fillStyle = on ? C.pu : '#3A3746'; ctx.fill();
+    ctx.font = font(700, 40); ctx.direction = DIR; ctx.textAlign = i === 0 ? (AR ? 'right' : 'left') : i === 2 ? (AR ? 'left' : 'right') : 'center';
+    ctx.fillStyle = on ? C.soft : 'rgba(245,243,250,.42)'; ctx.globalAlpha = clamp(vis * 1.3) * (on ? 1 : 0.9);
+    ctx.save(); ctx.translate(0, (1 - p) * 14 * (on ? 1 : 0)); ctx.fillText(T.steps[i], cx + (i === 0 ? (AR ? 10 : -10) : i === 2 ? (AR ? -10 : 10) : 0), y + 78); ctx.restore(); ctx.globalAlpha = clamp(vis * 1.3); });
+  ctx.restore();
+}
+// «Done.»: lands with the sphere
+function done(t, t0) {
+  const p = spring(t - t0, 13, 0.6); if (p <= 0) return; const size = AR ? 250 : 230;
+  ctx.save(); ctx.translate(W / 2, 600); ctx.scale(lerp(1.5, 1, clamp(p)), lerp(1.5, 1, clamp(p))); ctx.globalAlpha = clamp(p * 2);
+  ctx.font = font(700, size); ctx.textAlign = 'center'; ctx.direction = DIR; ctx.letterSpacing = AR ? '0px' : `${-size * 0.04}px`;
+  ctx.shadowColor = 'rgba(0,0,0,.6)'; ctx.shadowBlur = 50; ctx.fillStyle = C.soft;
+  const base = T.done.replace('.', ''); ctx.fillText(base, AR ? 20 : -40, 0);
+  const bw = ctx.measureText(base).width; ctx.shadowBlur = 0; ctx.fillStyle = C.pu; const dx = AR ? 20 - bw / 2 - 52 : -40 + bw / 2 + 30;
+  ctx.beginPath(); ctx.arc(dx, -16, 30, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+  rise(T.sub[0], W / 2, 790, 56, t, t0 + 0.45, null, { wt: 500, align: 'center', abs: true, color: '#E4E1EB' });
+  rise(T.sub[1], W / 2, 870, 56, t, t0 + 0.6, null, { wt: 700, align: 'center', abs: true, color: C.pi });
+}
+// stacked words for the ink
+function words(t, ts, tout) {
+  const size = AR ? 170 : 160, ys = [330, 540, 750];
+  ts.forEach((tt, i) => rise(T.words[i], 100, ys[i], size, t, tt, tout, { color: i === 2 ? C.pi : C.soft, w: 14 }));
+  // a short purple rule grows under the word being spoken
+  ts.forEach((tt, i) => { const on = clamp((t - tt) / 0.35), off = i < 2 ? clamp((t - ts[i + 1]) / 0.3) : (tout ? clamp((t - tout) / 0.25) : 0); const w = 120 * expo(on) * (1 - off); if (w <= 1) return;
+    ctx.fillStyle = C.pu; ctx.fillRect(AR ? W - 100 - w : 100, ys[i] + 46, w, 8); });
+}
+let SYM = null;
+function endCard(t, s0) {
+  ctx.fillStyle = C.ob; ctx.fillRect(0, 0, W, H);
+  const g = ctx.createRadialGradient(W / 2, 760, 0, W / 2, 760, 900); g.addColorStop(0, '#16132A'); g.addColorStop(1, C.ob); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  const a = spring(t - s0 - 0.05, 13), lh = 330, lw = lh * SYM.width / SYM.height;
+  ctx.save(); ctx.globalAlpha = clamp(a * 1.4); ctx.translate(W / 2, 640); ctx.scale(lerp(0.82, 1, a), lerp(0.82, 1, a)); ctx.drawImage(SYM, -lw / 2, -lh / 2, lw, lh); ctx.restore();
+  const c = (s, y, f, tin, o = {}) => { const k = spring(t - tin, 15); if (k <= 0) return; ctx.save(); ctx.globalAlpha = clamp(k); ctx.translate(0, (1 - k) * 26); ctx.textAlign = 'center'; ctx.direction = o.dir || 'ltr';
+    ctx.font = font(o.wt || 700, f, o.fam || 'Sat'); ctx.letterSpacing = o.ls || '0px'; ctx.fillStyle = o.color || C.soft; ctx.fillText(s, W / 2, y); ctx.restore(); };
+  const ar = () => c('قول. تم.', AR ? 1010 : 1110, AR ? 120 : 76, s0 + (AR ? 0.3 : 0.5), { fam: 'Plex', dir: 'rtl' });
+  const en = () => c('Say it. Tamm it.', AR ? 1110 : 1010, AR ? 62 : 104, s0 + (AR ? 0.5 : 0.3), { ls: AR ? '-1px' : '-3px' });
+  ar(); en();
+  c(T.line, 1210, AR ? 42 : 38, s0 + 0.7, { fam: FAM, dir: DIR, wt: 500, color: C.mu });
+  // the call to action: a purple pill, then the address
+  const k = spring(t - s0 - 0.95, 15);
+  if (k > 0) { ctx.save(); ctx.globalAlpha = clamp(k); ctx.translate(0, (1 - k) * 26); ctx.font = font(700, 44); ctx.direction = DIR; const w = ctx.measureText(T.cta).width + 120, h = 108, x = (W - w) / 2, y = 1320;
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + w - 26, y); ctx.lineTo(x + w, y + 26); ctx.lineTo(x + w, y + h); ctx.lineTo(x, y + h); ctx.closePath(); ctx.fillStyle = C.pu; ctx.fill();
+    ctx.fillStyle = C.soft; ctx.textAlign = 'center'; ctx.fillText(T.cta, W / 2, y + 70); ctx.restore(); }
+  c('saytamm.com', 1530, 46, s0 + 1.1, { ls: '1px' });
+}
+const GR = document.createElement('canvas'); GR.width = GR.height = 256; { const g = GR.getContext('2d'), d = g.createImageData(256, 256); let s = 7; for (let i = 0; i < d.data.length; i += 4) { s = (s * 1103515245 + 12345) & 0x7fffffff; const v = s % 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 11; } g.putImageData(d, 0, 0); }
+function grain(t) { const f = Math.floor(t * 30), ox = (f * 97) % 256, oy = (f * 61) % 256; ctx.save(); ctx.globalCompositeOperation = 'overlay'; for (let x = -ox; x < W; x += 256) for (let y = -oy; y < H; y += 256) ctx.drawImage(GR, x, y); ctx.restore(); }
+
+// ---------- scenes ----------
+const SC = [];   // [from, to, kind, index]
+if (R.hook) SC.push([R.hook[0], R.hook[1], 'hook']);
+if (R.open) SC.push([R.open[0], R.open[1], 'open']);
+R.segs.forEach((s, i) => SC.push([s[0], s[1], 'clip', i]));
+SC.push([R.end, DUR, 'end']);
+async function scene(k, t) {
+  const [s0, s1, kind, i] = SC[k];
+  if (kind === 'hook') { ctx.fillStyle = C.ob; ctx.fillRect(0, 0, W, H); typed(T.hook, W / 2, 1010, AR ? 250 : 220, t, 0.15, AR ? 13 : 15); return; }
+  if (kind === 'open') { ctx.fillStyle = C.ob; ctx.fillRect(0, 0, W, H); rise(T.open[0], W / 2, 900, AR ? 130 : 112, t, 0.15, null, { align: 'center', abs: true }); rise(T.open[1], W / 2, 1060, AR ? 130 : 112, t, 0.35, null, { align: 'center', abs: true, color: C.pi }); return; }
+  if (kind === 'end') { endCard(t, s0); return; }
+  await footage(t, i); topShade(0.92, 0.52);
+  const id = R.segs[i][2];
+  if (id === 'ink') {
+    if (RL === 'ink') { rise(T.ask, 100, 330, AR ? 120 : 110, t, R.ask[0], R.ask[1]); words(t, R.words, null); }
+    else words(t, R.words, R.wordsOut);
+  } else {
+    steps(t, R.steps, R.landing);
+    if (t >= R.landing - 0.02) { ctx.save(); ctx.fillStyle = `rgba(9,9,13,${0.45 * expo(seg(t, R.landing, R.landing + 0.4))})`; ctx.fillRect(0, 0, W, H); ctx.restore(); }
+    done(t, R.landing);
+  }
+}
+function bladeMask(u) { const d = lerp(-1700, 1700, u); ctx.beginPath(); ctx.save(); ctx.translate(W / 2, H / 2); ctx.rotate(Math.PI / 4); ctx.rect(-3000, -3000, 3000 + d, 6000); ctx.restore(); }
+window.seek = async (t) => {
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.filter = 'none'; ctx.fillStyle = C.ob; ctx.fillRect(0, 0, W, H);
+  let k = SC.findIndex(([a, b]) => t >= a && t < b); if (k < 0) k = SC.length - 1;
+  const u = (t - SC[k][0]) / WIPE;
+  if (k > 0 && u < 1) {
+    await scene(k - 1, t); const e = expo(clamp(u)); ctx.save(); bladeMask(e); ctx.clip(); await scene(k, t); ctx.restore();
+    ctx.save(); ctx.translate(W / 2, H / 2); ctx.rotate(Math.PI / 4); ctx.fillStyle = C.pu; ctx.fillRect(lerp(-1700, 1700, e) - 30, -3000, 30, 6000); ctx.restore();
+  } else await scene(k, t);
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; grain(t);
+};
+
+// ---------- the score: generated in code (no music licence), cut to the footage's moments ----------
+window.renderAudio = async () => {
+  const SR = 48000, A = new OfflineAudioContext(2, Math.ceil(SR * DUR), SR), OUT = A.createGain(); OUT.gain.value = 0.7; OUT.connect(A.destination);
+  const NB = A.createBuffer(1, SR * 2, SR); { const d = NB.getChannelData(0); let s = 31; for (let i = 0; i < d.length; i++) { s = (s * 1103515245 + 12345) & 0x7fffffff; d[i] = s / 0x3fffffff - 1; } }
+  const env = (g, t, at, pk, dec) => { g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(pk, t + at); g.gain.exponentialRampToValueAtTime(0.0001, t + at + dec); };
+  const route = (n, pan) => { if (pan) { const p = A.createStereoPanner(); p.pan.value = pan; n.connect(p).connect(OUT); } else n.connect(OUT); };
+  function osc(type, f0, f1, t, dec, pk, at = 0.002, pan = 0, lp = 0) { if (t < 0 || t >= DUR) return; const o = A.createOscillator(); o.type = type; o.frequency.setValueAtTime(f0, t); if (f1 !== f0) o.frequency.exponentialRampToValueAtTime(f1, t + Math.max(0.02, dec * 0.6));
+    const g = A.createGain(); env(g, t, at, pk, dec); let n = o; if (lp) { const f = A.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = lp; n = n.connect(f); } route(n.connect(g), pan); o.start(t); o.stop(t + at + dec + 0.05); }
+  function noise(t, dec, type, fr2, q, pk, at = 0.001, pan = 0, f1 = 0) { if (t < 0 || t >= DUR) return; const s = A.createBufferSource(); s.buffer = NB; const f = A.createBiquadFilter(); f.type = type; f.frequency.setValueAtTime(fr2, t); if (f1) f.frequency.exponentialRampToValueAtTime(f1, t + at + dec); f.Q.value = q;
+    const g = A.createGain(); env(g, t, at, pk, dec); route(s.connect(f).connect(g), pan); s.start(t, (t * 0.613) % 1.5); s.stop(t + at + dec + 0.05); }
+  const CH = { a: [220, 261.63, 329.63], f: [174.61, 220, 261.63], c: [196, 261.63, 329.63], g: [196, 246.94, 293.66], d: [146.83, 220, 293.66] };
+  const pad = (t, ch, len, p = 0.02) => CH[ch].forEach((f, i) => osc('triangle', f, f, t, len, p, len * 0.35, (i - 1) * 0.5, 1800));
+  const stab = (t, ch, p = 0.05, dec = 0.4) => CH[ch].forEach((f, i) => { for (const dt of [-0.005, 0.005]) osc('sawtooth', f * (1 + dt), f * (1 + dt), t, dec, p, 0.003, (i - 1) * 0.4, 3200); });
+  const boom = (t, k = 1) => { osc('sine', 110, 32, t, 0.7, 0.95 * k); noise(t, 0.08, 'highpass', 2600, 0.7, 0.22 * k); };
+  const tick = (t, k = 1, pan = 0) => noise(t, 0.012, 'highpass', 8800, 0.7, 0.05 * k, 0.001, pan);
+  const whoosh = (t, k = 1) => noise(t - 0.16, 0.3, 'bandpass', 380, 1.1, 0.32 * k, 0.16, 0, 7000);
+  const rise2 = (a, b, k = 1) => noise(a, b - a, 'bandpass', 260, 0.9, 0.26 * k, (b - a) * 0.95, 0, 7500);
+  const BEAT = 0.5;
+  // a low pulse under the footage, ticks that speed up towards the moment
+  const pulse = (a, b, ch) => { for (let t = a; t < b - 0.01; t += BEAT) { osc('sine', 62, 40, t, 0.28, 0.5); tick(t + 0.25, 1, 0.25); if ((t - a) / BEAT % 4 === 0) pad(t, ch, 2.2, 0.018); } };
+  const typing = (t0, n, cps) => { for (let k = 0; k < n; k++) noise(t0 + k / cps, 0.012, 'bandpass', 2600 + (k % 4) * 280, 2, 0.12, 0.001, k % 2 ? 0.2 : -0.2); };
+  const ending = (t) => { whoosh(t, 1); osc('sine', 80, 30, t + 0.05, 1.1, 0.8); [220, 261.63, 329.63, 440].forEach((f, i) => osc('triangle', f, f, t + 0.1 + i * 0.04, DUR - t, 0.055, 0.03, (i - 1.5) * 0.3)); osc('sine', 1318.5, 1318.5, t + 1.0, 0.6, 0.05); };
+  if (RL === 'push') {
+    typing(0.15, 6, 13); boom(1.25, 0.9); whoosh(1.25);
+    pulse(1.25, R.landing - 2, 'a'); for (let t = R.landing - 2; t < R.landing; t += 0.125) tick(t, 1.3, (t * 7) % 1 - 0.5); rise2(R.landing - 1.6, R.landing, 1.1);
+    R.steps.forEach((t) => { osc('sine', 880, 1320, t, 0.12, 0.08); osc('sine', 1760, 1760, t + 0.03, 0.1, 0.03); });
+    boom(R.landing, 1.15); stab(R.landing, 'a', 0.1, 0.9); stab(R.landing + 0.5, 'f', 0.07, 0.8); pad(R.landing, 'a', 2.2, 0.03);
+    ending(R.end);
+  } else if (RL === 'ink') {
+    typing(R.ask[0], 8, 9); pulse(0.5, R.end, 'd');
+    R.words.forEach((t, i) => { boom(t, 0.7 + i * 0.12); stab(t, ['d', 'f', 'a'][i], 0.06 + i * 0.015, 0.6); });
+    rise2(R.words[2] - 1.2, R.words[2], 0.8); ending(R.end);
+  } else {
+    pad(0, 'd', 1.6, 0.03); osc('sine', 70, 40, 0.15, 1.2, 0.4); whoosh(R.open[1]); boom(R.open[1], 0.8);
+    pulse(1.6, 9.2, 'd'); R.words.forEach((t, i) => { boom(t, 0.65 + i * 0.1); stab(t, ['d', 'f', 'a'][i], 0.055, 0.5); });
+    whoosh(9.2, 1.1); boom(9.2, 0.9); pulse(9.2, R.landing - 2, 'a'); for (let t = R.landing - 2; t < R.landing; t += 0.125) tick(t, 1.3, (t * 7) % 1 - 0.5); rise2(R.landing - 1.6, R.landing, 1.1);
+    R.steps.forEach((t) => { osc('sine', 880, 1320, t, 0.12, 0.08); osc('sine', 1760, 1760, t + 0.03, 0.1, 0.03); });
+    boom(R.landing, 1.15); stab(R.landing, 'a', 0.1, 0.9); stab(R.landing + 0.5, 'f', 0.07, 0.8); pad(R.landing, 'a', 1.3, 0.03);
+    ending(R.end);
+  }
+  const buf = await A.startRendering();
+  let pk = 0; for (let ch = 0; ch < 2; ch++) { const d = buf.getChannelData(ch); for (let i = 0; i < d.length; i++) pk = Math.max(pk, Math.abs(d[i])); }
+  const g = 0.89 / pk, n = buf.length, ab2 = new ArrayBuffer(44 + n * 4), v = new DataView(ab2), ws = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+  ws(0, 'RIFF'); v.setUint32(4, 36 + n * 4, true); ws(8, 'WAVE'); ws(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 2, true);
+  v.setUint32(24, SR, true); v.setUint32(28, SR * 4, true); v.setUint16(32, 4, true); v.setUint16(34, 16, true); ws(36, 'data'); v.setUint32(40, n * 4, true);
+  const Lc = buf.getChannelData(0), Rc = buf.getChannelData(1); let o = 44;
+  for (let i = 0; i < n; i++) for (const d of [Lc, Rc]) { const s = Math.max(-1, Math.min(1, d[i] * g)); v.setInt16(o, s < 0 ? s * 0x8000 : s * 0x7fff, true); o += 2; }
+  const u8 = new Uint8Array(ab2); let bin = ''; for (let i = 0; i < u8.length; i += 0x8000) bin += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000));
+  return btoa(bin);
+};
+window.ready = (async () => {
+  await Promise.all([document.fonts.load('500 40px Sat', 'Aa'), document.fonts.load('700 40px Sat', 'Aa'), document.fonts.load('700 40px Plex', 'قول تم'), document.fonts.load('500 40px Plex', 'قول تم')]);
+  const svg = __SYMBOL_SVG__, im = new Image(); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); await im.decode(); SYM = im;
+  await window.seek(0); return true;
+})();
+</script></body></html>
