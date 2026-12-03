@@ -249,7 +249,52 @@
   "slug": "first-3-seconds",
   "file": "r5_hook.js",
   "title": "The first 3 seconds",
-  "lang": "en"
+  "lang": "en",
+  "vo": {
+   "take": "handover/launch-film/reels5/first-3-seconds/vo/EN_take2.mp3",
+   "cuts": [
+    [
+     0.0,
+     2.0,
+     0.35
+    ],
+    [
+     2.16,
+     3.92,
+     2.75
+    ],
+    [
+     4.08,
+     5.28,
+     4.7
+    ],
+    [
+     5.76,
+     7.92,
+     6.75
+    ],
+    [
+     8.0,
+     9.28,
+     9.3
+    ],
+    [
+     9.52,
+     10.64,
+     12.0
+    ],
+    [
+     11.04,
+     12.08,
+     14.7
+    ],
+    [
+     12.56,
+     14.4,
+     17.7
+    ]
+   ]
+  }
  },
  "4ar": {
   "slug": "before-signing-ar",
