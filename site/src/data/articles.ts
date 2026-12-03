@@ -208,7 +208,7 @@ const BASE: Article[] = [
     published: '2026-12-03', updated: '2026-12-03',
     topic: { en: 'Search and AI', ar: 'البحث والذكاء الاصطناعي' },
     title: { en: 'How to Appear in ChatGPT and AI Answers: a GEO Guide | SayTamm', ar: 'كيف تظهر في إجابات ChatGPT والذكاء الاصطناعي؟ دليل GEO | قول تم' },
-    desc: { en: 'Generative engine optimisation (GEO) in plain words: what makes AI assistants understand, trust and cite a brand, and the steps a business in Saudi Arabia or Egypt can take.', ar: 'تحسين الظهور في محركات الذكاء الاصطناعي GEO بكلمات بسيطة: ما الذي يجعل أدوات الذكاء الاصطناعي تفهم العلامة وتثق بها وتستشهد بها، والخطوات العملية للشركات في السعودية ومصر.' },
+    desc: { en: 'Generative engine optimisation (GEO) in plain words: what makes AI assistants understand, trust and cite a brand, and the actions a business in Saudi Arabia or Egypt can take.', ar: 'تحسين الظهور في محركات الذكاء الاصطناعي GEO بكلمات بسيطة: ما الذي يجعل أدوات الذكاء الاصطناعي تفهم العلامة وتثق بها وتستشهد بها، والخطوات العملية للشركات في السعودية ومصر.' },
     h1: { en: 'How to appear in ChatGPT, Gemini and AI search answers', ar: 'كيف تظهر علامتك في إجابات ChatGPT وGemini وملخصات جوجل؟' },
     answer: {
       en: 'AI assistants recommend what they can find, understand and trust. To appear in their answers, publish clear pages that answer your buyers’ questions directly, keep the facts about your business identical everywhere, mark them up with structured data, let AI crawlers read your site, and earn mentions on trusted third-party sites. This is called generative engine optimisation (GEO), and it builds on good SEO rather than replacing it.',
@@ -217,7 +217,7 @@ const BASE: Article[] = [
     body: {
       en: [
         { h: 'GEO, AIO and SEO: what is the difference?', ul: ['SEO: ranking your pages in search results', 'AIO (AI Overviews optimisation): being used in the AI summary at the top of Google results', 'GEO: being understood and cited by AI assistants such as ChatGPT, Gemini, Claude and Perplexity'] },
-        { h: 'Seven steps that help a brand appear', ol: [
+        { h: 'Seven moves that help a brand appear', ol: [
           'Answer the question in the first lines of the page, then explain',
           'Write one page per service and per market instead of one page for everything',
           'Keep your name, description, founding year and contact details identical on your site, profiles and directories',

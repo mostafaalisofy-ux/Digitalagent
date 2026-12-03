@@ -19,7 +19,7 @@ export const BATCH5: Article[] = [
     body: {
       en: [
         { h: 'Before you start', ul: ['A Snapchat business account in your company’s name', 'The Snap Pixel installed on your website or store, with test events confirmed', 'Vertical videos made for Snapchat, with the brand and offer in the first seconds', 'A landing page, product page or WhatsApp link ready on mobile'] },
-        { h: 'The steps in Ads Manager', ol: ['Log in to Ads Manager, check you are in the right business account and click Create Ads', 'Choose the objective that matches your goal: awareness, traffic, leads, app installs or sales', 'Set the campaign dates and spend caps', 'Build the ad set: placement (automatic or chosen), location, age, language, audiences and devices', 'Set the budget and goal, and enable the Snap Pixel', 'Design the ad: brand name, headline, full-screen vertical media and a call to action', 'Review and publish; delivery starts once Snapchat approves the ad'] },
+        { h: 'Setting it up in Ads Manager', ol: ['Log in to Ads Manager, check you are in the right business account and click Create Ads', 'Choose the objective that matches your goal: awareness, traffic, leads, app installs or sales', 'Set the campaign dates and spend caps', 'Build the ad set: placement (automatic or chosen), location, age, language, audiences and devices', 'Set the budget and goal, and enable the Snap Pixel', 'Design the ad: brand name, headline, full-screen vertical media and a call to action', 'Review and publish; delivery starts once Snapchat approves the ad'] },
         { h: 'Audiences worth using', ul: ['Pixel audiences: people who visited your site or added to cart', 'Customer lists to reach or exclude existing customers', 'Lookalike audiences built from your buyers', 'Interest audiences to test new groups'] },
         { h: 'The first numbers to watch', p: ['In the first week look at cost per landing page view and the number of purchases or leads your store or CRM confirms. Refresh the creative when results slow down, and test more than one version from the start.'] },
       ],
@@ -97,7 +97,7 @@ export const BATCH5: Article[] = [
     },
     body: {
       en: [
-        { h: 'Build it in five steps', ol: ['The month’s goal: a launch, an offer, bookings or awareness', 'Three to five pillars, for example: product, proof, education, behind the scenes, community', 'Formats per platform: short vertical video, carousels, stories, posts', 'A weekly rhythm you can sustain with your team and budget', 'Dates that matter: seasons, launches and national occasions'] },
+        { h: 'Build it in five moves', ol: ['The month’s goal: a launch, an offer, bookings or awareness', 'Three to five pillars, for example: product, proof, education, behind the scenes, community', 'Formats per platform: short vertical video, carousels, stories, posts', 'A weekly rhythm you can sustain with your team and budget', 'Dates that matter: seasons, launches and national occasions'] },
         { h: 'The calendar columns', ul: ['Date and time', 'Platform', 'Pillar', 'Format', 'The one message', 'Call to action and link', 'Owner and approval status', 'Paid promotion: yes or no'] },
         { h: 'Review at the end of the month', p: ['Look at which posts brought messages, visits, leads or sales, not only likes. Keep the pillars and formats that worked, drop one that did not, and plan one new test for next month.'] },
       ],
@@ -403,7 +403,7 @@ export const BATCH5: Article[] = [
     },
     body: {
       en: [
-        { h: 'When motion beats filmed video', ul: ['Explaining a service, an app or a process', 'Showing numbers, steps or comparisons', 'Brands without a physical product to film', 'Many versions for testing in several languages'] },
+        { h: 'When motion beats filmed video', ul: ['Explaining a service, an app or a process', 'Showing numbers, processes or comparisons', 'Brands without a physical product to film', 'Many versions for testing in several languages'] },
         { h: 'Formats and lengths', ul: ['Vertical 9:16 for TikTok, Snapchat, Reels and Shorts', 'Square or 4:5 for feeds', 'Horizontal 16:9 for YouTube and websites', 'Short versions of 6 to 15 seconds for ads, longer for explainers'] },
         { h: 'A motion brief', ol: ['The one message and the audience', 'The script or storyboard, scene by scene', 'Brand assets: logo files, colours, fonts and any characters', 'Voice-over or music, and the language', 'Every size and length you need', 'Where it will run and the call to action'] },
         { h: 'Where AI tools fit', p: ['AI tools can speed up ideas, backgrounds and variations. Keep the brand rules in the final cut, check rights for every asset, and never use AI people presented as real customers or staff.'] },

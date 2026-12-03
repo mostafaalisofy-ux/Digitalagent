@@ -90,7 +90,7 @@ export const CLIENTS: Client[] = [
 ];
 
 /** More direct clients (owner, 2026-11-05: "add them all as SayTamm clients"), logos taken from the
- *  client pages of the Steps Selected Work deck — reverse (light) versions, shown on graphite tiles.
+ *  client pages of the owner's selected-work deck — reverse (light) versions, shown on graphite tiles.
  *  Government bodies carry permission: 'pending' — staging only, hidden in production until each body's
  *  display permission is documented (same rule as Saudi GEA). */
 export interface WallClient { name: T; logo: Logo; permission?: 'pending' }
@@ -117,7 +117,7 @@ export const CLIENT_WALL: WallClient[] = [
   { name: { en: 'KSA Care', ar: 'السعودية للعناية' }, logo: { src: '/clients/wall/ksa-care.webp', w: 520, h: 179 } },
   { name: { en: 'stc', ar: 'stc' }, logo: { src: '/clients/wall/stc.webp', w: 520, h: 260 } },
   { name: { en: 'Cisco', ar: 'سيسكو' }, logo: { src: '/clients/wall/cisco.webp', w: 520, h: 275 } },
-  // Added 2026-11-15 from the owner's 'Steps Client Logos - Website Collection' archive (official white versions)
+  // Added 2026-11-15 from the owner's client-logo archive (official white versions)
   { name: { en: 'illy', ar: 'إيلي' }, logo: { src: '/clients/wall/illy.webp', w: 520, h: 520 } },
   { name: { en: 'Ceramica Cleopatra', ar: 'سيراميكا كليوباترا' }, logo: { src: '/clients/wall/cleopatra.webp', w: 520, h: 229 } },
   { name: { en: 'EIPICO', ar: 'إيبيكو' }, logo: { src: '/clients/wall/eipico.webp', w: 520, h: 454 } },

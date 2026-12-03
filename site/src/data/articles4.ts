@@ -288,7 +288,7 @@ export const BATCH4: Article[] = [
     },
     body: {
       en: [
-        { h: 'Add or claim your profile', ol: ['Go to business.google.com/add and choose to add your business', 'If your business already shows on Maps without an owner, open it and choose to claim it', 'Enter the name, category, location or service area, phone and website', 'Choose a verification option and follow the steps Google shows'] },
+        { h: 'Add or claim your profile', ol: ['Go to business.google.com/add and choose to add your business', 'If your business already shows on Maps without an owner, open it and choose to claim it', 'Enter the name, category, location or service area, phone and website', 'Choose a verification option and follow Google’s instructions'] },
         { h: 'What makes a profile strong', ul: ['The real business name, without added keywords', 'The right main category and a few relevant extra ones', 'Accurate hours, including holidays and Ramadan hours', 'Real photos of the place, team (with consent), products and work', 'Products or services with short descriptions', 'Regular updates and offers'] },
         { h: 'Reviews', p: ['Ask happy customers for a review after a good experience, reply to every review politely, and never buy or exchange reviews. Replies to negative reviews are read by future customers too.'] },
       ],
@@ -409,7 +409,7 @@ export const BATCH4: Article[] = [
     },
     body: {
       en: [
-        { h: 'The six steps', ol: ['The buyer: who needs it most and what they use today instead', 'The promise: one sentence on what changes for them', 'The proof: samples, demonstrations, early users’ feedback (with permission) or tests', 'The channels: two or three where the buyer already spends time or searches', 'The launch calendar: teaser, launch, the first weeks and the first review', 'The numbers: cost per order, conversion rate and repeat purchases'] },
+        { h: 'The six parts', ol: ['The buyer: who needs it most and what they use today instead', 'The promise: one sentence on what changes for them', 'The proof: samples, demonstrations, early users’ feedback (with permission) or tests', 'The channels: two or three where the buyer already spends time or searches', 'The launch calendar: teaser, launch, the first weeks and the first review', 'The numbers: cost per order, conversion rate and repeat purchases'] },
         { h: 'Building anticipation', ul: ['A waiting list or early-access sign-up', 'Behind-the-scenes content from making the product', 'Creators who receive the product before launch', 'A launch-day offer for people who signed up'] },
         { h: 'After launch', p: ['The first month tells you who buys and why. Keep what brings orders at an acceptable cost, change the message or the audience where it does not, and ask the first buyers what convinced them.'] },
       ],
