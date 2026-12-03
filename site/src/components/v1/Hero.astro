@@ -18,7 +18,7 @@ const cols = [0, 1, 2].map((k) => WALL.filter((_, i) => i % 3 === k));
 ---
 <section class="vh" aria-labelledby="vh-title">
   <div class="vh__wall" aria-hidden="true">
-    {cols.map((col, k) => <div class={`vh__col vh__col--${k}`}>{[...col, ...col].map((p) => <img src={`/media/work-motion/${p}.webp`} width="270" height="480" alt="" decoding="async" fetchpriority="low" />)}</div>)}
+    {cols.map((col, k) => <div class={`vh__col vh__col--${k}`}>{[...col, ...col].map((p) => <img src={`/media/work-motion/${p}.webp`} srcset={`/media/work-motion/${p}-s.webp 320w, /media/work-motion/${p}.webp 540w`} sizes="(max-width: 600px) 150px, 295px" width="270" height="480" alt="" decoding="async" fetchpriority="low" />)}</div>)}
   </div>
   <div class="container vh__grid">
     <div class="vh__copy">

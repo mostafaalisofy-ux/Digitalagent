@@ -38,7 +38,7 @@ const moreTitle = lang === 'ar' ? 'ومن عملائنا أيضاً' : 'Also amo
         <li class="cl__item" title={c.name[lang]} style={`--delay:${Math.min(i, 8) * 60}ms`}>
           <div class:list={['cl__tile', { 'cl__tile--fill': c.fill }]} style={c.tile ? `background:${c.tile}` : undefined}>
             {(lang === 'ar' && c.logoAr) || c.logo
-              ? (() => { const l = (lang === 'ar' && c.logoAr) || c.logo!; return <img src={l.src} width={l.w} height={l.h} alt={c.name[lang]} loading="lazy" decoding="async" />; })()
+              ? (() => { const l = (lang === 'ar' && c.logoAr) || c.logo!; return <img src={l.src} width={l.w} height={l.h} alt="" loading="lazy" decoding="async" />; })()
               : <span class="cl__word">{c.name[lang]}</span>}
           </div>
           <p class="cl__name">{c.name[lang]}{c.sector && <span class="cl__sector"> · {c.sector[lang]}</span>}</p>

@@ -6,6 +6,12 @@
 @font-face { font-family: 'Satoshi'; src: url('/fonts/satoshi/Satoshi-400.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: 'Satoshi'; src: url('/fonts/satoshi/Satoshi-500.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
 @font-face { font-family: 'Satoshi'; src: url('/fonts/satoshi/Satoshi-700.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+/* Metric-matched fallbacks (speed check 2026-12-03): while the web fonts load, text is set in a local sans adjusted to the
+   same width and height, so nothing jumps when Satoshi / Plex arrive. Values measured from the font files against Arial. */
+@font-face { font-family: 'Satoshi Fallback'; src: local('Arial'), local('Helvetica'), local('Liberation Sans'); font-weight: 400 500; size-adjust: 99.5%; ascent-override: 101.5%; descent-override: 24%; line-gap-override: 0%; }
+@font-face { font-family: 'Satoshi Fallback'; src: local('Arial Bold'), local('Arial-BoldMT'), local('Helvetica Bold'), local('Liberation Sans Bold'); font-weight: 700; size-adjust: 98.6%; ascent-override: 102.4%; descent-override: 24.3%; line-gap-override: 0%; }
+@font-face { font-family: 'Plex Latin Fallback'; src: local('Arial'), local('Helvetica'), local('Liberation Sans'); font-weight: 400 500; size-adjust: 100.6%; ascent-override: 107.8%; descent-override: 41.2%; line-gap-override: 0%; unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: 'Plex Latin Fallback'; src: local('Arial Bold'), local('Arial-BoldMT'), local('Helvetica Bold'), local('Liberation Sans Bold'); font-weight: 700; size-adjust: 98.8%; ascent-override: 109.8%; descent-override: 42%; line-gap-override: 0%; unicode-range: U+0000-00FF, U+2000-206F; }
 
 :root {
   /* — Colour: website palette LOCKED by the owner (D-013, "Dark Editorial Performance").
@@ -32,8 +38,8 @@
   --focus: var(--c-purple-200);
 
   /* — Type — */
-  --font-en: 'Satoshi', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-ar: 'IBM Plex Sans Arabic', 'Satoshi', ui-sans-serif, system-ui, sans-serif;
+  --font-en: 'Satoshi', 'Satoshi Fallback', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-ar: 'IBM Plex Sans Arabic', 'Plex Latin Fallback', 'Satoshi', ui-sans-serif, system-ui, sans-serif;
   --font: var(--font-en);
 
   --fs-mega: clamp(4.6rem, min(0.9rem + 15vw, 19vh), 13rem);   /* hero only — also capped by viewport height so the CTA stays above the fold on laptops */
