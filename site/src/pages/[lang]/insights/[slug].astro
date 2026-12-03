@@ -1,0 +1,102 @@
+---
+// Insight article (SEO + GEO, 2026-12-03): short answer first, question-shaped headings, FAQs, related services and terms.
+// Schema: Article (author and publisher = the site Organization node), FAQPage, BreadcrumbList.
+import Base from '../../../layouts/Base.astro';
+import Crumbs from '../../../components/seo/Crumbs.astro';
+import Faq from '../../../components/seo/Faq.astro';
+import FinalCta from '../../../components/home/FinalCta.astro';
+import { ARTICLES, getArticle } from '../../../data/articles';
+import { TERMS } from '../../../data/glossary';
+import { SERVICES } from '../../../data/services';
+import { LOCALES, type Lang } from '../../../config/site';
+import { href, serviceHref, articleHref } from '../../../i18n/paths';
+import { ORG, abs, faqSchema } from '../../../data/seo';
+export function getStaticPaths() { return LOCALES.flatMap((lang) => ARTICLES.map((a) => ({ params: { lang, slug: a.slug } }))); }
+const lang = Astro.params.lang as Lang, AR = lang === 'ar';
+const a = getArticle(Astro.params.slug as string)!;
+const paths = { en: articleHref('en', a.slug), ar: articleHref('ar', a.slug) };
+const L = AR ? { hub: 'مقالات', short: 'الإجابة باختصار', by: 'فريق قول تم', upd: 'آخر تحديث', min: 'دقائق قراءة', faq: 'أسئلة شائعة', svc: 'خدمات مرتبطة', terms: 'مصطلحات في المقال', glossary: 'قاموس التسويق', more: 'مقالات أخرى' }
+  : { hub: 'Insights', short: 'The short answer', by: 'The SayTamm team', upd: 'Updated', min: 'min read', faq: 'Frequently asked questions', svc: 'Related services', terms: 'Terms in this article', glossary: 'Marketing glossary', more: 'More insights' };
+const words = [a.answer[lang], ...a.body[lang].flatMap((b) => [b.h, ...(b.p ?? []), ...(b.ul ?? []), ...(b.ol ?? [])])].join(' ').split(/\s+/).length;
+const mins = Math.max(2, Math.round(words / 200));
+const date = new Date(a.updated).toLocaleDateString(AR ? 'ar-EG-u-nu-latn' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const crumbs = [{ name: L.hub, path: href(lang, 'insights') }, { name: a.h1[lang], path: paths[lang] }];
+const services = a.services.map((id) => SERVICES.find((s) => s.id === id)!).filter(Boolean);
+const terms = a.terms.map((id) => TERMS.find((t) => t.id === id)!).filter(Boolean);
+const others = ARTICLES.filter((x) => x.slug !== a.slug).slice(0, 3);
+const schema = [{
+  '@context': 'https://schema.org', '@type': 'Article', '@id': `${abs(paths[lang])}#article`,
+  headline: a.h1[lang], description: a.desc[lang], abstract: a.answer[lang], inLanguage: lang,
+  datePublished: a.published, dateModified: a.updated, author: { ...ORG, '@type': 'Organization', name: 'SayTamm' }, publisher: ORG,
+  mainEntityOfPage: abs(paths[lang]), about: a.topic[lang], keywords: a.keywords[lang].join(', '), wordCount: words,
+  image: abs(`/og/saytamm-og-${lang}.png`),
+}, faqSchema(a.faqs[lang])];
+---
+<Base lang={lang} page="insights" title={a.title[lang]} description={a.desc[lang]} paths={paths} schema={schema} crumbs={crumbs} ogType="article">
+  <article class="ar">
+    <header class="section ar__hero">
+      <div class="container ar__col">
+        <Crumbs lang={lang} items={crumbs} />
+        <p class="eyebrow"><span class="t-rule" aria-hidden="true"></span>{a.topic[lang]}</p>
+        <h1 class="ar__h1">{a.h1[lang]}</h1>
+        <p class="ar__meta"><span>{L.by}</span><span>{L.upd} <time datetime={a.updated}>{date}</time></span><span>{mins} {L.min}</span></p>
+        <div class="ar__short"><p class="ar__k">{L.short}</p><p>{a.answer[lang]}</p></div>
+      </div>
+    </header>
+    <div class="section ar__body">
+      <div class="container ar__col">
+        {a.body[lang].map((b) => (
+          <section class="ar__sec">
+            <h2>{b.h}</h2>
+            {b.p?.map((x) => <p>{x}</p>)}
+            {b.ul && <ul>{b.ul.map((x) => <li>{x}</li>)}</ul>}
+            {b.ol && <ol>{b.ol.map((x) => <li>{x}</li>)}</ol>}
+          </section>
+        ))}
+        {terms.length > 0 && (
+          <aside class="ar__terms" aria-label={L.terms}>
+            <p class="ar__k">{L.terms}</p>
+            <ul role="list">{terms.map((t) => <li><a href={`${href(lang, 'glossary')}#${t.id}`}>{t.abbr ? `${t.abbr}: ` : ''}{t.term[lang]}</a></li>)}</ul>
+          </aside>
+        )}
+      </div>
+    </div>
+    <Faq title={L.faq} items={a.faqs[lang]} />
+    <section class="section ar__rel" aria-label={L.svc}>
+      <div class="container ar__grid">
+        <div><h2 class="ar__h2">{L.svc}</h2><ul role="list" class="ar__links">{services.map((s) => <li><a href={serviceHref(lang, s.id)}>{s.name[lang]}</a></li>)}</ul></div>
+        <div><h2 class="ar__h2">{L.more}</h2><ul role="list" class="ar__links">{others.map((x) => <li><a href={articleHref(lang, x.slug)}>{x.h1[lang]}</a></li>)}<li><a href={href(lang, 'glossary')}>{L.glossary}</a></li></ul></div>
+      </div>
+    </section>
+  </article>
+  <FinalCta lang={lang} />
+</Base>
+<style>
+  .ar__hero { padding-top: var(--s-7); border-bottom: 1px solid var(--line); }
+  .ar__col { max-width: 820px; display: grid; gap: var(--s-4); }
+  .ar .eyebrow .t-rule { color: var(--accent); width: 32px; height: 4px; }
+  .ar__h1 { font-size: var(--fs-h1); line-height: 1.12; letter-spacing: var(--track-tight); }
+  :global([dir='rtl']) .ar__h1 { letter-spacing: 0; line-height: 1.35; }
+  .ar__meta { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); font-size: var(--fs-small); color: var(--text-muted); margin: 0; }
+  .ar__short { border-inline-start: 4px solid var(--accent); padding: var(--s-4) var(--s-5); background: var(--surface); border-radius: 0 12px 12px 0; display: grid; gap: var(--s-2); }
+  :global([dir='rtl']) .ar__short { border-radius: 12px 0 0 12px; }
+  .ar__short p:last-child { font-size: var(--fs-lead); line-height: 1.65; color: var(--text-strong); }
+  .ar__k { font-size: var(--fs-caption); font-weight: 700; color: var(--accent-text); letter-spacing: .08em; text-transform: uppercase; margin: 0; }
+  :global([dir='rtl']) .ar__k { letter-spacing: 0; }
+  .ar__sec { display: grid; gap: var(--s-3); margin-bottom: var(--s-6); }
+  .ar__sec h2 { font-size: var(--fs-h2); line-height: 1.25; }
+  .ar__sec p, .ar__sec li { font-size: var(--fs-lead); line-height: 1.75; color: var(--text); }
+  .ar__sec ul, .ar__sec ol { margin: 0; padding-inline-start: 1.3em; display: grid; gap: var(--s-2); }
+  .ar__sec li::marker { color: var(--accent); font-weight: 700; }
+  .ar__terms { border-top: 1px solid var(--line); padding-top: var(--s-4); display: grid; gap: var(--s-3); }
+  .ar__terms ul { display: flex; flex-wrap: wrap; gap: var(--s-2); margin: 0; padding: 0; list-style: none; }
+  .ar__terms a { display: inline-block; padding: 6px 14px; border: 1px solid var(--line-strong); border-radius: 99px; font-size: var(--fs-small); color: var(--text-strong); text-decoration: none; }
+  .ar__terms a:hover { border-color: var(--accent); }
+  .ar__rel { border-top: 1px solid var(--line); }
+  .ar__grid { display: grid; gap: var(--s-7); }
+  .ar__h2 { font-size: var(--fs-h3); margin-bottom: var(--s-3); }
+  .ar__links { margin: 0; padding: 0; list-style: none; display: grid; }
+  .ar__links a { display: block; padding: var(--s-3) 0; border-bottom: 1px solid var(--line); color: var(--text-strong); text-decoration: none; font-weight: 500; }
+  .ar__links a:hover { color: var(--accent-text); }
+  @media (min-width: 1024px) { .ar__grid { grid-template-columns: 1fr 1fr; column-gap: var(--gutter); } }
+</style>

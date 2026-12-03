@@ -1,0 +1,51 @@
+---
+// Insights hub (SEO + GEO, 2026-12-03): every article, newest first, and the glossary. Schema: CollectionPage + ItemList.
+import Base from '../../../layouts/Base.astro';
+import PageHero from '../../../components/PageHero.astro';
+import FinalCta from '../../../components/home/FinalCta.astro';
+import { ARTICLES } from '../../../data/articles';
+import { TERMS } from '../../../data/glossary';
+import { staticLangPaths, href, articleHref } from '../../../i18n/paths';
+import type { Lang } from '../../../config/site';
+import { ORG, abs } from '../../../data/seo';
+export const getStaticPaths = staticLangPaths;
+const lang = Astro.params.lang as Lang, AR = lang === 'ar';
+const T = AR ? { title: 'مقالات التسويق الرقمي والأداء | قول تم', desc: 'أدلة عملية للعلامات في السعودية ومصر: اختيار شركة التسويق، والعائد على الإنفاق الإعلاني، والتسويق بالأداء، والقياس، والظهور في إجابات الذكاء الاصطناعي، وخطط المواسم.', eyebrow: 'مقالات', h: ['إجابات واضحة', 'قبل أن تنفق.'], intro: 'أدلة قصيرة نكتبها لأصحاب القرار في السعودية ومصر: ماذا تسأل، وماذا تقيس، وكيف تقرأ الأرقام.', read: 'اقرأ المقال', gl: 'قاموس التسويق الرقمي', gld: `${TERMS.length} مصطلحاً بتعريفات قصيرة بالعربية والإنجليزية: ROAS وCPA وCTR والإسناد وGEO وغيرها.` }
+  : { title: 'Digital Marketing & Performance Insights | SayTamm', desc: 'Practical guides for brands in Saudi Arabia and Egypt: choosing an agency, ROAS, performance marketing, measurement, appearing in AI answers and seasonal plans.', eyebrow: 'Insights', h: ['Clear answers', 'before you spend.'], intro: 'Short guides for decision-makers in Saudi Arabia and Egypt: what to ask, what to measure and how to read the numbers.', read: 'Read the article', gl: 'Marketing glossary', gld: `${TERMS.length} terms with short definitions in Arabic and English: ROAS, CPA, CTR, attribution, GEO and more.` };
+const list = [...ARTICLES].sort((x, y) => y.updated.localeCompare(x.updated));
+const schema = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: T.title, description: T.desc, inLanguage: lang, publisher: ORG, url: abs(href(lang, 'insights')),
+  mainEntity: { '@type': 'ItemList', itemListElement: list.map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(articleHref(lang, a.slug)), name: a.h1[lang] })) } }];
+---
+<Base lang={lang} page="insights" title={T.title} description={T.desc} schema={schema} crumbs={[{ name: T.eyebrow, path: href(lang, 'insights') }]}>
+  <PageHero eyebrow={T.eyebrow} title={T.h} intro={T.intro} />
+  <section class="section ins">
+    <div class="container">
+      <ul role="list" class="ins__grid">
+        {list.map((a) => (
+          <li class="ins__card"><a href={articleHref(lang, a.slug)}>
+            <span class="ins__topic">{a.topic[lang]}</span>
+            <h2 class="ins__h">{a.h1[lang]}</h2>
+            <p class="ins__p">{a.desc[lang]}</p>
+            <span class="ins__go">{T.read}<span class="arrow" aria-hidden="true"></span></span>
+          </a></li>
+        ))}
+        <li class="ins__card ins__card--gl"><a href={href(lang, 'glossary')}>
+          <span class="ins__topic">A–Z</span><h2 class="ins__h">{T.gl}</h2><p class="ins__p">{T.gld}</p><span class="ins__go">{T.read}<span class="arrow" aria-hidden="true"></span></span>
+        </a></li>
+      </ul>
+    </div>
+  </section>
+  <FinalCta lang={lang} />
+</Base>
+<style>
+  .ins__grid { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--s-4); }
+  .ins__card a { height: 100%; display: grid; gap: var(--s-3); align-content: start; padding: var(--s-6); background: var(--surface); border: 1px solid var(--line); border-radius: 16px; text-decoration: none; color: inherit; transition: border-color var(--d-2), transform var(--d-2); }
+  .ins__card a:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .ins__card--gl a { background: var(--bg); border-color: var(--accent); }
+  .ins__topic { font-size: var(--fs-caption); font-weight: 700; color: var(--accent-text); letter-spacing: .06em; }
+  .ins__h { font-size: var(--fs-h3); line-height: 1.35; }
+  .ins__p { color: var(--text-muted); line-height: 1.6; font-size: var(--fs-small); }
+  .ins__go { font-size: var(--fs-small); font-weight: 700; color: var(--text-strong); display: inline-flex; gap: var(--s-2); align-items: center; margin-top: auto; }
+  @media (min-width: 768px) { .ins__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1200px) { .ins__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+</style>

@@ -1,0 +1,168 @@
+---
+// One page per service (SEO + GEO, 2026-12-03): answer-first lead, what is included (from data/services.ts, the approved scope),
+// who it suits, how we work, related case studies, FAQs and related services. Influencer marketing keeps its own page.
+// Schema: Service (provider = the site Organization node), FAQPage and BreadcrumbList.
+import Base from '../../../layouts/Base.astro';
+import Crumbs from '../../../components/seo/Crumbs.astro';
+import Faq from '../../../components/seo/Faq.astro';
+import FinalCta from '../../../components/home/FinalCta.astro';
+import { SERVICES } from '../../../data/services';
+import { SERVICE_SEO, PROCESS, serviceSeo } from '../../../data/serviceSeo';
+import { CASES, showFigures } from '../../../data/cases';
+import { LOCALES, type Lang } from '../../../config/site';
+import { href, serviceHref, caseHref } from '../../../i18n/paths';
+import { t } from '../../../i18n/ui';
+import { ORG, abs, faqSchema, AREA } from '../../../data/seo';
+
+export function getStaticPaths() {
+  return LOCALES.flatMap((lang) => SERVICE_SEO.map((s) => ({ params: { lang, id: s.id } })));
+}
+const lang = Astro.params.lang as Lang;
+const id = Astro.params.id as string;
+const d = t(lang);
+const seo = serviceSeo(id)!;
+const svc = SERVICES.find((s) => s.id === id)!;
+const AR = lang === 'ar';
+const paths = { en: serviceHref('en', id), ar: serviceHref('ar', id) };
+const cases = CASES.filter((c) => c.services.includes(id));
+const related = seo.related.map((r) => SERVICES.find((s) => s.id === r)!).filter(Boolean);
+const L = AR ? {
+  inShort: 'باختصار', includes: 'ماذا تشمل الخدمة', forWho: 'لمن تناسب', how: 'كيف نعمل', cases: 'من أعمال الفريق', read: 'اقرأ دراسة الحالة',
+  faq: 'أسئلة شائعة', related: 'خدمات مرتبطة', cta: 'ناقش هذه الخدمة', all: 'كل الخدمات', facts: ['تُقدَّم بالعربية والإنجليزية', 'للعلامات في السعودية ومصر والخليج', 'جزء من تخصص'],
+  track: 'مشاريع قادها أعضاء من فريق قول تم، ومنها أعمال نُفّذت في وكالات أخرى.',
+} : {
+  inShort: 'In short', includes: 'What the service includes', forWho: 'Who it suits', how: 'How we work', cases: 'From the team’s work', read: 'Read the case study',
+  faq: 'Frequently asked questions', related: 'Related services', cta: 'Discuss this service', all: 'All services', facts: ['Delivered in Arabic and English', 'For brands in Saudi Arabia, Egypt and the Gulf', 'Part of'],
+  track: 'Results from projects led by members of the SayTamm team, including work delivered at other agencies.',
+};
+const crumbs = [{ name: d.nav.services, path: href(lang, 'services') }, { name: seo.h1[lang], path: paths[lang] }];
+const faqs = seo.faqs[lang];
+const schema = [{
+  '@context': 'https://schema.org', '@type': 'Service', '@id': `${abs(paths[lang])}#service`,
+  name: svc.name[lang], alternateName: svc.name[AR ? 'en' : 'ar'], serviceType: svc.name.en, description: seo.lead[lang],
+  url: abs(paths[lang]), inLanguage: lang, provider: ORG, areaServed: AREA, availableLanguage: ['ar', 'en'],
+  category: svc.discipline.name[lang],
+  hasOfferCatalog: { '@type': 'OfferCatalog', name: L.includes, itemListElement: svc.includes[lang].map((x) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: x } })) },
+}, faqSchema(faqs)];
+---
+<Base lang={lang} page="services" title={seo.title[lang]} description={seo.desc[lang]} paths={paths} schema={schema} crumbs={crumbs}>
+  <article class="sv">
+    <header class="section sv__hero">
+      <div class="container sv__heroin">
+        <Crumbs lang={lang} items={crumbs} />
+        <p class="eyebrow"><span class="t-rule" aria-hidden="true"></span>{svc.discipline.n} · {svc.discipline.name[lang]}</p>
+        <h1 class="sv__h1">{seo.h1[lang]}</h1>
+        <div class="sv__short">
+          <p class="sv__k">{L.inShort}</p>
+          <p class="sv__lead">{seo.lead[lang]}</p>
+        </div>
+        <ul role="list" class="sv__facts">
+          <li>{L.facts[0]}</li><li>{L.facts[1]}</li><li>{L.facts[2]} <a href={`${href(lang, 'services')}#${svc.discipline.id}`}>{svc.discipline.name[lang]}</a></li>
+        </ul>
+        <div class="sv__ctas">
+          <a class="btn btn--primary" href={`${href(lang, 'contact')}?service=${svc.discipline.id}`} data-track="cta_click" data-cta-id={`service_${id}`} data-cta-location="service_page">{L.cta}<span class="arrow" aria-hidden="true"></span></a>
+          <a class="link-diag" href={href(lang, 'services')}>{L.all}</a>
+        </div>
+      </div>
+    </header>
+
+    <section class="section sv__block" aria-labelledby="inc-h">
+      <div class="container sv__two">
+        <h2 class="sv__h2" id="inc-h">{L.includes}</h2>
+        <ul role="list" class="sv__list">{svc.includes[lang].map((x) => <li>{x}</li>)}</ul>
+      </div>
+    </section>
+
+    <section class="section sv__block sv__alt" aria-labelledby="who-h">
+      <div class="container sv__two">
+        <h2 class="sv__h2" id="who-h">{L.forWho}</h2>
+        <ul role="list" class="sv__cards">{seo.forWho[lang].map((x) => <li>{x}</li>)}</ul>
+      </div>
+    </section>
+
+    <section class="section sv__block" aria-labelledby="how-h">
+      <div class="container sv__two">
+        <h2 class="sv__h2" id="how-h">{L.how}</h2>
+        <ol role="list" class="sv__steps">{PROCESS[lang].map((s, i) => <li><span class="num latin">{String(i + 1).padStart(2, '0')}</span><h3>{s.h}</h3><p>{s.p}</p></li>)}</ol>
+      </div>
+    </section>
+
+    {cases.length > 0 && (
+      <section class="section sv__block sv__alt" aria-labelledby="cs-h">
+        <div class="container sv__two">
+          <div><h2 class="sv__h2" id="cs-h">{L.cases}</h2><p class="sv__note">{L.track}</p></div>
+          <ul role="list" class="sv__cases">
+            {cases.map((c) => { const k = c.kpis.find((x) => x.accent) ?? c.kpis[0]; return (
+              <li><a href={caseHref(lang, c.slug)}>
+                <span class="sv__cc">{c.sector[lang]}{c.market ? ` · ${c.market[lang]}` : ''}</span>
+                {showFigures(c) && <span class="sv__cv latin"><bdi>{k.value}</bdi></span>}
+                {showFigures(c) && <span class="sv__ck">{k.label[lang]}</span>}
+                <span class="sv__ch">{c.headline[lang]}</span>
+                <span class="sv__cr">{L.read}<span class="arrow" aria-hidden="true"></span></span>
+              </a></li>); })}
+          </ul>
+        </div>
+      </section>
+    )}
+
+    <Faq title={L.faq} items={faqs} />
+
+    <section class="section sv__block" aria-labelledby="rel-h">
+      <div class="container sv__two">
+        <h2 class="sv__h2" id="rel-h">{L.related}</h2>
+        <ul role="list" class="sv__rel">{related.map((r) => <li><a href={serviceHref(lang, r.id)}><span>{r.name[lang]}</span><span class="sv__rs">{r.summary[lang]}</span></a></li>)}</ul>
+      </div>
+    </section>
+  </article>
+  <FinalCta lang={lang} />
+</Base>
+
+<style>
+  .sv__hero { padding-top: var(--s-7); border-bottom: 1px solid var(--line); }
+  .sv__heroin { display: grid; gap: var(--s-4); }
+  .sv .eyebrow .t-rule { color: var(--accent); width: 32px; height: 4px; }
+  .sv__h1 { font-size: var(--fs-display); line-height: var(--lh-tight); letter-spacing: var(--track-tight); max-width: 16ch; }
+  :global([dir='rtl']) .sv__h1 { letter-spacing: 0; line-height: 1.2; }
+  .sv__short { border-inline-start: 4px solid var(--accent); padding-inline-start: var(--s-4); max-width: 72ch; display: grid; gap: var(--s-2); }
+  .sv__k { font-size: var(--fs-caption); font-weight: 700; color: var(--accent-text); letter-spacing: .08em; text-transform: uppercase; }
+  :global([dir='rtl']) .sv__k { letter-spacing: 0; }
+  .sv__lead { font-size: var(--fs-lead); line-height: 1.65; color: var(--text-strong); }
+  .sv__facts { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); margin: 0; padding: 0; list-style: none; font-size: var(--fs-small); color: var(--text-muted); }
+  .sv__facts li::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-inline-end: 10px; background: var(--accent); transform: rotate(45deg); }
+  .sv__facts a { color: var(--text-strong); }
+  .sv__ctas { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4) var(--s-6); margin-top: var(--s-2); }
+  .sv__block { border-bottom: 1px solid var(--line); }
+  .sv__alt { background: var(--surface); }
+  .sv__two { display: grid; gap: var(--s-6); }
+  .sv__h2 { font-size: var(--fs-h1); letter-spacing: var(--track-tight); line-height: 1.1; }
+  :global([dir='rtl']) .sv__h2 { letter-spacing: 0; line-height: 1.3; }
+  .sv__list { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--s-3); }
+  .sv__list li { position: relative; padding-inline-start: var(--s-6); font-size: var(--fs-lead); line-height: 1.5; color: var(--text); }
+  .sv__list li::before { content: ''; position: absolute; inset-inline-start: 0; top: .7em; width: 16px; height: 3px; background: var(--accent); transform: skewX(-45deg); }
+  .sv__cards { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--s-3); }
+  .sv__cards li { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: var(--s-5); line-height: 1.55; color: var(--text-strong); }
+  .sv__steps { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--s-5); }
+  .sv__steps li { display: grid; gap: var(--s-2); border-top: 1px solid var(--line-strong); padding-top: var(--s-3); }
+  .sv__steps .num { color: var(--accent-text); font-weight: 700; font-size: var(--fs-small); }
+  .sv__steps h3 { font-size: var(--fs-h3); }
+  .sv__steps p { color: var(--text-muted); line-height: 1.6; }
+  .sv__note { margin-top: var(--s-3); font-size: var(--fs-small); color: var(--text-muted); max-width: 40ch; }
+  .sv__cases { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--s-3); }
+  .sv__cases a { display: grid; gap: 6px; background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: var(--s-5); text-decoration: none; color: inherit; transition: border-color var(--d-2); }
+  .sv__cases a:hover { border-color: var(--accent); }
+  .sv__cc { font-size: var(--fs-caption); color: var(--text-muted); font-weight: 700; letter-spacing: .04em; }
+  .sv__cv { font-size: var(--fs-h1); font-weight: 700; line-height: 1; color: var(--accent-text); letter-spacing: -0.03em; }
+  .sv__ck { font-size: var(--fs-small); color: var(--text-muted); }
+  .sv__ch { color: var(--text-strong); line-height: 1.5; }
+  .sv__cr { font-size: var(--fs-small); font-weight: 700; color: var(--text-strong); display: inline-flex; gap: var(--s-2); align-items: center; }
+  .sv__rel { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--s-3); }
+  .sv__rel a { display: grid; gap: 4px; padding: var(--s-4) 0; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--text-strong); font-weight: 700; font-size: var(--fs-h3); }
+  .sv__rel a:hover { color: var(--accent-text); }
+  .sv__rs { font-weight: 400; font-size: var(--fs-body); color: var(--text-muted); }
+  @media (min-width: 768px) { .sv__cards, .sv__steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sv__cases { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1024px) {
+    .sv__two { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: var(--gutter); align-items: start; }
+    .sv__cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .sv__steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>

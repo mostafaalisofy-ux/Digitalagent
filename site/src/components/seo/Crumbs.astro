@@ -1,0 +1,20 @@
+---
+// Visible breadcrumb (the BreadcrumbList schema comes from Base `crumbs`). Last item is the current page.
+import { href } from '../../i18n/paths';
+import type { Lang } from '../../config/site';
+interface Props { lang: Lang; items: { name: string; path: string }[] }
+const { lang, items } = Astro.props;
+const all = [{ name: lang === 'ar' ? 'الرئيسية' : 'Home', path: href(lang) }, ...items];
+---
+<nav class="crumbs" aria-label={lang === 'ar' ? 'مسار التصفح' : 'Breadcrumb'}>
+  <ol role="list">
+    {all.map((c, i) => <li>{i < all.length - 1 ? <a href={c.path}>{c.name}</a> : <span aria-current="page">{c.name}</span>}</li>)}
+  </ol>
+</nav>
+<style>
+  .crumbs ol { display: flex; flex-wrap: wrap; gap: 6px 10px; margin: 0; padding: 0; list-style: none; font-size: var(--fs-small); color: var(--text-muted); }
+  .crumbs li + li::before { content: '/'; margin-inline-end: 10px; opacity: .5; }
+  .crumbs a { color: var(--text-muted); text-decoration: none; }
+  .crumbs a:hover { color: var(--text-strong); }
+  .crumbs [aria-current] { color: var(--text-strong); }
+</style>

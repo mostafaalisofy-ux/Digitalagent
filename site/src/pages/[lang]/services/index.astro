@@ -1,14 +1,14 @@
 ---
 // Services: four disciplines, each a distinct block — index → numeral + name + value → services.
 // Services whose scope is unconfirmed (OQ-34) show their summary only; no capability list is implied.
-import Base from '../../layouts/Base.astro';
-import PageHero from '../../components/PageHero.astro';
-import FinalCta from '../../components/home/FinalCta.astro';
-import { DISCIPLINES } from '../../data/services';
-import { SITE, type Lang } from '../../config/site';
-import { staticLangPaths, href } from '../../i18n/paths';
-import { t } from '../../i18n/ui';
-import { inf } from '../../i18n/influencers';
+import Base from '../../../layouts/Base.astro';
+import PageHero from '../../../components/PageHero.astro';
+import FinalCta from '../../../components/home/FinalCta.astro';
+import { DISCIPLINES } from '../../../data/services';
+import { SITE, type Lang } from '../../../config/site';
+import { staticLangPaths, href, serviceHref } from '../../../i18n/paths';
+import { t } from '../../../i18n/ui';
+import { inf } from '../../../i18n/influencers';
 export const getStaticPaths = staticLangPaths;
 const lang = Astro.params.lang as Lang;
 const d = t(lang);
@@ -16,7 +16,7 @@ const d = t(lang);
 const schema = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: d.meta.servicesTitle,
   itemListElement: DISCIPLINES.flatMap((p) => p.services).map((s, i) => ({ '@type': 'ListItem', position: i + 1,
     item: { '@type': 'Service', name: s.name[lang], description: s.summary[lang], serviceType: s.name.en,
-      provider: { '@type': 'Organization', name: SITE.name, url: SITE.url }, url: new URL(`${href(lang, 'services')}#${s.id}`, SITE.url).href } })) }];
+      provider: { '@type': 'Organization', name: SITE.name, url: SITE.url }, url: new URL(serviceHref(lang, s.id), SITE.url).href } })) }];
 ---
 <Base lang={lang} page="services" title={d.meta.servicesTitle} description={d.meta.servicesDesc} schema={schema}>
   <PageHero eyebrow={d.services.eyebrow} title={d.services.title} intro={d.services.intro} />
@@ -43,7 +43,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: d
         <ol role="list" class="svc-list">
           {g.services.map((s) => (
             <li class:list={['svc', { 'svc--short': s.scopePending }]} id={s.id} data-reveal data-fit>
-              <h3 class="svc__name">{s.name[lang]}</h3>
+              <h3 class="svc__name"><a class="svc__link" href={serviceHref(lang, s.id)}>{s.name[lang]}</a></h3>
               <p class="svc__sum">{s.summary[lang]}</p>
               {!s.scopePending && (
                 <div class="svc__inc">
@@ -53,6 +53,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: d
               )}
               {s.scopePending && SITE.preview && <span class="tag-pending">{d.services.pending}</span>}
               {s.page && <a class="btn btn--primary svc__page" href={href(lang, s.page)} data-track="cta_click" data-cta-id={`service_page_${s.id}`} data-cta-location="services">{s.page === 'motion' ? (lang === 'ar' ? 'شاهد أعمالنا بالفيديو' : 'Watch the video work') : inf(lang).svc}</a>}
+              {s.id !== 'influencer-marketing' && <a class="link-diag svc__more" href={serviceHref(lang, s.id)}>{lang === 'ar' ? `كل شيء عن ${s.name[lang]}` : `Explore ${s.name.en}`}<span class="arrow" aria-hidden="true"></span></a>}
               <a class="link-diag svc__cta" href={`${href(lang, 'contact')}?service=${g.id}`} data-track="cta_click" data-cta-id={`service_${s.id}`} data-cta-location="services">{d.services.cta}<span class="sr-only">: {s.name[lang]}</span></a>
             </li>
           ))}
@@ -95,6 +96,9 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: d
   .svc__items li { position: relative; padding-inline-start: var(--s-5); color: var(--text); line-height: 1.5; }
   .svc__items li::before { content: ''; position: absolute; inset-inline-start: 2px; top: 0.7em; width: 10px; height: 3px; background: var(--accent); transform: skewX(-45deg); }
   .svc .tag-pending { justify-self: start; }
+  .svc__link { color: inherit; text-decoration: none; }
+  .svc__link:hover { color: var(--accent-text); }
+  .svc__more { justify-self: start; color: var(--accent-text); font-weight: 700; }
   .svc__cta { justify-self: start; margin-top: var(--s-2); color: var(--text-strong); }
   @media (min-width: 768px) {
     .dix__list { grid-template-columns: repeat(4, minmax(0, 1fr)); }

@@ -10,33 +10,50 @@ import WhatsApp from '../components/WhatsApp.astro';
 import { SITE, DIR, type Lang } from '../config/site';
 import { href, other, type PageKey } from '../i18n/paths';
 import { t } from '../i18n/ui';
+import { SERVICES } from '../data/services';
 
 /** noindex: pages that must never be indexed in any stage (404). They get no canonical or hreflang. */
-interface Props { lang: Lang; page: PageKey; title: string; description: string; paths?: Record<Lang, string>; schema?: object[]; noindex?: boolean }
-const { lang, page, title, description, paths, schema = [], noindex = false } = Astro.props;
+/** crumbs: breadcrumb trail after Home (name + path), emitted as BreadcrumbList. ogType: 'article' for articles. */
+interface Props { lang: Lang; page: PageKey; title: string; description: string; paths?: Record<Lang, string>; schema?: object[]; noindex?: boolean; crumbs?: { name: string; path: string }[]; ogType?: string; ogImage?: string }
+const { lang, page, title, description, paths, schema = [], noindex = false, crumbs = [], ogType = 'website', ogImage } = Astro.props;
 const d = t(lang);
 // `paths` = this page's URL in each language (pages outside the fixed PageKey set, e.g. case studies)
 const path = (l: Lang) => paths?.[l] ?? href(l, page);
 const url = (l: Lang) => new URL(path(l), SITE.url).href;
+// Entity graph (SEO + GEO, 2026-12-03): one Organization node with a stable @id that every page and article points to, so
+// search engines and AI assistants read the same verified facts everywhere. Facts only from docs/DECISION_LOG.md: founded 2021,
+// 30 people, the markets in the team's track record (experience, not offices: no address, no LocalBusiness), the ten services.
+const ORG_ID = `${SITE.url}/#organization`, SITE_ID = `${SITE.url}/#website`;
 const jsonLd = [{
   '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  name: 'SayTamm',
+  '@type': 'WebSite', '@id': SITE_ID,
+  name: SITE.name, alternateName: SITE.nameAr,
   url: SITE.url,
   inLanguage: ['en', 'ar'],
+  publisher: { '@id': ORG_ID },
 }, {
   '@context': 'https://schema.org',
-  '@type': 'Organization',
+  '@type': 'Organization', '@id': ORG_ID,
   name: SITE.name,
-  alternateName: SITE.nameAr,
+  alternateName: [SITE.nameAr, 'Say Tamm', 'SayTamm Agency'],
   url: SITE.url,
   email: SITE.email,
-  logo: new URL('/brand/SayTamm_Symbol_Black.png', SITE.url).href,
+  logo: { '@type': 'ImageObject', url: new URL('/brand/SayTamm_Symbol_Black.png', SITE.url).href },
+  image: new URL(`/og/saytamm-og-en.png`, SITE.url).href,
   slogan: 'Say it. Tamm it.',
   // Positioning D-020: a digital marketing & performance agency (no single-country restriction)
-  description: 'A digital marketing and performance agency that brings strategy, creative, media and technology together under one connected approach to growth.',
-  knowsLanguage: ['en', 'ar'],
-}, ...schema];
+  description: 'A digital marketing and performance agency that brings strategy, creative, media and technology together under one connected approach to growth, for brands in Saudi Arabia, Egypt and the Gulf.',
+  foundingDate: '2021',
+  numberOfEmployees: { '@type': 'QuantitativeValue', value: 30 },
+  areaServed: ['Saudi Arabia', 'Egypt', 'United Arab Emirates', 'Kuwait', 'Oman'].map((name) => ({ '@type': 'Country', name })),
+  knowsLanguage: ['ar', 'en'],
+  knowsAbout: SERVICES.map((x) => x.name.en).concat(['Google Ads', 'Meta ads', 'Snapchat ads', 'TikTok ads', 'Arabic content', 'Bilingual websites', 'Generative engine optimisation']),
+  contactPoint: [{ '@type': 'ContactPoint', contactType: 'sales', email: SITE.email, availableLanguage: ['Arabic', 'English'], url: `https://wa.me/${SITE.whatsapp.wa}` }],
+  ...(SITE.social.length ? { sameAs: SITE.social.map((x) => x.href) } : {}),
+}, ...(crumbs.length ? [{
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: [{ name: lang === 'ar' ? 'الرئيسية' : 'Home', path: href(lang) }, ...crumbs].map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: new URL(c.path, SITE.url).href })),
+}] : []), ...schema];
 ---
 <!doctype html>
 <html lang={lang} dir={DIR[lang]} data-st-theme={SITE.theme}>
@@ -52,19 +69,20 @@ const jsonLd = [{
     <link rel="alternate" hreflang="ar" href={url('ar')} />
     <link rel="alternate" hreflang="x-default" href={url('en')} />
   </>}
-  <meta property="og:type" content="website" />
+  <meta property="og:type" content={ogType} />
   <meta property="og:site_name" content="SayTamm" />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:url" content={url(lang)} />
   <meta property="og:locale" content={lang === 'ar' ? 'ar_SA' : 'en_US'} />
-  <meta property="og:image" content={new URL(`/og/saytamm-og-${lang}.png`, SITE.url).href} />
+  <meta property="og:image" content={new URL(ogImage ?? `/og/saytamm-og-${lang}.png`, SITE.url).href} />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content={lang === 'ar' ? 'قول تم — شعار SayTamm' : 'SayTamm logo — Say it. Tamm it.'} />
   <meta property="og:locale:alternate" content={lang === 'ar' ? 'en_US' : 'ar_SA'} />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content={new URL(`/og/saytamm-og-${lang}.png`, SITE.url).href} />
+  <meta name="twitter:image" content={new URL(ogImage ?? `/og/saytamm-og-${lang}.png`, SITE.url).href} />
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM summary" />
   <meta name="theme-color" content={SITE.theme === 'light' ? '#F5F3FA' : '#09090D'} />
   <!-- Light / dark switch (owner 2026-12-01): the visitor's choice is kept in this browser and applied before first paint. -->
   <script is:inline>try{var st=localStorage.getItem('st-theme');if(st==='light'||st==='dark'){document.documentElement.setAttribute('data-st-theme',st);var mt=document.querySelector('meta[name="theme-color"]');if(mt)mt.setAttribute('content',st==='light'?'#F5F3FA':'#09090D');}}catch(e){}</script>

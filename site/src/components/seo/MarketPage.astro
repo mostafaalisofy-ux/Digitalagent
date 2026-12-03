@@ -1,0 +1,89 @@
+---
+// Market landing page (SEO + GEO, 2026-12-03). Experience, not offices: no address and no LocalBusiness schema.
+import Base from '../../layouts/Base.astro';
+import Crumbs from './Crumbs.astro';
+import Faq from './Faq.astro';
+import FinalCta from '../home/FinalCta.astro';
+import { market } from '../../data/markets';
+import { SERVICES } from '../../data/services';
+import { CASES, showFigures } from '../../data/cases';
+import { href, serviceHref, caseHref } from '../../i18n/paths';
+import type { Lang } from '../../config/site';
+import { ORG, abs, faqSchema } from '../../data/seo';
+interface Props { lang: Lang; mk: 'saudi' | 'egypt' }
+const { lang, mk } = Astro.props;
+const m = market(mk), AR = lang === 'ar';
+const cases = CASES.filter((c) => c.market?.en === m.country);
+const services = m.services.map((id) => SERVICES.find((s) => s.id === id)!).filter(Boolean);
+const L = AR ? { svc: 'الخدمات', cases: 'من أعمال الفريق في هذا السوق', read: 'اقرأ دراسة الحالة', faq: 'أسئلة شائعة', cta: 'ابدأ مشروعك', other: mk === 'saudi' ? 'التسويق الرقمي في مصر' : 'التسويق الرقمي في السعودية', track: 'مشاريع قادها أعضاء من فريق قول تم، ومنها أعمال نُفّذت في وكالات أخرى.' }
+  : { svc: 'Services', cases: 'From the team’s work in this market', read: 'Read the case study', faq: 'Frequently asked questions', cta: 'Start a project', other: mk === 'saudi' ? 'Digital marketing in Egypt' : 'Digital marketing in Saudi Arabia', track: 'Results from projects led by members of the SayTamm team, including work delivered at other agencies.' };
+const crumbs = [{ name: m.h1[lang], path: href(lang, mk) }];
+const schema = [{ '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${abs(href(lang, mk))}#page`, name: m.title[lang], description: m.desc[lang], inLanguage: lang,
+  about: { '@type': 'Country', name: m.country }, publisher: ORG, mainEntity: { ...ORG },
+  significantLink: services.map((s) => abs(serviceHref(lang, s.id))) }, faqSchema(m.faqs[lang])];
+---
+<Base lang={lang} page={mk} title={m.title[lang]} description={m.desc[lang]} schema={schema} crumbs={crumbs}>
+  <header class="section mk__hero">
+    <div class="container mk__in">
+      <Crumbs lang={lang} items={crumbs} />
+      <h1 class="mk__h1">{m.h1[lang]}</h1>
+      <p class="mk__lead">{m.lead[lang]}</p>
+      <div class="mk__ctas"><a class="btn btn--primary" href={href(lang, 'contact')} data-track="cta_click" data-cta-id={`market_${mk}`} data-cta-location="market_page">{L.cta}<span class="arrow" aria-hidden="true"></span></a></div>
+    </div>
+  </header>
+  <section class="section mk__notes" aria-labelledby="mk-n">
+    <div class="container">
+      <h2 class="mk__h2" id="mk-n">{m.notesTitle[lang]}</h2>
+      <div class="mk__grid">{m.notes[lang].map((n, i) => <div class="mk__note"><span class="num latin">{String(i + 1).padStart(2, '0')}</span><h3>{n.h}</h3><p>{n.p}</p></div>)}</div>
+    </div>
+  </section>
+  <section class="section mk__svc" aria-labelledby="mk-s">
+    <div class="container">
+      <h2 class="mk__h2" id="mk-s">{L.svc}</h2>
+      <ul role="list" class="mk__list">{services.map((s) => <li><a href={serviceHref(lang, s.id)}><span>{s.name[lang]}</span><span class="mk__sum">{s.summary[lang]}</span></a></li>)}</ul>
+    </div>
+  </section>
+  {cases.length > 0 && (
+    <section class="section mk__cases" aria-labelledby="mk-c">
+      <div class="container">
+        <h2 class="mk__h2" id="mk-c">{L.cases}</h2><p class="mk__track">{L.track}</p>
+        <ul role="list" class="mk__cl">{cases.map((c) => { const k = c.kpis.find((x) => x.accent) ?? c.kpis[0]; return (
+          <li><a href={caseHref(lang, c.slug)}><span class="mk__cs">{c.sector[lang]}</span>{showFigures(c) && <span class="mk__cv latin"><bdi>{k.value}</bdi></span>}{showFigures(c) && <span class="mk__ck">{k.label[lang]}</span>}<span class="mk__ch">{c.headline[lang]}</span><span class="mk__cr">{L.read}</span></a></li>); })}</ul>
+      </div>
+    </section>
+  )}
+  <Faq title={L.faq} items={m.faqs[lang]} />
+  <p class="container mk__other"><a class="link-diag" href={href(lang, mk === 'saudi' ? 'egypt' : 'saudi')}>{L.other}</a></p>
+  <FinalCta lang={lang} />
+</Base>
+<style>
+  .mk__hero { padding-top: var(--s-7); border-bottom: 1px solid var(--line); }
+  .mk__in { display: grid; gap: var(--s-5); }
+  .mk__h1 { font-size: var(--fs-display); line-height: var(--lh-tight); letter-spacing: var(--track-tight); max-width: 18ch; }
+  :global([dir='rtl']) .mk__h1 { letter-spacing: 0; line-height: 1.2; }
+  .mk__lead { font-size: var(--fs-lead); line-height: 1.7; max-width: 70ch; color: var(--text-strong); border-inline-start: 4px solid var(--accent); padding-inline-start: var(--s-4); }
+  .mk__h2 { font-size: var(--fs-h1); letter-spacing: var(--track-tight); line-height: 1.15; margin-bottom: var(--s-6); }
+  :global([dir='rtl']) .mk__h2 { letter-spacing: 0; line-height: 1.3; }
+  .mk__notes { background: var(--surface); }
+  .mk__grid { display: grid; gap: var(--s-5); }
+  .mk__note { display: grid; gap: var(--s-2); border-top: 1px solid var(--line-strong); padding-top: var(--s-3); }
+  .mk__note .num { color: var(--accent-text); font-weight: 700; font-size: var(--fs-small); }
+  .mk__note h3 { font-size: var(--fs-h3); }
+  .mk__note p { color: var(--text); line-height: 1.65; }
+  .mk__list { margin: 0; padding: 0; list-style: none; display: grid; border-top: 1px solid var(--line-strong); }
+  .mk__list a { display: grid; gap: 4px; padding: var(--s-4) 0; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--text-strong); font-weight: 700; font-size: var(--fs-h3); }
+  .mk__list a:hover { color: var(--accent-text); }
+  .mk__sum { font-weight: 400; font-size: var(--fs-body); color: var(--text-muted); }
+  .mk__cases { background: var(--surface); }
+  .mk__track { margin: calc(var(--s-6) * -1 + var(--s-2)) 0 var(--s-5); color: var(--text-muted); font-size: var(--fs-small); }
+  .mk__cl { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--s-3); }
+  .mk__cl a { display: grid; gap: 6px; padding: var(--s-5); background: var(--bg); border: 1px solid var(--line); border-radius: 14px; text-decoration: none; color: inherit; }
+  .mk__cl a:hover { border-color: var(--accent); }
+  .mk__cs { font-size: var(--fs-caption); color: var(--text-muted); font-weight: 700; }
+  .mk__cv { font-size: var(--fs-h1); font-weight: 700; color: var(--accent-text); line-height: 1; }
+  .mk__ck { font-size: var(--fs-small); color: var(--text-muted); }
+  .mk__ch { color: var(--text-strong); }
+  .mk__cr { font-size: var(--fs-small); font-weight: 700; }
+  .mk__other { padding-block: var(--s-6); }
+  @media (min-width: 768px) { .mk__grid, .mk__cl { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mk__list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); } }
+</style>

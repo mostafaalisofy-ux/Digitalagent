@@ -5,9 +5,9 @@ import type { Lang } from '../config/site';
 export const UI = {
   en: {
     meta: {
-      homeTitle: 'SayTamm | Digital Marketing & Performance Agency',
-      homeDesc: 'SayTamm connects strategy, creative, media and technology to help brands move forward through purposeful digital marketing and performance.',
-      servicesTitle: 'Services — Strategy, Creative, Media & Digital | SayTamm',
+      homeTitle: 'SayTamm | Digital Marketing & Performance Agency, Saudi Arabia & Egypt',
+      homeDesc: 'SayTamm (قول تم) is a digital marketing and performance agency for brands in Saudi Arabia, Egypt and the Gulf: strategy, Arabic content, paid ads, SEO and websites, measured against sales.',
+      servicesTitle: 'Digital Marketing Services: Strategy, Ads, SEO, Content & Web | SayTamm',
       servicesDesc: 'Ten digital marketing services in four disciplines — strategy, creative, media and digital — each planned around one business objective.',
       workTitle: 'Work — Case Studies and Results | SayTamm',
       workDesc: 'SayTamm work by industry, and case studies from e-commerce campaigns in Saudi Arabia and Egypt, with how each result was measured.',
@@ -51,9 +51,9 @@ export const UI = {
   },
   ar: {
     meta: {
-      homeTitle: 'قول تم | وكالة تسويق رقمي وأداء',
-      homeDesc: 'قول تم وكالة تسويق رقمي وأداء تجمع الاستراتيجية والإبداع والإعلانات والتقنية في منظومة واحدة لدعم نمو العلامات التجارية.',
-      servicesTitle: 'الخدمات — الاستراتيجية والإبداع والإعلانات والتقنية | قول تم',
+      homeTitle: 'قول تم | وكالة تسويق رقمي وأداء للعلامات في السعودية ومصر',
+      homeDesc: 'قول تم وكالة تسويق رقمي وأداء للعلامات في السعودية ومصر والخليج: استراتيجية، ومحتوى عربي، وإعلانات ممولة، وتحسين محركات البحث، ومواقع، تُقاس بالمبيعات والعملاء.',
+      servicesTitle: 'خدمات التسويق الرقمي: استراتيجية وإعلانات وSEO ومحتوى ومواقع | قول تم',
       servicesDesc: 'عشر خدمات في أربعة تخصصات: الاستراتيجية والاستشارات، والإبداع والمحتوى، والإعلانات والأداء، والتقنية والقنوات الرقمية.',
       workTitle: 'أعمالنا — دراسات الحالة والنتائج | قول تم',
       workDesc: 'أعمال قول تم حسب القطاع، ودراسات حالة لحملات تجارة إلكترونية في السعودية ومصر، مع طريقة قياس كل نتيجة.',
