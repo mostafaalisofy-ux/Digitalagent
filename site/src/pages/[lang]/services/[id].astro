@@ -10,9 +10,10 @@ import { SERVICES } from '../../../data/services';
 import { SERVICE_SEO, PROCESS, serviceSeo } from '../../../data/serviceSeo';
 import { CASES, showFigures } from '../../../data/cases';
 import { LOCALES, type Lang } from '../../../config/site';
-import { href, serviceHref, caseHref } from '../../../i18n/paths';
+import { href, serviceHref, caseHref, articleHref } from '../../../i18n/paths';
 import { t } from '../../../i18n/ui';
 import { ORG, abs, faqSchema, AREA } from '../../../data/seo';
+import { serviceGuides } from '../../../data/guides';
 
 export function getStaticPaths() {
   return LOCALES.flatMap((lang) => SERVICE_SEO.map((s) => ({ params: { lang, id: s.id } })));
@@ -25,6 +26,8 @@ const svc = SERVICES.find((s) => s.id === id)!;
 const AR = lang === 'ar';
 const paths = { en: serviceHref('en', id), ar: serviceHref('ar', id) };
 const cases = CASES.filter((c) => c.services.includes(id));
+const guides = serviceGuides(id);
+const G = AR ? { h: 'أدلة عن هذه الخدمة', all: 'كل المقالات' } : { h: 'Guides on this service', all: 'All insights' };
 const related = seo.related.map((r) => SERVICES.find((s) => s.id === r)!).filter(Boolean);
 const L = AR ? {
   inShort: 'باختصار', includes: 'ماذا تشمل الخدمة', forWho: 'لمن تناسب', how: 'كيف نعمل', cases: 'من أعمال الفريق', read: 'اقرأ دراسة الحالة',
@@ -101,6 +104,15 @@ const schema = [{
                 <span class="sv__cr">{L.read}<span class="arrow" aria-hidden="true"></span></span>
               </a></li>); })}
           </ul>
+        </div>
+      </section>
+    )}
+
+    {guides.length > 0 && (
+      <section class="section sv__block" aria-labelledby="gd-h">
+        <div class="container sv__two">
+          <div><h2 class="sv__h2" id="gd-h">{G.h}</h2><p class="sv__note"><a class="link-diag" href={href(lang, 'insights')}>{G.all}</a></p></div>
+          <ul role="list" class="sv__rel">{guides.map((a) => <li><a href={articleHref(lang, a.slug)}><span>{a.h1[lang]}</span><span class="sv__rs">{a.topic[lang]}</span></a></li>)}</ul>
         </div>
       </section>
     )}

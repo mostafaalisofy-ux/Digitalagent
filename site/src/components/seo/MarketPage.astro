@@ -7,9 +7,10 @@ import FinalCta from '../home/FinalCta.astro';
 import { market } from '../../data/markets';
 import { SERVICES } from '../../data/services';
 import { CASES, showFigures } from '../../data/cases';
-import { href, serviceHref, caseHref } from '../../i18n/paths';
+import { href, serviceHref, caseHref, articleHref } from '../../i18n/paths';
 import type { Lang } from '../../config/site';
 import { ORG, abs, faqSchema } from '../../data/seo';
+import { marketGuides } from '../../data/guides';
 interface Props { lang: Lang; mk: 'saudi' | 'egypt' }
 const { lang, mk } = Astro.props;
 const m = market(mk), AR = lang === 'ar';
@@ -17,6 +18,9 @@ const cases = CASES.filter((c) => c.market?.en === m.country);
 const services = m.services.map((id) => SERVICES.find((s) => s.id === id)!).filter(Boolean);
 const L = AR ? { svc: 'الخدمات', cases: 'من أعمال الفريق في هذا السوق', read: 'اقرأ دراسة الحالة', faq: 'أسئلة شائعة', cta: 'ابدأ مشروعك', other: mk === 'saudi' ? 'التسويق الرقمي في مصر' : 'التسويق الرقمي في السعودية', track: 'مشاريع قادها أعضاء من فريق قول تم، ومنها أعمال نُفّذت في وكالات أخرى.' }
   : { svc: 'Services', cases: 'From the team’s work in this market', read: 'Read the case study', faq: 'Frequently asked questions', cta: 'Start a project', other: mk === 'saudi' ? 'Digital marketing in Egypt' : 'Digital marketing in Saudi Arabia', track: 'Results from projects led by members of the SayTamm team, including work delivered at other agencies.' };
+const guides = marketGuides(mk);
+const G = AR ? { h: mk === 'saudi' ? 'أدلة للعلامات في السعودية' : 'أدلة للعلامات في مصر', all: 'كل المقالات' }
+  : { h: mk === 'saudi' ? 'Guides for brands in Saudi Arabia' : 'Guides for brands in Egypt', all: 'All insights' };
 const crumbs = [{ name: m.h1[lang], path: href(lang, mk) }];
 const schema = [{ '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${abs(href(lang, mk))}#page`, name: m.title[lang], description: m.desc[lang], inLanguage: lang,
   about: { '@type': 'Country', name: m.country }, publisher: ORG, mainEntity: { ...ORG },
@@ -49,6 +53,15 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'WebPage', '@id': `
         <h2 class="mk__h2" id="mk-c">{L.cases}</h2><p class="mk__track">{L.track}</p>
         <ul role="list" class="mk__cl">{cases.map((c) => { const k = c.kpis.find((x) => x.accent) ?? c.kpis[0]; return (
           <li><a href={caseHref(lang, c.slug)}><span class="mk__cs">{c.sector[lang]}</span>{showFigures(c) && <span class="mk__cv latin"><bdi>{k.value}</bdi></span>}{showFigures(c) && <span class="mk__ck">{k.label[lang]}</span>}<span class="mk__ch">{c.headline[lang]}</span><span class="mk__cr">{L.read}</span></a></li>); })}</ul>
+      </div>
+    </section>
+  )}
+  {guides.length > 0 && (
+    <section class="section mk__svc" aria-labelledby="mk-g">
+      <div class="container">
+        <h2 class="mk__h2" id="mk-g">{G.h}</h2>
+        <ul role="list" class="mk__list">{guides.map((a) => <li><a href={articleHref(lang, a.slug)}><span>{a.h1[lang]}</span><span class="mk__sum">{a.topic[lang]}</span></a></li>)}</ul>
+        <p class="mk__all"><a class="link-diag" href={href(lang, 'insights')}>{G.all}</a></p>
       </div>
     </section>
   )}
@@ -85,5 +98,6 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'WebPage', '@id': `
   .mk__ch { color: var(--text-strong); }
   .mk__cr { font-size: var(--fs-small); font-weight: 700; }
   .mk__other { padding-block: var(--s-6); }
+  .mk__all { margin-top: var(--s-5); }
   @media (min-width: 768px) { .mk__grid, .mk__cl { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mk__list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); } }
 </style>
