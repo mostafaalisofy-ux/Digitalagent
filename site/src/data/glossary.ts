@@ -64,4 +64,10 @@ export const TERMS: Term[] = [
     def: { en: 'The document that sets how a brand looks and speaks: logo use, colours, typefaces, imagery, layout and tone, with examples, so every team and supplier applies it the same way.', ar: 'المستند الذي يحدد كيف تبدو العلامة وكيف تتكلم: استخدام الشعار، والألوان، والخطوط، والصور، والتصميم، والنبرة، مع أمثلة، ليطبقها كل فريق ومورد بالطريقة نفسها.' } },
   { id: 'opt-in', term: { en: 'Marketing consent (opt-in)', ar: 'الموافقة على الرسائل التسويقية' }, article: 'email-marketing-guide',
     def: { en: 'A person’s recorded agreement to receive marketing messages by email, SMS or WhatsApp, with an easy way to withdraw it. Saudi Arabia and Egypt both require consent for direct marketing.', ar: 'موافقة موثقة من الشخص على تلقي الرسائل التسويقية بالبريد أو الرسائل النصية أو واتساب، مع طريقة سهلة لسحبها. وتشترط السعودية ومصر الموافقة على التسويق المباشر.' } },
+  { id: 'sales-funnel', term: { en: 'Sales funnel', ar: 'قمع المبيعات' }, article: 'sales-funnel-and-customer-journey',
+    def: { en: 'The stages people pass through before buying, usually awareness, consideration, conversion and loyalty. Each stage needs its own content, ad objective and measure.', ar: 'المراحل التي يمر بها الناس قبل الشراء، وهي عادة الوعي والاهتمام والتحويل والولاء. وكل مرحلة تحتاج محتواها وهدفها الإعلاني ومقياسها.' } },
+  { id: 'target-audience', term: { en: 'Target audience', ar: 'الجمهور المستهدف' }, article: 'how-to-define-your-target-audience',
+    def: { en: 'The group of people a business wants to reach, described by the problem they want solved and how they buy, not only by age and location.', ar: 'فئة الناس التي يريد النشاط الوصول إليها، موصوفة بالمشكلة التي يريدون حلها وطريقة شرائهم، لا بالعمر والموقع وحدهما.' } },
+  { id: 'lookalike-audience', term: { en: 'Lookalike audience', ar: 'الجمهور المشابه' },
+    def: { en: 'An audience an ad platform builds from people who resemble a source list you provide, such as your buyers or site visitors.', ar: 'جمهور تبنيه المنصة الإعلانية من أشخاص يشبهون قائمة مصدر تقدمها، مثل مشتريك أو زوار موقعك.' } },
 ];
