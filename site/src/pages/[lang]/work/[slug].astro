@@ -9,6 +9,7 @@ import { serviceName } from '../../../data/services';
 import { LOCALES, SITE, type Lang } from '../../../config/site';
 import { href, caseHref } from '../../../i18n/paths';
 import { t } from '../../../i18n/ui';
+import { pageCard } from '../../../data/seo';
 import { h } from '../../../i18n/home';
 export const getStaticPaths = () => LOCALES.flatMap((lang) => CASES.map((c) => ({ params: { lang, slug: c.slug }, props: { c } })));
 const lang = Astro.params.lang as Lang;
@@ -36,7 +37,8 @@ const schema = [{
   inLanguage: lang, about: c.sector[lang], author: { '@type': 'Organization', name: SITE.name, url: SITE.url },
   publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url, logo: { '@type': 'ImageObject', url: new URL('/brand/SayTamm_Symbol_Black.png', SITE.url).href } },
   mainEntityOfPage: new URL(paths[lang], SITE.url).href,
-  ...(c.visual ? { image: new URL(c.visual.images[0].src, SITE.url).href } : {}),
+  // image: the case visual, else the page's share card (no publication date is stored for cases, so none is given)
+  image: new URL(c.visual?.images[0].src ?? pageCard(paths[lang]) ?? `/og/saytamm-og-${lang}.png`, SITE.url).href,
 }, {
   '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: d.nav.work, item: new URL(href(lang, 'work'), SITE.url).href },

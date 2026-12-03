@@ -16,7 +16,7 @@ const url = abs(href(lang, 'glossary'));
 const schema = [{ '@context': 'https://schema.org', '@type': 'DefinedTermSet', '@id': `${url}#set`, name: T.title, description: T.desc, inLanguage: lang, url, publisher: ORG,
   hasDefinedTerm: terms.map((t) => ({ '@type': 'DefinedTerm', '@id': `${url}#${t.id}`, name: t.term[lang], alternateName: [t.abbr, t.term[other]].filter(Boolean), description: t.def[lang], inDefinedTermSet: `${url}#set`, url: `${url}#${t.id}` })) }];
 ---
-<Base lang={lang} page="insights" title={T.title} description={T.desc} schema={schema} crumbs={[{ name: T.hub, path: href(lang, 'insights') }, { name: T.eyebrow, path: href(lang, 'glossary') }]}>
+<Base lang={lang} page="insights" paths={{ en: href('en', 'glossary'), ar: href('ar', 'glossary') }} title={T.title} description={T.desc} schema={schema} crumbs={[{ name: T.hub, path: href(lang, 'insights') }, { name: T.eyebrow, path: href(lang, 'glossary') }]}>
   <PageHero eyebrow={T.eyebrow} title={T.h} intro={T.intro} />
   <section class="section gl">
     <div class="container">
