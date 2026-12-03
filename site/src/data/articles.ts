@@ -14,9 +14,11 @@ export interface Article {
   services: string[];              // related service ids
   terms: string[];                 // related glossary term ids
   keywords: Record<Lang, string[]>;
+  /** Official sources for any platform figure, date or rule, with the date they were read (rendered and cited in schema). */
+  sources?: { label: T; url: string; read: string }[];
 }
 
-export const ARTICLES: Article[] = [
+const BASE: Article[] = [
   {
     slug: 'how-to-choose-a-digital-marketing-agency',
     published: '2026-12-03', updated: '2026-12-03',
@@ -299,4 +301,7 @@ export const ARTICLES: Article[] = [
   },
 ];
 
+import { BATCH2 } from './articles2';
+import { BATCH3 } from './articles3';
+export const ARTICLES: Article[] = [...BASE, ...BATCH2, ...BATCH3];
 export const getArticle = (slug: string) => ARTICLES.find((a) => a.slug === slug);

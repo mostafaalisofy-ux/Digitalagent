@@ -1,5 +1,5 @@
 ---
-// Insights hub (SEO + GEO, 2026-12-03): every article, newest first, and the glossary. Schema: CollectionPage + ItemList.
+// Insights hub (SEO + GEO, 2026-12-03): every article grouped by subject (jump links at the top), and the glossary. Schema: CollectionPage + ItemList.
 import Base from '../../../layouts/Base.astro';
 import PageHero from '../../../components/PageHero.astro';
 import FinalCta from '../../../components/home/FinalCta.astro';
@@ -12,7 +12,19 @@ export const getStaticPaths = staticLangPaths;
 const lang = Astro.params.lang as Lang, AR = lang === 'ar';
 const T = AR ? { title: 'مقالات التسويق الرقمي والأداء | قول تم', desc: 'أدلة عملية للعلامات في السعودية ومصر: اختيار شركة التسويق، والعائد على الإنفاق الإعلاني، والتسويق بالأداء، والقياس، والظهور في إجابات الذكاء الاصطناعي، وخطط المواسم.', eyebrow: 'مقالات', h: ['إجابات واضحة', 'قبل أن تنفق.'], intro: 'أدلة قصيرة نكتبها لأصحاب القرار في السعودية ومصر: ماذا تسأل، وماذا تقيس، وكيف تقرأ الأرقام.', read: 'اقرأ المقال', gl: 'قاموس التسويق الرقمي', gld: `${TERMS.length} مصطلحاً بتعريفات قصيرة بالعربية والإنجليزية: ROAS وCPA وCTR والإسناد وGEO وغيرها.` }
   : { title: 'Digital Marketing & Performance Insights | SayTamm', desc: 'Practical guides for brands in Saudi Arabia and Egypt: choosing an agency, ROAS, performance marketing, measurement, appearing in AI answers and seasonal plans.', eyebrow: 'Insights', h: ['Clear answers', 'before you spend.'], intro: 'Short guides for decision-makers in Saudi Arabia and Egypt: what to ask, what to measure and how to read the numbers.', read: 'Read the article', gl: 'Marketing glossary', gld: `${TERMS.length} terms with short definitions in Arabic and English: ROAS, CPA, CTR, attribution, GEO and more.` };
-const list = [...ARTICLES].sort((x, y) => y.updated.localeCompare(x.updated));
+// Subject groups, keyed by the article's English topic. A topic missing here falls into the first group, so nothing disappears.
+const GROUPS = [
+  { id: 'start', en: 'Start here', ar: 'ابدأ من هنا', topics: ['Basics', 'Choosing an agency', 'Working with an agency', 'Planning'] },
+  { id: 'ads', en: 'Paid media', ar: 'الإعلانات الممولة', topics: ['Paid media'] },
+  { id: 'stores', en: 'Online stores and sales', ar: 'المتاجر والمبيعات', topics: ['E-commerce', 'Sales', 'Websites'] },
+  { id: 'measure', en: 'Measurement', ar: 'القياس', topics: ['Measurement'] },
+  { id: 'content', en: 'Content, social and creators', ar: 'المحتوى والسوشيال وصنّاع المحتوى', topics: ['Content', 'Social media', 'Creators'] },
+  { id: 'search', en: 'Search and AI', ar: 'البحث والذكاء الاصطناعي', topics: ['Search and AI'] },
+  { id: 'sectors', en: 'Sectors and seasons', ar: 'القطاعات والمواسم', topics: ['Sectors', 'Seasons'] },
+];
+const groupOf = (t: string) => GROUPS.find((g) => g.topics.includes(t)) ?? GROUPS[0];
+const groups = GROUPS.map((g) => ({ ...g, items: ARTICLES.filter((a) => groupOf(a.topic.en) === g) })).filter((g) => g.items.length);
+const list = groups.flatMap((g) => g.items);
 const schema = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: T.title, description: T.desc, inLanguage: lang, publisher: ORG, url: abs(href(lang, 'insights')),
   mainEntity: { '@type': 'ItemList', itemListElement: list.map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(articleHref(lang, a.slug)), name: a.h1[lang] })) } }];
 ---
@@ -20,15 +32,25 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', n
   <PageHero eyebrow={T.eyebrow} title={T.h} intro={T.intro} />
   <section class="section ins">
     <div class="container">
-      <ul role="list" class="ins__grid">
-        {list.map((a) => (
-          <li class="ins__card"><a href={articleHref(lang, a.slug)}>
-            <span class="ins__topic">{a.topic[lang]}</span>
-            <h2 class="ins__h">{a.h1[lang]}</h2>
-            <p class="ins__p">{a.desc[lang]}</p>
-            <span class="ins__go">{T.read}<span class="arrow" aria-hidden="true"></span></span>
-          </a></li>
-        ))}
+      <nav class="ins__nav" aria-label={AR ? 'المواضيع' : 'Topics'}>
+        <ul role="list">{groups.map((g) => <li><a href={`#${g.id}`}>{g[lang]} <span>{g.items.length}</span></a></li>)}<li><a href={href(lang, 'glossary')}>{T.gl}</a></li></ul>
+      </nav>
+      {groups.map((g) => (
+        <section class="ins__group" id={g.id} aria-labelledby={`${g.id}-h`}>
+          <h2 class="ins__gh" id={`${g.id}-h`}>{g[lang]}</h2>
+          <ul role="list" class="ins__grid">
+            {g.items.map((a) => (
+              <li class="ins__card"><a href={articleHref(lang, a.slug)}>
+                <span class="ins__topic">{a.topic[lang]}</span>
+                <h3 class="ins__h">{a.h1[lang]}</h3>
+                <p class="ins__p">{a.desc[lang]}</p>
+                <span class="ins__go">{T.read}<span class="arrow" aria-hidden="true"></span></span>
+              </a></li>
+            ))}
+          </ul>
+        </section>
+      ))}
+      <ul role="list" class="ins__grid ins__grid--gl">
         <li class="ins__card ins__card--gl"><a href={href(lang, 'glossary')}>
           <span class="ins__topic">A–Z</span><h2 class="ins__h">{T.gl}</h2><p class="ins__p">{T.gld}</p><span class="ins__go">{T.read}<span class="arrow" aria-hidden="true"></span></span>
         </a></li>
@@ -38,6 +60,13 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', n
   <FinalCta lang={lang} />
 </Base>
 <style>
+  .ins__nav { position: sticky; top: var(--hdr, 72px); z-index: 2; background: var(--bg); padding: var(--s-3) 0; margin-bottom: var(--s-5); border-bottom: 1px solid var(--line); }
+  .ins__nav ul { margin: 0; padding: 0; list-style: none; display: flex; gap: var(--s-2); overflow-x: auto; scrollbar-width: none; }
+  .ins__nav a { display: inline-flex; gap: 6px; white-space: nowrap; padding: 6px 14px; border: 1px solid var(--line-strong); border-radius: 99px; font-size: var(--fs-small); color: var(--text-strong); text-decoration: none; }
+  .ins__nav a:hover { border-color: var(--accent); }
+  .ins__nav span { color: var(--text-muted); }
+  .ins__group { scroll-margin-top: calc(var(--hdr, 72px) + 64px); margin-bottom: var(--s-7); }
+  .ins__gh { font-size: var(--fs-h2); margin-bottom: var(--s-4); }
   .ins__grid { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--s-4); }
   .ins__card a { height: 100%; display: grid; gap: var(--s-3); align-content: start; padding: var(--s-6); background: var(--surface); border: 1px solid var(--line); border-radius: 16px; text-decoration: none; color: inherit; transition: border-color var(--d-2), transform var(--d-2); }
   .ins__card a:hover { border-color: var(--accent); transform: translateY(-3px); }
