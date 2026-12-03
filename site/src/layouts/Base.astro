@@ -1,10 +1,5 @@
 ---
-import '@fontsource/ibm-plex-sans-arabic/400.css';
-import '@fontsource/ibm-plex-sans-arabic/500.css';
-import '@fontsource/ibm-plex-sans-arabic/700.css';
-import plexAr400 from '@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-400-normal.woff2?url';
-import plexAr500 from '@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-500-normal.woff2?url';
-import plexAr700 from '@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-700-normal.woff2?url';
+import '../styles/plex-ar.css';
 import '../styles/global.css';
 import '../styles/motion.css';
 import Header from '../components/Header.astro';
@@ -97,9 +92,9 @@ const jsonLd = [{
   <link rel="icon" href="/brand/SayTamm_Symbol_Signature_Black-Purple.svg" type="image/svg+xml" media="(prefers-color-scheme: light)" />
   <link rel="icon" href="/brand/SayTamm_Symbol_Signature_White-Purple.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)" />
   {lang === 'en' && <link rel="preload" href="/fonts/satoshi/Satoshi-700.woff2" as="font" type="font/woff2" crossorigin />}
-  {lang === 'ar' && <link rel="preload" href={plexAr700} as="font" type="font/woff2" crossorigin />}
-  {lang === 'ar' && <link rel="preload" href={plexAr500} as="font" type="font/woff2" crossorigin />}
-  {lang === 'ar' && <link rel="preload" href={plexAr400} as="font" type="font/woff2" crossorigin />}
+  {lang === 'ar' && <link rel="preload" href="/fonts/plex-ar/plex-ar-700.woff2" as="font" type="font/woff2" crossorigin />}
+  {lang === 'ar' && <link rel="preload" href="/fonts/plex-ar/plex-ar-500.woff2" as="font" type="font/woff2" crossorigin />}
+  {lang === 'ar' && <link rel="preload" href="/fonts/plex-ar/plex-ar-400.woff2" as="font" type="font/woff2" crossorigin />}
   <script is:inline>document.documentElement.classList.add('js');window.dataLayer=window.dataLayer||[];</script>
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 </head>
@@ -133,7 +128,7 @@ const jsonLd = [{
     // Reduced motion: nothing autoplays; the studio buttons still play with sound on request.
     // Page weight (2026-12-01): in-view videos carry data-src / data-poster instead of src / poster. A poster is set when
     // the video comes within ~1.5 screens, the file only when it is about to play (data-src-m: lighter file for phones).
-    // data-wide: decorative wall videos that play on wide screens only; phones keep their poster.
+    // data-wide: decorative wall videos that play on wide screens only; phones keep their poster (data-poster-s: a smaller one).
     const vids = [...document.querySelectorAll<HTMLVideoElement>('video.js-inview')];
     const arm = (v: HTMLVideoElement) => { if (!v.getAttribute('src') && v.dataset.src) v.src = (innerWidth < 760 && v.dataset.srcM) || v.dataset.src; };
     (window as unknown as { stArm: typeof arm }).stArm = arm;
@@ -144,7 +139,7 @@ const jsonLd = [{
         vt = false;
         for (const v of vids) {
           const r = v.getBoundingClientRect();
-          if (v.dataset.poster && !v.poster && r.top < innerHeight * 2.5 && r.bottom > -innerHeight && r.left < innerWidth * 2.5 && r.right > -innerWidth * 1.5) v.poster = v.dataset.poster;
+          if (v.dataset.poster && !v.poster && r.top < innerHeight * 2.5 && r.bottom > -innerHeight && r.left < innerWidth * 2.5 && r.right > -innerWidth * 1.5) v.poster = (innerWidth < 760 && v.dataset.posterS) || v.dataset.poster;
           if (still) continue;
           const vis = Math.max(0, Math.min(r.bottom, innerHeight) - Math.max(r.top, 0)) / (r.height || 1);
           const hvis = Math.max(0, Math.min(r.right, innerWidth) - Math.max(r.left, 0)) / (r.width || 1);

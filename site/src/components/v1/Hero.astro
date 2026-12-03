@@ -15,10 +15,14 @@ const d = t(lang).hero; const c = v1(lang); const m = c.motion;
 const WALL = ['altopiano/fire', 'techhive/hook-a', 'niimee/week', 'jora/jora-0605', 'kheir-zaman/kz-2', 'dilava/croissant', 'altopiano/pasta', 'techhive/white-friday',
   'nana/nana-here', 'dilava/cold-coffee', 'botella/store-tour', 'altopiano/iftar'];
 const cols = [0, 1, 2].map((k) => WALL.filter((_, i) => i % 3 === k));
+// Mobile speed (2026-12-03): below 1024px the wall sat at 9% opacity yet cost ~150 KB before the headline settled. Phones and
+// small tablets now get a blank 1-pixel source instead (no request) and the wall is not drawn there.
+// Tamm loads lazily (he is not the largest paint; the headline is), so the Arabic fonts reach the headline first.
+const BLANK = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 ---
 <section class="vh" aria-labelledby="vh-title">
   <div class="vh__wall" aria-hidden="true">
-    {cols.map((col, k) => <div class={`vh__col vh__col--${k}`}>{[...col, ...col].map((p) => <img src={`/media/work-motion/${p}.webp`} srcset={`/media/work-motion/${p}-s.webp 320w, /media/work-motion/${p}.webp 540w`} sizes="(max-width: 600px) 150px, 295px" width="270" height="480" alt="" decoding="async" fetchpriority="low" />)}</div>)}
+    {cols.map((col, k) => <div class={`vh__col vh__col--${k}`}>{[...col, ...col].map((p) => <picture><source media="(max-width: 1023px)" srcset={BLANK} /><img src={`/media/work-motion/${p}.webp`} srcset={`/media/work-motion/${p}-s.webp 320w, /media/work-motion/${p}.webp 540w`} sizes="(max-width: 600px) 150px, 295px" width="270" height="480" alt="" decoding="async" fetchpriority="low" /></picture>)}</div>)}
   </div>
   <div class="container vh__grid">
     <div class="vh__copy">
@@ -36,7 +40,7 @@ const cols = [0, 1, 2].map((k) => WALL.filter((_, i) => i % 3 === k));
     <div class="stage" id="stage" aria-hidden="true">
       <span class="stage__blade"></span>
       <span class="stage__floor"></span>
-      <img class="stage__tamm" id="stageTamm" src="/media/tamm-cut.webp" width="472" height="941" alt="" decoding="async" fetchpriority="high" />
+      <img class="stage__tamm" id="stageTamm" src="/media/tamm-cut.webp" width="472" height="941" alt="" decoding="async" loading="lazy" />
       <p class="stage__bubble" id="stageBubble" data-lines={JSON.stringify(m.bubble)} set:html={m.bubble[0]} />
       {m.chips.map((ch, i) => <span class={`stage__chip stage__chip--${i + 1}`}>{ch}</span>)}
     </div>
@@ -138,7 +142,7 @@ const cols = [0, 1, 2].map((k) => WALL.filter((_, i) => i % 3 === k));
     .vh__title { font-size: clamp(3.2rem, 15vw, 5.5rem); }
     .stage { max-width: 440px; }
   }
-  @media (max-width: 1023px) { .vh__wall { width: 100%; opacity: .09; } }
+  @media (max-width: 1023px) { .vh__wall { display: none; } }
   @media (prefers-reduced-motion: reduce) {
     .vh__col { animation: none; }
     .stage__blade { animation: none; transform: translateX(-50%) rotate(45deg); }

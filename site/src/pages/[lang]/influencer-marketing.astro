@@ -17,20 +17,21 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'Service', name: c.
   provider: { '@type': 'Organization', name: SITE.name, url: SITE.url } }];
 ---
 <Base lang={lang} page="influencers" title={c.title} description={c.desc} schema={schema}>
-  <!-- hero: the words over a slow wall of creator videos -->
+  <!-- hero: the words over a slow wall of creator videos. Mobile speed (2026-12-03): phones get 288px posters for the wall
+       (data-poster-s, ~half the bytes) and the hero copy is shown at once (no reveal), as on the home page. -->
   <section class="ih" aria-labelledby="ih-title">
     <div class="ih__wall" aria-hidden="true">
       {cols.map((col, i) => (
         <div class:list={['ih__col', `ih__col--${i}`]}>
-          {[...col, ...col].map((x) => <video class="js-inview" data-wide muted loop playsinline preload="none" data-poster={infMedia(`${x.clip}.webp`)} data-src={infMedia(`${x.clip}.mp4`)}></video>)}
+          {[...col, ...col].map((x) => <video class="js-inview" data-wide muted loop playsinline preload="none" data-poster={infMedia(`${x.clip}.webp`)} data-poster-s={infMedia(`${x.clip}-s.webp`)} data-src={infMedia(`${x.clip}.mp4`)}></video>)}
         </div>
       ))}
     </div>
     <div class="container ih__in">
-      <p class="eyebrow" data-reveal><span class="t-rule" aria-hidden="true"></span>{c.eyebrow}</p>
-      <h1 class="ih__title" id="ih-title" data-reveal>{c.h1[0]}<br /><em>{c.h1[1]}</em></h1>
-      <p class="ih__intro" data-reveal>{c.intro}</p>
-      <div class="ih__ctas" data-reveal>
+      <p class="eyebrow"><span class="t-rule" aria-hidden="true"></span>{c.eyebrow}</p>
+      <h1 class="ih__title" id="ih-title">{c.h1[0]}<br /><em>{c.h1[1]}</em></h1>
+      <p class="ih__intro">{c.intro}</p>
+      <div class="ih__ctas">
         <a class="btn btn--primary" href={`${href(lang, 'contact')}?service=creative`} data-track="cta_click" data-cta-id="influencers_hero" data-cta-location="influencers">{c.cta}</a>
         <a class="link-diag" href="#all">{c.seeAll}</a>
       </div>

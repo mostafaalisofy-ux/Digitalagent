@@ -14,7 +14,7 @@ const m = v1(lang).motion;
       <h2 class="reel__title" id="reel-title" data-reveal>{m.reelTitle}</h2>
     </header>
     <div class="reel__film" data-reveal>
-      <video class="js-inview" muted loop playsinline preload="none" poster={`/media/showreel-${lang}.webp`} data-src={`/media/showreel-${lang}.mp4`} data-src-m={`/media/showreel-${lang}-m.mp4`} aria-label={m.reelTitle}></video>
+      <video class="js-inview" muted loop playsinline preload="none" data-poster={`/media/showreel-${lang}.webp`} data-src={`/media/showreel-${lang}.mp4`} data-src-m={`/media/showreel-${lang}-m.mp4`} aria-label={m.reelTitle}></video>
       <button class="reel__sound" type="button" data-on={m.soundOn} data-off={m.soundOff} aria-pressed="false">
         <span class="reel__ico" aria-hidden="true"></span><span class="reel__lbl">{m.soundOn}</span>
       </button>
