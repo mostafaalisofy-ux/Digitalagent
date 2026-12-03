@@ -1,4 +1,4 @@
-// Shared engine for the five SayTamm reels (9:16, Arabic, IBM Plex Sans Arabic only). Loaded first; each reel file then defines REEL:
+// Shared engine for the five SayTamm reels (9:16; Arabic in IBM Plex Sans Arabic, English in Satoshi, CFG.lang). Loaded first; each reel file then defines REEL:
 // { DUR, T_TAMM, T_WIPE, tag, init(), draw(t), score(k) }. Everything is computed from t in window.seek(t): no timers, no state.
 'use strict';
 const CFG = __CFG__, W = 1080, H = 1920;
@@ -13,7 +13,8 @@ const hex = (h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), pa
 const mix = (a, b, k) => { const A = hex(a), B = hex(b); return `rgb(${A.map((v, i) => Math.round(lerp(v, B[i], k))).join(',')})`; };
 const rgba = (h, a) => { const c = hex(h); return `rgba(${c[0]},${c[1]},${c[2]},${a})`; };
 const rnd = (i) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
-const font = (wt, px) => `${wt} ${px}px Plex`;
+const LANG = CFG.lang || 'ar', EN = LANG === 'en', DIR = EN ? 'ltr' : 'rtl';
+const font = (wt, px) => `${wt} ${px}px ${EN ? 'Satoshi, Plex' : 'Plex'}`;
 let SYMBOL; const IMG = {};
 
 // ---------- footage (30 fps JPEG sequences from prep.py, loaded on demand; seek() awaits draw) ----------
@@ -39,24 +40,26 @@ function vignette(a = 0.55) { const g = ctx.createRadialGradient(W / 2, H / 2, H
 
 // ---------- text ----------
 function T(s, x, y, o = {}) {
-  ctx.save(); ctx.font = font(o.wt || 700, o.sz || 60); ctx.direction = o.dir || 'rtl'; ctx.textAlign = o.align || 'center'; ctx.textBaseline = 'alphabetic';
+  ctx.save(); ctx.font = font(o.wt || 700, o.sz || 60); ctx.direction = o.dir || DIR; ctx.textAlign = o.align || 'center'; ctx.textBaseline = 'alphabetic';
   ctx.globalAlpha *= o.a ?? 1; ctx.fillStyle = o.col || COL.soft; if (o.ls) ctx.letterSpacing = o.ls + 'px'; ctx.fillText(s, x, y); ctx.restore();
 }
-function tw(s, sz, wt = 700) { ctx.save(); ctx.font = font(wt, sz); ctx.direction = 'rtl'; const w = ctx.measureText(s).width; ctx.restore(); return w; }
+function tw(s, sz, wt = 700) { ctx.save(); ctx.font = font(wt, sz); ctx.direction = DIR; const w = ctx.measureText(s).width; ctx.restore(); return w; }
 // one line, word by word: each word rises out of a mask; o.hi = indices of words in purple; o.t1 = out time
+// o.align: 'right' puts the line's right edge on cx, 'left' its left edge; default centred. Arabic runs right to left, English left to right.
 function kline(s, cx, y, t, t0, o = {}) {
   const sz = o.sz || 84, wt = o.wt || 700, ws = s.split(' '), stag = o.stag ?? 0.07, dur = o.dur ?? 0.5;
-  ctx.save(); ctx.font = font(wt, sz); ctx.direction = 'rtl'; ctx.textAlign = 'right';
+  ctx.save(); ctx.font = font(wt, sz); ctx.direction = DIR; ctx.textAlign = EN ? 'left' : 'right';
   const sp = ctx.measureText(' ').width, wd = ws.map((w) => ctx.measureText(w).width), tot = wd.reduce((a, b) => a + b, 0) + sp * (ws.length - 1);
-  let x = o.align === 'right' ? cx : cx + tot / 2;
+  const left = o.align === 'right' ? cx - tot : o.align === 'left' ? cx : cx - tot / 2;
+  let x = EN ? left : left + tot;
   ws.forEach((w, i) => {
     const a = t0 + i * stag, p = eo5(seg(t, a, a + dur)), q = o.t1 != null ? ei(seg(t, o.t1 + i * 0.03, o.t1 + 0.28 + i * 0.03)) : 0;
     if (p > 0 && q < 1) {
-      ctx.save(); ctx.beginPath(); ctx.rect(x - wd[i] - 12, y - sz * 1.3, wd[i] + 24, sz * 1.9); ctx.clip();
+      const x0 = EN ? x : x - wd[i]; ctx.save(); ctx.beginPath(); ctx.rect(x0 - 12, y - sz * 1.3, wd[i] + 24, sz * 1.9); ctx.clip();
       ctx.fillStyle = (o.hi || []).includes(i) ? (o.hic || COL.pi) : (o.col || COL.soft); ctx.globalAlpha *= o.a ?? 1;
       ctx.fillText(w, x, y + (1 - p) * sz * 1.35 - q * sz * 1.35); ctx.restore();
     }
-    x -= wd[i] + sp;
+    x += (EN ? 1 : -1) * (wd[i] + sp);
   });
   ctx.restore(); return tot;
 }
@@ -92,11 +95,13 @@ function split45(cx, cy, dist, a, fn) {
 
 // ---------- series furniture ----------
 function tagPill(t, s, t0 = 0.25) {   // the series tag at the top: what the reel is for
-  const p = eo5(seg(t, t0, t0 + 0.5)); if (p <= 0) return; const sz = 30, w = tw(s, sz, 500) + 74, x = W - 80 - w, y = 196;
-  ctx.save(); ctx.globalAlpha = p; card(x, y - (1 - p) * 30, w, 58, 29, 'rgba(23,23,30,0.88)', '#2E2D39', 2);
-  ctx.fillStyle = COL.pu; ctx.fillRect(x + w - 34, y + 22 - (1 - p) * 30, 14, 14); T(s, x + w - 50, y + 40 - (1 - p) * 30, { sz, wt: 500, col: COL.soft, align: 'right' }); ctx.restore();
+  const p = eo5(seg(t, t0, t0 + 0.5)); if (p <= 0) return; const sz = 30, w = tw(s, sz, 500) + 74, x = EN ? 80 : W - 80 - w, y = 196, dy = (1 - p) * 30;
+  ctx.save(); ctx.globalAlpha = p; card(x, y - dy, w, 58, 29, 'rgba(23,23,30,0.88)', '#2E2D39', 2); ctx.fillStyle = COL.pu;
+  if (EN) { ctx.fillRect(x + 20, y + 22 - dy, 14, 14); T(s, x + 50, y + 40 - dy, { sz, wt: 500, col: COL.soft, align: 'left' }); }
+  else { ctx.fillRect(x + w - 34, y + 22 - dy, 14, 14); T(s, x + w - 50, y + 40 - dy, { sz, wt: 500, col: COL.soft, align: 'right' }); }
+  ctx.restore();
 }
-function stampTamm(t, t0, cx, cy, s = 'تمّ.', sz = 230) {   // the payoff: «تمّ» lands, the bar draws under it
+function stampTamm(t, t0, cx, cy, s = EN ? 'Done.' : 'تمّ.', sz = 230) {   // the payoff: «تمّ» lands, the bar draws under it
   const p = back(seg(t, t0, t0 + 0.38), 2.2); if (p <= 0) return; const k = lerp(1.6, 1, eo(seg(t, t0, t0 + 0.3)));
   ctx.save(); ctx.translate(cx, cy); ctx.scale(k, k); ctx.globalAlpha = clamp(p * 1.4); T(s, 0, 0, { sz, wt: 700 }); ctx.restore();
   const bw = eo5(seg(t, t0 + 0.12, t0 + 0.5)) * tw(s, sz) * 0.9; ctx.fillStyle = COL.pu; ctx.fillRect(cx - bw / 2, cy + sz * 0.3, bw, sz * 0.07);
@@ -108,7 +113,7 @@ function endCard(t, T_END) {
   const r1 = eo5(seg(t, T_END + 0.55, T_END + 1.05)), r2 = eo5(seg(t, T_END + 0.75, T_END + 1.25));
   ctx.save(); ctx.beginPath(); ctx.rect(0, cy + 190, W, 200); ctx.clip();
   T('www.saytamm.com', W / 2, cy + 270 + (1 - r1) * 80, { sz: 60, wt: 600, dir: 'ltr', ls: 2 });
-  T('وكالة تسويق رقمي وأداء', W / 2, cy + 340 + (1 - r2) * 80, { sz: 36, wt: 500, col: COL.mu });
+  T(EN ? 'A digital marketing & performance agency' : 'وكالة تسويق رقمي وأداء', W / 2, cy + 340 + (1 - r2) * 80, { sz: EN ? 34 : 36, wt: 500, col: COL.mu });
   ctx.restore();
   const bw = eo5(seg(t, T_END + 0.9, T_END + 1.5)) * 120; ctx.fillStyle = COL.pu; ctx.fillRect(W / 2 - bw / 2, cy + 380, bw, 5);
 }
@@ -176,6 +181,7 @@ window.renderAudio = async () => {
 };
 function boot() { window.DUR_S = REEL.DUR; window.ready = (async () => {
   await Promise.all([300, 400, 500, 600, 700].map((w) => document.fonts.load(`${w} 40px Plex`, 'قول تمّ 0123 www.saytamm.com «»')));
+  if (EN) await Promise.all([400, 500, 700].map((w) => document.fonts.load(`${w} 40px Satoshi`, 'Say it. Done. 0123')));
   SYMBOL = new Image(); SYMBOL.src = '__SYMBOL__'; await SYMBOL.decode();
   for (const n of REEL.images || []) { const im = new Image(); im.src = `__ASSETS__/${n}`; await im.decode(); IMG[n] = im; }
   if (REEL.init) await REEL.init();

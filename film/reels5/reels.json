@@ -182,6 +182,78 @@
  "4": {
   "slug": "before-signing",
   "file": "r4_signing.js",
+  "lang": "en",
+  "title": "Before you sign",
+  "vo": {
+   "take": "handover/launch-film/reels5/before-signing/vo/EN_take2.mp3",
+   "cuts": [
+    [
+     0.0,
+     2.48,
+     0.3
+    ],
+    [
+     2.56,
+     3.92,
+     2.85
+    ],
+    [
+     4.4,
+     6.0,
+     4.3
+    ],
+    [
+     6.32,
+     7.6,
+     6.75
+    ],
+    [
+     7.84,
+     9.64,
+     8.75
+    ],
+    [
+     9.76,
+     12.8,
+     10.6
+    ],
+    [
+     13.2,
+     14.24,
+     13.75
+    ],
+    [
+     14.64,
+     16.08,
+     14.95
+    ],
+    [
+     16.56,
+     17.84,
+     16.85
+    ],
+    [
+     18.24,
+     20.56,
+     18.4
+    ],
+    [
+     20.96,
+     23.04,
+     21.0
+    ]
+   ]
+  }
+ },
+ "5": {
+  "slug": "first-3-seconds",
+  "file": "r5_hook.js",
+  "title": "The first 3 seconds",
+  "lang": "en"
+ },
+ "4ar": {
+  "slug": "before-signing-ar",
+  "file": "r4_signing.js",
   "title": "قبل التوقيع",
   "vo": {
    "take": "handover/launch-film/reels5/before-signing/vo/reel4_take.mp3",
@@ -242,11 +314,7 @@
      21.0
     ]
    ]
-  }
- },
- "5": {
-  "slug": "first-3-seconds",
-  "file": "r5_hook.js",
-  "title": "أول 3 ثواني"
+  },
+  "lang": "ar"
  }
 }

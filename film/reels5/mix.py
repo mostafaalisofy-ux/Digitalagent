@@ -37,7 +37,7 @@ for _ in range(5):
     I = lufs(mas)
     if abs(I + 14.0) < 0.25: break
     G += -14.0 - I
-out = os.path.join(D, f"SayTamm_Reel{N}_{R['slug']}_AR_9x16.mp4")
+out = os.path.join(D, f"SayTamm_Reel{N}_{R['slug']}_{R.get('lang', 'ar').upper()}_9x16.mp4")
 r = run('ffmpeg', '-y', '-v', 'error', '-i', os.path.join(D, 'picture.mp4'), '-i', mas, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '320k', '-shortest', '-movflags', '+faststart', out)
 if r.returncode: sys.exit(r.stderr)
 run('ffmpeg', '-y', '-v', 'error', '-ss', str(M.get('COVER') or 2.0), '-i', out, '-frames:v', '1', '-q:v', '2', os.path.join(D, f"cover_reel{N}_{R['slug']}.jpg"))
