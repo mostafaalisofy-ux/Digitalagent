@@ -146,6 +146,9 @@ p { text-wrap: pretty; }
   }
   html { scroll-snap-type: y proximity; scroll-padding-top: var(--hdr); }
   main > section, main > .fit, [data-fit] { scroll-snap-align: start; }
+  /* the first section is not a snap point: otherwise the browser snaps the page a few pixels down on load,
+     cutting the top of the hero and stopping the browser's LCP measurement (speed check 2026-12-03) */
+  main > :first-child { scroll-snap-align: none; }
   .fit-screen { min-height: var(--fit); display: flex; flex-direction: column; justify-content: center; }
 }
 /* short laptop screens: a little less air and slightly smaller lead text so every section still fits */

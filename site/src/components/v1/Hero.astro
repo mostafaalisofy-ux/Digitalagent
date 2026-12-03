@@ -22,13 +22,13 @@ const cols = [0, 1, 2].map((k) => WALL.filter((_, i) => i % 3 === k));
   </div>
   <div class="container vh__grid">
     <div class="vh__copy">
-      <p class="eyebrow" data-reveal style="--delay:80ms"><span class="t-rule" aria-hidden="true"></span>{d.eyebrow}</p>
+      <p class="eyebrow"><span class="t-rule" aria-hidden="true"></span>{d.eyebrow}</p>
       <h1 class="vh__title" id="vh-title" data-reveal-group>
         <span class="line" style="--delay:160ms"><span><span class="vh__typed" id="vhTyped">{d.l1}</span><i class="vh__caret" id="vhCaret" aria-hidden="true"></i><span class="vh__rest" id="vhRest" aria-hidden="true"></span></span></span>
         <span class="line vh__accent" id="vhL2" style="--delay:280ms"><span>{d.l2}</span></span>
       </h1>
-      <p class="vh__sub" data-reveal style="--delay:460ms">{d.sub}</p>
-      <div class="vh__ctas" data-reveal style="--delay:560ms">
+      <p class="vh__sub">{d.sub}</p>
+      <div class="vh__ctas">
         <a class="btn btn--primary" href={href(lang, 'contact')} data-track="cta_click" data-cta-id="start_project" data-cta-location="hero">{d.cta}<span class="arrow" aria-hidden="true"></span></a>
         <a class="link-diag" href={href(lang, 'work')} data-track="cta_click" data-cta-id="explore_work" data-cta-location="hero">{d.cta2}</a>
       </div>
