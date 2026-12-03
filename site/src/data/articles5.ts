@@ -50,7 +50,7 @@ export const BATCH5: Article[] = [
     published: D, updated: D,
     topic: { en: 'Choosing an agency', ar: 'اختيار الوكالة' },
     title: { en: 'How Digital Marketing Agencies Price Their Work | SayTamm', ar: 'كيف تُسعّر شركات التسويق الإلكتروني خدماتها؟ | قول تم' },
-    desc: { en: 'Agency pricing models in Saudi Arabia and Egypt (retainer, project, performance-linked), what drives the price, what a package should include and the warning signs.', ar: 'نماذج تسعير شركات التسويق في السعودية ومصر (اشتراك شهري، مشروع، مرتبط بالأداء)، وما الذي يحدد السعر، وماذا يجب أن تشمل الباقة، وعلامات التحذير.' },
+    desc: { en: 'Agency pricing models in Saudi Arabia and Egypt (retainer, project, performance-linked), what drives price, what a package should include, warning signs.', ar: 'نماذج تسعير شركات التسويق في السعودية ومصر (اشتراك شهري، مشروع، مرتبط بالأداء)، وما الذي يحدد السعر، وماذا يجب أن تشمل الباقة، وعلامات التحذير.' },
     h1: { en: 'How digital marketing agencies price their work', ar: 'كيف تُسعّر شركات التسويق الإلكتروني خدماتها؟' },
     answer: {
       en: 'Agencies usually charge a monthly retainer for ongoing work, a project fee for defined deliverables such as a website or an identity, or a fee partly linked to performance. The price depends on scope, channels, production volume, languages and markets, and the seniority of the team. Compare what is included and who does the work, and keep the ad budget separate from the fee.',
@@ -167,7 +167,7 @@ export const BATCH5: Article[] = [
     published: D, updated: D,
     topic: { en: 'Planning', ar: 'التخطيط' },
     title: { en: 'How to Define Your Target Audience in Marketing | SayTamm', ar: 'كيف تحدد الجمهور المستهدف في التسويق؟ | قول تم' },
-    desc: { en: 'A practical way to define a target audience for marketing and ad campaigns: the buyer, the problem, where they look, what stops them, and how it becomes targeting.', ar: 'طريقة عملية لتحديد الجمهور المستهدف في التسويق والحملات الإعلانية: المشتري، والمشكلة، وأين يبحث، وما الذي يوقفه، وكيف يتحول ذلك إلى استهداف.' },
+    desc: { en: 'A practical way to define a target audience for marketing and ads: the buyer, the problem, where they look, what stops them, and how it becomes targeting.', ar: 'طريقة عملية لتحديد الجمهور المستهدف في التسويق والحملات الإعلانية: المشتري، والمشكلة، وأين يبحث، وما الذي يوقفه، وكيف يتحول ذلك إلى استهداف.' },
     h1: { en: 'How to define your target audience', ar: 'كيف تحدد الجمهور المستهدف في التسويق؟' },
     answer: {
       en: 'Define the audience by the problem and the buying moment, not only by age and gender: who buys, what they are trying to solve, where they look for answers, what makes them hesitate and what convinces them. Start from your best existing customers, then turn the description into messages and ad targeting, and let results refine it.',
@@ -321,7 +321,7 @@ export const BATCH5: Article[] = [
     published: D, updated: D,
     topic: { en: 'Seasons', ar: 'المواسم' },
     title: { en: 'Eid Marketing Plan: Eid al-Fitr and Eid al-Adha Offers | SayTamm', ar: 'خطة تسويق العيد: عروض عيد الفطر وعيد الأضحى | قول تم' },
-    desc: { en: 'How to plan Eid al-Fitr and Eid al-Adha campaigns in Saudi Arabia and Egypt: timing around moving dates, gifting and travel moments, offers, delivery and content.', ar: 'كيف تخطط لحملات عيد الفطر وعيد الأضحى في السعودية ومصر: التوقيت مع تغير المواعيد، ولحظات الهدايا والسفر، والعروض، والتوصيل، والمحتوى.' },
+    desc: { en: 'How to plan Eid al-Fitr and Eid al-Adha campaigns in Saudi Arabia and Egypt: timing around moving dates, gifting and travel, offers, delivery and content.', ar: 'كيف تخطط لحملات عيد الفطر وعيد الأضحى في السعودية ومصر: التوقيت مع تغير المواعيد، ولحظات الهدايا والسفر، والعروض، والتوصيل، والمحتوى.' },
     h1: { en: 'Eid marketing plan', ar: 'خطة تسويق العيد' },
     answer: {
       en: 'Eid al-Fitr follows Ramadan and Eid al-Adha falls on the 10th of Dhu al-Hijjah, so both move about 11 days earlier each year in the Gregorian calendar and their exact days are announced officially. Plan around the weeks before Eid, when people buy clothes, gifts, sweets and travel, make delivery deadlines clear, and keep a warm message for the days of Eid itself.',
@@ -434,7 +434,7 @@ export const BATCH5: Article[] = [
     published: D, updated: D,
     topic: { en: 'Planning', ar: 'التخطيط' },
     title: { en: 'Marketing for Startups: Where to Start With a Small Budget | SayTamm', ar: 'التسويق للشركات الناشئة: من أين تبدأ بميزانية صغيرة؟ | قول تم' },
-    desc: { en: 'A practical marketing approach for startups in Saudi Arabia and Egypt: find the first customers, choose one channel, measure from day one and know when to scale.', ar: 'طريقة تسويق عملية للشركات الناشئة في السعودية ومصر: اكسب أول العملاء، واختر قناة واحدة، وقِس من اليوم الأول، واعرف متى تتوسع.' },
+    desc: { en: 'A practical marketing approach for startups in Saudi Arabia and Egypt: find first customers, choose one channel, measure from day one, know when to scale.', ar: 'طريقة تسويق عملية للشركات الناشئة في السعودية ومصر: اكسب أول العملاء، واختر قناة واحدة، وقِس من اليوم الأول، واعرف متى تتوسع.' },
     h1: { en: 'Marketing for startups', ar: 'التسويق للشركات الناشئة' },
     answer: {
       en: 'Early-stage marketing is about learning who buys and why, cheaply. Win the first customers directly, through your network, conversations and one channel where they already are; set up measurement from day one; test messages before scaling spend; and invest in paid growth only once you know the cost to win a customer and what that customer is worth.',

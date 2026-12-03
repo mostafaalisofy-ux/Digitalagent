@@ -50,7 +50,7 @@ export const BATCH4: Article[] = [
     published: D, updated: D,
     topic: { en: 'Creators', ar: 'صنّاع المحتوى' },
     title: { en: 'How to Measure an Influencer Campaign: Beyond Views | SayTamm', ar: 'كيف تقيس حملة المؤثرين؟ ما بعد المشاهدات | قول تم' },
-    desc: { en: 'How to measure influencer and creator campaigns in Saudi Arabia and Egypt: set the goal first, track each creator with links and codes, and compare cost per result.', ar: 'كيف تقيس حملات المؤثرين وصنّاع المحتوى في السعودية ومصر: حدد الهدف أولاً، وتتبع كل صانع محتوى بروابط وأكواد، وقارن تكلفة كل نتيجة.' },
+    desc: { en: 'How to measure influencer campaigns in Saudi Arabia and Egypt: set the goal first, track each creator with links and codes, and compare cost per result.', ar: 'كيف تقيس حملات المؤثرين وصنّاع المحتوى في السعودية ومصر: حدد الهدف أولاً، وتتبع كل صانع محتوى بروابط وأكواد، وقارن تكلفة كل نتيجة.' },
     h1: { en: 'How to measure an influencer campaign', ar: 'كيف تقيس حملة المؤثرين؟' },
     answer: {
       en: 'Decide what the campaign is for before choosing creators: awareness, visits or sales. Give each creator their own tracked link and discount code, ask for screenshots of their story and post statistics, and compare creators by cost per result, not by follower count. Count the value of content you can reuse in ads as well.',
@@ -126,7 +126,7 @@ export const BATCH4: Article[] = [
     published: D, updated: D,
     topic: { en: 'Paid media', ar: 'الإعلانات' },
     title: { en: 'LinkedIn Ads for B2B Companies: When and How to Use Them | SayTamm', ar: 'إعلانات لينكدإن للشركات: متى تستخدمها وكيف؟ | قول تم' },
-    desc: { en: 'When LinkedIn ads make sense for B2B companies in Saudi Arabia and Egypt, how targeting by job, company and seniority works, and how to turn clicks into meetings.', ar: 'متى تناسب إعلانات لينكدإن شركات الخدمات للأعمال في السعودية ومصر، وكيف يعمل الاستهداف بالوظيفة والشركة والمستوى الوظيفي، وكيف تتحول النقرات إلى اجتماعات.' },
+    desc: { en: 'When LinkedIn ads make sense for B2B companies in Saudi Arabia and Egypt, how job, company and seniority targeting works, and turning clicks into meetings.', ar: 'متى تناسب إعلانات لينكدإن شركات الخدمات للأعمال في السعودية ومصر، وكيف يعمل الاستهداف بالوظيفة والشركة والمستوى الوظيفي، وكيف تتحول النقرات إلى اجتماعات.' },
     h1: { en: 'LinkedIn ads for B2B companies', ar: 'إعلانات لينكدإن للشركات' },
     answer: {
       en: 'LinkedIn ads suit B2B companies whose buyers can be described by job, company and seniority, such as decision-makers in a sector. Clicks usually cost more than on consumer platforms, so they pay off when a customer is worth a lot. Offer something useful in exchange for contact details, qualify leads quickly, and measure meetings and deals, not clicks.',
@@ -401,7 +401,7 @@ export const BATCH4: Article[] = [
     published: D, updated: D,
     topic: { en: 'Planning', ar: 'التخطيط' },
     title: { en: 'How to Market a New Product: A Six-Step Launch Plan | SayTamm', ar: 'كيف تسوّق لمنتج جديد؟ خطة إطلاق من ست خطوات | قول تم' },
-    desc: { en: 'A six-step plan to market and launch a new product in Saudi Arabia or Egypt: the buyer, the promise, proof, channels, a launch calendar and the first numbers to watch.', ar: 'خطة من ست خطوات لتسويق منتج جديد وإطلاقه في السعودية أو مصر: المشتري، والوعد، والدليل، والقنوات، وتقويم الإطلاق، وأول الأرقام التي تراقبها.' },
+    desc: { en: 'A six-part plan to launch a new product in Saudi Arabia or Egypt: the buyer, the promise, proof, channels, a launch calendar and the numbers to watch.', ar: 'خطة من ست خطوات لتسويق منتج جديد وإطلاقه في السعودية أو مصر: المشتري، والوعد، والدليل، والقنوات، وتقويم الإطلاق، وأول الأرقام التي تراقبها.' },
     h1: { en: 'How to market a new product', ar: 'كيف تسوّق لمنتج جديد؟' },
     answer: {
       en: 'Start with one buyer and one problem, write the product’s promise in a sentence, collect proof before launch, choose two or three channels where that buyer already is, build anticipation for two to four weeks, then launch with a clear offer and watch cost per order and repeat purchases in the first month.',

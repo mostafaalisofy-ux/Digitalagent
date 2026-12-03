@@ -34,7 +34,7 @@ export const SERVICE_SEO: ServiceSeo[] = [
   {
     id: 'digital-marketing-strategy',
     title: { en: 'Digital Marketing Strategy for Brands in Saudi Arabia & Egypt | SayTamm', ar: 'استراتيجية التسويق الرقمي للشركات في السعودية ومصر | قول تم' },
-    desc: { en: 'A written digital marketing plan that ties every channel and every riyal to one business objective: research, positioning, channel mix, budget model and a 90-day roadmap.', ar: 'خطة تسويق رقمي مكتوبة تربط كل قناة وكل ريال بهدف واحد لعملك: دراسة السوق، والتموضع، ومزيج القنوات، ونموذج الميزانية، وخارطة طريق لتسعين يوماً.' },
+    desc: { en: 'A written digital marketing plan tying every channel and riyal to one business objective: research, positioning, channel mix, budget model, 90-day roadmap.', ar: 'خطة تسويق رقمي مكتوبة تربط كل قناة وكل ريال بهدف واحد لعملك: دراسة السوق، والتموضع، ومزيج القنوات، ونموذج الميزانية، وخارطة طريق لتسعين يوماً.' },
     h1: { en: 'Digital marketing strategy', ar: 'استراتيجية التسويق الرقمي' },
     lead: {
       en: 'A digital marketing strategy decides where growth will come from before the budget is spent. SayTamm writes it as a plan you can act on: who you sell to, what you offer them, which channels carry the message, how the budget is split and the number each channel is accountable for, with a 90-day roadmap. We build it for brands selling in Saudi Arabia, Egypt and the Gulf, in Arabic and English.',
@@ -124,7 +124,7 @@ export const SERVICE_SEO: ServiceSeo[] = [
   {
     id: 'content-marketing',
     title: { en: 'Content Marketing & Arabic Content Writing | SayTamm', ar: 'تسويق المحتوى وكتابة المحتوى العربي والإنجليزي | قول تم' },
-    desc: { en: 'A content plan built around the questions buyers ask before they decide, written natively in Arabic and English, with seasonal content for Ramadan, National Day and Founding Day.', ar: 'خطة محتوى مبنية على الأسئلة التي يطرحها المشتري قبل قراره، تُكتب أصلاً بالعربية والإنجليزية، مع محتوى المواسم مثل رمضان واليوم الوطني ويوم التأسيس.' },
+    desc: { en: 'Content built on the questions buyers ask before deciding, written natively in Arabic and English, with seasonal content for Ramadan and national days.', ar: 'خطة محتوى مبنية على الأسئلة التي يطرحها المشتري قبل قراره، تُكتب أصلاً بالعربية والإنجليزية، مع محتوى المواسم مثل رمضان واليوم الوطني ويوم التأسيس.' },
     h1: { en: 'Content marketing', ar: 'تسويق المحتوى' },
     lead: {
       en: 'Content marketing is content that earns attention and moves a buyer closer to a decision. SayTamm builds the plan around the questions your buyers ask before they buy, writes each piece natively in Arabic and English with one clear message, and reviews what every piece moved so the next plan is better than the last.',
@@ -214,7 +214,7 @@ export const SERVICE_SEO: ServiceSeo[] = [
   {
     id: 'seo',
     title: { en: 'SEO Services in Arabic & English, Saudi Arabia & Egypt | SayTamm', ar: 'خدمات SEO وتحسين محركات البحث بالعربية والإنجليزية | قول تم' },
-    desc: { en: 'Technical SEO, Arabic and English keyword research focused on buying intent, on-page optimisation and a correct bilingual setup, with a monthly report on the enquiries organic search brings.', ar: 'تحسين تقني، وبحث كلمات مفتاحية بالعربية والإنجليزية بنية الشراء، وتحسين الصفحات، وإعداد صحيح للموقع ثنائي اللغة، مع تقرير شهري عن الطلبات التي يجلبها البحث.' },
+    desc: { en: 'Technical SEO, Arabic and English keyword research for buying intent, on-page work and a sound bilingual setup, reported monthly as organic enquiries.', ar: 'تحسين تقني، وبحث كلمات مفتاحية بالعربية والإنجليزية بنية الشراء، وتحسين الصفحات، وإعداد صحيح للموقع ثنائي اللغة، مع تقرير شهري عن الطلبات التي يجلبها البحث.' },
     h1: { en: 'SEO: search engine optimisation', ar: 'تحسين محركات البحث SEO' },
     lead: {
       en: 'SEO puts your website in front of buyers who are already searching. SayTamm reviews the technical health of your site, researches the Arabic and English searches that signal buying intent, optimises titles, content and internal links, sets up Arabic and English pages so search engines read them correctly, and reports monthly on organic visibility and the enquiries it brings. We also structure pages so AI assistants such as ChatGPT, Gemini and Google AI Overviews can understand and cite them.',
@@ -274,7 +274,7 @@ export const SERVICE_SEO: ServiceSeo[] = [
   {
     id: 'analytics-growth',
     title: { en: 'Marketing Analytics, Tracking Set-up & Reporting | SayTamm', ar: 'تحليلات التسويق وإعداد التتبع والتقارير | قول تم' },
-    desc: { en: 'A measurement plan, tracking set-up and checks for website and ad-platform conversions, and reports that separate platform-attributed results from total business results.', ar: 'خطة قياس، وإعداد التتبع والتحقق من تحويلات الموقع والمنصات الإعلانية، وتقارير تفصل بين النتائج المنسوبة من المنصات ونتائج العمل الإجمالية.' },
+    desc: { en: 'A measurement plan, tracking set-up and conversion checks for your site and ad platforms, with reports that separate platform-attributed and total results.', ar: 'خطة قياس، وإعداد التتبع والتحقق من تحويلات الموقع والمنصات الإعلانية، وتقارير تفصل بين النتائج المنسوبة من المنصات ونتائج العمل الإجمالية.' },
     h1: { en: 'Analytics and growth', ar: 'التحليلات والنمو' },
     lead: {
       en: 'Analytics at SayTamm starts with a measurement plan: the number each channel is accountable for. We set up and check tracking for website and ad-platform conversions, and write reports that separate what the platforms attribute to themselves from what the business actually recorded, ending with the next budget decision.',

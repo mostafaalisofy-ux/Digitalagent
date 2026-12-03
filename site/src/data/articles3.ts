@@ -49,7 +49,7 @@ export const BATCH3: Article[] = [
     published: D, updated: D,
     topic: { en: 'Paid media', ar: 'الإعلانات' },
     title: { en: 'How to Run Sponsored Ads on Facebook and Instagram, Step by Step | SayTamm', ar: 'كيف تعمل إعلان ممول على فيسبوك وإنستغرام؟ خطوة بخطوة | قول تم' },
-    desc: { en: 'How to create sponsored ads on Facebook and Instagram with Meta Ads Manager: account set-up, the pixel, choosing an objective, audiences, creative and reading results.', ar: 'كيف تنشئ إعلاناً ممولاً على فيسبوك وإنستغرام من مدير إعلانات ميتا: إعداد الحساب، والبكسل، واختيار الهدف، والجمهور، والمحتوى، وقراءة النتائج.' },
+    desc: { en: 'How to create sponsored ads on Facebook and Instagram in Meta Ads Manager: account set-up, the pixel, objective, audiences, creative and reading results.', ar: 'كيف تنشئ إعلاناً ممولاً على فيسبوك وإنستغرام من مدير إعلانات ميتا: إعداد الحساب، والبكسل، واختيار الهدف، والجمهور، والمحتوى، وقراءة النتائج.' },
     h1: { en: 'How to run sponsored ads on Facebook and Instagram', ar: 'كيف تعمل إعلان ممول على فيسبوك وإنستغرام؟' },
     answer: {
       en: 'Run sponsored ads from Meta Ads Manager rather than the “Boost” button: create an ad account in your business portfolio, install the Meta pixel or Conversions API, choose the objective that matches your goal (sales, leads, traffic or awareness), give the ads a clear offer and several creatives, and judge them by cost per order or lead.',
@@ -275,7 +275,7 @@ export const BATCH3: Article[] = [
     published: D, updated: D,
     topic: { en: 'Sectors', ar: 'القطاعات' },
     title: { en: 'Real Estate Marketing: How to Get Qualified Leads | SayTamm', ar: 'التسويق العقاري: كيف تجلب عملاء مؤهلين؟ | قول تم' },
-    desc: { en: 'How developers and brokers in Saudi Arabia and Egypt can get qualified real estate leads: project pages, lead forms, fast follow-up and the Saudi real estate ad licence.', ar: 'كيف يحصل المطورون والوسطاء في السعودية ومصر على عملاء عقاريين مؤهلين: صفحات المشاريع، ونماذج العملاء، والمتابعة السريعة، وترخيص الإعلان العقاري في السعودية.' },
+    desc: { en: 'How developers and brokers in Saudi Arabia and Egypt get qualified property leads: project pages, lead forms, fast follow-up and the Saudi ad licence.', ar: 'كيف يحصل المطورون والوسطاء في السعودية ومصر على عملاء عقاريين مؤهلين: صفحات المشاريع، ونماذج العملاء، والمتابعة السريعة، وترخيص الإعلان العقاري في السعودية.' },
     h1: { en: 'Real estate marketing: how to get qualified leads', ar: 'التسويق العقاري: كيف تجلب عملاء مؤهلين؟' },
     answer: {
       en: 'Qualified real estate leads come from a clear project offer, a page per project, forms that ask the questions a sales team needs (budget, timing, unit type), and follow-up within minutes. In Saudi Arabia, real estate ads also need an advertising licence from the Real Estate General Authority (REGA).',
@@ -313,7 +313,7 @@ export const BATCH3: Article[] = [
     published: D, updated: D,
     topic: { en: 'Sales', ar: 'المبيعات' },
     title: { en: 'WhatsApp Business for Sales: App or Platform (API)? | SayTamm', ar: 'واتساب بزنس للمبيعات: التطبيق أم المنصة؟ وكيف تبيع أكثر | قول تم' },
-    desc: { en: 'How businesses in Saudi Arabia and Egypt can sell on WhatsApp: the Business app versus the Business Platform (API), click-to-WhatsApp ads, replies and measurement.', ar: 'كيف تبيع الأنشطة في السعودية ومصر عبر واتساب: تطبيق واتساب بزنس مقابل منصة الأعمال (API)، وإعلانات النقر إلى واتساب، والردود، والقياس.' },
+    desc: { en: 'How businesses in Saudi Arabia and Egypt sell on WhatsApp: the Business app versus the Business Platform (API), click-to-WhatsApp ads and measurement.', ar: 'كيف تبيع الأنشطة في السعودية ومصر عبر واتساب: تطبيق واتساب بزنس مقابل منصة الأعمال (API)، وإعلانات النقر إلى واتساب، والردود، والقياس.' },
     h1: { en: 'WhatsApp Business for sales', ar: 'واتساب بزنس للمبيعات' },
     answer: {
       en: 'Use the free WhatsApp Business app while one or two people answer chats; move to the WhatsApp Business Platform (API) when several agents, automation or CRM integration are needed. Either way, sales on WhatsApp depend on fast replies, a clear catalogue and ads that open a chat with the right first message.',
@@ -539,7 +539,7 @@ export const BATCH3: Article[] = [
     published: D, updated: D,
     topic: { en: 'Search and AI', ar: 'البحث والذكاء الاصطناعي' },
     title: { en: 'SEO for Online Stores in Arabic: a Practical Checklist | SayTamm', ar: 'تحسين محركات البحث للمتاجر الإلكترونية: قائمة عملية | قول تم' },
-    desc: { en: 'How to make an online store rank on Google in Arabic and English: product and category pages, titles, unique descriptions, structured data, speed and internal links.', ar: 'كيف يظهر متجرك الإلكتروني في جوجل بالعربية والإنجليزية: صفحات المنتجات والأقسام، والعناوين، والأوصاف الأصلية، والبيانات المنظمة، والسرعة، والروابط الداخلية.' },
+    desc: { en: 'How to make an online store rank on Google in Arabic and English: product and category pages, titles, unique descriptions, structured data and speed.', ar: 'كيف يظهر متجرك الإلكتروني في جوجل بالعربية والإنجليزية: صفحات المنتجات والأقسام، والعناوين، والأوصاف الأصلية، والبيانات المنظمة، والسرعة، والروابط الداخلية.' },
     h1: { en: 'SEO for online stores', ar: 'تحسين محركات البحث للمتاجر الإلكترونية' },
     answer: {
       en: 'Store SEO is mostly product and category pages done well: a clear title with the words buyers use, a unique Arabic description, real photos, product structured data, fast pages, and links between related products and categories. Add helpful guides that answer buying questions and link them to the products.',

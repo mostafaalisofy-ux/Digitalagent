@@ -11,7 +11,7 @@ export const BATCH6: Article[] = [
     published: D, updated: D,
     topic: { en: 'Paid media', ar: 'الإعلانات' },
     title: { en: 'Performance Max Campaigns: How They Work and When to Use Them | SayTamm', ar: 'حملات Performance Max: كيف تعمل ومتى تستخدمها؟ | قول تم' },
-    desc: { en: 'What Google’s Performance Max campaigns are, where the ads run, what you need to give them (goals, assets, audience signals, product feed) and how to judge the results.', ar: 'ما هي حملات Performance Max من جوجل، وأين تظهر الإعلانات، وماذا تحتاج أن تعطيها (الأهداف والملفات وإشارات الجمهور وملف المنتجات)، وكيف تحكم على نتائجها.' },
+    desc: { en: 'What Google’s Performance Max campaigns are, where the ads run, what to give them (goals, assets, audience signals, product feed) and how to judge results.', ar: 'ما هي حملات Performance Max من جوجل، وأين تظهر الإعلانات، وماذا تحتاج أن تعطيها (الأهداف والملفات وإشارات الجمهور وملف المنتجات)، وكيف تحكم على نتائجها.' },
     h1: { en: 'Performance Max campaigns: how they work and when to use them', ar: 'حملات Performance Max: كيف تعمل ومتى تستخدمها؟' },
     answer: {
       en: 'Performance Max is a goal-based Google Ads campaign that runs across all Google Ads inventory, including YouTube, Display, Search, Discover, Gmail and Maps, from one campaign. You give it conversion goals, creative assets, audience signals and, for stores, a product feed; Google’s automation decides where and to whom to show the ads. It works best with reliable conversion tracking and enough conversions to learn from.',
@@ -49,7 +49,7 @@ export const BATCH6: Article[] = [
     published: D, updated: D,
     topic: { en: 'Content', ar: 'المحتوى' },
     title: { en: 'How to Write Ad Copy That Sells, in Arabic and English | SayTamm', ar: 'كيف تكتب إعلاناً يبيع؟ كتابة المحتوى الإعلاني | قول تم' },
-    desc: { en: 'A practical way to write ad copy for social and search ads: one message, the buyer’s words, the hook, proof, the offer and the call to action, with Arabic tips and where AI helps.', ar: 'طريقة عملية لكتابة نص الإعلان على السوشيال والبحث: رسالة واحدة، وكلمات المشتري، والافتتاحية، والدليل، والعرض، والدعوة للإجراء، مع نصائح للعربية وأين يساعد الذكاء الاصطناعي.' },
+    desc: { en: 'How to write ad copy for social and search: one message, the buyer’s words, the hook, proof, the offer and the call to action, plus Arabic tips.', ar: 'طريقة عملية لكتابة نص الإعلان على السوشيال والبحث: رسالة واحدة، وكلمات المشتري، والافتتاحية، والدليل، والعرض، والدعوة للإجراء، مع نصائح للعربية.' },
     h1: { en: 'How to write ad copy that sells', ar: 'كيف تكتب إعلاناً يبيع؟' },
     answer: {
       en: 'Good ad copy says one thing to one person: who it is for, what problem it solves, why to believe it and what to do next. Use the words your buyers use, open with the problem or the result, add a proof point you can support, make the offer clear and end with one call to action. Write several versions and let the results choose.',
@@ -88,7 +88,7 @@ export const BATCH6: Article[] = [
     published: D, updated: D,
     topic: { en: 'Planning', ar: 'التخطيط' },
     title: { en: 'App Marketing: How to Get Installs That Stay | SayTamm', ar: 'تسويق التطبيقات: كيف تحصل على تثبيتات تبقى؟ | قول تم' },
-    desc: { en: 'How to market a mobile app in Saudi Arabia and Egypt: the store listing, app install campaigns, measuring in-app actions, and keeping users after the first open.', ar: 'كيف تسوّق تطبيق جوال في السعودية ومصر: صفحة المتجر، وحملات تثبيت التطبيقات، وقياس الأفعال داخل التطبيق، والاحتفاظ بالمستخدمين بعد أول فتح.' },
+    desc: { en: 'How to market a mobile app in Saudi Arabia and Egypt: the store listing, install campaigns, measuring in-app actions and keeping users after first open.', ar: 'كيف تسوّق تطبيق جوال في السعودية ومصر: صفحة المتجر، وحملات تثبيت التطبيقات، وقياس الأفعال داخل التطبيق، والاحتفاظ بالمستخدمين بعد أول فتح.' },
     h1: { en: 'App marketing: how to get installs that stay', ar: 'تسويق التطبيقات: كيف تحصل على تثبيتات تبقى؟' },
     answer: {
       en: 'App marketing is more than installs. Make the store page convincing, measure what users do after they install (sign-ups, first order, subscription), run install campaigns optimised for those actions rather than the cheapest install, and bring users back with useful notifications and re-engagement campaigns. Judge the channel by the users who stay and pay.',
@@ -126,7 +126,7 @@ export const BATCH6: Article[] = [
     published: D, updated: D,
     topic: { en: 'Sectors', ar: 'القطاعات' },
     title: { en: 'Restaurant Marketing on Delivery Apps: Get Chosen More | SayTamm', ar: 'تسويق المطاعم على تطبيقات التوصيل: كيف يختارك العميل؟ | قول تم' },
-    desc: { en: 'How restaurants in Saudi Arabia and Egypt can sell more on delivery apps: menu photos, the menu itself, ratings, offers, prep time and bringing customers to order directly.', ar: 'كيف تبيع المطاعم في السعودية ومصر أكثر على تطبيقات التوصيل: صور الأطباق، وترتيب المنيو، والتقييمات، والعروض، ووقت التحضير، وجذب العملاء للطلب المباشر.' },
+    desc: { en: 'How restaurants in Saudi Arabia and Egypt sell more on delivery apps: menu photos, the menu, ratings, offers, prep time and getting direct orders.', ar: 'كيف تبيع المطاعم في السعودية ومصر أكثر على تطبيقات التوصيل: صور الأطباق، وترتيب المنيو، والتقييمات، والعروض، ووقت التحضير، وجذب العملاء للطلب المباشر.' },
     h1: { en: 'Restaurant marketing on delivery apps', ar: 'تسويق المطاعم على تطبيقات التوصيل' },
     answer: {
       en: 'On a delivery app, customers choose in seconds from a photo, a rating and a delivery time. Use real, appetising photos of every dish, a short menu with clear names and best-sellers first, protect your rating with accurate orders and fast prep, use the app’s own offers and ads selectively, and give customers a reason to follow you and order directly next time.',
@@ -205,7 +205,7 @@ export const BATCH6: Article[] = [
     published: D, updated: D,
     topic: { en: 'Search and AI', ar: 'البحث والذكاء الاصطناعي' },
     title: { en: 'Keyword Research: Finding the Words Your Buyers Search | SayTamm', ar: 'البحث عن الكلمات المفتاحية: كيف تعرف ما يبحث عنه عملاؤك؟ | قول تم' },
-    desc: { en: 'How to research keywords in Arabic and English for SEO and Google Ads: sources, search intent, Saudi and Egyptian wording, grouping keywords into pages, and what to avoid.', ar: 'كيف تبحث عن الكلمات المفتاحية بالعربية والإنجليزية لتحسين محركات البحث وإعلانات جوجل: المصادر، ونية البحث، والصياغة السعودية والمصرية، وتوزيع الكلمات على الصفحات، وما يجب تجنبه.' },
+    desc: { en: 'How to research keywords in Arabic and English for SEO and Google Ads: sources, search intent, Saudi and Egyptian wording, and grouping them into pages.', ar: 'كيف تبحث عن الكلمات المفتاحية بالعربية والإنجليزية لمحركات البحث وإعلانات جوجل: المصادر، ونية البحث، والصياغة السعودية والمصرية، وتوزيعها على الصفحات.' },
     h1: { en: 'Keyword research: finding the words your buyers search', ar: 'البحث عن الكلمات المفتاحية: كيف تعرف ما يبحث عنه عملاؤك؟' },
     answer: {
       en: 'Keyword research means finding the exact words buyers type when they look for what you sell, then deciding which page answers each one. Start from your customers’ own words, expand with Google’s suggestions, Search Console and Google Keyword Planner, sort the keywords by intent (learning, comparing, buying), and give each group one page. In Arabic, check spelling variants and dialect.',
@@ -245,7 +245,7 @@ export const BATCH6: Article[] = [
     published: D, updated: D,
     topic: { en: 'Websites', ar: 'المواقع' },
     title: { en: 'Website Speed: How to Test It and What to Fix First | SayTamm', ar: 'سرعة الموقع: كيف تقيسها وماذا تصلح أولاً؟ | قول تم' },
-    desc: { en: 'How to test website speed with Google’s tools, what the Core Web Vitals mean (LCP, INP, CLS) and their recommended targets, and the fixes that matter most for stores and landing pages.', ar: 'كيف تقيس سرعة موقعك بأدوات جوجل، وماذا تعني مؤشرات Core Web Vitals (LCP وINP وCLS) والأهداف الموصى بها، وأهم الإصلاحات للمتاجر وصفحات الهبوط.' },
+    desc: { en: 'How to test website speed with Google’s tools, what the Core Web Vitals (LCP, INP, CLS) mean and their targets, and the fixes that matter most for stores.', ar: 'كيف تقيس سرعة موقعك بأدوات جوجل، وماذا تعني مؤشرات Core Web Vitals (LCP وINP وCLS) والأهداف الموصى بها، وأهم الإصلاحات للمتاجر وصفحات الهبوط.' },
     h1: { en: 'Website speed: how to test it and what to fix first', ar: 'سرعة الموقع: كيف تقيسها وماذا تصلح أولاً؟' },
     answer: {
       en: 'Test your pages with Google PageSpeed Insights and the Core Web Vitals report in Search Console. Google recommends that the largest content loads within 2.5 seconds (LCP), the page responds to taps within 200 milliseconds (INP) and the layout does not shift (CLS of 0.1 or less), measured at the 75th percentile of visits. Usually the biggest gains come from lighter images, fewer scripts and good hosting.',
@@ -283,7 +283,7 @@ export const BATCH6: Article[] = [
     published: D, updated: D,
     topic: { en: 'E-commerce', ar: 'التجارة الإلكترونية' },
     title: { en: 'Abandoned Carts: Why Shoppers Leave and How to Win Them Back | SayTamm', ar: 'السلة المتروكة: لماذا يترك العميل السلة وكيف تستعيده؟ | قول تم' },
-    desc: { en: 'Why online shoppers abandon carts, what to fix in checkout first, and how to recover them with reminders and retargeting, for stores on Salla, Zid, Shopify and custom sites.', ar: 'لماذا يترك المتسوقون السلة، وماذا تصلح في خطوات الدفع أولاً، وكيف تستعيدهم بالتذكير وإعادة الاستهداف، لمتاجر سلة وزد وشوبيفاي والمواقع الخاصة.' },
+    desc: { en: 'Why shoppers abandon carts, what to fix in checkout first, and how to win them back with reminders and retargeting on Salla, Zid, Shopify and custom sites.', ar: 'لماذا يترك المتسوقون السلة، وماذا تصلح في خطوات الدفع أولاً، وكيف تستعيدهم بالتذكير وإعادة الاستهداف، لمتاجر سلة وزد وشوبيفاي والمواقع الخاصة.' },
     h1: { en: 'Abandoned carts: why shoppers leave and how to win them back', ar: 'السلة المتروكة: لماذا يترك العميل السلة وكيف تستعيده؟' },
     answer: {
       en: 'Shoppers leave carts because of surprise costs, slow or long checkout, missing payment options, doubts about delivery or returns, or simply distraction. Fix checkout first: show total cost early, offer the payment methods your market uses, and make delivery and returns clear. Then recover the rest with timely reminders to people who agreed to receive them, and retargeting ads.',
@@ -320,7 +320,7 @@ export const BATCH6: Article[] = [
     published: D, updated: D,
     topic: { en: 'Sales', ar: 'المبيعات' },
     title: { en: 'Customer Retention Strategies and Loyalty Programmes | SayTamm', ar: 'استراتيجيات الاحتفاظ بالعملاء وبرامج الولاء | قول تم' },
-    desc: { en: 'How to keep customers buying again: measuring retention, the first 30 days after purchase, service, messages customers want, and when a loyalty programme is worth it.', ar: 'كيف تجعل العملاء يعودون للشراء: قياس الاحتفاظ، وأول 30 يوماً بعد الشراء، والخدمة، والرسائل التي يريدها العميل، ومتى يستحق برنامج الولاء.' },
+    desc: { en: 'How to keep customers buying again: measuring retention, the first 30 days after purchase, service, wanted messages, and when a loyalty programme pays.', ar: 'كيف تجعل العملاء يعودون للشراء: قياس الاحتفاظ، وأول 30 يوماً بعد الشراء، والخدمة، والرسائل التي يريدها العميل، ومتى يستحق برنامج الولاء.' },
     h1: { en: 'Customer retention strategies and loyalty programmes', ar: 'استراتيجيات الاحتفاظ بالعملاء وبرامج الولاء' },
     answer: {
       en: 'Retention starts with the first order: deliver what you promised, make support easy and follow up at the right moment. Measure how many customers buy again and how long they take, segment them by value, send messages they asked for with real reasons to return, and add a loyalty programme only when the basics work and the rewards fit your margins.',
@@ -357,7 +357,7 @@ export const BATCH6: Article[] = [
     published: D, updated: D,
     topic: { en: 'Paid media', ar: 'الإعلانات' },
     title: { en: 'X (Twitter) Ads: When They Fit and How to Start | SayTamm', ar: 'إعلانات تويتر (إكس): متى تناسبك وكيف تبدأ؟ | قول تم' },
-    desc: { en: 'When advertising on X (formerly Twitter) suits a brand in Saudi Arabia, how to choose an objective in X Ads Manager, targeting by keywords and conversations, and what to measure.', ar: 'متى يناسب الإعلان على إكس (تويتر سابقاً) علامة في السعودية، وكيف تختار الهدف في مدير إعلانات إكس، والاستهداف بالكلمات والمحادثات، وماذا تقيس.' },
+    desc: { en: 'When advertising on X (formerly Twitter) suits a brand in Saudi Arabia, choosing an objective in X Ads Manager, keyword targeting and what to measure.', ar: 'متى يناسب الإعلان على إكس (تويتر سابقاً) علامة في السعودية، وكيف تختار الهدف في مدير إعلانات إكس، والاستهداف بالكلمات والمحادثات، وماذا تقيس.' },
     h1: { en: 'X (Twitter) ads: when they fit and how to start', ar: 'إعلانات تويتر (إكس): متى تناسبك وكيف تبدأ؟' },
     answer: {
       en: 'X suits brands whose buyers follow news, sports, technology and live events, and conversations around them. In X Ads Manager you choose a goal, such as sales, leads, website traffic, engagement, video views or app installs, then target by location, language, interests, keywords and follower look-alikes. Keep creative short and timely, and judge results by visits and sales, not engagement alone.',
@@ -395,7 +395,7 @@ export const BATCH6: Article[] = [
     published: D, updated: D,
     topic: { en: 'Social media', ar: 'السوشيال ميديا' },
     title: { en: '30 Content Ideas for Reels and TikTok for Businesses | SayTamm', ar: '30 فكرة محتوى للريلز وتيك توك للشركات والمتاجر | قول تم' },
-    desc: { en: 'Thirty practical content ideas for Instagram Reels, TikTok and Snapchat for brands in Saudi Arabia and Egypt, grouped by goal: show the product, prove it, teach, and show the people behind it.', ar: 'ثلاثون فكرة محتوى عملية للريلز وتيك توك وسناب شات للعلامات في السعودية ومصر، مقسمة حسب الهدف: اعرض المنتج، وأثبته، وعلّم، وأظهر من يقف خلفه.' },
+    desc: { en: 'Thirty content ideas for Reels, TikTok and Snapchat for brands in Saudi Arabia and Egypt, by goal: show the product, prove it, teach, show the people.', ar: 'ثلاثون فكرة محتوى عملية للريلز وتيك توك وسناب شات للعلامات في السعودية ومصر، مقسمة حسب الهدف: اعرض المنتج، وأثبته، وعلّم، وأظهر من يقف خلفه.' },
     h1: { en: '30 content ideas for Reels and TikTok', ar: '30 فكرة محتوى للريلز وتيك توك' },
     answer: {
       en: 'The ideas that work for businesses show the product in use, answer real customer questions, prove claims with demonstrations and reviews, and show the people and process behind the brand. Pick ideas that serve the month’s goal, film several in one session, open each with a strong first second, and repeat the formats that bring messages, visits or sales.',
@@ -434,7 +434,7 @@ export const BATCH6: Article[] = [
     published: D, updated: D,
     topic: { en: 'Social media', ar: 'السوشيال ميديا' },
     title: { en: 'How to Grow Real Instagram Followers for a Business | SayTamm', ar: 'كيف تزيد متابعين إنستغرام حقيقيين لنشاطك التجاري؟ | قول تم' },
-    desc: { en: 'Why bought followers hurt a business account, what Meta’s rules say about artificial engagement, and the practical ways to grow real followers and engagement on Instagram.', ar: 'لماذا يضر شراء المتابعين بحساب النشاط، وماذا تقول قواعد ميتا عن التفاعل المصطنع، والطرق العملية لزيادة المتابعين الحقيقيين والتفاعل على إنستغرام.' },
+    desc: { en: 'Why bought followers hurt a business account, what Meta’s rules say about artificial engagement, and practical ways to grow real followers on Instagram.', ar: 'لماذا يضر شراء المتابعين بحساب النشاط، وماذا تقول قواعد ميتا عن التفاعل المصطنع، والطرق العملية لزيادة المتابعين الحقيقيين والتفاعل على إنستغرام.' },
     h1: { en: 'How to grow real Instagram followers for a business', ar: 'كيف تزيد متابعين إنستغرام حقيقيين لنشاطك التجاري؟' },
     answer: {
       en: 'Do not buy followers or use “free followers” apps: Meta’s rules treat artificially increased engagement as spam, the accounts do not buy, and they weaken your real engagement. Grow instead with a clear profile, regular Reels built on what your customers ask, collaborations with relevant creators and brands, replies to comments and messages, and promoting your best posts to the right audience.',
@@ -510,7 +510,7 @@ export const BATCH6: Article[] = [
     published: D, updated: D,
     topic: { en: 'Sectors', ar: 'القطاعات' },
     title: { en: 'Café and Coffee Brand Marketing: Ideas That Bring People Back | SayTamm', ar: 'تسويق الكافيهات والقهوة: أفكار تعيد العميل | قول تم' },
-    desc: { en: 'How cafés and specialty coffee brands in Saudi Arabia and Egypt can attract and keep customers: maps, the space on camera, the menu, regulars, delivery and coffee bean sales online.', ar: 'كيف تجذب الكافيهات وعلامات القهوة المختصة في السعودية ومصر العملاء وتحتفظ بهم: الخرائط، والمكان أمام الكاميرا، والمنيو، والزبائن الدائمون، والتوصيل، وبيع البن أونلاين.' },
+    desc: { en: 'How cafés and specialty coffee brands in Saudi Arabia and Egypt win and keep customers: maps, the space on camera, the menu, regulars and delivery.', ar: 'كيف تجذب الكافيهات وعلامات القهوة المختصة في السعودية ومصر العملاء وتحتفظ بهم: الخرائط، والمكان أمام الكاميرا، والمنيو، والزبائن الدائمون، والتوصيل.' },
     h1: { en: 'Café and coffee brand marketing', ar: 'تسويق الكافيهات والقهوة' },
     answer: {
       en: 'A café grows when people find it nearby, want to be there and come back. Keep your Google Business Profile complete with photos and hours, film the space, the drinks and the people making them, give regulars a reason to return, and use delivery apps and online bean sales to reach people beyond the neighbourhood.',
@@ -547,7 +547,7 @@ export const BATCH6: Article[] = [
     published: D, updated: D,
     topic: { en: 'Sectors', ar: 'القطاعات' },
     title: { en: 'How to Market Training Courses and Online Programmes | SayTamm', ar: 'كيف تسوّق الدورات التدريبية والبرامج أونلاين؟ | قول تم' },
-    desc: { en: 'How training providers and course creators in Saudi Arabia and Egypt can fill courses: the outcome, the instructor’s proof, free lessons, webinars, ads, and follow-up that turns interest into registrations.', ar: 'كيف يملأ مقدمو التدريب وصنّاع الدورات في السعودية ومصر دوراتهم: النتيجة، ودليل خبرة المدرب، والدروس المجانية، والندوات، والإعلانات، والمتابعة التي تحوّل الاهتمام إلى تسجيل.' },
+    desc: { en: 'How training providers and course creators in Saudi Arabia and Egypt fill courses: the outcome, instructor proof, free lessons, webinars, ads, follow-up.', ar: 'كيف يملأ مقدمو التدريب وصنّاع الدورات في السعودية ومصر دوراتهم: النتيجة، ودليل خبرة المدرب، والدروس المجانية، والندوات، والإعلانات، والمتابعة.' },
     h1: { en: 'How to market training courses', ar: 'كيف تسوّق الدورات التدريبية؟' },
     answer: {
       en: 'People buy a course for the result it gives them. State the outcome clearly, show the instructor’s real experience, let people sample the teaching through free lessons or a webinar, collect contacts with their consent, and follow up with answers to the questions that stop them registering: time, level, price and certificate. Only state accreditations you actually hold.',

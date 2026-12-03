@@ -12,7 +12,7 @@ export const BATCH7: Article[] = [
     published: D, updated: D,
     topic: { en: 'Sales', ar: 'المبيعات' },
     title: { en: 'Affiliate Marketing for Brands: How to Run a Programme | SayTamm', ar: 'التسويق بالعمولة للشركات: كيف تبني برنامجاً ناجحاً؟ | قول تم' },
-    desc: { en: 'How a brand or online store can sell through affiliates and creators who earn a commission: tracking links and codes, commission rules, who to recruit, disclosure and fraud checks.', ar: 'كيف تبيع علامتك أو متجرك عبر مسوّقين بالعمولة وصنّاع محتوى يحصلون على نسبة من المبيعات: روابط وأكواد التتبع، وقواعد العمولة، ومن تضم، والإفصاح، ومنع الاحتيال.' },
+    desc: { en: 'How a brand or store can sell through affiliates and creators on commission: tracking links and codes, commission rules, disclosure and fraud checks.', ar: 'كيف تبيع علامتك أو متجرك عبر مسوّقين بالعمولة وصنّاع محتوى يحصلون على نسبة من المبيعات: روابط وأكواد التتبع، وقواعد العمولة، ومن تضم، والإفصاح، ومنع الاحتيال.' },
     h1: { en: 'Affiliate marketing for brands: how to run a programme', ar: 'التسويق بالعمولة للشركات: كيف تبني برنامجاً ناجحاً؟' },
     answer: {
       en: 'In affiliate marketing, partners such as creators, websites and community pages promote your products and earn a commission only on the sales they bring. To run a programme: give each partner a tracking link or discount code, set clear commission rules (what counts as a sale, returns, payment timing), recruit partners whose audience matches your buyers, require clear ad disclosure, and check for fraud before paying.',
@@ -49,7 +49,7 @@ export const BATCH7: Article[] = [
     published: D, updated: D,
     topic: { en: 'E-commerce', ar: 'التجارة الإلكترونية' },
     title: { en: 'How to Write Product Descriptions That Sell | SayTamm', ar: 'كيف تكتب وصف منتج يبيع؟ مع أمثلة عملية | قول تم' },
-    desc: { en: 'A practical structure for product descriptions in Arabic and English: the benefit first, specifications, sizes, care, delivery and returns, search terms, and how to use AI without copying.', ar: 'هيكل عملي لوصف المنتج بالعربية والإنجليزية: الفائدة أولاً، ثم المواصفات والمقاسات والعناية والتوصيل والاسترجاع وكلمات البحث، وكيف تستخدم الذكاء الاصطناعي دون نسخ.' },
+    desc: { en: 'A structure for product descriptions in Arabic and English: benefit first, specs, sizes, care, delivery, returns, search terms and AI without copying.', ar: 'هيكل عملي لوصف المنتج بالعربية والإنجليزية: الفائدة أولاً، ثم المواصفات والمقاسات والتوصيل والاسترجاع وكلمات البحث، واستخدام الذكاء الاصطناعي دون نسخ.' },
     h1: { en: 'How to write product descriptions that sell', ar: 'كيف تكتب وصف منتج يبيع؟' },
     answer: {
       en: 'A good product description answers what the buyer would ask in a shop. Open with the main benefit in one line, then give the facts: materials, size, what is included, how to use and care for it, delivery and returns. Use the words people search for, keep it scannable on a phone, and write your own text for each product rather than copying the supplier’s.',
@@ -86,7 +86,7 @@ export const BATCH7: Article[] = [
     published: D, updated: D,
     topic: { en: 'Planning', ar: 'التخطيط' },
     title: { en: 'Market Research for a New Project: A Practical Method | SayTamm', ar: 'دراسة السوق لمشروع جديد: طريقة عملية خطوة بخطوة | قول تم' },
-    desc: { en: 'How to research a market before launching or expanding in Saudi Arabia or Egypt: customers, competitors, prices, channels and demand signals, with low-cost methods and what not to rely on.', ar: 'كيف تدرس السوق قبل إطلاق مشروع أو التوسع في السعودية أو مصر: العملاء والمنافسون والأسعار والقنوات وإشارات الطلب، بطرق منخفضة التكلفة، وما الذي لا يُعتمد عليه.' },
+    desc: { en: 'How to research a market before launching in Saudi Arabia or Egypt: customers, competitors, prices, channels and demand signals, with low-cost methods.', ar: 'كيف تدرس السوق قبل إطلاق مشروع أو التوسع في السعودية أو مصر: العملاء والمنافسون والأسعار والقنوات وإشارات الطلب، بطرق منخفضة التكلفة، وما الذي لا يُعتمد عليه.' },
     h1: { en: 'Market research for a new project', ar: 'دراسة السوق لمشروع جديد' },
     answer: {
       en: 'Practical market research answers five questions: who buys, what they use now, what they pay, where they look and how much real demand exists. Talk to potential customers, study competitors’ offers, prices and reviews, check search demand and ad libraries, then run a small real test, such as a landing page with ads or a pre-order, before investing heavily.',
@@ -123,7 +123,7 @@ export const BATCH7: Article[] = [
     published: D, updated: D,
     topic: { en: 'Planning', ar: 'التخطيط' },
     title: { en: 'SWOT Analysis: How to Do One That Leads to Decisions | SayTamm', ar: 'تحليل SWOT: كيف تعمله بطريقة تقود لقرارات؟ | قول تم' },
-    desc: { en: 'What a SWOT analysis is, how to fill each box with evidence rather than opinions, a worked structure for a small business, and how to turn the result into marketing priorities.', ar: 'ما هو تحليل SWOT، وكيف تملأ كل خانة بأدلة لا آراء، وهيكل تطبيقي لنشاط صغير، وكيف تحوّل النتيجة إلى أولويات تسويقية.' },
+    desc: { en: 'What a SWOT analysis is, how to fill each box with evidence rather than opinion, a worked structure for a small business, and turning it into priorities.', ar: 'ما هو تحليل SWOT، وكيف تملأ كل خانة بأدلة لا آراء، وهيكل تطبيقي لنشاط صغير، وكيف تحوّل النتيجة إلى أولويات تسويقية.' },
     h1: { en: 'SWOT analysis: how to do one that leads to decisions', ar: 'تحليل SWOT: كيف تعمله بطريقة تقود لقرارات؟' },
     answer: {
       en: 'SWOT lists a business’s internal Strengths and Weaknesses and its external Opportunities and Threats. It is only useful when each point is specific and backed by evidence, and when you end by deciding what to do: use strengths to seize opportunities, fix the weaknesses that threats would exploit, and drop points that change nothing.',
@@ -160,7 +160,7 @@ export const BATCH7: Article[] = [
     published: D, updated: D,
     topic: { en: 'Brand', ar: 'الهوية' },
     title: { en: 'How to Choose a Business Name That Stands Out | SayTamm', ar: 'كيف تختار اسماً تجارياً مميزاً يلفت الانتباه؟ | قول تم' },
-    desc: { en: 'How to choose a brand or business name that works in Arabic and English: criteria, a simple naming process, availability checks for trade names, trademarks, domains and social handles.', ar: 'كيف تختار اسماً تجارياً أو اسم علامة يعمل بالعربية والإنجليزية: المعايير، وطريقة بسيطة للتسمية، والتحقق من توفر الاسم التجاري والعلامة والنطاق وأسماء الحسابات.' },
+    desc: { en: 'How to choose a business name that works in Arabic and English: criteria, a simple naming process, and checks for trade names, trademarks and domains.', ar: 'كيف تختار اسماً تجارياً أو اسم علامة يعمل بالعربية والإنجليزية: المعايير، وطريقة بسيطة للتسمية، والتحقق من توفر الاسم التجاري والعلامة والنطاق وأسماء الحسابات.' },
     h1: { en: 'How to choose a business name that stands out', ar: 'كيف تختار اسماً تجارياً مميزاً؟' },
     answer: {
       en: 'A strong business name is easy to say and spell in Arabic and English, different from competitors, open to growth beyond one product, and available. Shortlist a few names, test them aloud with real customers, then check that the trade name, the trademark in your classes, the domain and the social handles are free before you design anything. This is general information, not legal advice.',
@@ -197,7 +197,7 @@ export const BATCH7: Article[] = [
     published: D, updated: D,
     topic: { en: 'Brand', ar: 'الهوية' },
     title: { en: 'Registering a Trademark in Saudi Arabia and Egypt | SayTamm', ar: 'تسجيل علامة تجارية في السعودية ومصر: الخطوات | قول تم' },
-    desc: { en: 'Why a brand should register its trademark, the process the Saudi Authority for Intellectual Property lists, who handles trademarks in Egypt, and what marketers should prepare. General information, not legal advice.', ar: 'لماذا تسجل علامتك التجارية، والخطوات التي تذكرها الهيئة السعودية للملكية الفكرية، ومن يتولى العلامات في مصر، وما الذي يجهزه فريق التسويق. معلومات عامة لا استشارة قانونية.' },
+    desc: { en: 'Why register your trademark, the process Saudi Arabia’s IP authority lists, who handles trademarks in Egypt. General information, not legal advice.', ar: 'لماذا تسجل علامتك التجارية، والخطوات التي تذكرها الهيئة السعودية للملكية الفكرية، ومن يتولى العلامات في مصر. معلومات عامة لا استشارة قانونية.' },
     h1: { en: 'Trademark registration in Saudi Arabia and Egypt', ar: 'تسجيل علامة تجارية في السعودية ومصر' },
     answer: {
       en: 'Registering a trademark protects your brand name or logo for the goods and services you choose. In Saudi Arabia, applications go through the Saudi Authority for Intellectual Property: you apply online, the application is examined, accepted marks are published for 60 days, and the certificate is issued once the final fee is paid. In Egypt, Law No. 163 of 2023 established the Egyptian Intellectual Property Authority. This is general information, not legal advice.',
@@ -240,7 +240,7 @@ export const BATCH7: Article[] = [
     published: D, updated: D,
     topic: { en: 'Creators', ar: 'صنّاع المحتوى' },
     title: { en: 'Influencer Ad Prices: What Drives the Cost | SayTamm', ar: 'أسعار إعلانات المشاهير: ما الذي يحدد التكلفة؟ | قول تم' },
-    desc: { en: 'What determines the price of an influencer or celebrity advert in Saudi Arabia and Egypt: platform, format, audience, usage rights, exclusivity and timing, and how to judge whether a quote is worth it.', ar: 'ما الذي يحدد سعر إعلان المشهور أو صانع المحتوى في السعودية ومصر: المنصة والصيغة والجمهور وحقوق الاستخدام والحصرية والتوقيت، وكيف تحكم هل العرض يستحق.' },
+    desc: { en: 'What drives the price of an influencer advert in Saudi Arabia and Egypt: platform, format, audience, usage rights, exclusivity, timing, and judging quotes.', ar: 'ما الذي يحدد سعر إعلان المشهور أو صانع المحتوى في السعودية ومصر: المنصة والصيغة والجمهور وحقوق الاستخدام والحصرية والتوقيت، وكيف تحكم هل العرض يستحق.' },
     h1: { en: 'Influencer ad prices: what drives the cost', ar: 'أسعار إعلانات المشاهير: ما الذي يحدد التكلفة؟' },
     answer: {
       en: 'There is no fixed price list: each creator sets their own rates, and they change with demand. The cost depends on the platform, the format and number of pieces, the size and quality of the audience, whether you can reuse the content in ads, exclusivity, production and timing such as Ramadan. Judge a quote by the expected reach among your buyers and by results you can track, and in Saudi Arabia check the creator’s Mawthooq licence.',
@@ -315,7 +315,7 @@ export const BATCH7: Article[] = [
     published: D, updated: D,
     topic: { en: 'Paid media', ar: 'الإعلانات' },
     title: { en: 'Paid Ad Campaign Management: What It Involves | SayTamm', ar: 'إدارة الحملات الإعلانية الممولة: ماذا تشمل؟ | قول تم' },
-    desc: { en: 'What managing paid ad campaigns actually involves, from planning and setup to daily optimisation, testing, analysis tools and reporting, and how to check whether your campaigns are well managed.', ar: 'ماذا تشمل إدارة الحملات الإعلانية الممولة فعلاً، من التخطيط والإعداد إلى التحسين اليومي والاختبار وأدوات التحليل والتقارير، وكيف تعرف هل حملاتك تُدار جيداً.' },
+    desc: { en: 'What managing paid ad campaigns involves, from planning and setup to daily optimisation, testing and reporting, and how to check they are well managed.', ar: 'ماذا تشمل إدارة الحملات الإعلانية الممولة فعلاً، من التخطيط والإعداد إلى التحسين اليومي والاختبار وأدوات التحليل والتقارير، وكيف تعرف هل حملاتك تُدار جيداً.' },
     h1: { en: 'Paid ad campaign management: what it involves', ar: 'إدارة الحملات الإعلانية الممولة: ماذا تشمل؟' },
     answer: {
       en: 'Managing paid campaigns is a cycle, not a setup: plan the goal, audience and budget; set up tracking, campaigns and creative; check delivery and costs daily; test new creative and audiences weekly; and report monthly on business results. Good management is visible in clean tracking, a steady testing plan, decisions explained in reports and results checked against your own sales data.',
@@ -352,7 +352,7 @@ export const BATCH7: Article[] = [
     published: D, updated: D,
     topic: { en: 'Measurement', ar: 'القياس' },
     title: { en: 'Marketing Report Template: What a Monthly Report Should Show | SayTamm', ar: 'نموذج تقرير تسويقي: ماذا يجب أن يتضمن التقرير الشهري؟ | قول تم' },
-    desc: { en: 'A ready structure for a monthly marketing report: the business result first, channel performance, what was tested and learned, issues, and next month’s plan, with the mistakes that make reports useless.', ar: 'هيكل جاهز لتقرير تسويقي شهري: النتيجة التجارية أولاً، ثم أداء القنوات، وما اختُبر وما تعلمناه، والمشكلات، وخطة الشهر القادم، مع الأخطاء التي تجعل التقارير بلا فائدة.' },
+    desc: { en: 'A ready structure for a monthly marketing report: the business result first, channel performance, tests and lessons, issues and next month’s plan.', ar: 'هيكل جاهز لتقرير تسويقي شهري: النتيجة التجارية أولاً، ثم أداء القنوات، وما اختُبر وما تعلمناه، والمشكلات، وخطة الشهر القادم، والأخطاء التي تفسد التقرير.' },
     h1: { en: 'Marketing report template', ar: 'نموذج تقرير تسويقي' },
     answer: {
       en: 'A useful marketing report starts with the business result (sales, qualified leads, revenue) against the target, then shows what each channel contributed and cost, what was tested and learned, what went wrong and what happens next month. Keep it to a few pages, use the same definitions every month and confirm key numbers with your own sales data.',
@@ -389,7 +389,7 @@ export const BATCH7: Article[] = [
     published: D, updated: D,
     topic: { en: 'Social media', ar: 'السوشيال ميديا' },
     title: { en: 'YouTube Shorts for Business: How to Use Them | SayTamm', ar: 'يوتيوب شورتس للشركات: كيف تستخدمه للتسويق؟ | قول تم' },
-    desc: { en: 'How brands can use YouTube Shorts: the format, the length YouTube allows, content that works, linking Shorts to longer videos and products, and measuring results.', ar: 'كيف تستخدم العلامات يوتيوب شورتس: الصيغة، والمدة التي يسمح بها يوتيوب، والمحتوى الذي ينجح، وربط الشورتس بالفيديوهات الطويلة والمنتجات، وقياس النتائج.' },
+    desc: { en: 'How brands can use YouTube Shorts: the format, the allowed length, content that works, linking Shorts to longer videos and products, and measuring results.', ar: 'كيف تستخدم العلامات يوتيوب شورتس: الصيغة، والمدة التي يسمح بها يوتيوب، والمحتوى الذي ينجح، وربط الشورتس بالفيديوهات الطويلة والمنتجات، وقياس النتائج.' },
     h1: { en: 'YouTube Shorts for business', ar: 'يوتيوب شورتس للشركات' },
     answer: {
       en: 'YouTube Shorts are vertical short videos inside YouTube; YouTube allows Shorts of up to three minutes. For a business they extend the reach of the same short videos you make for Reels and TikTok, and they can lead viewers to your longer videos, channel and products. Use a strong opening, captions, a clear topic in the title, and link each Short to a related longer video.',
@@ -427,7 +427,7 @@ export const BATCH7: Article[] = [
     published: D, updated: D,
     topic: { en: 'Sectors', ar: 'القطاعات' },
     title: { en: 'Furniture Marketing: How to Sell More Online and In-Store | SayTamm', ar: 'تسويق الأثاث: أفضل طرق البيع أونلاين وفي المعرض | قول تم' },
-    desc: { en: 'How furniture brands and showrooms in Saudi Arabia and Egypt can sell more: room-set imagery, video, measurements, showroom visits, seasonal demand, financing messages and long decision cycles.', ar: 'كيف تبيع علامات الأثاث ومعارضه في السعودية ومصر أكثر: صور الغرف المنسقة، والفيديو، والمقاسات، وزيارات المعرض، والمواسم، ورسائل التقسيط، ودورة القرار الطويلة.' },
+    desc: { en: 'How furniture brands and showrooms in Saudi Arabia and Egypt sell more: room-set imagery, video, measurements, showroom visits and long decision cycles.', ar: 'كيف تبيع علامات الأثاث ومعارضه في السعودية ومصر أكثر: صور الغرف المنسقة، والفيديو، والمقاسات، وزيارات المعرض، والمواسم، ورسائل التقسيط، ودورة القرار الطويلة.' },
     h1: { en: 'Furniture marketing', ar: 'تسويق الأثاث' },
     answer: {
       en: 'Furniture is a considered, often shared decision. Help buyers picture it at home with room-set photos and video, give exact measurements and materials, show delivery and assembly clearly, and use ads to bring people to the showroom or a WhatsApp conversation as much as to checkout. Plan around moving, wedding and seasonal peaks, and retarget visitors over the weeks they take to decide.',
@@ -464,7 +464,7 @@ export const BATCH7: Article[] = [
     published: D, updated: D,
     topic: { en: 'Sectors', ar: 'القطاعات' },
     title: { en: 'Hotel Marketing: How to Get More Direct Bookings | SayTamm', ar: 'تسويق الفنادق: كيف تزيد الحجوزات المباشرة؟ | قول تم' },
-    desc: { en: 'How hotels and serviced apartments in Saudi Arabia and Egypt can grow bookings: listings and reviews, the direct booking site, search and map visibility, seasonal campaigns and guest communication.', ar: 'كيف تزيد الفنادق والشقق الفندقية في السعودية ومصر حجوزاتها: الظهور في منصات الحجز والتقييمات، وموقع الحجز المباشر، والظهور في البحث والخرائط، وحملات المواسم، والتواصل مع النزلاء.' },
+    desc: { en: 'How hotels and serviced apartments in Saudi Arabia and Egypt grow bookings: listings and reviews, direct booking, search and maps, seasonal campaigns.', ar: 'كيف تزيد الفنادق والشقق الفندقية في السعودية ومصر حجوزاتها: منصات الحجز والتقييمات، والحجز المباشر، والظهور في البحث والخرائط، وحملات المواسم.' },
     h1: { en: 'Hotel marketing: how to get more direct bookings', ar: 'تسويق الفنادق: كيف تزيد الحجوزات المباشرة؟' },
     answer: {
       en: 'Hotel marketing balances booking platforms, which bring reach for a commission, with direct bookings, which you keep. Keep listings accurate and reviews answered, make your own site fast to book on mobile with a clear reason to book direct, appear in Google search and Maps, run campaigns for your seasons and events, and stay in touch with past guests who agreed to hear from you.',
@@ -501,7 +501,7 @@ export const BATCH7: Article[] = [
     published: D, updated: D,
     topic: { en: 'Sectors', ar: 'القطاعات' },
     title: { en: 'Car Dealership Marketing: New and Used Cars | SayTamm', ar: 'تسويق معارض السيارات: الجديدة والمستعملة | قول تم' },
-    desc: { en: 'How car dealers and used-car showrooms in Saudi Arabia and Egypt can generate qualified leads: inventory listings, video walk-arounds, lead ads, fast follow-up, trust signals and measuring sales per lead.', ar: 'كيف تحصل معارض السيارات الجديدة والمستعملة في السعودية ومصر على عملاء مؤهلين: عرض المخزون، وفيديو جولة حول السيارة، وإعلانات العملاء المحتملين، والمتابعة السريعة، وعلامات الثقة، وقياس المبيعات لكل عميل.' },
+    desc: { en: 'How car dealers in Saudi Arabia and Egypt get qualified leads: inventory listings, video walk-arounds, lead ads, fast follow-up and sales per lead.', ar: 'كيف تحصل معارض السيارات في السعودية ومصر على عملاء مؤهلين: عرض المخزون، وفيديو جولة حول السيارة، وإعلانات العملاء المحتملين، والمتابعة السريعة، والقياس.' },
     h1: { en: 'Car dealership marketing', ar: 'تسويق معارض السيارات' },
     answer: {
       en: 'Car buyers research for weeks and then contact a few dealers. Show your stock clearly with real photos, prices or price ranges and key details, film short walk-around videos, run ads that start conversations or test-drive bookings, and reply within minutes. For used cars, trust is the deciding factor: share inspection details and history honestly. Measure sales per lead, not only leads.',
@@ -538,7 +538,7 @@ export const BATCH7: Article[] = [
     published: D, updated: D,
     topic: { en: 'Seasons', ar: 'المواسم' },
     title: { en: '11.11 Offers: How to Plan a Campaign for the Day | SayTamm', ar: 'عروض 11.11: كيف تخطط حملة ناجحة لهذا اليوم؟ | قول تم' },
-    desc: { en: 'What 11.11 is, why shoppers in Saudi Arabia and Egypt search for its offers, and how an online store can plan stock, offers, creative and timing around it without hurting margins.', ar: 'ما هو يوم 11.11، ولماذا يبحث المتسوقون في السعودية ومصر عن عروضه، وكيف يخطط المتجر الإلكتروني للمخزون والعروض والمحتوى والتوقيت دون أن يضر بهوامشه.' },
+    desc: { en: 'What 11.11 is, why shoppers in Saudi Arabia and Egypt look for its offers, and how a store can plan stock, offers and creative without hurting margins.', ar: 'ما هو يوم 11.11، ولماذا يبحث المتسوقون في السعودية ومصر عن عروضه، وكيف يخطط المتجر الإلكتروني للمخزون والعروض والمحتوى والتوقيت دون أن يضر بهوامشه.' },
     h1: { en: '11.11 offers: how to plan a campaign for the day', ar: 'عروض 11.11: كيف تخطط حملة ناجحة لهذا اليوم؟' },
     answer: {
       en: '11 November, known as Singles’ Day or 11.11, is a shopping day that many marketplaces and retailers now promote, and shoppers in the region search for its offers. It falls shortly before White Friday, so plan both together: decide which products and margins you can offer, prepare stock and delivery, tease to your list, and keep the offer short and real. In Saudi Arabia, check the Ministry of Commerce requirements for discount sales.',

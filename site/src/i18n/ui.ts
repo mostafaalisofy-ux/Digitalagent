@@ -6,7 +6,7 @@ export const UI = {
   en: {
     meta: {
       homeTitle: 'SayTamm | Digital Marketing & Performance Agency, Saudi Arabia & Egypt',
-      homeDesc: 'SayTamm (قول تم) is a digital marketing and performance agency for brands in Saudi Arabia, Egypt and the Gulf: strategy, Arabic content, paid ads, SEO and websites, measured against sales.',
+      homeDesc: 'SayTamm (قول تم) is a digital marketing & performance agency for brands in Saudi Arabia, Egypt and the Gulf: strategy, content, ads and SEO, measured by sales.',
       servicesTitle: 'Digital Marketing Services: Strategy, Ads, SEO, Content & Web | SayTamm',
       servicesDesc: 'Ten digital marketing services in four disciplines — strategy, creative, media and digital — each planned around one business objective.',
       workTitle: 'Work — Case Studies and Results | SayTamm',

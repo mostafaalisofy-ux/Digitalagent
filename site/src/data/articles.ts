@@ -24,7 +24,7 @@ const BASE: Article[] = [
     published: '2026-12-03', updated: '2026-12-03',
     topic: { en: 'Choosing an agency', ar: 'اختيار الوكالة' },
     title: { en: 'How to Choose a Digital Marketing Agency: 10 Questions | SayTamm', ar: 'كيف تختار شركة تسويق إلكتروني؟ 10 أسئلة قبل التوقيع | قول تم' },
-    desc: { en: 'Ten questions to ask any digital marketing agency in Saudi Arabia or Egypt before you sign: objectives, measurement, account ownership, Arabic content, reporting and contracts.', ar: 'عشرة أسئلة تسألها لأي شركة تسويق إلكتروني في السعودية أو مصر قبل التوقيع: الهدف، والقياس، وملكية الحسابات، والمحتوى العربي، والتقارير، والعقد.' },
+    desc: { en: 'Ten questions to ask a digital marketing agency in Saudi Arabia or Egypt before you sign: goals, measurement, account ownership, content and reporting.', ar: 'عشرة أسئلة تسألها لأي شركة تسويق إلكتروني في السعودية أو مصر قبل التوقيع: الهدف، والقياس، وملكية الحسابات، والمحتوى العربي، والتقارير، والعقد.' },
     h1: { en: 'How to choose a digital marketing agency in Saudi Arabia or Egypt', ar: 'كيف تختار شركة تسويق إلكتروني في السعودية أو مصر؟' },
     answer: {
       en: 'Choose the agency that asks about your business number first, explains how every result will be measured, keeps the ad accounts in your name, writes Arabic natively and shows real work with how its figures were measured. Lists of “best agencies” rank who paid or who published the list; the ten questions below test what matters to your business.',
@@ -208,7 +208,7 @@ const BASE: Article[] = [
     published: '2026-12-03', updated: '2026-12-03',
     topic: { en: 'Search and AI', ar: 'البحث والذكاء الاصطناعي' },
     title: { en: 'How to Appear in ChatGPT and AI Answers: a GEO Guide | SayTamm', ar: 'كيف تظهر في إجابات ChatGPT والذكاء الاصطناعي؟ دليل GEO | قول تم' },
-    desc: { en: 'Generative engine optimisation (GEO) in plain words: what makes AI assistants understand, trust and cite a brand, and the actions a business in Saudi Arabia or Egypt can take.', ar: 'تحسين الظهور في محركات الذكاء الاصطناعي GEO بكلمات بسيطة: ما الذي يجعل أدوات الذكاء الاصطناعي تفهم العلامة وتثق بها وتستشهد بها، والخطوات العملية للشركات في السعودية ومصر.' },
+    desc: { en: 'Generative engine optimisation (GEO) in plain words: what makes AI assistants understand, trust and cite a brand, and what businesses in the region can do.', ar: 'تحسين الظهور في محركات الذكاء الاصطناعي GEO ببساطة: ما الذي يجعل هذه الأدوات تفهم العلامة وتثق بها وتستشهد بها، وخطوات عملية للشركات في السعودية ومصر.' },
     h1: { en: 'How to appear in ChatGPT, Gemini and AI search answers', ar: 'كيف تظهر علامتك في إجابات ChatGPT وGemini وملخصات جوجل؟' },
     answer: {
       en: 'AI assistants recommend what they can find, understand and trust. To appear in their answers, publish clear pages that answer your buyers’ questions directly, keep the facts about your business identical everywhere, mark them up with structured data, let AI crawlers read your site, and earn mentions on trusted third-party sites. This is called generative engine optimisation (GEO), and it builds on good SEO rather than replacing it.',
@@ -265,7 +265,7 @@ const BASE: Article[] = [
     published: '2026-12-03', updated: '2026-12-03',
     topic: { en: 'Seasons', ar: 'المواسم' },
     title: { en: 'Ramadan Marketing Plan: What to Prepare and When | SayTamm', ar: 'خطة تسويق رمضان: ماذا تجهّز ومتى؟ (السعودية ومصر) | قول تم' },
-    desc: { en: 'A practical Ramadan marketing plan for brands in Saudi Arabia and Egypt: when to start, what to prepare, how content and ads change through the month, and how to measure it.', ar: 'خطة عملية لتسويق رمضان للعلامات في السعودية ومصر: متى تبدأ، وماذا تجهّز، وكيف يتغير المحتوى والإعلانات خلال الشهر، وكيف تقيس النتائج.' },
+    desc: { en: 'A practical Ramadan marketing plan for brands in Saudi Arabia and Egypt: when to start, what to prepare, how content and ads change, and how to measure it.', ar: 'خطة عملية لتسويق رمضان للعلامات في السعودية ومصر: متى تبدأ، وماذا تجهّز، وكيف يتغير المحتوى والإعلانات خلال الشهر، وكيف تقيس النتائج.' },
     h1: { en: 'Ramadan marketing plan: what to prepare and when', ar: 'خطة تسويق رمضان: ماذا تجهّز ومتى؟' },
     answer: {
       en: 'Plan Ramadan before it starts: agree the offer and the objective, produce content and ads in advance, set up tracking, and plan different messages for the start of the month, the middle, the last ten days and Eid. Viewing and shopping habits shift to the evening and late night, so schedules and replies have to follow.',
