@@ -7,6 +7,7 @@ import '../styles/motion.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import WhatsApp from '../components/WhatsApp.astro';
+import Consent from '../components/Consent.astro';
 import { SITE, DIR, type Lang } from '../config/site';
 import { href, other, type PageKey } from '../i18n/paths';
 import { t } from '../i18n/ui';
@@ -202,8 +203,11 @@ const jsonLd = [{
       const el = (ev.target as HTMLElement).closest<HTMLElement>('[data-track]');
       if (!el) return;
       (window as any).dataLayer.push({ event: el.dataset.track, cta_id: el.dataset.ctaId, cta_location: el.dataset.ctaLocation, language: document.documentElement.lang, page_type: document.body.dataset.page });
+      // GA4 without GTM: send the same event through gtag (only defined once analytics is on and consented)
+      const g = (window as any).gtag; if (typeof g === 'function') g('event', el.dataset.track, { cta_id: el.dataset.ctaId, cta_location: el.dataset.ctaLocation, language: document.documentElement.lang, page_type: document.body.dataset.page });
     });
   </script>
+  <Consent lang={lang} />
 </body>
 </html>
 

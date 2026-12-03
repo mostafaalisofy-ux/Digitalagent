@@ -21,6 +21,17 @@ export const SITE = {
   theme: (import.meta.env.PUBLIC_THEME === 'light' ? 'light' : 'dark') as 'light' | 'dark',
 } as const;
 
+/** Analytics (owner 2026-12-03): prepared but OFF. Tags load only when BOTH are true:
+ *  a production build (PUBLIC_STAGE=production) AND an ID is set (PUBLIC_GA4_ID=G-… and/or PUBLIC_GTM_ID=GTM-…).
+ *  Nothing loads before the visitor accepts the cookie banner (Google Consent Mode v2, default denied). */
+const GA4 = (import.meta.env.PUBLIC_GA4_ID ?? '').trim();
+const GTM = (import.meta.env.PUBLIC_GTM_ID ?? '').trim();
+export const ANALYTICS = {
+  ga4: /^G-[A-Z0-9]+$/.test(GA4) ? GA4 : '',
+  gtm: /^GTM-[A-Z0-9]+$/.test(GTM) ? GTM : '',
+  get on() { return !SITE.preview && Boolean(this.ga4 || this.gtm); },
+};
+
 export const LOCALES = ['en', 'ar'] as const;
 export type Lang = (typeof LOCALES)[number];
 export const DIR: Record<Lang, 'ltr' | 'rtl'> = { en: 'ltr', ar: 'rtl' };

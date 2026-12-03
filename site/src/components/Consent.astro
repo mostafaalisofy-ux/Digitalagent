@@ -1,0 +1,48 @@
+---
+// Cookie consent + analytics loader (owner 2026-12-03). Renders nothing unless ANALYTICS.on
+// (production build AND a GA4/GTM ID set). Google Consent Mode v2: everything denied by default;
+// tags load only after "Accept". The choice is kept in this browser; "Cookie settings" in the footer reopens it.
+import { ANALYTICS, type Lang } from '../config/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const C = {
+  en: { text: 'We use analytics cookies, only with your consent, to understand how visitors use this website.', more: 'Privacy notice', accept: 'Accept', decline: 'Decline', label: 'Cookie consent' },
+  ar: { text: 'نستخدم ملفات تعريف ارتباط للتحليلات، بموافقتك فقط، لنفهم كيف يستخدم الزوار هذا الموقع.', more: 'إشعار الخصوصية', accept: 'موافق', decline: 'رفض', label: 'الموافقة على ملفات تعريف الارتباط' },
+}[lang];
+const cfg = JSON.stringify({ ga4: ANALYTICS.ga4, gtm: ANALYTICS.gtm });
+---
+{ANALYTICS.on && <>
+  <script is:inline define:vars={{ cfg }}>
+    (function(){var c=JSON.parse(cfg);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;
+    gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});
+    var loaded=false;function load(){if(loaded)return;loaded=true;
+      gtag('consent','update',{analytics_storage:'granted'});
+      if(c.gtm){dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id='+c.gtm;document.head.appendChild(s);}
+      if(c.ga4){var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id='+c.ga4;document.head.appendChild(g);gtag('js',new Date());gtag('config',c.ga4,{anonymize_ip:true});}
+    }
+    window.__stConsent={load:load};
+    var v=null;try{v=localStorage.getItem('st-consent');}catch(e){}
+    if(v==='granted')load();})();
+  </script>
+  <div class="consent" id="st-consent" role="dialog" aria-live="polite" aria-label={C.label} hidden>
+    <p>{C.text} <a href={`/${lang}/privacy/`}>{C.more}</a></p>
+    <div class="consent__btns">
+      <button type="button" class="consent__no" data-consent="denied">{C.decline}</button>
+      <button type="button" class="btn btn--primary" data-consent="granted">{C.accept}</button>
+    </div>
+  </div>
+  <script is:inline>
+    (function(){var b=document.getElementById('st-consent');if(!b)return;var v=null;try{v=localStorage.getItem('st-consent');}catch(e){}
+    if(v!=='granted'&&v!=='denied')b.hidden=false;
+    b.addEventListener('click',function(e){var t=e.target.closest('[data-consent]');if(!t)return;var ch=t.getAttribute('data-consent');try{localStorage.setItem('st-consent',ch);}catch(err){}
+      b.hidden=true;if(ch==='granted')window.__stConsent.load();else if(window.gtag)window.gtag('consent','update',{analytics_storage:'denied'});});
+    document.addEventListener('click',function(e){var o=e.target.closest('[data-consent-open]');if(!o)return;e.preventDefault();b.hidden=false;});})();
+  </script>
+</>}
+<style>
+  .consent { position: fixed; inset-inline: var(--margin); bottom: var(--margin); z-index: 60; max-width: 560px; margin-inline-start: auto; display: grid; gap: var(--s-3); padding: var(--s-4); background: var(--c-graphite); color: var(--c-soft-white); border: 1px solid var(--line-strong); border-radius: 12px; font-size: var(--fs-small); line-height: 1.5; }
+  .consent[hidden] { display: none; }
+  .consent a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+  .consent__no { background: none; border: 1px solid var(--line-strong); color: inherit; border-radius: 999px; padding: 10px 18px; font: inherit; font-weight: 500; cursor: pointer; }
+  .consent__btns { display: flex; gap: var(--s-2); justify-content: flex-end; flex-wrap: wrap; }
+</style>

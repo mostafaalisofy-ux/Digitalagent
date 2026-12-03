@@ -1,7 +1,7 @@
 ---
 import WhatsApp from './WhatsApp.astro';
 import Logo from './Logo.astro';
-import { SITE, type Lang } from '../config/site';
+import { SITE, ANALYTICS, type Lang } from '../config/site';
 import { href, other, serviceHref, type PageKey } from '../i18n/paths';
 import { SERVICES } from '../data/services';
 import { t } from '../i18n/ui';
@@ -44,7 +44,7 @@ const markets: [PageKey, string][] = [['saudi', AR ? 'التسويق الرقم�
       </div>
     </div>
     <div class="ftr__bottom">
-      <p>© {year} SayTamm · <bdi lang="ar">قول تم</bdi>. {d.footer.rights} <a class="ftr__legal" href={href(lang, 'privacy')} aria-current={page === 'privacy' ? 'page' : undefined}>{d.footer.privacy}</a></p>
+      <p>© {year} SayTamm · <bdi lang="ar">قول تم</bdi>. {d.footer.rights} <a class="ftr__legal" href={href(lang, 'privacy')} aria-current={page === 'privacy' ? 'page' : undefined}>{d.footer.privacy}</a>{ANALYTICS.on && <> · <a class="ftr__legal" href={href(lang, 'privacy')} data-consent-open>{lang === 'ar' ? 'إعدادات ملفات تعريف الارتباط' : 'Cookie settings'}</a></>}</p>
       <p class="latin">saytamm.com</p>
     </div>
   </div>

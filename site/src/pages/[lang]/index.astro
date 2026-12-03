@@ -16,6 +16,7 @@ import Clients from '../../components/home/Clients.astro';
 import End from '../../components/v1/End.astro';
 import Creators from '../../components/v1/Creators.astro';
 import Motion from '../../components/v1/Motion.astro';
+import Quotes from '../../components/v1/Quotes.astro';
 import ProfileCta from '../../components/ProfileCta.astro';
 import { staticLangPaths } from '../../i18n/paths';
 import { t } from '../../i18n/ui';
@@ -36,6 +37,7 @@ const d = t(lang);
   <Studio lang={lang} />
   <Journey lang={lang} />
   <Clients lang={lang} />
+  <Quotes lang={lang} />
   <ProfileCta lang={lang} location="home" />
   <End lang={lang} />
 </Base>
