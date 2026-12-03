@@ -76,4 +76,10 @@ export const TERMS: Term[] = [
     def: { en: 'Events marked in Google Analytics 4 as important to the business, such as a purchase or a lead form. Google now uses “conversion” for the actions used to measure and optimise ad campaigns.', ar: 'أحداث تُحدد في جوجل أناليتكس 4 بأنها مهمة للنشاط، مثل الشراء أو نموذج العميل المحتمل. وتستخدم جوجل الآن كلمة «التحويل» للأفعال المستخدمة في قياس الحملات الإعلانية وتحسينها.' } },
   { id: 'repeat-purchase-rate', term: { en: 'Repeat purchase rate', ar: 'معدل تكرار الشراء' }, article: 'customer-retention-and-loyalty',
     def: { en: 'The share of customers who bought more than once in a period. It shows how well a business keeps the customers it wins.', ar: 'نسبة العملاء الذين اشتروا أكثر من مرة خلال فترة محددة. ويُظهر مدى قدرة النشاط على الاحتفاظ بالعملاء الذين يكسبهم.' } },
+  { id: 'affiliate-marketing', term: { en: 'Affiliate marketing', ar: 'التسويق بالعمولة' }, article: 'affiliate-marketing-for-brands',
+    def: { en: 'Selling through partners, such as creators or websites, who earn a commission on the sales they bring, tracked by a link or a discount code.', ar: 'البيع عبر شركاء، مثل صنّاع المحتوى أو المواقع، يحصلون على عمولة عن المبيعات التي يجلبونها، وتُتتبع برابط أو كود خصم.' } },
+  { id: 'swot', abbr: 'SWOT', term: { en: 'SWOT analysis', ar: 'تحليل SWOT' }, article: 'swot-analysis',
+    def: { en: 'A review of a business’s internal strengths and weaknesses and the external opportunities and threats it faces, used to set priorities.', ar: 'مراجعة لنقاط القوة والضعف الداخلية في النشاط، والفرص والتهديدات الخارجية التي يواجهها، تُستخدم لتحديد الأولويات.' } },
+  { id: 'trademark', term: { en: 'Trademark', ar: 'العلامة التجارية' }, article: 'trademark-registration-saudi-arabia-egypt',
+    def: { en: 'A name, logo or sign registered with the intellectual property office to protect it for specific goods and services in a given country.', ar: 'اسم أو شعار أو علامة تُسجل لدى جهة الملكية الفكرية لحمايتها لمنتجات وخدمات محددة في بلد معين.' } },
 ];
