@@ -305,5 +305,6 @@ import { BATCH2 } from './articles2';
 import { BATCH3 } from './articles3';
 import { BATCH4 } from './articles4';
 import { BATCH5 } from './articles5';
-export const ARTICLES: Article[] = [...BASE, ...BATCH2, ...BATCH3, ...BATCH4, ...BATCH5];
+import { BATCH6 } from './articles6';
+export const ARTICLES: Article[] = [...BASE, ...BATCH2, ...BATCH3, ...BATCH4, ...BATCH5, ...BATCH6];
 export const getArticle = (slug: string) => ARTICLES.find((a) => a.slug === slug);

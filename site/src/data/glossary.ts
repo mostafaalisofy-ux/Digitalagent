@@ -70,4 +70,10 @@ export const TERMS: Term[] = [
     def: { en: 'The group of people a business wants to reach, described by the problem they want solved and how they buy, not only by age and location.', ar: 'فئة الناس التي يريد النشاط الوصول إليها، موصوفة بالمشكلة التي يريدون حلها وطريقة شرائهم، لا بالعمر والموقع وحدهما.' } },
   { id: 'lookalike-audience', term: { en: 'Lookalike audience', ar: 'الجمهور المشابه' },
     def: { en: 'An audience an ad platform builds from people who resemble a source list you provide, such as your buyers or site visitors.', ar: 'جمهور تبنيه المنصة الإعلانية من أشخاص يشبهون قائمة مصدر تقدمها، مثل مشتريك أو زوار موقعك.' } },
+  { id: 'core-web-vitals', term: { en: 'Core Web Vitals', ar: 'مؤشرات Core Web Vitals' }, article: 'website-speed',
+    def: { en: 'Google’s three measures of page experience: loading (LCP), responsiveness (INP) and visual stability (CLS). Google recommends LCP within 2.5 seconds, INP of 200 milliseconds or less and CLS of 0.1 or less.', ar: 'مقاييس جوجل الثلاثة لتجربة الصفحة: سرعة التحميل (LCP)، وسرعة الاستجابة (INP)، وثبات التصميم (CLS). وتوصي جوجل بأن يكون LCP خلال 2.5 ثانية، وINP بقيمة 200 جزء من الثانية أو أقل، وCLS بقيمة 0.1 أو أقل.' } },
+  { id: 'key-events', term: { en: 'Key events (Google Analytics)', ar: 'الأحداث الرئيسية (جوجل أناليتكس)' }, article: 'google-analytics-4-guide',
+    def: { en: 'Events marked in Google Analytics 4 as important to the business, such as a purchase or a lead form. Google now uses “conversion” for the actions used to measure and optimise ad campaigns.', ar: 'أحداث تُحدد في جوجل أناليتكس 4 بأنها مهمة للنشاط، مثل الشراء أو نموذج العميل المحتمل. وتستخدم جوجل الآن كلمة «التحويل» للأفعال المستخدمة في قياس الحملات الإعلانية وتحسينها.' } },
+  { id: 'repeat-purchase-rate', term: { en: 'Repeat purchase rate', ar: 'معدل تكرار الشراء' }, article: 'customer-retention-and-loyalty',
+    def: { en: 'The share of customers who bought more than once in a period. It shows how well a business keeps the customers it wins.', ar: 'نسبة العملاء الذين اشتروا أكثر من مرة خلال فترة محددة. ويُظهر مدى قدرة النشاط على الاحتفاظ بالعملاء الذين يكسبهم.' } },
 ];
