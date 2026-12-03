@@ -10,7 +10,7 @@ export const BATCH6: Article[] = [
     slug: 'performance-max-campaigns',
     published: D, updated: D,
     topic: { en: 'Paid media', ar: 'الإعلانات' },
-    title: { en: 'Performance Max Campaigns: How They Work and When to Use Them | SayTamm', ar: 'حملات Performance Max: كيف تعمل ومتى تستخدمها؟ | قول تم' },
+    title: { en: 'Performance Max: How It Works and When to Use It | SayTamm', ar: 'حملات Performance Max: كيف تعمل ومتى تستخدمها؟ | قول تم' },
     desc: { en: 'What Google’s Performance Max campaigns are, where the ads run, what to give them (goals, assets, audience signals, product feed) and how to judge results.', ar: 'ما هي حملات Performance Max من جوجل، وأين تظهر الإعلانات، وماذا تحتاج أن تعطيها (الأهداف والملفات وإشارات الجمهور وملف المنتجات)، وكيف تحكم على نتائجها.' },
     h1: { en: 'Performance Max campaigns: how they work and when to use them', ar: 'حملات Performance Max: كيف تعمل ومتى تستخدمها؟' },
     answer: {
@@ -282,7 +282,7 @@ export const BATCH6: Article[] = [
     slug: 'abandoned-cart-recovery',
     published: D, updated: D,
     topic: { en: 'E-commerce', ar: 'التجارة الإلكترونية' },
-    title: { en: 'Abandoned Carts: Why Shoppers Leave and How to Win Them Back | SayTamm', ar: 'السلة المتروكة: لماذا يترك العميل السلة وكيف تستعيده؟ | قول تم' },
+    title: { en: 'Abandoned Carts: Why Shoppers Leave, How to Recover | SayTamm', ar: 'السلة المتروكة: لماذا يترك العميل السلة وكيف تستعيده؟ | قول تم' },
     desc: { en: 'Why shoppers abandon carts, what to fix in checkout first, and how to win them back with reminders and retargeting on Salla, Zid, Shopify and custom sites.', ar: 'لماذا يترك المتسوقون السلة، وماذا تصلح في خطوات الدفع أولاً، وكيف تستعيدهم بالتذكير وإعادة الاستهداف، لمتاجر سلة وزد وشوبيفاي والمواقع الخاصة.' },
     h1: { en: 'Abandoned carts: why shoppers leave and how to win them back', ar: 'السلة المتروكة: لماذا يترك العميل السلة وكيف تستعيده؟' },
     answer: {
@@ -509,7 +509,7 @@ export const BATCH6: Article[] = [
     slug: 'cafe-and-coffee-marketing',
     published: D, updated: D,
     topic: { en: 'Sectors', ar: 'القطاعات' },
-    title: { en: 'Café and Coffee Brand Marketing: Ideas That Bring People Back | SayTamm', ar: 'تسويق الكافيهات والقهوة: أفكار تعيد العميل | قول تم' },
+    title: { en: 'Café and Coffee Marketing: Ideas That Bring People Back | SayTamm', ar: 'تسويق الكافيهات والقهوة: أفكار تعيد العميل | قول تم' },
     desc: { en: 'How cafés and specialty coffee brands in Saudi Arabia and Egypt win and keep customers: maps, the space on camera, the menu, regulars and delivery.', ar: 'كيف تجذب الكافيهات وعلامات القهوة المختصة في السعودية ومصر العملاء وتحتفظ بهم: الخرائط، والمكان أمام الكاميرا، والمنيو، والزبائن الدائمون، والتوصيل.' },
     h1: { en: 'Café and coffee brand marketing', ar: 'تسويق الكافيهات والقهوة' },
     answer: {

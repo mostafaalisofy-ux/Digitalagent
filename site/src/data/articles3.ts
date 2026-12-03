@@ -9,7 +9,7 @@ export const BATCH3: Article[] = [
     slug: 'what-is-digital-marketing',
     published: D, updated: D,
     topic: { en: 'Basics', ar: 'أساسيات' },
-    title: { en: 'What Is Digital Marketing? A Practical Guide for Businesses | SayTamm', ar: 'ما هو التسويق الرقمي؟ دليل عملي للشركات في السعودية ومصر | قول تم' },
+    title: { en: 'What Is Digital Marketing? A Practical Guide | SayTamm', ar: 'ما هو التسويق الرقمي؟ دليل عملي للشركات في السعودية ومصر | قول تم' },
     desc: { en: 'Digital marketing in plain words: the channels, how it differs from traditional marketing, how to start, what it costs to run and the mistakes to avoid.', ar: 'التسويق الرقمي بكلمات بسيطة: قنواته، والفرق بينه وبين التسويق التقليدي، وكيف تبدأ، ومما تتكون تكلفته، والأخطاء التي يجب تجنبها.' },
     h1: { en: 'What is digital marketing?', ar: 'ما هو التسويق الرقمي؟' },
     answer: {
@@ -48,7 +48,7 @@ export const BATCH3: Article[] = [
     slug: 'facebook-instagram-sponsored-ads',
     published: D, updated: D,
     topic: { en: 'Paid media', ar: 'الإعلانات' },
-    title: { en: 'How to Run Sponsored Ads on Facebook and Instagram, Step by Step | SayTamm', ar: 'كيف تعمل إعلان ممول على فيسبوك وإنستغرام؟ خطوة بخطوة | قول تم' },
+    title: { en: 'How to Run Sponsored Ads on Facebook and Instagram | SayTamm', ar: 'كيف تعمل إعلان ممول على فيسبوك وإنستغرام؟ خطوة بخطوة | قول تم' },
     desc: { en: 'How to create sponsored ads on Facebook and Instagram in Meta Ads Manager: account set-up, the pixel, objective, audiences, creative and reading results.', ar: 'كيف تنشئ إعلاناً ممولاً على فيسبوك وإنستغرام من مدير إعلانات ميتا: إعداد الحساب، والبكسل، واختيار الهدف، والجمهور، والمحتوى، وقراءة النتائج.' },
     h1: { en: 'How to run sponsored ads on Facebook and Instagram', ar: 'كيف تعمل إعلان ممول على فيسبوك وإنستغرام؟' },
     answer: {
@@ -85,7 +85,7 @@ export const BATCH3: Article[] = [
     slug: 'google-ads-for-beginners',
     published: D, updated: D,
     topic: { en: 'Paid media', ar: 'الإعلانات' },
-    title: { en: 'Google Ads for Beginners: How to Start Without Wasting Budget | SayTamm', ar: 'إعلانات جوجل للمبتدئين: كيف تبدأ دون إهدار الميزانية؟ | قول تم' },
+    title: { en: 'Google Ads for Beginners: Start Without Wasted Budget | SayTamm', ar: 'إعلانات جوجل للمبتدئين: كيف تبدأ دون إهدار الميزانية؟ | قول تم' },
     desc: { en: 'How Google Ads works, which campaign type to start with, Arabic keyword tips, match types and conversion tracking, explained simply.', ar: 'كيف تعمل إعلانات جوجل، وبأي نوع حملة تبدأ، ونصائح الكلمات المفتاحية العربية، وأنواع المطابقة، وتتبع التحويلات، بشرح بسيط.' },
     h1: { en: 'Google Ads for beginners', ar: 'إعلانات جوجل للمبتدئين' },
     answer: {
@@ -200,7 +200,7 @@ export const BATCH3: Article[] = [
     slug: 'restaurant-marketing',
     published: D, updated: D,
     topic: { en: 'Sectors', ar: 'القطاعات' },
-    title: { en: 'Restaurant Marketing: Ideas That Bring Orders and Visits | SayTamm', ar: 'تسويق المطاعم: أفكار تجلب الطلبات والزيارات | قول تم' },
+    title: { en: 'Restaurant Marketing: Ideas That Bring Orders | SayTamm', ar: 'تسويق المطاعم: أفكار تجلب الطلبات والزيارات | قول تم' },
     desc: { en: 'Restaurant and café marketing ideas that work in Saudi Arabia and Egypt: food video, maps, creators, delivery, offers by time of day and measuring what moves.', ar: 'أفكار تسويق للمطاعم والمقاهي تنجح في السعودية ومصر: فيديو الأكل، والخرائط، وصنّاع المحتوى، والتوصيل، والعروض حسب وقت اليوم، وقياس ما يتحرك.' },
     h1: { en: 'Restaurant marketing ideas that bring orders and visits', ar: 'تسويق المطاعم: أفكار تجلب الطلبات والزيارات' },
     answer: {
@@ -386,7 +386,7 @@ export const BATCH3: Article[] = [
     slug: 'white-friday-black-friday-plan',
     published: D, updated: D,
     topic: { en: 'Seasons', ar: 'المواسم' },
-    title: { en: 'White Friday and Black Friday Plan for Saudi and Egyptian Stores | SayTamm', ar: 'خطة الجمعة البيضاء والبلاك فرايداي للمتاجر في السعودية ومصر | قول تم' },
+    title: { en: 'White Friday & Black Friday Plan for Online Stores | SayTamm', ar: 'خطة الجمعة البيضاء والبلاك فرايداي للمتاجر | قول تم' },
     desc: { en: 'When White Friday falls, what to prepare, how to run ads and messages through the week, and how to avoid offers that hurt margin or trust.', ar: 'متى تكون الجمعة البيضاء، وماذا تجهّز، وكيف تدير الإعلانات والرسائل خلال الأسبوع، وكيف تتجنب العروض التي تضر بالهامش أو الثقة.' },
     h1: { en: 'White Friday and Black Friday plan', ar: 'خطة الجمعة البيضاء والبلاك فرايداي' },
     answer: {
@@ -423,7 +423,7 @@ export const BATCH3: Article[] = [
     slug: 'mawthooq-licence-influencer-campaigns',
     published: D, updated: D,
     topic: { en: 'Creators', ar: 'صنّاع المحتوى' },
-    title: { en: 'Mawthooq Licence: A Brand’s Guide for Saudi Influencer Ads | SayTamm', ar: 'ترخيص موثوق: ما تحتاج العلامة معرفته قبل حملة مؤثرين في السعودية | قول تم' },
+    title: { en: 'Mawthooq Licence: A Guide for Saudi Influencer Ads | SayTamm', ar: 'ترخيص موثوق: ما تحتاج معرفته قبل حملة مؤثرين في السعودية | قول تم' },
     desc: { en: 'What the Mawthooq licence is, who issues it, and the checks a brand should run before paying a creator to advertise in Saudi Arabia.', ar: 'ما هو ترخيص موثوق، ومن يصدره، وما الذي يجب أن تتحقق منه العلامة قبل الدفع لصانع محتوى ليعلن عنها في السعودية.' },
     h1: { en: 'Mawthooq licence: what brands should know', ar: 'ترخيص موثوق: ما تحتاج العلامة معرفته' },
     answer: {
@@ -464,7 +464,7 @@ export const BATCH3: Article[] = [
     slug: 'ai-content-writing-arabic',
     published: D, updated: D,
     topic: { en: 'Content', ar: 'المحتوى' },
-    title: { en: 'Arabic Content Writing with AI: When It Helps and When It Hurts | SayTamm', ar: 'كتابة المحتوى بالذكاء الاصطناعي بالعربي: متى تفيد ومتى تضر؟ | قول تم' },
+    title: { en: 'Arabic Content Writing with AI: When It Helps or Hurts | SayTamm', ar: 'الكتابة بالذكاء الاصطناعي بالعربي: متى تفيد ومتى تضر؟ | قول تم' },
     desc: { en: 'How to use AI for Arabic marketing content without sounding translated or generic: what to delegate, what to keep human, and how to check facts.', ar: 'كيف تستخدم الذكاء الاصطناعي في المحتوى التسويقي العربي دون أن يبدو مترجماً أو عاماً: ماذا تفوّض، وماذا تُبقي للإنسان، وكيف تتحقق من المعلومات.' },
     h1: { en: 'Arabic content writing with AI', ar: 'كتابة المحتوى بالذكاء الاصطناعي بالعربي' },
     answer: {
@@ -501,7 +501,7 @@ export const BATCH3: Article[] = [
     slug: 'social-media-management-what-to-expect',
     published: D, updated: D,
     topic: { en: 'Social media', ar: 'السوشيال ميديا' },
-    title: { en: 'Social Media Management: What It Includes and What to Expect | SayTamm', ar: 'إدارة حسابات السوشيال ميديا: ماذا تشمل وكيف تقيّم الشركة؟ | قول تم' },
+    title: { en: 'Social Media Management: What It Includes | SayTamm', ar: 'إدارة حسابات السوشيال ميديا: ماذا تشمل وكيف تقيّمها؟ | قول تم' },
     desc: { en: 'What social media account management should include, the deliverables to expect each month, red flags, and how to measure it in Saudi Arabia and Egypt.', ar: 'ماذا يجب أن تشمل إدارة حسابات التواصل الاجتماعي، والمخرجات المتوقعة كل شهر، وعلامات التحذير، وكيف تقيسها في السعودية ومصر.' },
     h1: { en: 'Social media management: what it includes', ar: 'إدارة حسابات السوشيال ميديا: ماذا تشمل؟' },
     answer: {

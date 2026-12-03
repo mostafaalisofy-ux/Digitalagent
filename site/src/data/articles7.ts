@@ -351,7 +351,7 @@ export const BATCH7: Article[] = [
     slug: 'marketing-report-template',
     published: D, updated: D,
     topic: { en: 'Measurement', ar: 'القياس' },
-    title: { en: 'Marketing Report Template: What a Monthly Report Should Show | SayTamm', ar: 'نموذج تقرير تسويقي: ماذا يجب أن يتضمن التقرير الشهري؟ | قول تم' },
+    title: { en: 'Marketing Report Template: What a Monthly Report Shows | SayTamm', ar: 'نموذج تقرير تسويقي: ماذا يجب أن يتضمن التقرير الشهري؟ | قول تم' },
     desc: { en: 'A ready structure for a monthly marketing report: the business result first, channel performance, tests and lessons, issues and next month’s plan.', ar: 'هيكل جاهز لتقرير تسويقي شهري: النتيجة التجارية أولاً، ثم أداء القنوات، وما اختُبر وما تعلمناه، والمشكلات، وخطة الشهر القادم، والأخطاء التي تفسد التقرير.' },
     h1: { en: 'Marketing report template', ar: 'نموذج تقرير تسويقي' },
     answer: {
@@ -426,7 +426,7 @@ export const BATCH7: Article[] = [
     slug: 'furniture-marketing',
     published: D, updated: D,
     topic: { en: 'Sectors', ar: 'القطاعات' },
-    title: { en: 'Furniture Marketing: How to Sell More Online and In-Store | SayTamm', ar: 'تسويق الأثاث: أفضل طرق البيع أونلاين وفي المعرض | قول تم' },
+    title: { en: 'Furniture Marketing: Sell More Online and In-Store | SayTamm', ar: 'تسويق الأثاث: أفضل طرق البيع أونلاين وفي المعرض | قول تم' },
     desc: { en: 'How furniture brands and showrooms in Saudi Arabia and Egypt sell more: room-set imagery, video, measurements, showroom visits and long decision cycles.', ar: 'كيف تبيع علامات الأثاث ومعارضه في السعودية ومصر أكثر: صور الغرف المنسقة، والفيديو، والمقاسات، وزيارات المعرض، والمواسم، ورسائل التقسيط، ودورة القرار الطويلة.' },
     h1: { en: 'Furniture marketing', ar: 'تسويق الأثاث' },
     answer: {

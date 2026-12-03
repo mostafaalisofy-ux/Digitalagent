@@ -14,7 +14,7 @@ export interface Market {
 export const MARKETS: Market[] = [
   {
     key: 'saudi', country: 'Saudi Arabia',
-    title: { en: 'Digital Marketing & Performance Agency for Brands in Saudi Arabia | SayTamm', ar: 'شركة تسويق إلكتروني وأداء للعلامات في السعودية | قول تم' },
+    title: { en: 'Digital Marketing & Performance Agency in Saudi Arabia | SayTamm', ar: 'شركة تسويق إلكتروني وأداء للعلامات في السعودية | قول تم' },
     desc: { en: 'Digital marketing for brands selling in Saudi Arabia: strategy, Arabic content, Snapchat, TikTok, Google and Meta ads, SEO and websites, measured by sales.', ar: 'قول تم تخطط وتدير التسويق الرقمي للعلامات التي تبيع في السعودية: الاستراتيجية، والمحتوى العربي، وإعلانات سناب شات وتيك توك وجوجل وميتا، وتقيسها بالمبيعات.' },
     h1: { en: 'Digital marketing for brands in Saudi Arabia', ar: 'التسويق الرقمي للعلامات في السعودية' },
     lead: {
@@ -55,7 +55,7 @@ export const MARKETS: Market[] = [
   },
   {
     key: 'egypt', country: 'Egypt',
-    title: { en: 'Digital Marketing & Performance Agency for Brands in Egypt | SayTamm', ar: 'شركة تسويق إلكتروني وأداء للعلامات في مصر | قول تم' },
+    title: { en: 'Digital Marketing & Performance Agency in Egypt | SayTamm', ar: 'شركة تسويق إلكتروني وأداء للعلامات في مصر | قول تم' },
     desc: { en: 'Digital marketing for brands selling in Egypt: strategy, Egyptian Arabic content, Meta, TikTok and Google ads, SEO and websites, measured against sales.', ar: 'قول تم تخطط وتدير التسويق الرقمي للعلامات التي تبيع في مصر: الاستراتيجية، والمحتوى باللهجة المصرية، وإعلانات ميتا وتيك توك وجوجل، وتقيسها بالمبيعات.' },
     h1: { en: 'Digital marketing for brands in Egypt', ar: 'التسويق الرقمي للعلامات في مصر' },
     lead: {

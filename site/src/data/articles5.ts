@@ -283,7 +283,7 @@ export const BATCH5: Article[] = [
     slug: 'selling-on-noon-and-amazon',
     published: D, updated: D,
     topic: { en: 'E-commerce', ar: 'التجارة الإلكترونية' },
-    title: { en: 'Selling on noon and Amazon: Marketplace or Your Own Store? | SayTamm', ar: 'البيع على نون وأمازون: المنصة أم متجرك الخاص؟ | قول تم' },
+    title: { en: 'Selling on noon and Amazon, or on Your Own Store? | SayTamm', ar: 'البيع على نون وأمازون: المنصة أم متجرك الخاص؟ | قول تم' },
     desc: { en: 'When selling on noon or Amazon in Saudi Arabia and Egypt makes sense, how it compares with your own store, and how to market your products on a marketplace.', ar: 'متى يكون البيع على نون أو أمازون في السعودية ومصر منطقياً، وكيف يقارن بمتجرك الخاص، وكيف تسوّق منتجاتك داخل منصة البيع.' },
     h1: { en: 'Selling on noon and Amazon: marketplace or your own store?', ar: 'البيع على نون وأمازون: المنصة أم متجرك الخاص؟' },
     answer: {
@@ -394,7 +394,7 @@ export const BATCH5: Article[] = [
     slug: 'motion-graphics-for-ads',
     published: D, updated: D,
     topic: { en: 'Production', ar: 'الإنتاج' },
-    title: { en: 'Motion Graphics for Ads: When It Works and How to Brief It | SayTamm', ar: 'الموشن جرافيك في الإعلانات: متى ينجح وكيف تكتب البريف؟ | قول تم' },
+    title: { en: 'Motion Graphics for Ads: When It Works, How to Brief It | SayTamm', ar: 'الموشن جرافيك في الإعلانات: متى ينجح وكيف تكتب البريف؟ | قول تم' },
     desc: { en: 'When a motion graphics ad beats filmed video, the formats and lengths for each platform, how to brief a motion piece, and where AI motion tools help.', ar: 'متى يتفوق إعلان الموشن جرافيك على الفيديو المصوّر، والصيغ والمدد لكل منصة، وكيف تكتب بريف الموشن، وأين تفيد أدوات الموشن بالذكاء الاصطناعي.' },
     h1: { en: 'Motion graphics for ads', ar: 'الموشن جرافيك في الإعلانات' },
     answer: {
@@ -433,7 +433,7 @@ export const BATCH5: Article[] = [
     slug: 'startup-marketing',
     published: D, updated: D,
     topic: { en: 'Planning', ar: 'التخطيط' },
-    title: { en: 'Marketing for Startups: Where to Start With a Small Budget | SayTamm', ar: 'التسويق للشركات الناشئة: من أين تبدأ بميزانية صغيرة؟ | قول تم' },
+    title: { en: 'Startup Marketing: Where to Start on a Small Budget | SayTamm', ar: 'التسويق للشركات الناشئة: من أين تبدأ بميزانية صغيرة؟ | قول تم' },
     desc: { en: 'A practical marketing approach for startups in Saudi Arabia and Egypt: find first customers, choose one channel, measure from day one, know when to scale.', ar: 'طريقة تسويق عملية للشركات الناشئة في السعودية ومصر: اكسب أول العملاء، واختر قناة واحدة، وقِس من اليوم الأول، واعرف متى تتوسع.' },
     h1: { en: 'Marketing for startups', ar: 'التسويق للشركات الناشئة' },
     answer: {
@@ -470,7 +470,7 @@ export const BATCH5: Article[] = [
     slug: 'perfume-marketing',
     published: D, updated: D,
     topic: { en: 'Sectors', ar: 'القطاعات' },
-    title: { en: 'Perfume Marketing Online: How to Sell a Scent on a Screen | SayTamm', ar: 'تسويق العطور أونلاين: كيف تبيع رائحة عبر الشاشة؟ | قول تم' },
+    title: { en: 'Perfume Marketing Online: Selling a Scent on a Screen | SayTamm', ar: 'تسويق العطور أونلاين: كيف تبيع رائحة عبر الشاشة؟ | قول تم' },
     desc: { en: 'How perfume and oud brands in Saudi Arabia and the Gulf can sell online: describing a scent, samples, creators, gifting seasons, bundles and product pages.', ar: 'كيف تبيع علامات العطور والعود في السعودية والخليج عبر الإنترنت: وصف الرائحة، والعينات، وصنّاع المحتوى، ومواسم الهدايا، والباقات، وصفحات المنتجات.' },
     h1: { en: 'Perfume marketing online: how to sell a scent on a screen', ar: 'تسويق العطور أونلاين: كيف تبيع رائحة عبر الشاشة؟' },
     answer: {

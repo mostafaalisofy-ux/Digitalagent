@@ -86,7 +86,7 @@ const BASE: Article[] = [
     slug: 'what-is-roas',
     published: '2026-12-03', updated: '2026-12-03',
     topic: { en: 'Measurement', ar: 'القياس' },
-    title: { en: 'What Is ROAS? How to Calculate It, and Why It Is Not Profit | SayTamm', ar: 'ما هو ROAS وكيف تحسبه؟ ولماذا ليس ربحاً | قول تم' },
+    title: { en: 'ROAS: How to Calculate It and Why It Is Not Profit | SayTamm', ar: 'ما هو ROAS وكيف تحسبه؟ ولماذا ليس ربحاً | قول تم' },
     desc: { en: 'ROAS is revenue divided by ad spend. How to calculate it, a worked example, break-even ROAS, and why a high ROAS can still lose money.', ar: 'العائد على الإنفاق الإعلاني هو الإيراد مقسوماً على الإنفاق الإعلاني. طريقة حسابه بمثال، وعائد التعادل، ولماذا قد يخسر عائد مرتفع المال.' },
     h1: { en: 'What is ROAS, and why is it not profit?', ar: 'ما هو العائد على الإنفاق الإعلاني ROAS، ولماذا ليس ربحاً؟' },
     answer: {

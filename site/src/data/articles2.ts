@@ -8,7 +8,7 @@ export const BATCH2: Article[] = [
     slug: 'snapchat-ads-cost-saudi-arabia',
     published: READ, updated: READ,
     topic: { en: 'Paid media', ar: 'الإعلانات' },
-    title: { en: 'Snapchat Ads Cost in Saudi Arabia: What You Actually Pay For | SayTamm', ar: 'كم تكلفة إعلانات سناب شات في السعودية؟ وعلى ماذا تدفع فعلاً | قول تم' },
+    title: { en: 'Snapchat Ads Cost in Saudi Arabia: What You Pay For | SayTamm', ar: 'كم تكلفة إعلانات سناب شات في السعودية؟ وعلى ماذا تدفع | قول تم' },
     desc: { en: 'Snapchat’s own minimum and recommended daily budgets, what else a Snapchat campaign costs, and how to set a budget from the result you need.', ar: 'الحد الأدنى والميزانية اليومية التي توصي بها سناب شات نفسها، وما الذي تشمله تكلفة الحملة غير الإعلان، وكيف تحدد ميزانيتك من النتيجة التي تريدها.' },
     h1: { en: 'How much do Snapchat ads cost in Saudi Arabia?', ar: 'كم تكلفة إعلانات سناب شات في السعودية؟' },
     answer: {
@@ -170,7 +170,7 @@ export const BATCH2: Article[] = [
     slug: 'how-to-write-a-marketing-brief',
     published: READ, updated: READ,
     topic: { en: 'Working with an agency', ar: 'العمل مع وكالة' },
-    title: { en: 'How to Write a Marketing Brief for an Agency (with a Template) | SayTamm', ar: 'كيف تكتب بريف تسويقي لوكالة؟ (مع نموذج جاهز) | قول تم' },
+    title: { en: 'How to Write a Marketing Brief (with a Template) | SayTamm', ar: 'كيف تكتب بريف تسويقي لوكالة؟ (مع نموذج جاهز) | قول تم' },
     desc: { en: 'What a good marketing brief includes, a one-page template you can copy, and the mistakes that make agencies guess.', ar: 'ماذا يتضمن البريف التسويقي الجيد، ونموذج من صفحة واحدة يمكنك نسخه، والأخطاء التي تجعل الوكالة تخمّن.' },
     h1: { en: 'How to write a marketing brief for an agency', ar: 'كيف تكتب بريف تسويقي لوكالة؟' },
     answer: {
@@ -207,7 +207,7 @@ export const BATCH2: Article[] = [
     slug: 'cac-vs-ltv',
     published: READ, updated: READ,
     topic: { en: 'Measurement', ar: 'القياس' },
-    title: { en: 'CAC vs LTV: How Much Can You Pay for a Customer? | SayTamm', ar: 'تكلفة اكتساب العميل مقابل قيمته الدائمة: كم تدفع لتكسب عميلاً؟ | قول تم' },
+    title: { en: 'CAC vs LTV: How Much Can You Pay for a Customer? | SayTamm', ar: 'تكلفة اكتساب العميل مقابل قيمته: كم تدفع لتكسب عميلاً؟ | قول تم' },
     desc: { en: 'Customer acquisition cost (CAC) and lifetime value (LTV) explained with a worked example, and how to use them to set ad budgets.', ar: 'شرح تكلفة اكتساب العميل CAC والقيمة الدائمة للعميل LTV بمثال محسوب، وكيف تستخدمهما لتحديد ميزانية الإعلانات.' },
     h1: { en: 'CAC vs LTV: how much can you pay for a customer?', ar: 'تكلفة اكتساب العميل مقابل قيمته الدائمة: كم تدفع لتكسب عميلاً؟' },
     answer: {

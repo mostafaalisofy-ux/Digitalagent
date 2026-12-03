@@ -88,7 +88,7 @@ export const BATCH4: Article[] = [
     slug: 'social-media-kpis-beyond-likes',
     published: D, updated: D,
     topic: { en: 'Measurement', ar: 'القياس' },
-    title: { en: 'Social Media KPIs That Matter More Than Likes | SayTamm', ar: 'مؤشرات أداء السوشيال ميديا: ما الذي يهم أكثر من الإعجابات؟ | قول تم' },
+    title: { en: 'Social Media KPIs That Matter More Than Likes | SayTamm', ar: 'مؤشرات السوشيال ميديا: ما الذي يهم أكثر من الإعجابات؟ | قول تم' },
     desc: { en: 'Which social media metrics show business results: reach, saves, shares, profile actions, clicks, messages, leads and sales, and how to report them monthly.', ar: 'أي مؤشرات السوشيال ميديا تُظهر نتيجة تجارية: الوصول والحفظ والمشاركة وأفعال الحساب والنقرات والرسائل والعملاء والمبيعات، وكيف تُعرض في تقرير شهري.' },
     h1: { en: 'Social media KPIs that matter more than likes', ar: 'مؤشرات أداء السوشيال ميديا: ما الذي يهم أكثر من الإعجابات؟' },
     answer: {
@@ -125,7 +125,7 @@ export const BATCH4: Article[] = [
     slug: 'linkedin-ads-for-b2b',
     published: D, updated: D,
     topic: { en: 'Paid media', ar: 'الإعلانات' },
-    title: { en: 'LinkedIn Ads for B2B Companies: When and How to Use Them | SayTamm', ar: 'إعلانات لينكدإن للشركات: متى تستخدمها وكيف؟ | قول تم' },
+    title: { en: 'LinkedIn Ads for B2B: When and How to Use Them | SayTamm', ar: 'إعلانات لينكدإن للشركات: متى تستخدمها وكيف؟ | قول تم' },
     desc: { en: 'When LinkedIn ads make sense for B2B companies in Saudi Arabia and Egypt, how job, company and seniority targeting works, and turning clicks into meetings.', ar: 'متى تناسب إعلانات لينكدإن شركات الخدمات للأعمال في السعودية ومصر، وكيف يعمل الاستهداف بالوظيفة والشركة والمستوى الوظيفي، وكيف تتحول النقرات إلى اجتماعات.' },
     h1: { en: 'LinkedIn ads for B2B companies', ar: 'إعلانات لينكدإن للشركات' },
     answer: {
@@ -163,7 +163,7 @@ export const BATCH4: Article[] = [
     slug: 'brand-identity-design',
     published: D, updated: D,
     topic: { en: 'Brand', ar: 'الهوية' },
-    title: { en: 'Brand Identity Design: What a Complete Identity Includes | SayTamm', ar: 'تصميم الهوية التجارية: ماذا تشمل الهوية الكاملة؟ | قول تم' },
+    title: { en: 'Brand Identity Design: What a Full Identity Includes | SayTamm', ar: 'تصميم الهوية التجارية: ماذا تشمل الهوية الكاملة؟ | قول تم' },
     desc: { en: 'What a complete brand identity includes beyond the logo, how the design process works, what to ask for, and where AI logo tools help or fall short.', ar: 'ماذا تشمل الهوية التجارية الكاملة بعد الشعار، وكيف تسير عملية التصميم، وماذا تطلب، وأين تفيد أدوات الشعارات بالذكاء الاصطناعي وأين تقصر.' },
     h1: { en: 'Brand identity design: what a complete identity includes', ar: 'تصميم الهوية التجارية: ماذا تشمل الهوية الكاملة؟' },
     answer: {
@@ -202,7 +202,7 @@ export const BATCH4: Article[] = [
     slug: 'product-photography-for-online-stores',
     published: D, updated: D,
     topic: { en: 'Production', ar: 'الإنتاج' },
-    title: { en: 'Product Photography for Online Stores: A Practical Guide | SayTamm', ar: 'تصوير المنتجات للمتاجر الإلكترونية: دليل عملي | قول تم' },
+    title: { en: 'Product Photography for Online Stores: A Guide | SayTamm', ar: 'تصوير المنتجات للمتاجر الإلكترونية: دليل عملي | قول تم' },
     desc: { en: 'The product shots every online store needs, how to shoot well with a phone, when to hire a studio, and how photos and short videos raise conversion.', ar: 'اللقطات التي يحتاجها كل متجر إلكتروني، وكيف تصوّر جيداً بالجوال، ومتى تستعين باستوديو، وكيف ترفع الصور والفيديوهات القصيرة معدل التحويل.' },
     h1: { en: 'Product photography for online stores', ar: 'تصوير المنتجات للمتاجر الإلكترونية' },
     answer: {
@@ -279,7 +279,7 @@ export const BATCH4: Article[] = [
     slug: 'google-business-profile-guide',
     published: D, updated: D,
     topic: { en: 'Search and AI', ar: 'البحث والذكاء الاصطناعي' },
-    title: { en: 'Google Business Profile: Put Your Business on Google Maps | SayTamm', ar: 'جوجل بزنس بروفايل: كيف تضيف نشاطك على خرائط جوجل؟ | قول تم' },
+    title: { en: 'Google Business Profile: Get Found on Google Maps | SayTamm', ar: 'جوجل بزنس بروفايل: كيف تضيف نشاطك على خرائط جوجل؟ | قول تم' },
     desc: { en: 'How to add, claim and verify a Google Business Profile so customers find you on Search and Maps, and how to keep it strong with photos, posts and reviews.', ar: 'كيف تضيف ملف نشاطك التجاري على جوجل وتطالب به وتوثقه ليجدك العملاء في البحث والخرائط، وكيف تحافظ على قوته بالصور والمنشورات والتقييمات.' },
     h1: { en: 'Google Business Profile: put your business on Google Maps', ar: 'جوجل بزنس بروفايل: كيف تضيف نشاطك على خرائط جوجل؟' },
     answer: {
@@ -320,7 +320,7 @@ export const BATCH4: Article[] = [
     slug: 'email-marketing-guide',
     published: D, updated: D,
     topic: { en: 'Sales', ar: 'المبيعات' },
-    title: { en: 'Email Marketing for Stores and Companies: A Practical Guide | SayTamm', ar: 'التسويق عبر البريد الإلكتروني: دليل عملي للمتاجر والشركات | قول تم' },
+    title: { en: 'Email Marketing for Stores and Companies: A Guide | SayTamm', ar: 'التسويق عبر البريد الإلكتروني: دليل للمتاجر والشركات | قول تم' },
     desc: { en: 'How to build an email list with consent, the automated emails that sell, what to send and how often, and the consent rules in Saudi Arabia and Egypt.', ar: 'كيف تبني قائمة بريدية بالموافقة، والرسائل الآلية التي تبيع، وماذا ترسل وكل كم، وقواعد الموافقة في السعودية ومصر.' },
     h1: { en: 'Email marketing: a practical guide', ar: 'التسويق عبر البريد الإلكتروني: دليل عملي' },
     answer: {

@@ -33,7 +33,7 @@ export const PROCESS: Record<Lang, { h: string; p: string }[]> = {
 export const SERVICE_SEO: ServiceSeo[] = [
   {
     id: 'digital-marketing-strategy',
-    title: { en: 'Digital Marketing Strategy for Brands in Saudi Arabia & Egypt | SayTamm', ar: 'استراتيجية التسويق الرقمي للشركات في السعودية ومصر | قول تم' },
+    title: { en: 'Digital Marketing Strategy for Saudi & Egyptian Brands | SayTamm', ar: 'استراتيجية التسويق الرقمي للشركات في السعودية ومصر | قول تم' },
     desc: { en: 'A written digital marketing plan tying every channel and riyal to one business objective: research, positioning, channel mix, budget model, 90-day roadmap.', ar: 'خطة تسويق رقمي مكتوبة تربط كل قناة وكل ريال بهدف واحد لعملك: دراسة السوق، والتموضع، ومزيج القنوات، ونموذج الميزانية، وخارطة طريق لتسعين يوماً.' },
     h1: { en: 'Digital marketing strategy', ar: 'استراتيجية التسويق الرقمي' },
     lead: {
@@ -93,7 +93,7 @@ export const SERVICE_SEO: ServiceSeo[] = [
   },
   {
     id: 'social-media-marketing',
-    title: { en: 'Social Media Marketing & Management | SayTamm', ar: 'إدارة حسابات التواصل الاجتماعي والتسويق عبر السوشيال ميديا | قول تم' },
+    title: { en: 'Social Media Marketing & Management | SayTamm', ar: 'إدارة حسابات التواصل الاجتماعي والتسويق عبر السوشيال | قول تم' },
     desc: { en: 'Platform-native social content, bilingual community management and monthly reporting for brands in Saudi Arabia, Egypt and the Gulf, measured by what it moves.', ar: 'محتوى بلغة كل منصة، وإدارة للمجتمع بالعربية والإنجليزية، وتقارير شهرية للعلامات في السعودية ومصر والخليج، يُقاس بما يحققه.' },
     h1: { en: 'Social media marketing', ar: 'التسويق عبر منصات التواصل الاجتماعي' },
     lead: {
@@ -153,7 +153,7 @@ export const SERVICE_SEO: ServiceSeo[] = [
   },
   {
     id: 'media-production',
-    title: { en: 'Video Production, Product Photography & Motion for Social | SayTamm', ar: 'إنتاج الفيديو والتصوير الإعلاني والموشن جرافيك | قول تم' },
+    title: { en: 'Video Production, Product Photos & Motion for Social | SayTamm', ar: 'إنتاج الفيديو والتصوير الإعلاني والموشن جرافيك | قول تم' },
     desc: { en: 'Product photography, short-form video, motion and campaign key visuals, each produced for the platform and aspect ratio it will run in: 1:1, 4:5 and 9:16.', ar: 'تصوير المنتجات، والفيديو القصير، والموشن، والتصاميم الرئيسية للحملات، كل قطعة تُنتج للمنصة والمقاس الذي ستُعرض فيه: 1:1 و4:5 و9:16.' },
     h1: { en: 'Media production', ar: 'الإنتاج الإعلامي' },
     lead: {
@@ -183,7 +183,7 @@ export const SERVICE_SEO: ServiceSeo[] = [
   },
   {
     id: 'performance-marketing',
-    title: { en: 'Performance Marketing: Google, Meta, Snapchat & TikTok Ads | SayTamm', ar: 'إدارة الإعلانات الممولة: جوجل وسناب شات وتيك توك وميتا | قول تم' },
+    title: { en: 'Performance Marketing: Google, Meta, Snapchat, TikTok | SayTamm', ar: 'إدارة الإعلانات الممولة: جوجل وسناب شات وتيك توك وميتا | قول تم' },
     desc: { en: 'Paid search and paid social for brands in Saudi Arabia and Egypt, planned, tested and scaled against revenue: Google Ads, Meta, Snapchat, TikTok and LinkedIn.', ar: 'إعلانات البحث ومنصات التواصل للعلامات في السعودية ومصر، تُخطط وتُختبر وتتوسع وفق الإيراد: إعلانات جوجل وميتا وسناب شات وتيك توك ولينكدإن.' },
     h1: { en: 'Performance marketing and paid ads', ar: 'التسويق بالأداء والإعلانات الممولة' },
     lead: {

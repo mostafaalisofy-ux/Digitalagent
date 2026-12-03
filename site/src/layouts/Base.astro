@@ -15,6 +15,7 @@ import { SITE, DIR, type Lang } from '../config/site';
 import { href, other, type PageKey } from '../i18n/paths';
 import { t } from '../i18n/ui';
 import { SERVICES } from '../data/services';
+import { pageCard } from '../data/seo';
 
 /** noindex: pages that must never be indexed in any stage (404). They get no canonical or hreflang. */
 /** crumbs: breadcrumb trail after Home (name + path), emitted as BreadcrumbList. ogType: 'article' for articles. */
@@ -24,6 +25,9 @@ const d = t(lang);
 // `paths` = this page's URL in each language (pages outside the fixed PageKey set, e.g. case studies)
 const path = (l: Lang) => paths?.[l] ?? href(l, page);
 const url = (l: Lang) => new URL(path(l), SITE.url).href;
+// share image: the page's own title card when one exists, else the owner's Tamm card
+const card = ogImage ?? pageCard(path(lang));
+const ogSrc = new URL(card ?? `/og/saytamm-og-${lang}.png`, SITE.url).href;
 // Entity graph (SEO + GEO, 2026-12-03): one Organization node with a stable @id that every page and article points to, so
 // search engines and AI assistants read the same verified facts everywhere. Facts only from docs/DECISION_LOG.md: founded 2021,
 // 30 people, the markets in the team's track record (experience, not offices: no address, no LocalBusiness), the ten services.
@@ -79,13 +83,13 @@ const jsonLd = [{
   <meta property="og:description" content={description} />
   <meta property="og:url" content={url(lang)} />
   <meta property="og:locale" content={lang === 'ar' ? 'ar_SA' : 'en_US'} />
-  <meta property="og:image" content={new URL(ogImage ?? `/og/saytamm-og-${lang}.png`, SITE.url).href} />
+  <meta property="og:image" content={ogSrc} />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content={lang === 'ar' ? 'قول تم — شعار SayTamm' : 'SayTamm logo — Say it. Tamm it.'} />
+  <meta property="og:image:alt" content={card ? title : lang === 'ar' ? 'قول تم — شعار SayTamm' : 'SayTamm logo — Say it. Tamm it.'} />
   <meta property="og:locale:alternate" content={lang === 'ar' ? 'en_US' : 'ar_SA'} />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content={new URL(ogImage ?? `/og/saytamm-og-${lang}.png`, SITE.url).href} />
+  <meta name="twitter:image" content={ogSrc} />
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM summary" />
   <meta name="theme-color" content={SITE.theme === 'light' ? '#F5F3FA' : '#09090D'} />
   <!-- Light / dark switch (owner 2026-12-01): the visitor's choice is kept in this browser and applied before first paint. -->

@@ -10,7 +10,7 @@ import { TERMS } from '../../../data/glossary';
 import { SERVICES } from '../../../data/services';
 import { LOCALES, type Lang } from '../../../config/site';
 import { href, serviceHref, articleHref } from '../../../i18n/paths';
-import { ORG, abs, faqSchema } from '../../../data/seo';
+import { ORG, abs, faqSchema, pageCard } from '../../../data/seo';
 export function getStaticPaths() { return LOCALES.flatMap((lang) => ARTICLES.map((a) => ({ params: { lang, slug: a.slug } }))); }
 const lang = Astro.params.lang as Lang, AR = lang === 'ar';
 const a = getArticle(Astro.params.slug as string)!;
@@ -33,7 +33,7 @@ const schema = [{
   headline: a.h1[lang], description: a.desc[lang], abstract: a.answer[lang], inLanguage: lang,
   datePublished: a.published, dateModified: a.updated, author: { ...ORG, '@type': 'Organization', name: 'SayTamm' }, publisher: ORG,
   mainEntityOfPage: abs(paths[lang]), about: a.topic[lang], keywords: a.keywords[lang].join(', '), wordCount: words,
-  image: abs(`/og/saytamm-og-${lang}.png`),
+  image: abs(pageCard(paths[lang]) ?? `/og/saytamm-og-${lang}.png`),
   ...(sources.length ? { citation: sources.map((x) => ({ '@type': 'WebPage', name: x.label[lang], url: x.url })) } : {}),
 }, faqSchema(a.faqs[lang])];
 ---
