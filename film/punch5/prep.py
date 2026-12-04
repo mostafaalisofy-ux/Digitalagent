@@ -34,7 +34,7 @@ SHOTS = {   # id: Pexels source, start s, length s, ffmpeg crop/scale (None = na
     'cctv':   dict(src='crime/stock/P_852313.mp4', ss=2.4, t=5.4, vf=None, key='fill', grade=g_cctv),              # a hand holding a phone, fairy lights behind
     'sw_off': dict(src='crime/stock/P_5498990.mp4', ss=0.0, t=2.0, vf='crop=608:1080:0:0,scale=1080:1920:flags=lanczos', key=None, grade=g_night),  # the hand switches the light off
     'sw_on':  dict(src='crime/stock/P_5498990.mp4', ss=3.4, t=4.0, vf='crop=608:1080:0:0,scale=1080:1920:flags=lanczos', key=None, grade=g_night),  # …and on again
-    'thumb':  dict(src='habitat/stock/P_8566854.mp4', ss=0.0, t=8.5, vf='crop=1215:2160:1400:0,scale=1080:1920:flags=lanczos', key='alpha', grade=g_doc, tip=True),  # a thumb scrolling at a café table
+    'thumb':  dict(src='habitat/stock/P_8566854.mp4', ss=0.0, t=8.5, vf='crop=1215:2160:1400:0,scale=1080:1920:flags=lanczos', key='alpha', grade=g_doc, tip=True, despill='all'),  # a thumb scrolling at a café table (nothing green in the shot: spill is removed everywhere, the thumb's edge included)
     'hold':   dict(src='breaking/stock/P_27380944.mp4', ss=0.0, t=14.3, vf=None, key='fill', grade=g_news),          # a phone held up in front of a bookshelf
 }
 
@@ -100,28 +100,76 @@ def quad(core):
         return [round(float(ca * x + sa * y + cx), 2), round(float(-sa * x + ca * y + cy), 2)]
     return [meet(L, T), meet(R, T), meet(R, B), meet(L, B)]
 
+def sq2quad(Q):
+    """The unit square onto quad Q [TL, TR, BR, BL] as a 3x3 matrix (the same map as homog() in lib.js)."""
+    (x0, y0), (x1, y1), (x2, y2), (x3, y3) = Q; sx = x0 - x1 + x2 - x3; sy = y0 - y1 + y2 - y3; g = h = 0.0
+    if abs(sx) > 1e-6 or abs(sy) > 1e-6:
+        dx1, dx2, dy1, dy2 = x1 - x2, x3 - x2, y1 - y2, y3 - y2; dn = dx1 * dy2 - dx2 * dy1; g = (sx * dy2 - dx2 * sy) / dn; h = (dx1 * sy - sx * dy1) / dn
+    return np.array([[x1 - x0 + g * x1, x3 - x0 + h * x3, x0], [y1 - y0 + g * y1, y3 - y0 + h * y3, y0], [g, h, 1.0]])
+
+def thumb_tip(occ, q, SW=530, SH=1290, cell=10):
+    """The thumb on the screen: occluding pixels are taken to screen units (u*SW, v*SH), binned in cells, and only the dense
+    cells connected to the screen's right edge (where the thumb comes in) are kept, so glare or a speck elsewhere is ignored.
+    Its tip is the part furthest from where it enters. Returns [tip x, tip y, centroid x, centroid y, pixels] in the frame."""
+    ys, xs = np.nonzero(occ)
+    if len(xs) < 300: return None
+    M = np.linalg.inv(sq2quad(q)); P = M @ np.vstack([xs, ys, np.ones(len(xs))]); U = P[0] / P[2] * SW; V = P[1] / P[2] * SH
+    gi = np.clip((U // cell).astype(int), 0, SW // cell); gj = np.clip((V // cell).astype(int), 0, SH // cell)
+    cnt = np.zeros((SW // cell + 1, SH // cell + 1), int); np.add.at(cnt, (gi, gj), 1); dense = cnt >= cell * cell // 4
+    seen = np.zeros_like(dense); stack = [(i, j) for i in range(SW // cell - 3, SW // cell + 1) for j in range(dense.shape[1]) if dense[i, j]]
+    for c in stack: seen[c] = True
+    while stack:
+        i, j = stack.pop()
+        for di, dj in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            n = (i + di, j + dj)
+            if 0 <= n[0] < dense.shape[0] and 0 <= n[1] < dense.shape[1] and dense[n] and not seen[n]: seen[n] = True; stack.append(n)
+    keep = seen[gi, gj]
+    if keep.sum() < 300: return None
+    U, V, X, Y = U[keep], V[keep], xs[keep], ys[keep]; e = U > SW - 40
+    Ue, Ve = (U[e].mean(), V[e].mean()) if e.sum() > 20 else (SW, V.mean())
+    j = np.argsort(np.hypot(U - Ue, V - Ve))[-60:]
+    return [round(float(X[j].mean()), 1), round(float(Y[j].mean()), 1), round(float(X.mean()), 1), round(float(Y.mean()), 1), int(keep.sum())]
+
+def fix_track(track, win=8, tol=25):
+    """A thumb lying along the screen's edge can split the green in two, and the fit then follows the thumb: those frames
+    jump away from their neighbours. Corners further than tol px from the median of the frames around them (±win) are
+    replaced by interpolating the good frames on either side (the phone moves smoothly)."""
+    n = len(track); A = np.array([q if q else [[np.nan, np.nan]] * 4 for q in track], float); good = np.array([q is not None for q in track])
+    for i in range(n):
+        w = [j for j in range(max(0, i - win), min(n, i + win + 1)) if track[j] is not None]
+        if track[i] is not None and np.nanmax(np.abs(A[i] - np.median(A[w], axis=0))) > tol: good[i] = False
+    idx = np.nonzero(good)[0]; out = []
+    for i in range(n):
+        if good[i]: out.append(track[i]); continue
+        a = idx[idx < i]; b = idx[idx > i]
+        if len(a) and len(b): k = (i - a[-1]) / (b[0] - a[-1]); q = A[a[-1]] * (1 - k) + A[b[0]] * k
+        else: q = A[a[-1] if len(a) else b[0]]
+        out.append([[round(float(x), 2), round(float(y), 2)] for x, y in q])
+    print('  fixed frames:', [i + 1 for i in range(n) if not good[i]])
+    return out
+
 def run(sid):
     S = SHOTS[sid]; d = os.path.join(SEQ, sid); os.makedirs(d, exist_ok=True)
     for f in os.listdir(d):
         if f.endswith(('.jpg', '.webp')): os.remove(os.path.join(d, f))
-    track, tips = [], []
-    for i, fr in enumerate(frames(os.path.join(H5, S['src']), S['ss'], S['t'], S['vf'])):
+    src = (os.path.join(H5, S['src']), S['ss'], S['t'], S['vf'])
+    if S['key']:   # pass 1: the screen's corners in every frame, checked against their neighbours
+        track = fix_track([quad((fr[..., 1].astype(np.int16) - np.maximum(fr[..., 0], fr[..., 2]).astype(np.int16)) > 60) for fr in frames(*src)])
+    tips = []
+    for i, fr in enumerate(frames(*src)):   # pass 2: key, despill, grade
         a = fr.astype(np.float32)
         if S['key']:
             dom = a[..., 1] - np.maximum(a[..., 0], a[..., 2])          # how green: 0 on skin and wood, ~90–250 on the screen
-            q = quad(dom > 60); track.append(q)
+            q = track[i]
             k = np.clip((dom - 14) / 40, 0, 1)                          # 0 = keep, 1 = screen
-            if q:    # only inside the screen (grown by 8 px): green elsewhere in the shot stays as it is
-                c = np.mean(q, 0); poly = [tuple(c + (np.array(p) - c) * (1 + 8 / max(1, np.linalg.norm(np.array(p) - c)))) for p in q]
-                im = Image.new('L', (a.shape[1], a.shape[0]), 0); ImageDraw.Draw(im).polygon(poly, fill=255); k = k * (np.asarray(im) > 0)
-                if S.get('tip'):   # the thumb: what covers the screen (inside it, shrunk by 4%), its tip = the point furthest up the screen
+            if q:    # only inside the screen (grown by 12 px): green elsewhere in the shot stays as it is
+                c = np.mean(q, 0); grow = lambda px: [tuple(c + (np.array(p) - c) * (1 + px / max(1, np.linalg.norm(np.array(p) - c)))) for p in q]
+                im = Image.new('L', (a.shape[1], a.shape[0]), 0); ImageDraw.Draw(im).polygon(grow(12), fill=255); k = k * (np.asarray(im) > 0)
+                im3 = Image.new('L', (a.shape[1], a.shape[0]), 0); ImageDraw.Draw(im3).polygon(grow(26), fill=255); near = np.asarray(im3) > 0   # the bezel: spill only
+                if S.get('tip'):   # the thumb: what covers the screen (inside it, shrunk by 4%)
                     inner = [tuple(c + (np.array(p) - c) * 0.96) for p in q]; im2 = Image.new('L', (a.shape[1], a.shape[0]), 0); ImageDraw.Draw(im2).polygon(inner, fill=255)
-                    occ = (np.asarray(im2) > 0) & (dom < 30); ys, xs = np.nonzero(occ)
-                    if len(xs) > 300:
-                        up = np.array(q[0]) - np.array(q[3]); up /= np.linalg.norm(up); pr = (xs - q[3][0]) * up[0] + (ys - q[3][1]) * up[1]; j = np.argsort(pr)[-40:]
-                        tips.append([round(float(xs[j].mean()), 1), round(float(ys[j].mean()), 1), round(float(xs.mean()), 1), round(float(ys.mean()), 1), int(len(xs))])
-                    else: tips.append(None)
-            spill = (dom > 0) & (k > 0) if q else dom > 1e9
+                    tips.append(thumb_tip((np.asarray(im2) > 0) & (dom < 30), q))
+            spill = (dom > 0) & (near | (S.get('despill') == 'all')) if q else dom > 1e9
             a[..., 1] = np.where(spill, np.maximum(a[..., 0], a[..., 2]), a[..., 1])   # despill at the screen's edge: green no higher than red/blue
             if S['key'] == 'fill':
                 a = a * (1 - k[..., None]) + np.array([12, 12, 16]) * k[..., None]
