@@ -5,6 +5,7 @@ plus the reel's narration when reels.json lists one (same voice, cut into phrase
 Score ducked under the voice; -14 LUFS integrated, under -1 dBTP after AAC; writes the MP4 and a cover frame.
 Usage (repo root): python3 film/motion4/mix.py <reel 1..4>"""
 import json, os, subprocess, sys
+import numpy as np
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '../..'))
 N = sys.argv[1]; R = json.load(open(os.path.join(ROOT, 'film/motion4/reels.json')))[N]
 D = os.path.join(ROOT, 'handover/launch-film/motion4', R['slug']); M = json.load(open(os.path.join(D, 'meta.json')))
@@ -16,10 +17,21 @@ run = lambda *a: subprocess.run(list(a), capture_output=True, text=True)
 # the narration: phrases cut from one take (word timings from ElevenLabs), each placed on its cue
 NV = R.get('vo', {}); CUTS = NV.get('cuts', [])
 nar = []
+# Split the take at the quietest 10 ms between phrases (measured in the take), not at word times plus margins: the phrases
+# often run on with under 0.1 s between them, and fixed margins played the start of the next word twice (a stutter).
+# Each phrase is still placed so its first word lands on its cue.
+if CUTS:
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', os.path.join(ROOT, NV['take']), '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'], capture_output=True).stdout
+    x = np.frombuffer(raw, np.float32); nf = len(x) // 160
+    E = 20 * np.log10(np.sqrt((x[:nf * 160].reshape(nf, 160) ** 2).mean(1) + 1e-12)); E = np.convolve(E, np.ones(3) / 3, 'same'); FLOOR = np.percentile(E, 10)
+    quietest = lambda t0, t1: (max(0, int(t0 * 100)) + int(np.argmin(E[max(0, int(t0 * 100)):min(nf - 1, int(t1 * 100) + 1)]))) / 100
+    k = int(CUTS[-1][1] * 100)
+    while k < nf - 6 and E[k:k + 6].max() > FLOOR + 10: k += 1
+    bounds = [quietest(max(0, CUTS[0][0] - 0.25), CUTS[0][0] + 0.02), *[quietest(a[1] - 0.08, b[0] + 0.06) for a, b in zip(CUTS, CUTS[1:])], min(k / 100 + 0.06, CUTS[-1][1] + 0.8, nf / 100)]
 for i, (s0, s1, at) in enumerate(CUTS):
-    a0, a1 = max(0, s0 - 0.04), s1 + 0.12
-    nar.append(f'[2:a]atrim={a0}:{a1},asetpts=PTS-STARTPTS,afade=t=in:d=0.01,afade=t=out:st={a1 - a0 - 0.06:.3f}:d=0.06,aresample=48000,aformat=channel_layouts=stereo,'
-               f'volume=1.25,{AR},adelay={int(at * 1000)}|{int(at * 1000)},apad=whole_dur={DUR}[n{i}]')
+    a0, a1 = bounds[i], bounds[i + 1]; d = max(0, at - (s0 - a0))
+    nar.append(f'[2:a]atrim={a0}:{a1},asetpts=PTS-STARTPTS,afade=t=in:d=0.008,afade=t=out:st={a1 - a0 - 0.015:.3f}:d=0.015,aresample=48000,aformat=channel_layouts=stereo,'
+               f'volume=1.25,{AR},adelay={int(d * 1000)}|{int(d * 1000)},apad=whole_dur={DUR}[n{i}]')
 g = [f'[1:a]atrim={A0}:{A1},asetpts=PTS-STARTPTS,afade=t=in:d=0.015,afade=t=out:st={A1 - A0 - 0.05:.3f}:d=0.05,aresample=48000,aformat=channel_layouts=stereo,'
      f'volume=1.35,{AR},adelay={int(AT * 1000)}|{int(AT * 1000)},apad=whole_dur={DUR}[call]', *nar,
      ''.join(f'[n{i}]' for i in range(len(CUTS))) + f'[call]amix=inputs={len(CUTS) + 1}:normalize=0:duration=first[vo]', '[vo]asplit=2[key][vin]',
