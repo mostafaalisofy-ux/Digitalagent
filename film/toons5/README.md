@@ -1,6 +1,6 @@
 # Toons5: five fast cartoon-story reels (9:16)
 
-These are five short cartoon stories, 20–23 s each. Each opens on a hook a business owner recognises and ends on one fix. They are drawn in one ink-cartoon style: rubber-hose characters with thick outlines on a paper ground, cut fast with whip pans and pop-ins.
+These are five short cartoon stories, about 20–23 s each. Each opens on a hook a business owner recognises and ends on one fix. They are drawn in one ink-cartoon style: rubber-hose characters with thick outlines on a paper ground, cut fast with whip pans and pop-ins.
 
 What stays the same in every reel is the SayTamm identity:
 - the palette in greys, with Electric Purple at 10% of the frame or less, kept for the "fix" in each story
@@ -14,7 +14,7 @@ What stays the same in every reel is the SayTamm identity:
 | 2 | `maze` | English | "He clicked for the trainers, and got a maze." | Every ad makes a promise. Land people where it's kept: the product, the price, one button | 21.88 s |
 | 3 | `visitor` | Arabic | «دخل، شاف، وطلع.» | The visitor was interested but got busy. Remind them gently, with the product they liked, and make coming back easy | 20.43 s |
 | 4 | `hats` | English | "Designer. Copywriter. Ad buyer. Analyst." | Strategy, creative, media and performance in one team, judged by one number: your sales | 22.28 s |
-| 5 | `influencer` | Arabic | «دفعت لأشهر مؤثر، ولا طلب.» | You don't need the most famous creator; you need the one whose audience looks like your customer | see the master |
+| 5 | `influencer` | Arabic | «دفعت لأشهر مؤثر، ولا طلب.» | You don't need the most famous creator; you need the one whose audience looks like your customer | 20.76 s |
 
 Masters are written to `handover/launch-film/toons5/<slug>/`, which is not in git:
 - the film: `SayTamm_Toons<N>_<slug>_<AR|EN>_9x16.mp4`
