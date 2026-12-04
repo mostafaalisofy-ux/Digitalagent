@@ -3,7 +3,7 @@
 // on mobile data, and wait like he did. Whiteboard: a coin pays for the click, a clock spins while a spinner turns, the
 // eraser clears the board for the verdict (purple tick for the ad, a cross for the page), then the test kit is drawn.
 const T_TAMM = wt(44), T_WIPE = T_TAMM + 1.25;
-const T_TAP = wt(4), T_LEFT = wt(13) - 0.1, T_LOAD = wt(18), T_ER = 9.15, D_ER = 0.6;
+const T_TAP = wt(4), T_LEFT = wt(13) - 0.1, T_LOAD = wt(18), T_ER = 8.9, D_ER = 0.55;
 const CAM = [[0, { x: 540, y: 960, z: 1 }], [2.05, { x: 540, y: 960, z: 1 }], [2.4, { x: 540, y: 2900, z: 1 }], [11.95, { x: 540, y: 2900, z: 1 }], [12.3, { x: 1800, y: 2900, z: 1 }],
   [15.95, { x: 1800, y: 2900, z: 1 }], [16.3, { x: 1800, y: 960, z: 1 }]];
 
@@ -41,7 +41,7 @@ const REEL = {
         drawn(R(400, 1180, 280, 100, { r: 44, seed: 5 }), t, 0.75, 0.25); write('Shop', 540, 1248, t, 0.95, 0.25, { sz: 52 });
         // the coin goes into a slot on the phone
         drawn(L(500, 548, 580, 548, { w: 12, seed: 6 }), t, 0.5, 0.15);
-        const cp = seg(t, wt(1) - 0.05, wt(1) + 0.45); if (cp > 0 && cp < 1) { const y = lerp(260, 540, ei(cp)); at(540, y, 1, () => { ctx.save(); ctx.beginPath(); ctx.rect(-200, -200, 400, 740 - y); ctx.clip(); mstroke(E(0, 0, 60, 60, { seed: 9 }).pts, 99, COL.ob, MK); mstroke(L(-20, -24, -20, 24, { seed: 10 }).pts, 99, COL.ob, 7); ctx.restore(); }, Math.sin(cp * 8) * 0.2); }
+        const cp = seg(t, wt(1) - 0.05, wt(1) + 0.45); if (cp > 0 && cp < 1) { const y = lerp(400, 545, ei(cp)); at(540, y, 1, () => { ctx.save(); ctx.beginPath(); ctx.rect(-200, -200, 400, 740 - y); ctx.clip(); mstroke(E(0, 0, 60, 60, { seed: 9 }).pts, 99, COL.ob, MK); mstroke(L(-20, -24, -20, 24, { seed: 10 }).pts, 99, COL.ob, 7); ctx.restore(); }, Math.sin(cp * 8) * 0.2); }
         // the finger taps the button
         const fp = eo(seg(t, T_TAP - 0.5, T_TAP)), press = Math.exp(-Math.max(0, t - T_TAP) * 6) * (t > T_TAP ? 1 : 0);
         if (t > T_TAP - 0.5) { const S = finger(lerp(980, 600, fp), lerp(1700, 1215, fp) + press * 10, 1.25 - press * 0.05); drawn(S, t, T_TAP - 0.5, 0.01, { pen: false }); }
@@ -49,15 +49,15 @@ const REEL = {
       }
       // ---- B/C: he waits; he leaves; the page loads to no one ----
       if (t > 2.0 && t < T_ER + D_ER) {
-        const gone = t > T_LEFT, x = gone ? 330 + Math.pow(t - T_LEFT, 1.4) * 1700 : 330, bored = t > wt(10) - 0.1;
-        if (x < 1300) {
-          const S = person(x, 3640, 2.0, { f: 1, walk: gone ? t * 18 : undefined, lean: bored && !gone ? -0.15 : 0, legs: !gone && bored ? [0.22, -0.22 + Math.max(0, Math.sin(t * 14)) * 0.35] : undefined,
+        const gone = t > T_LEFT, x = gone ? 330 - Math.pow(t - T_LEFT, 1.4) * 1700 : 330, bored = t > wt(10) - 0.1;
+        if (x > -320) {
+          const S = person(x, 3640, 2.0, { f: gone ? -1 : 1, walk: gone ? t * 18 : undefined, lean: bored && !gone ? -0.15 : 0, legs: !gone && bored ? [0.22, -0.22 + Math.max(0, Math.sin(t * 14)) * 0.35] : undefined,
             face: { eyes: bored ? 'shut' : 'dot', mouth: bored ? 'flat' : 'smile', look: [0.6, -0.2] }, arms: gone ? [[0.5, 0.4], [-0.5, 0.4]] : [[0.2, 0.1], [0.9, -1.4]],
             hold: gone ? null : (S, h) => S.push(R(h[0] - 30, h[1] - 115, 70, 120, { r: 12, seed: 21 })) });
           drawn(S, t, 2.15, 0.7, { ease: eo });
           if (!gone && t > 2.9) spinner(S.hands[1][0] + 5, S.hands[1][1] - 55, 18, t, COL.ob, 6);
           if (bored && !gone) write('z z', x + 150, 2930 - (t % 1) * 20, t, wt(10), 0.4, { sz: 64, col: COL.mu });
-          if (gone) for (let k = 0; k < 3; k++) mstroke([[x - 140 - k * 30, 3200 + k * 120], [x - 320 - k * 30, 3200 + k * 120]], 2, COL.ob, 7);
+          if (gone) for (let k = 0; k < 3; k++) mstroke([[x + 140 + k * 30, 3200 + k * 120], [x + 320 + k * 30, 3200 + k * 120]], 2, COL.ob, 7);
         }
         // the wall clock spins
         drawn([E(250, 2780, 120, 120, { seed: 31 }), DOT(250, 2780, { w: 18 })], t, 2.6, 0.45);
@@ -71,7 +71,7 @@ const REEL = {
       // ---- D: the verdict ----
       if (t > T_ER + D_ER - 0.1 && t < 12.6) {
         drawn([R(110, 2680, 380, 520, { r: 24, seed: 51 }), mug(300, 2860, 0.9), R(170, 3060, 260, 80, { r: 36, seed: 52 })], t, T_ER + D_ER - 0.05, 0.5, { ease: eo });
-        write('the ad', 300, 3340, t, wt(20) - 0.1, 0.3, { sz: 64 });
+        write('the ad', 300, 3340, t, Math.max(wt(20) - 0.1, T_ER + D_ER + 0.05), 0.3, { sz: 64 });
         drawn(CHECK(300, 2950, 230, { col: COL.pu, w: MK * 2 }), t, wt(23) - 0.05, 0.3);
         page(590, 2680, 380, 520, t, wt(24) - 0.4, null);
         write('the page', 780, 3340, t, wt(25) - 0.1, 0.35, { sz: 64 });
