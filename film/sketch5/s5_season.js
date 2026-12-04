@@ -6,11 +6,12 @@
 // purple line, with the customer walking it to the date.
 const T_TAMM = wt(27), T_WIPE = T_TAMM + 1.25;
 const TY = 1350, EX = 300, S1 = 1900, S2 = 1100, T_E1 = 7.95, D_E1 = 0.55;
-const walkX = (t) => lerp(2050, EX + 130, seg(t, wt(18) - 0.1, wt(23) + 0.2));
-const MEG = [[70, 800, -2.4], [300, 690, -1.57], [535, 800, -0.75], [40, 1110, 3.14], [470, 1020, -0.15]];
-const CAM = [[0, { x: 300, y: 1080, z: 1 }], [2.45, { x: 300, y: 1080, z: 1 }], [3.15, { x: 1650, y: 1080, z: 1 }], [4.85, { x: 1650, y: 1080, z: 1 }], [5.4, { x: 420, y: 1080, z: 1 }],
-  [8.45, { x: 420, y: 1080, z: 1 }], [9.0, { x: S1, y: 1080, z: 1 }], [9.95, { x: S1, y: 1080, z: 1 }], [10.35, { x: S2, y: 1080, z: 1 }], [11.05, { x: S2, y: 1080, z: 1 }], [11.55, { x: 420, y: 1080, z: 1 }],
-  [13.0, { x: 420, y: 1080, z: 1 }], [13.35, { x: 300, y: 3100, z: 1 }]];
+const walkX = (t) => lerp(2050, EX + 170, seg(t, wt(18) - 0.1, wt(23) + 0.2));
+const MEG = [[70, 800, -2.4], [300, 790, -1.57], [535, 800, -0.75], [70, 1110, 3.14], [470, 1020, -0.15]];
+const Z = 1.3, CY = 944;
+const CAM = [[0, { x: 300, y: CY, z: Z }], [2.45, { x: 300, y: CY, z: Z }], [3.15, { x: 1780, y: CY, z: Z }], [4.85, { x: 1780, y: CY, z: Z }], [5.4, { x: 600, y: CY, z: Z }],
+  [8.45, { x: 600, y: CY, z: Z }], [9.0, { x: S1 - 20, y: CY, z: Z }], [9.95, { x: S1 - 20, y: CY, z: Z }], [10.35, { x: S2, y: CY, z: Z }], [11.05, { x: S2, y: CY, z: Z }], [11.55, { x: 440, y: CY, z: Z }],
+  [13.0, { x: 440, y: CY, z: Z }], [13.35, { x: 300, y: 3100, z: 1 }]];
 
 const megaphone = () => [poly([[0, -20], [112, -58], [112, 58], [0, 20], [0, -20]], { seed: 301, w: 7 }), L(18, 14, 4, 56, { w: 7, ov: 0, seed: 302 }), ARC(118, 0, 40, -0.7, 0.7, { w: 6, seed: 303 }), ARC(118, 0, 72, -0.6, 0.6, { w: 6, seed: 304 })];
 const giftBox = (x, y, s = 1) => [R(x - 45 * s, y - 30 * s, 90 * s, 72 * s, { seed: 311, w: 7 }), L(x - 52 * s, y - 30 * s, x + 52 * s, y - 30 * s, { w: 7 }), L(x, y - 30 * s, x, y + 42 * s, { w: 6, ov: 0 }), E(x - 17 * s, y - 45 * s, 17 * s, 11 * s, { seed: 312, w: 6 }), E(x + 17 * s, y - 45 * s, 17 * s, 11 * s, { seed: 313, w: 6 })];
@@ -33,7 +34,7 @@ const REEL = {
     await world(c, () => {
       board();
       // ---- A: everyone shouts on Eid night ----
-      if (t < T_E1 + D_E1) MEG.forEach(([x, y, a], i) => { const t0 = 0.45 + i * 0.22, p = back(seg(t, t0, t0 + 0.2), 2); if (p > 0) at(x, y, p, () => drawn(megaphone(), t, t0, 0.18, { pen: i === 4 }), a); });
+      if (t < T_E1 + D_E1) MEG.forEach(([x, y, a], i) => { if (i === 4 && t > 4.9) return; const t0 = 0.45 + i * 0.22, p = back(seg(t, t0, t0 + 0.2), 2); if (p > 0) at(x, y, p, () => drawn(megaphone(), t, t0, 0.18, { pen: i === 4 }), a); });
       // the customer who decided before (weeks to the right, earlier in time)
       if (t > 2.4 && t < 5.5) {
         drawn(person(1650, TY, 1.5, { f: -1, face: { eyes: 'dot', mouth: 'smile', look: [-0.2, -0.2] }, arms: [[0.2, 0.1], [0.5, -0.6]], hold: (S, h) => S.push(...bagS(h[0] - 10, h[1] + 6, 0.9, false)) }), t, wt(4) - 0.15, 0.55, { ease: eo });
@@ -42,10 +43,10 @@ const REEL = {
       }
       // ---- B: start in the season, and you're late ----
       if (t > 5.4 && t < T_E1 + D_E1) {
-        const S = person(660, TY, 1.4, { f: 1, face: { eyes: 'wide', mouth: 'o', look: [0.4, 0] }, arms: [[0.3, 0.1], [1.3, -0.3]], hold: (S, h) => { S.megH = h; } });
+        const S = person(560, TY, 1.4, { f: 1, face: { eyes: 'wide', mouth: 'o', look: [0.4, 0] }, arms: [[0.3, 0.1], [1.3, -0.3]], hold: (S, h) => { S.megH = h; } });
         drawn(S, t, wt(10) - 0.1, 0.4, { ease: eo }); const h = S.megH; if (t > wt(11)) at(h[0] + 10, h[1] - 8, back(seg(t, wt(11), wt(11) + 0.2), 2), () => drawn(megaphone(), t, wt(11), 0.01, { pen: false }), 0.05);
-        drawn(poly([[600, 900], [590, 925], [600, 940], [610, 925], [600, 900]], { w: 6 }), t, wt(14), 0.15);
-        const x2 = 880 + (t - wt(13)) * 160;
+        const [hx, hy] = S.head; drawn(poly([[hx - 70, hy - 40], [hx - 80, hy - 15], [hx - 70, hy], [hx - 60, hy - 15], [hx - 70, hy - 40]], { w: 6 }), t, wt(14), 0.15);
+        const x2 = 780 + (t - wt(13)) * 150;
         if (t > wt(13) - 0.1) drawn(person(x2, TY, 1.35, { f: 1, walk: t * 9, face: { eyes: 'dot', mouth: 'smile' }, arms: [[0.3, 0.1], [0.4, -0.3]], hold: (S, h) => S.push(...bagS(h[0] - 8, h[1] + 6, 0.8, false)) }), t, wt(13) - 0.1, 0.01, { pen: false });
       }
       if (t > T_E1 - 0.05 && t < T_E1 + D_E1 + 0.05) erase(t, T_E1, D_E1, -260, 660, 1360, 620, 4);
@@ -58,12 +59,12 @@ const REEL = {
       if (t > 8.4) {
         drawn(L(S1, TY, EX, TY, { col: COL.pu, w: MK * 1.6, seed: 381 }), t, wt(18) - 0.05, wt(24) - wt(18) + 0.1, { pen: false });
         [[S1, wt(18)], [S2, wt(20)], [EX, wt(22)]].forEach(([x, t0]) => drawn(DOT(x, TY, { col: COL.pu, w: 34 }), t, t0 - 0.05, 0.05, { pen: false }));
-        drawn(shop(S1 + 40, 760), t, wt(17) + 0.1, 0.45); drawn(bubbleAt(S1 - 190, 610, 130, 70, S1 - 90, 700), t, wt(18) - 0.05, 0.3); write('أهلًا', S1 - 190, 630, t, wt(18) + 0.2, 0.3, { sz: 56 });
+        drawn(shop(S1 + 40, 760), t, wt(17) + 0.1, 0.45); drawn(bubbleAt(S1 - 190, 650, 130, 70, S1 - 90, 740), t, wt(18) - 0.05, 0.3); write('أهلًا', S1 - 190, 670, t, wt(18) + 0.2, 0.3, { sz: 56 });
         write('عرّفه عليك', S1, 1470, t, wt(18) - 0.05, 0.4, { sz: 56 });
-        drawn([R(S2 - 75, 560, 150, 260, { r: 22, seed: 391 }), L(S2 - 25, 585, S2 + 25, 585, { w: 6, ov: 0 }), giftBox(S2, 700, 0.85), L(S2 - 45, 770, S2 + 45, 770, { w: 6, ov: 0 })], t, wt(20) - 0.1, 0.45);
+        drawn([R(S2 - 75, 600, 150, 260, { r: 22, seed: 391 }), L(S2 - 25, 625, S2 + 25, 625, { w: 6, ov: 0 }), giftBox(S2, 740, 0.85), L(S2 - 45, 810, S2 + 45, 810, { w: 6, ov: 0 })], t, wt(20) - 0.1, 0.45);
         write('ورّه منتجك', S2, 1470, t, wt(20) - 0.05, 0.45, { sz: 56 });
-        drawn(bell(EX + 230, 760), t, wt(23) - 0.05, 0.35); write('ذكّره', EX, 1470, t, wt(24) - 0.1, 0.3, { sz: 56, hi: [0] });
-        if (t > wt(24)) for (let k = 0; k < 2; k++) mstroke(ARC(EX + 230, 750, 72 + k * 26, k ? -0.5 : -0.6, k ? 0.5 : 0.6, { seed: 395 + k, w: 6 }).pts, 99, COL.ob, 6);
+        drawn(bell(EX + 300, 760), t, wt(23) - 0.05, 0.35); write('ذكّره', EX, 1470, t, wt(24) - 0.1, 0.3, { sz: 56, hi: [0] });
+        if (t > wt(24)) for (let k = 0; k < 2; k++) mstroke(ARC(EX + 300, 750, 72 + k * 26, k ? -0.5 : -0.6, k ? 0.5 : 0.6, { seed: 395 + k, w: 6 }).pts, 99, COL.ob, 6);
         if (t > wt(18) - 0.15) { const x = walkX(t), arr = t > wt(23) + 0.2, S = person(x, TY - 6, 1.45, { f: -1, walk: arr ? undefined : t * 9, face: { eyes: 'dot', mouth: t > wt(24) ? 'grin' : 'smile', look: [-0.3, -0.1] },
           arms: arr ? [[0.2, 0.1], [0.6, -0.7]] : [[0.3, 0.1], [-0.3, -0.1]], hold: arr ? (S, h) => S.push(...bagS(h[0] - 8, h[1] + 6, 0.9, true)) : null });
           drawn(S, t, wt(18) - 0.15, 0.4, { ease: eo }); if (t > wt(25) - 0.05) drawn(CHECK(x + 10, TY - 640, 110, { col: COL.pu, w: MK * 1.8 }), t, wt(25) - 0.05, 0.25); }
