@@ -35,6 +35,9 @@ def g_stage(a):    # the game-show stage: the cyan light pulled to the palette's
 def g_shop(a):     # the shop window: colour eased, a touch cooler
     y = a @ np.array([0.299, 0.587, 0.114]); o = y[..., None] + (a - y[..., None]) * 0.7
     return 3 + (o * np.array([0.98, 1.0, 1.03]) - 3) * 1.04
+def g_report(a):   # the report on the blue desk: the blue pulled to a cool steel grey, paper kept white, blacks deeper
+    y = a @ np.array([0.299, 0.587, 0.114]); o = y[..., None] + (a - y[..., None]) * 0.3
+    return 2 + (o * np.array([0.97, 0.99, 1.03]) - 2) * 1.04
 
 SHOTS = {   # id: Pexels source, start s, length s, ffmpeg crop/scale (None = native size), key, grade
     'cctv':   dict(src='crime/stock/P_852313.mp4', ss=2.4, t=5.4, vf=None, key='fill', grade=g_cctv),              # a hand holding a phone, fairy lights behind
@@ -44,6 +47,8 @@ SHOTS = {   # id: Pexels source, start s, length s, ffmpeg crop/scale (None = na
     'hold':   dict(src='breaking/stock/P_27380944.mp4', ss=0.0, t=14.3, vf=None, key='fill', grade=g_news),          # a phone held up in front of a bookshelf
     'stage':  dict(src='wheel/stock/P_39625194.mp4', ss=0.0, t=12.7, vf='scale=1080:1920:flags=lanczos', key=None, grade=g_stage),   # an empty chair under a studio light, haze (no people)
     'sign':   dict(src='wheel/stock/P_5399637.mp4', ss=0.0, t=4.0, vf='crop=2560:1440:700:300,scale=1280:720:flags=lanczos', key=None, grade=g_shop),  # hands flip a shop sign to OPEN (fingers only)
+    'book':   dict(src='report/stock/P_6143905.mp4', ss=4.4, t=4.2, vf='crop=1215:2160:1450:0,scale=1080:1920:flags=lanczos', key=None, grade=g_report),   # hands smooth a thick report open, then turn a page (no faces)
+    'sheet':  dict(src='report/stock/P_6143903.mp4', ss=2.2, t=4.0, vf='crop=2160:3840:0:256,scale=1080:1920:flags=lanczos', key=None, grade=g_report),  # a hand lifts the last sheet away: the bare stack
 }
 
 def frames(src, ss, t, vf):
