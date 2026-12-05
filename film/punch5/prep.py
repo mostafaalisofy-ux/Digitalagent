@@ -29,6 +29,12 @@ def g_doc(a):      # wildlife documentary: warm, soft, a touch of fade
 def g_news(a):     # a news package: neutral, slightly cooler and more contrast
     y = a @ np.array([0.299, 0.587, 0.114]); o = y[..., None] + (a - y[..., None]) * 0.7
     return 6 + (o * np.array([0.97, 1.0, 1.04]) - 6) * 1.06
+def g_stage(a):    # the game-show stage: the cyan light pulled to the palette's cool grey, the haze kept, blacks a little deeper
+    y = a @ np.array([0.299, 0.587, 0.114]); o = y[..., None] + (a - y[..., None]) * 0.22
+    return 4 + (o * np.array([0.98, 0.99, 1.04]) - 4) * 0.94
+def g_shop(a):     # the shop window: colour eased, a touch cooler
+    y = a @ np.array([0.299, 0.587, 0.114]); o = y[..., None] + (a - y[..., None]) * 0.7
+    return 3 + (o * np.array([0.98, 1.0, 1.03]) - 3) * 1.04
 
 SHOTS = {   # id: Pexels source, start s, length s, ffmpeg crop/scale (None = native size), key, grade
     'cctv':   dict(src='crime/stock/P_852313.mp4', ss=2.4, t=5.4, vf=None, key='fill', grade=g_cctv),              # a hand holding a phone, fairy lights behind
@@ -36,6 +42,8 @@ SHOTS = {   # id: Pexels source, start s, length s, ffmpeg crop/scale (None = na
     'sw_on':  dict(src='crime/stock/P_5498990.mp4', ss=3.4, t=4.0, vf='crop=608:1080:0:0,scale=1080:1920:flags=lanczos', key=None, grade=g_night),  # …and on again
     'thumb':  dict(src='habitat/stock/P_8566854.mp4', ss=0.0, t=8.5, vf='crop=1215:2160:1400:0,scale=1080:1920:flags=lanczos', key='alpha', grade=g_doc, tip=True, despill='all'),  # a thumb scrolling at a café table (nothing green in the shot: spill is removed everywhere, the thumb's edge included)
     'hold':   dict(src='breaking/stock/P_27380944.mp4', ss=0.0, t=14.3, vf=None, key='fill', grade=g_news),          # a phone held up in front of a bookshelf
+    'stage':  dict(src='wheel/stock/P_39625194.mp4', ss=0.0, t=12.7, vf='scale=1080:1920:flags=lanczos', key=None, grade=g_stage),   # an empty chair under a studio light, haze (no people)
+    'sign':   dict(src='wheel/stock/P_5399637.mp4', ss=0.0, t=4.0, vf='crop=2560:1440:700:300,scale=1280:720:flags=lanczos', key=None, grade=g_shop),  # hands flip a shop sign to OPEN (fingers only)
 }
 
 def frames(src, ss, t, vf):
