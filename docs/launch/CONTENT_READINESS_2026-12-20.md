@@ -3,6 +3,8 @@
 Pre-launch review of every film made so far: what can be published, what blocks it, and what fixes it. Sources: the repo (`film/<name>/` sources and READMEs), the masters in `handover/`, the Drive folder «ST videos» (index of 100 videos, 2026-12-05) and the 14-day content book (`docs/launch/content/posts_v2.json`). Nothing has been published.
 
 > **Owner decision (D-042, 2026-12-20):** the films publish with the existing ElevenLabs free-tier voices; the plan stays free. Section 1 is kept as the record of the risk. What still blocks publishing is section 2: The Receipt (Muriya) must be re-edited first; the other three items are quick fixes.
+>
+> **Fixed 2026-12-20:** The Receipt EN (44.5 s, three receipts) and AR (69.5 s) without Muriya; The Rally v2 with the full track-record line (9:16 and 1:1); The Dot AR in IBM Plex only. New masters in `handover/launch-film/{receipt,rally2,the-dot}/` with covers for The Receipt and The Dot AR; they replace the old files in «ST videos». Still open: the content-book wording (founder's 200+ brands).
 
 ## 1. The blocker that applies to almost everything: the voices
 
