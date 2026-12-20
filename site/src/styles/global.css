@@ -123,6 +123,19 @@ p { text-wrap: pretty; }
 .js .line > span { transform: translate3d(0, 105%, 0); transition: transform var(--d-4) var(--ease-out); transition-delay: var(--delay, 0ms); }
 .js .is-in .line > span, .js .line.is-in > span { transform: none; }
 
+/* Arabic typography (Cairo, D-043). Section headings, buttons (700), labels, nav (500) and body (400) already carry the
+   right weights; these set the Arabic-only roles. English pages never match :root[dir='rtl']. */
+:root[dir='rtl'] .vh__title, :root[dir='rtl'] .ph__title { font-weight: 800; }   /* hero headings */
+:root[dir='rtl'] h3, :root[dir='rtl'] h4 { font-weight: 600; }                 /* subheadings */
+:root[dir='rtl'] .menu__list a { font-weight: 600; }                             /* menu items */
+/* the reveal mask: more room below for Cairo's descenders (ي ج ع), with the line box unchanged; hidden lines start that much lower */
+:root[dir='rtl'] .line { padding-bottom: 0.34em; margin-bottom: -0.34em; }
+:root[dir='rtl'].js .line > span, :root[dir='rtl'] .vh__title .line.is-wait > span { transform: translate3d(0, calc(105% + 0.34em), 0); }
+:root[dir='rtl'].js .is-in .line > span, :root[dir='rtl'].js .line.is-in > span { transform: none; }
+/* Arabic words on English pages (the language switch, «قول تم»); inline ones must not make an English line taller */
+:root:not([dir='rtl']) [lang='ar'] { font-family: var(--font-ar); }
+:root:not([dir='rtl']) bdi[lang='ar'] { line-height: 1; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; transition-delay: 0ms !important; }

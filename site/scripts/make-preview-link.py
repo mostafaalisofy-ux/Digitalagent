@@ -2,7 +2,7 @@
 """Turn dist-artifact/ into a self-contained bundle for a claude.ai preview link (preview-link/).
 
 Why a separate bundle:
-- The preview host only allows fonts from Google Fonts. IBM Plex Sans Arabic is on Google
+- The preview host only allows fonts from Google Fonts. Cairo (the site's Arabic face) is on Google
   Fonts; Satoshi is not, and its licence (ITF FFL) does not allow uploading it to a third-party
   platform, so the preview uses a labelled Google Fonts stand-in. The real site keeps Satoshi.
 - Pages are served from a sub-path, so every root-absolute URL is rewritten to a relative one.
@@ -15,10 +15,10 @@ OUT = 'preview-link'
 STANDIN = 'Figtree'
 FONTS_LINK = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
               '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-              '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700'
+              '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800'
               f'&family={STANDIN.replace(" ", "+")}:wght@400;500;700&display=swap">')
 OVERRIDE = ('<style>:root:root{color-scheme:dark;--font-en:"Satoshi","%s",ui-sans-serif,system-ui,sans-serif;'
-            '--font-ar:"IBM Plex Sans Arabic","%s",ui-sans-serif,system-ui,sans-serif}</style>') % (STANDIN, STANDIN)
+            '--font-ar:"Cairo","%s",ui-sans-serif,system-ui,sans-serif}</style>') % (STANDIN, STANDIN)
 NOTE = {'en': ' · Typeface shown is a preview stand-in for Satoshi · the individual guides and the client films are on the live site only', 'ar': ' · الخط الإنجليزي هنا بديل مؤقت لخط Satoshi · الأدلة التفصيلية وأفلام العملاء على الموقع الحقيقي فقط'}
 
 if not os.path.isdir(SRC):
@@ -63,14 +63,14 @@ def rewrite(html: str, depth: int, lang: str) -> str:
     html = re.sub(r'srcset="([^"]*)"', srcset, html)
     html = html.replace('_astro/', 'assets/')
     html = re.sub(r'<link rel="preload"[^>]*satoshi[^>]*>', '', html)          # no Satoshi in the bundle
-    html = re.sub(r'<link[^>]*fonts/plex-ar[^>]*>', '', html)                  # Arabic font comes from Google Fonts here
+    html = re.sub(r'<link[^>]*fonts/cairo[^>]*>', '', html)                    # Arabic font comes from Google Fonts here
     html = re.sub(r'@font-face\{[^}]*\}', '', html)                          # inline faces too: fonts come from Google Fonts here
     html = re.sub(r'<link rel="icon"[^>]*>', '', html)                         # host provides the tab icon
     html = html.replace('</title>', '</title>' + FONTS_LINK + OVERRIDE, 1)
     html = re.sub(r'(<div class="preview-bar"[^>]*>.*?)(</div>)', lambda m: m.group(1) + NOTE[lang] + m.group(2), html, count=1, flags=re.S)
     return html
 
-# CSS: drop every @font-face (Satoshi + bundled Plex files); fonts come from Google Fonts instead.
+# CSS: drop every @font-face (Satoshi, Cairo); fonts come from Google Fonts instead.
 os.makedirs(f'{OUT}/assets')  # the host reserves names starting with '_'
 for f in os.listdir(f'{SRC}/_astro'):
     if f.endswith('.css'):

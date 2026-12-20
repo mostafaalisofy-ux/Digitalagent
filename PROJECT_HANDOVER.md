@@ -15,12 +15,12 @@ The repository is the complete, editable source. It builds with network access t
 | Framework | **Astro 7.4.5**, static site generation (`output: static`, the default) |
 | Runtime | **Node.js ≥ 22.23.4** (required by Astro 7; declared in `package.json` `engines` and `.nvmrc`) and npm ≥ 9.6.5 |
 | Package manager | npm (`site/package-lock.json`) |
-| Runtime dependencies | `astro`, `@fontsource/ibm-plex-sans-arabic`. Nothing else |
+| Runtime dependencies | `astro`, `@fontsource/cairo` (the website's Arabic font files), `@fontsource/ibm-plex-sans-arabic` (used by the films and share-card scripts). Nothing else |
 | Languages | `.astro` components; TypeScript in component frontmatter and in `src/data`, `src/i18n`, `src/config`, `src/lib` |
-| Styling | Plain CSS: design tokens in `src/styles/tokens.css`, base and layout in `src/styles/global.css`, motion in `motion.css`, the Arabic font faces in `plex-ar.css`, and scoped `<style>` blocks in each component. **No SCSS, Tailwind or CSS framework** |
+| Styling | Plain CSS: design tokens in `src/styles/tokens.css`, base and layout in `src/styles/global.css`, motion in `motion.css`, the Arabic font faces in `cairo.css`, and scoped `<style>` blocks in each component. **No SCSS, Tailwind or CSS framework** |
 | Client JavaScript | Small inline scripts only (reveal-on-scroll, header and mobile menu, contact form, consent banner, `dataLayer` click tracking). No UI framework |
 | Page transitions | Native cross-document View Transitions (`@view-transition` in `global.css`) |
-| Fonts | Satoshi (EN, self-hosted WOFF2, fetched at build time) · IBM Plex Sans Arabic (AR, a basic-Arabic subset in `public/fonts/plex-ar/`, made by `scripts/subset-plex-ar.sh` from @fontsource) |
+| Fonts | Satoshi (EN, self-hosted WOFF2, fetched at build time) · Cairo (AR, 400-800, self-hosted in `public/fonts/cairo/` by `scripts/copy-cairo.sh`, D-043) |
 | Type checking | `npm run check` (`@astrojs/check` + TypeScript, dev dependencies only; strict config in `tsconfig.json`) |
 | Optional tooling | Python 3 for the export and check scripts · Playwright (+ axe-core) for `tools/qa/` and the share-card scripts · Python with Pillow, NumPy and potrace for `tools/brand/build_logo.py` |
 
@@ -57,13 +57,13 @@ The repository is the complete, editable source. It builds with network access t
 │   ├── public/
 │   │   ├── _redirects, _headers   Cloudflare Pages rules (/ → /en/ 301, removed case pages → /work/, security headers, noindex on *.pages.dev)
 │   │   ├── brand/             favicons and logo files used by the site
-│   │   ├── fonts/plex-ar/     IBM Plex Sans Arabic subset (OFL)
+│   │   ├── fonts/cairo/       Cairo 400-800, Arabic / Latin / Latin-ext (OFL)
 │   │   ├── fonts/satoshi/     Satoshi WOFF2: git-ignored, fetched by `npm run fonts`
 │   │   ├── og/                share cards 1200×630: the two home cards, and one per page in og/p/
 │   │   ├── clients/           client logos (official colours, never recoloured)
 │   │   ├── visuals/           decorative AI illustrations (W-020)
 │   │   └── work/, media/      portfolio images and video (WebP / MP4)
-│   └── scripts/               fetch-satoshi.mjs, subset-plex-ar.sh, make-page-og.cjs, make-og-images.cjs, check-seo.py, make-preview-link.py, make-review-html.py
+│   └── scripts/               fetch-satoshi.mjs, copy-cairo.sh, make-page-og.cjs, make-og-images.cjs, check-seo.py, make-preview-link.py, make-review-html.py
 ├── brand/                     official brand assets, original quality (production logo set in brand/production/logo/)
 ├── docs/                      strategy knowledge base, DECISION_LOG, OPEN_QUESTIONS, approval registers, release checklist, launch plans
 │   └── launch/                launch playbook, 14-day content book (content/posts_v2.json), content readiness review
@@ -173,7 +173,7 @@ Every page is generated for both locales via `getStaticPaths` (`staticLangPaths(
 | Share cards | `public/og/` (home) and `public/og/p/` (one per page), built by `scripts/make-page-og.cjs` |
 | Illustrative visuals (AI-generated, decorative only) | `public/visuals/*.webp`; masters in `brand/visuals-ai/`. Never used as case or client material |
 | Analytics and consent | GA4/GTM and the consent banner (Consent Mode v2, default denied) are built in and **off**: they switch on only in a production build with `PUBLIC_GA4_ID` or `PUBLIC_GTM_ID` set (D-038) |
-| Fonts | `public/fonts/satoshi/` (fetched); `public/fonts/plex-ar/` (subset) |
+| Fonts | `public/fonts/satoshi/` (fetched); `public/fonts/cairo/` (Cairo, declared in `src/styles/cairo.css`) |
 
 **Case figures:** the three cases are `status: 'approved'` (D-025, D-026) and their figures show in production with their measurement notes. Keep the team track-record line wherever case figures appear: "Results from projects led by members of the SayTamm team, including work delivered at other agencies." / «مشاريع قادها أعضاء من فريق قول تم، ومنها أعمال نُفّذت في وكالات أخرى.» **ROAS is not profit.** QNB, Muriya and the pre-2021 / third-party cases are removed and stay out.
 
@@ -205,7 +205,8 @@ No API keys, tokens, passwords or `.env` files are in the repository.
 ## 10. Font licences
 
 - **Satoshi** (ITF Free Font License): confirmed for our own website (D-027). Use the files unmodified, never redistribute them, never commit them or hand them to third parties. That is why `public/fonts/satoshi/` is git-ignored and fetched at build time.
-- **IBM Plex Sans Arabic:** SIL Open Font License 1.1. The subset in `public/fonts/plex-ar/` uses no reserved font name.
+- **Cairo:** SIL Open Font License 1.1, official Google Fonts files (via @fontsource/cairo), self-hosted; licence in `public/fonts/cairo/OFL.txt`.
+- **IBM Plex Sans Arabic:** SIL Open Font License 1.1, still used by the films and share-card scripts.
 
 ## 11. Status and open items
 
