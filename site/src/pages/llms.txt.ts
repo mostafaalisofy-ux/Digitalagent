@@ -20,7 +20,7 @@ export function GET() {
     '- Languages: Arabic and English, written natively',
     `- Website: ${SITE.url}`,
     `- Email: ${SITE.email}`,
-    `- [WhatsApp](https://wa.me/${SITE.whatsapp.wa})`, '',
+    '',
     '## Services',
     ...DISCIPLINES.flatMap((d) => [`### ${d.name.en} (${d.name.ar})`, ...d.services.map((s) => `- [${s.name.en}](${u(serviceHref('en', s.id))}) | [${s.name.ar}](${u(serviceHref('ar', s.id))}): ${s.summary.en}`)]), '',
     '## Markets',

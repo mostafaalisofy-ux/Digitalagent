@@ -51,7 +51,7 @@ const jsonLd = [{
   areaServed: ['Saudi Arabia', 'Egypt', 'United Arab Emirates', 'Kuwait', 'Oman'].map((name) => ({ '@type': 'Country', name })),
   knowsLanguage: ['ar', 'en'],
   knowsAbout: SERVICES.map((x) => x.name.en).concat(['Google Ads', 'Meta ads', 'Snapchat ads', 'TikTok ads', 'Arabic content', 'Bilingual websites', 'Generative engine optimisation']),
-  contactPoint: [{ '@type': 'ContactPoint', contactType: 'sales', email: SITE.email, availableLanguage: ['Arabic', 'English'], url: `https://wa.me/${SITE.whatsapp.wa}` }],
+  contactPoint: [{ '@type': 'ContactPoint', contactType: 'sales', email: SITE.email, availableLanguage: ['Arabic', 'English'] }],
   ...(SITE.social.length ? { sameAs: SITE.social.map((x) => x.href) } : {}),
 }, ...(crumbs.length ? [{
   '@context': 'https://schema.org', '@type': 'BreadcrumbList',
