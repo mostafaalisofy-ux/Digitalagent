@@ -19,7 +19,7 @@ FONTS_LINK = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
               f'&family={STANDIN.replace(" ", "+")}:wght@400;500;700&display=swap">')
 OVERRIDE = ('<style>:root:root{color-scheme:dark;--font-en:"Satoshi","%s",ui-sans-serif,system-ui,sans-serif;'
             '--font-ar:"IBM Plex Sans Arabic","%s",ui-sans-serif,system-ui,sans-serif}</style>') % (STANDIN, STANDIN)
-NOTE = {'en': ' · Typeface shown is a preview stand-in for Satoshi', 'ar': ' · الخط الإنجليزي هنا بديل مؤقت لخط Satoshi'}
+NOTE = {'en': ' · Typeface shown is a preview stand-in for Satoshi · the individual guides and the client films are on the live site only', 'ar': ' · الخط الإنجليزي هنا بديل مؤقت لخط Satoshi · الأدلة التفصيلية وأفلام العملاء على الموقع الحقيقي فقط'}
 
 if not os.path.isdir(SRC):
     sys.exit(f'{SRC}/ missing — run with PUBLIC_DEPLOY_TARGET=artifact first')
@@ -28,6 +28,15 @@ os.makedirs(OUT)
 
 PAGES = sorted(os.path.relpath(os.path.join(r, 'index.html'), SRC).replace(os.sep, '/')
                for lang in ('en', 'ar') for r, _, fs in os.walk(f'{SRC}/{lang}') if 'index.html' in fs)
+# The preview host holds at most 511 files per version. The full site is about 760 (220 pages, 540 media files),
+# so the preview leaves out the individual Insights guides (the Insights index and the glossary stay) and the
+# films on Work in motion (their posters stay). Both are on the real site.
+SKIP_PAGE = re.compile(r'^(en|ar)/insights/(?!index\.html$|glossary/)')
+SKIP_ASSET = re.compile(r'^media/work-motion/.*\.mp4$')
+PAGES = [p for p in PAGES if not SKIP_PAGE.match(p)]
+ATTR = re.compile(r'(href|src|poster|data-poster|data-src|data-src-m)="(/[^"]*)"')
+ASSET_DIRS = ('media/', 'clients/', 'visuals/', 'brand/', 'work/', 'v1/', 'team/')
+USED = set()
 
 def rel(target: str, depth: int) -> str:
     """Root-absolute URL → relative to a page `depth` folders deep; folders → index.html."""
@@ -38,9 +47,24 @@ def rel(target: str, depth: int) -> str:
     return ('../' * depth) + path + (sep + frag if sep else '')
 
 def rewrite(html: str, depth: int, lang: str) -> str:
-    html = re.sub(r'(href|src)="(/[^"]*)"', lambda m: f'{m.group(1)}="{rel(m.group(2), depth)}"', html)
+    def note(u):
+        u = u.split('#')[0].split('?')[0].lstrip('/')
+        if u.startswith(ASSET_DIRS) and not SKIP_ASSET.match(u): USED.add(u)
+    def attr(m):
+        note(m.group(2)); return f'{m.group(1)}="{rel(m.group(2), depth)}"'
+    def srcset(m):
+        parts = []
+        for part in m.group(1).split(','):
+            bits = part.strip().split(' ', 1)
+            if bits[0].startswith('/'): note(bits[0]); bits[0] = rel(bits[0], depth)
+            parts.append(' '.join(bits))
+        return f'srcset="{", ".join(parts)}"'
+    html = ATTR.sub(attr, html)
+    html = re.sub(r'srcset="([^"]*)"', srcset, html)
     html = html.replace('_astro/', 'assets/')
     html = re.sub(r'<link rel="preload"[^>]*satoshi[^>]*>', '', html)          # no Satoshi in the bundle
+    html = re.sub(r'<link[^>]*fonts/plex-ar[^>]*>', '', html)                  # Arabic font comes from Google Fonts here
+    html = re.sub(r'@font-face\{[^}]*\}', '', html)                          # inline faces too: fonts come from Google Fonts here
     html = re.sub(r'<link rel="icon"[^>]*>', '', html)                         # host provides the tab icon
     html = html.replace('</title>', '</title>' + FONTS_LINK + OVERRIDE, 1)
     html = re.sub(r'(<div class="preview-bar"[^>]*>.*?)(</div>)', lambda m: m.group(1) + NOTE[lang] + m.group(2), html, count=1, flags=re.S)
@@ -56,7 +80,6 @@ for f in os.listdir(f'{SRC}/_astro'):
     elif f.endswith('.js'):
         shutil.copy(f'{SRC}/_astro/{f}', f'{OUT}/assets/{f}')
 
-shutil.copytree(f'{SRC}/work', f'{OUT}/work')  # real campaign images
 
 for page in PAGES:
     depth = page.count('/')
@@ -73,6 +96,13 @@ entry = re.sub(r'</?html[^>]*>|</?head>|</?body[^>]*>', '', entry)
 entry = re.sub(r'<meta charset="[^"]*"\s*/?>|<meta name="viewport"[^>]*>', '', entry)
 open(f'{OUT}/index.html', 'w', encoding='utf-8').write(entry)
 
+for u in sorted(USED):   # only the media the included pages use
+    if os.path.isfile(f'{SRC}/{u}'):
+        os.makedirs(os.path.dirname(f'{OUT}/{u}'), exist_ok=True); shutil.copy(f'{SRC}/{u}', f'{OUT}/{u}')
+        if u.endswith('.svg'):   # the preview host refuses SVG files that carry a DOCTYPE
+            svg = open(f'{OUT}/{u}', encoding='utf-8').read()
+            open(f'{OUT}/{u}', 'w', encoding='utf-8').write(re.sub(r'<!DOCTYPE[^>]*>', '', svg))
 files = sorted(os.path.relpath(os.path.join(r, f), OUT) for r, _, fs in os.walk(OUT) for f in fs)
+if len(files) > 511: sys.exit(f'{len(files)} files: over the preview host limit of 511')
 print(f'[preview-link] {len(files)} files in {OUT}/')
 for f in files: print('  ', f)
