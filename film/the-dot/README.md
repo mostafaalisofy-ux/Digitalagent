@@ -84,3 +84,7 @@ End every launch post on the same small purple dot, in the same place, without e
 - **Native review:** a native Saudi speaker and a native Egyptian speaker review the voices and the dialect lines.
 - **Satoshi:** the output embeds Satoshi, so it stays internal until the font licence is checked.
 - **Approval:** the owner gives explicit approval before anything is posted.
+
+## Re-edit 2026-12-20: Arabic cut in IBM Plex only
+
+The Arabic cut drew its Latin text and digits (the voice-note times, ×3, Report_FINAL_v7.pdf, PDF, the step numbers, SayTamm and the email under the lockup) in Satoshi. Arabic films use IBM Plex Sans Arabic only, so `LAT` now picks Plex for the Arabic cut, with the Plex Latin subset added under its own `unicode-range`; the English cut is unchanged. The Arabic picture was rendered again; timing and sound are unchanged, so the previous master's sound was kept.

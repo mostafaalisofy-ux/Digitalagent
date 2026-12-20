@@ -4,8 +4,8 @@
 Usage (repo root): python3 film/receipt/plan.py"""
 import json, os, re, subprocess
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '../..')); D = os.path.join(ROOT, 'handover/launch-film/receipt')
-T = dict(h1=0.5, h2=2.4, intro=4.6, r=[7.4, 15.0, 22.6, 30.2], rl=7.6, printDur=2.2, countAt=2.4, barAt=3.0, stampAt=5.4,
-         sum=37.8, sumLine=38.1, end=43.2, num=43.5, say=45.4, tamm=46.2, lock=47.6, gulf=48.1, DUR=52.0)
+T = dict(h1=0.5, h2=2.4, intro=4.6, r=[7.4, 15.1, 22.7], rl=7.6, printDur=2.2, countAt=2.4, barAt=3.0, stampAt=5.4,
+         sum=30.3, sumLine=30.6, end=35.7, num=36.0, say=37.9, tamm=38.7, lock=40.1, gulf=40.6, DUR=44.5)
 def phrases(p, gap=0.3):
     err = subprocess.run(['ffmpeg', '-hide_banner', '-i', p, '-af', f'silencedetect=n=-38dB:d={gap}', '-f', 'null', '-'], capture_output=True, text=True).stderr
     dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', p], capture_output=True, text=True).stdout)

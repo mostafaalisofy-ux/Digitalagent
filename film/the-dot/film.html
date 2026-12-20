@@ -6,9 +6,12 @@
 <style>
   @font-face { font-family: Sat; src: url(__SAT__/Satoshi-500.woff2); font-weight: 500; }
   @font-face { font-family: Sat; src: url(__SAT__/Satoshi-700.woff2); font-weight: 700; }
-  @font-face { font-family: Plex; src: url(__PLEX__/ibm-plex-sans-arabic-arabic-500-normal.woff2); font-weight: 500; }
-  @font-face { font-family: Plex; src: url(__PLEX__/ibm-plex-sans-arabic-arabic-600-normal.woff2); font-weight: 600; }
-  @font-face { font-family: Plex; src: url(__PLEX__/ibm-plex-sans-arabic-arabic-700-normal.woff2); font-weight: 700; }
+  @font-face { font-family: Plex; src: url(__PLEX__/ibm-plex-sans-arabic-arabic-500-normal.woff2); font-weight: 500; unicode-range: U+0600-06FF,U+0750-077F,U+0870-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F; }
+  @font-face { font-family: Plex; src: url(__PLEX__/ibm-plex-sans-arabic-latin-500-normal.woff2); font-weight: 500; unicode-range: U+0000-024F,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+00D7; }
+  @font-face { font-family: Plex; src: url(__PLEX__/ibm-plex-sans-arabic-arabic-600-normal.woff2); font-weight: 600; unicode-range: U+0600-06FF,U+0750-077F,U+0870-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F; }
+  @font-face { font-family: Plex; src: url(__PLEX__/ibm-plex-sans-arabic-latin-600-normal.woff2); font-weight: 600; unicode-range: U+0000-024F,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+00D7; }
+  @font-face { font-family: Plex; src: url(__PLEX__/ibm-plex-sans-arabic-arabic-700-normal.woff2); font-weight: 700; unicode-range: U+0600-06FF,U+0750-077F,U+0870-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F; }
+  @font-face { font-family: Plex; src: url(__PLEX__/ibm-plex-sans-arabic-latin-700-normal.woff2); font-weight: 700; unicode-range: U+0000-024F,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+00D7; }
   html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #09090D; }
   canvas { display: block; }
 </style>
@@ -28,7 +31,8 @@ const L = (ar, en) => (AR ? ar : en);
 const W = 1080, H = 1920, DUR = 28, BPM = 120, BEAT = 60 / BPM;
 window.DUR_S = DUR;
 const OB = '#09090D', GR = '#17171E', WH = '#F5F3FA', MU = '#96939F', PU = '#6C35FF';
-const FACE = AR ? 'Plex, Sat' : 'Sat, Plex';
+const FACE = AR ? 'Plex' : 'Sat, Plex';
+const LAT = AR ? 'Plex' : 'Sat';   // Arabic cut: IBM Plex Sans Arabic only, Latin text and digits included
 const cv = document.getElementById('c'), ctx = cv.getContext('2d');
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const seg = (t, a, b) => clamp((t - a) / (b - a));
@@ -222,7 +226,7 @@ function drawItem(c, it, t) {
     c.fillStyle = col; c.beginPath(); c.moveTo(-it.w / 2 + 46, -20); c.lineTo(-it.w / 2 + 46, 20); c.lineTo(-it.w / 2 + 78, 0); c.closePath(); c.fill();
     const bars = done > 0.5 ? 5 : 26, bx0 = -it.w / 2 + 100, bw = (it.w - 210) / bars;
     for (let k = 0; k < bars; k++) { const hh = 10 + hash(k * 3.1 + ITEMS.indexOf(it)) * 46; c.globalAlpha = (k / bars < prog ? 1 : 0.45) * alpha; c.fillRect(bx0 + k * bw, -hh / 2, Math.max(4, bw * 0.55), hh); }
-    c.globalAlpha = alpha; txt(c, done > 0.5 ? '0:03' : it.dur, play + 22, 14, `600 30px Sat`, col, 'center', false);
+    c.globalAlpha = alpha; txt(c, done > 0.5 ? '0:03' : it.dur, play + 22, 14, `600 30px ${LAT}`, col, 'center', false);
     if (done > 0) check(c, it.w / 2 - 6, -it.h / 2 + 6, 20, done);
   }
   if (it.type === 'meeting') {
@@ -236,7 +240,7 @@ function drawItem(c, it, t) {
     const cx = AR ? -it.w / 2 + 110 : it.w / 2 - 110, n = 1 + (u > 3.4) + (u > 4.6);
     if (done < 0.5) {
       rr(c, cx - 88, 22, 176, 48, 24); c.fillStyle = 'rgba(245,243,250,0.12)'; c.fill(); txt(c, L('اتأجل', 'Postponed'), cx, 56, `600 28px ${FACE}`, WH);
-      if (n > 1) { const q = spring(t, n === 2 ? 3.4 : 4.6, 0.3); c.save(); c.translate(cx + (AR ? -100 : 100), -30); c.scale(q, q); c.rotate(-0.15); rr(c, -44, -24, 88, 48, 12); c.strokeStyle = WH; c.lineWidth = 3; c.stroke(); txt(c, '×' + n, 0, 12, '700 30px Sat', WH, 'center', false); c.restore(); }
+      if (n > 1) { const q = spring(t, n === 2 ? 3.4 : 4.6, 0.3); c.save(); c.translate(cx + (AR ? -100 : 100), -30); c.scale(q, q); c.rotate(-0.15); rr(c, -44, -24, 88, 48, 12); c.strokeStyle = WH; c.lineWidth = 3; c.stroke(); txt(c, '×' + n, 0, 12, `700 30px ${LAT}`, WH, 'center', false); c.restore(); }
     } else { rr(c, cx - 88, 22, 176, 48, 24); c.fillStyle = PU; c.fill(); txt(c, L('تم ✓', 'Done ✓'), cx, 56, `700 28px ${FACE}`, WH); }
   }
   if (it.type === 'spinner') {
@@ -252,9 +256,9 @@ function drawItem(c, it, t) {
     for (let k = pages; k > 0; k--) { c.fillStyle = `rgba(${k % 2 ? '60,58,76' : '46,44,60'},0.9)`; rr(c, -it.w / 2 + k * 9, -it.h / 2 - k * 9, it.w, it.h, 26); c.fill(); }
     bubble(c, it, done);
     const col = done > 0.5 ? OB : WH, ix = AR ? it.w / 2 - 62 : -it.w / 2 + 62;
-    rr(c, ix - 28, -40, 56, 72, 6); c.fillStyle = done > 0.5 ? OB : 'rgba(245,243,250,0.9)'; c.fill(); txt(c, 'PDF', ix, 8, '700 18px Sat', done > 0.5 ? WH : OB, 'center', false);
+    rr(c, ix - 28, -40, 56, 72, 6); c.fillStyle = done > 0.5 ? OB : 'rgba(245,243,250,0.9)'; c.fill(); txt(c, 'PDF', ix, 8, `700 18px ${LAT}`, done > 0.5 ? WH : OB, 'center', false);
     const tx = AR ? ix - 50 : ix + 50;
-    txt(c, 'Report_FINAL_v7.pdf', tx, -8, '600 32px Sat', col, AR ? 'right' : 'left', false);
+    txt(c, 'Report_FINAL_v7.pdf', tx, -8, `600 32px ${LAT}`, col, AR ? 'right' : 'left', false);
     txt(c, done > 0.5 ? L('صفحة واحدة. قرار واحد.', '1 page. 1 decision.') : L('40 صفحة', '40 pages'), tx, 36, `${done > 0.5 ? 700 : 500} 28px ${FACE}`, done > 0.5 ? OB : MU, AR ? 'right' : 'left');
     if (done > 0) check(c, AR ? -it.w / 2 + 6 : it.w / 2 - 6, -it.h / 2 + 6, 20, done);
   }
@@ -300,7 +304,7 @@ function drawSystem(t, alpha) {
     const q = spring(t, t0, 0.42), right = x < 540, lx = right ? x + 70 : x - 70;
     const sy = 960 + (y - cam.cy) * cam.s, vis = t < T_PULL ? clamp((sy - 420) / 220) : Math.max(clamp((sy - 420) / 220), seg(t, T_PULL, T_PULL + 0.5));
     ctx.save(); ctx.globalAlpha *= clamp(q * 1.5) * vis;
-    txt(ctx, '0' + (k + 1), lx, y - 62, '700 28px Sat', MU, right ? 'left' : 'right', false);
+    txt(ctx, '0' + (k + 1), lx, y - 62, `700 28px ${LAT}`, MU, right ? 'left' : 'right', false);
     ctx.save(); ctx.translate(lx, y + 30); ctx.scale(lerp(0.8, 1, q), lerp(0.8, 1, q)); txt(ctx, SYS[k], 0, 0, `700 ${k === 0 ? 96 : 86}px ${FACE}`, WH, right ? 'left' : 'right', AR); ctx.restore();
     ctx.strokeStyle = WH; ctx.fillStyle = WH; ctx.lineWidth = 3; const m = seg(t, t0, t0 + 0.5), mo = eo(m);
     if (k === 0) { [1, 2].forEach((j) => { ctx.globalAlpha = alpha * (0.8 - j * 0.25) * clamp(q * 1.5); ctx.beginPath(); ctx.arc(x, y, (30 + j * 26) * mo, 0, 7); ctx.stroke(); }); }
@@ -363,7 +367,7 @@ function drawLockup(t) {
   ctx.save(); ctx.globalAlpha = qs; const SH = 250 * lerp(0.86, 1, qs), SW = SH * 600 / 721; ctx.drawImage(SYMBOL, 540 - SW / 2, 640 - SH / 2, SW, SH); ctx.restore();
   const show = (t0, f) => { const q = spring(t, t0, 0.45); if (q <= 0) return; ctx.save(); ctx.globalAlpha = clamp(q * 1.6); ctx.translate(0, 26 * (1 - Math.min(1, q))); f(); ctx.restore(); };
   show(T_LOCK + 0.5, () => {
-    if (AR) { txt(ctx, 'قول تم', 540, 1000, '700 118px Plex', WH); txt(ctx, 'SayTamm', 540, 1062, '500 40px Sat', MU, 'center', false); }
+    if (AR) { txt(ctx, 'قول تم', 540, 1000, '700 118px Plex', WH); txt(ctx, 'SayTamm', 540, 1062, '500 40px Plex', MU, 'center', false); }
     else txt(ctx, 'SayTamm', 540, 1010, '700 118px Sat', WH, 'center', false);
   });
   show(T_LOCK + 0.8, () => txt(ctx, L('وكالة تسويق رقمي وأداء', 'A digital marketing & performance agency'), 540, AR ? 1130 : 1085, `500 ${AR ? 44 : 38}px ${FACE}`, 'rgba(245,243,250,0.86)'));
@@ -376,7 +380,7 @@ function drawLockup(t) {
   });
   show(T_CTA, () => {
     txt(ctx, L('عندك هدف؟ ابدأ من هنا.', 'Have an objective? Start here.'), 540, 1372, `600 ${AR ? 50 : 46}px ${FACE}`, WH);
-    txt(ctx, 'info@saytamm.com', 540, 1440, '500 38px Sat', MU, 'center', false);
+    txt(ctx, 'info@saytamm.com', 540, 1440, `500 38px ${LAT}`, MU, 'center', false);
   });
   // diagonal hairlines (brand geometry), very quiet
   ctx.save(); ctx.globalAlpha = 0.05 * qs; ctx.strokeStyle = WH; ctx.lineWidth = 2;

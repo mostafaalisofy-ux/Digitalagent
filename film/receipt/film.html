@@ -32,24 +32,19 @@ function footage(name, t, a = 1, dim = 0.45, z = 1) { const im = clip(name, t); 
   ctx.save(); ctx.globalAlpha = a * dim; ctx.fillStyle = OB; ctx.fillRect(0, 0, W, H); ctx.restore(); }
 function grid(a = 0.035) { ctx.strokeStyle = `rgba(245,243,250,${a})`; ctx.lineWidth = 1; for (let x = 60; x < W; x += 60) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); } for (let y = 60; y < H; y += 60) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); } }
 
-// ---------- the four receipts (figures from site/src/data/cases.ts) ----------
+// ---------- the three receipts (figures from site/src/data/cases.ts) ----------
 const R = [
   { no: '01', clip: 'checkout', client: 'K.S Furniture', meta: 'Furniture & décor · e-commerce · Saudi Arabia', period: 'Saudi National Day season, 2024',
     problem: 'Competitors were running much bigger discounts. The plan ruled out deep discounts and influencers.',
     did: ['Won on product, not price: new hero products, discounts kept under 20%.', '90% of the budget on conversion, across Google, Instagram and Snapchat.'],
     l1: ['MEDIA BUDGET', 'SAR 100K'], l2: ['TOTAL STORE SALES', { pre: 'SAR ', n: 1.09, dec: 2, suf: 'M' }], bar: [100000, 1086534],
     big: ['SAR 100K in.', 'SAR 1.09M in store sales.'], kpi: ['ROAS 4× → 10× (target 7×)', '507 orders · 446 first-time customers'], note: 'Store sales are total sales for the period from the store platform, not only sales attributed to ads.' },
-  { no: '02', clip: 'keys', client: 'Muriya', meta: 'Real estate · Oman', period: 'High-value residential units',
-    problem: 'Reach buyers ready for a high-value purchase, not just people willing to leave a phone number.',
-    did: ['Judged the campaign by units sold, not by cost per lead.', 'Qualified-lead campaigns on Meta.'],
-    l1: ['AD SPEND', '$18.2K'], l2: ['REVENUE FROM UNITS SOLD', { pre: '$', n: 1.51, dec: 2, suf: 'M' }], bar: [18216, 1510000],
-    big: ['$18.2K in ads.', '$1.51M in homes sold.'], kpi: ['13 units sold'], note: 'Value of units sold to buyers who came through the campaign, against ad spend.' },
-  { no: '03', clip: 'packing', client: 'Fashion & beauty stores', meta: 'Fashion & beauty · e-commerce · Egypt', period: '10 Mar – 30 May 2022',
+  { no: '02', clip: 'packing', client: 'Fashion & beauty stores', meta: 'Fashion & beauty · e-commerce · Egypt', period: '10 Mar – 30 May 2022',
     problem: 'Spending more usually means earning less on every extra pound. Volume had to grow without that drop.',
     did: ['Budget on shoppers already showing purchase intent.', 'Creative built to be tested, and budget moved daily to what was selling.'],
     l1: ['AD SPEND · ACCOUNT A', 'EGP 535K'], l2: ['PURCHASE VALUE · ACCOUNT A', { pre: 'EGP ', n: 7.4, dec: 1, suf: 'M' }], bar: [534833, 7403781],
     big: ['EGP 535K in.', 'EGP 7.4M in purchases.'], kpi: ['ROAS 13.84× · 27,703 purchases', 'Account B: ROAS 8.91× · 6,930 purchases'], note: 'ROAS and purchase value are Meta-attributed.' },
-  { no: '04', clip: 'pay', client: 'Electronics store', meta: 'High-ticket electronics · e-commerce · Egypt', period: 'Q4 peak season, Oct 2021 – Jan 2022',
+  { no: '03', clip: 'pay', client: 'Electronics store', meta: 'High-ticket electronics · e-commerce · Egypt', period: 'Q4 peak season, Oct 2021 – Jan 2022',
     problem: 'High-ticket products, a minimal budget, and the busiest season of the year.',
     did: ['Spent only where purchase intent was already visible.', 'Meta campaigns focused on the middle and bottom of the funnel.'],
     l1: ['ORDERS', '747'], l2: ['PURCHASE VALUE', { pre: '$', n: 897, dec: 0, suf: 'K' }], bar: null,
@@ -117,7 +112,7 @@ function summary(t) {
   if (t < T.sum - 0.3 || t >= T.end + 0.2) return; const v = seg(t, T.sum - 0.3, T.sum + 0.1) * (1 - seg(t, T.end - 0.2, T.end + 0.2)); footage('parcel', t - T.sum, v, 0.62);
   ctx.save(); ctx.globalAlpha = v; const q1 = spring(t, T.sumLine, 0.45), q2 = spring(t, T.sumLine + 0.75, 0.45);
   ctx.save(); ctx.globalAlpha *= clamp(q1 * 1.6); txt('Spend smarter.', 70, 320, '700 104px Sat', WH); ctx.restore(); ctx.save(); ctx.globalAlpha *= clamp(q2 * 1.6); txt('Sell', 70, 440, '700 104px Sat', WH); itx('more.', 70 + tw('Sell ', '700 104px Sat'), 440, '700 104px Sat', PU); ctx.restore();
-  R.forEach((c, i) => { const q = spring(t, T.sum + 0.3 + i * 0.15, 0.5); if (q <= 0) return; const s = 0.4, x = 70 + (i % 2) * 480, y = 560 + Math.floor(i / 2) * 640 + 60 * (1 - Math.min(1, q));
+  R.forEach((c, i) => { const q = spring(t, T.sum + 0.3 + i * 0.15, 0.5); if (q <= 0) return; const s = 0.4, x = R.length % 2 && i === R.length - 1 ? 310 : 70 + (i % 2) * 480, y = 560 + Math.floor(i / 2) * 640 + 60 * (1 - Math.min(1, q));
     ctx.save(); ctx.globalAlpha *= clamp(q * 1.6); ctx.translate(x + 165, y + 280); ctx.rotate((i % 2 ? 1 : -1) * 0.04); ctx.scale(s, s); paper(c, -PW / 2, -700, 99, { full: true }); ctx.restore(); });
   ctx.restore();
 }

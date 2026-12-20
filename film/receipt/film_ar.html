@@ -25,7 +25,7 @@ const T = {
   B: 15.0, Bout: 21.3,
   C: 21.6, mv: [21.85, 25.15, 28.45, 31.75], mvLen: 3.3, Cout: 34.75,
   rc: 35.0, printDur: 2.6, countAt: 3.0, barAt: 3.9, stampAt: 5.6, shrinkAt: 6.6, bigAt: 7.25, rcOut: 46.6,
-  ot0: 47.0, ot: [47.8, 50.2, 52.6], otOut: 55.0,
+  ot0: 47.0, ot: [47.8, 50.8], otOut: 55.0,
   sum: 55.2, sumLine: 55.5, end: 59.6, num: 59.85, say: 61.3, tamm: 62.3, lock: 64.0, gulf: 64.5, DUR: 69.5,
 };
 const DUR = T.DUR; window.DUR_S = DUR;
@@ -127,11 +127,10 @@ function paperKS(x, y, lt, full = false) {
   line(0, (Y) => txt('قول. تم', R0, Y + 70, F(600, 24), GREY)); yy += 120; const PH = yy;
   ctx.save(); ctx.translate(x, y); sheet(PH, rows); stamp(170, PH - 110, full ? 1 : seg(lt, T.stampAt, T.stampAt + 0.16)); ctx.restore(); return PH;
 }
-// the other three, short: who, what went in, what came back, stamp
+// the other two, short: who, what went in, what came back, stamp
 const OT = [
-  { no: '02', client: 'موريا', meta: 'عقارات · عُمان', l1: ['الإنفاق الإعلاني', '18.2 ألف دولار'], l2: ['إيرادات الوحدات المباعة', { n: 1.51, dec: 2, suf: ' مليون دولار' }], kpi: '13 وحدة مباعة', note: 'قيمة الوحدات المباعة لمشترين جاؤوا عبر الحملة.' },
-  { no: '03', client: 'متاجر أزياء وتجميل', meta: 'تجارة إلكترونية · مصر · 2022', l1: ['الإنفاق · الحساب A', '535 ألف جنيه'], l2: ['قيمة المشتريات · الحساب A', { n: 7.4, dec: 1, suf: ' مليون جنيه' }], kpi: `العائد ${X('13.84×')} · 27,703 عملية شراء`, note: 'العائد وقيمة المشتريات منسوبة من Meta.' },
-  { no: '04', client: 'متجر إلكترونيات', meta: 'تجارة إلكترونية · مصر · الربع الرابع 2021', l1: ['الطلبات', '747'], l2: ['قيمة المشتريات', { n: 897, dec: 0, suf: ' ألف دولار' }], kpi: 'متوسط الطلب 1,201 دولار', note: 'قيمة المشتريات منسوبة من Meta.' },
+  { no: '02', client: 'متاجر أزياء وتجميل', meta: 'تجارة إلكترونية · مصر · 2022', l1: ['الإنفاق · الحساب A', '535 ألف جنيه'], l2: ['قيمة المشتريات · الحساب A', { n: 7.4, dec: 1, suf: ' مليون جنيه' }], kpi: `العائد ${X('13.84×')} · 27,703 عملية شراء`, note: 'العائد وقيمة المشتريات منسوبة من Meta.' },
+  { no: '03', client: 'متجر إلكترونيات', meta: 'تجارة إلكترونية · مصر · الربع الرابع 2021', l1: ['الطلبات', '747'], l2: ['قيمة المشتريات', { n: 897, dec: 0, suf: ' ألف دولار' }], kpi: 'متوسط الطلب 1,201 دولار', note: 'قيمة المشتريات منسوبة من Meta.' },
 ];
 function paperS(c, x, y, lt, full = false) {
   const rows = []; let yy = 74; const line = (h, f) => { rows.push([yy, f]); yy += h; };
@@ -249,7 +248,7 @@ function summary(t) {
   if (t < T.sum - 0.3 || t >= T.end + 0.2) return; const v = seg(t, T.sum - 0.3, T.sum + 0.1) * (1 - seg(t, T.end - 0.2, T.end + 0.2)); footage('parcel', t - T.sum, v, 0.6); ctx.save(); ctx.globalAlpha = v; scrim(1, 200, 640);
   kline('اصرف بذكاء.', RX, 360, 124, t, T.sumLine, { out: T.end - 0.3 });
   kline('بِع أكثر.', RX, 500, 124, t, T.sumLine + 0.6, { hi: [1], out: T.end - 0.3 });
-  const P = [[OT[0], 250, 1060, -0.1, 0.42], [OT[2], 830, 1080, 0.09, 0.42], [OT[1], 560, 1180, 0.03, 0.44], [null, 520, 820, -0.02, 0.46]];
+  const P = [[OT[0], 250, 1060, -0.1, 0.42], [OT[1], 830, 1080, 0.09, 0.42], [null, 520, 820, -0.02, 0.46]];
   P.forEach(([c, x, y, r, s], i) => { const q = spring(t, T.sum + 0.2 + i * 0.14, 0.55); if (q <= 0) return; ctx.save(); ctx.globalAlpha *= clamp(q * 2); ctx.translate(x, y + 80 * (1 - Math.min(1, q))); ctx.rotate(r); ctx.scale(s, s);
     if (c) paperS(c, -PW / 2, 0, 99, true); else paperKS(-PW / 2, 0, 99, true); ctx.restore(); });
   ctx.restore();

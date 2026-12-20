@@ -64,3 +64,7 @@ the screen's corners per frame (`quad.json`). `film.html` draws the chat into th
 triangles and lays the real hand back on top, so the thumb stays in front of the screen. Score generated in code (120 BPM:
 kick on every beat, a hit on every cut, ball hits, message pops, the logo stretching, crowd swells, a stamp on every «DONE»).
 Output: `handover/launch-film/rally2/SayTamm_The_Rally_v2_EN_1x1.mp4` and `SayTamm_The_Rally_v2_EN_9x16.mp4`.
+
+## Re-edit 2026-12-20: the track-record line on the case card
+
+The case card (24–27 s) now carries the full team track-record line under the measurement note: "Results from projects led by members of the SayTamm team, including work delivered at other agencies." (`caseCard` in `film.html`). Only frames 24.9–27.0 s changed, so they were rendered on their own (the card uses no footage) and laid into the previous masters; the sound is unchanged.
