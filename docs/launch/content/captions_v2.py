@@ -693,7 +693,8 @@ Experience matters most when it improves the quality of a decision, not simply t
 #SayTamm #DigitalMarketing"""),
  "Instagram": ("""قول تم بدأت 2021… والخبرة اللي وراها أقدم بكتير.
 
-+15 سنة خبرة للمؤسس في التسويق الرقمي
+خبرة المؤسس:
++15 سنة في التسويق الرقمي
 +200 علامة تجارية
 +20 قطاع
 
@@ -702,7 +703,8 @@ Experience matters most when it improves the quality of a decision, not simply t
 #قول_تم #تسويق_رقمي""",
  """SayTamm started in 2021. The experience behind it goes back much further.
 
-15+ years of digital marketing leadership (our founder)
+Our founder's track record:
+15+ years leading digital marketing
 200+ brands
 20+ industries
 
@@ -728,11 +730,11 @@ Experience is not measured in years, but in the quality of the decisions it supp
 
 #DigitalMarketing #Leadership #SayTamm"""),
  "X": ("""قول تم بدأت 2021.
-الخبرة اللي وراها: +15 سنة في التسويق الرقمي، +200 علامة تجارية، +20 قطاع.
+وخبرة مؤسسها: +15 سنة في التسويق الرقمي، +200 علامة تجارية، +20 قطاع.
 والأهم: جودة القرار.
 #قول_تم""",
  """SayTamm was founded in 2021.
-The experience behind it: 15+ years in digital marketing, 200+ brands, 20+ industries.
+Our founder's track record: 15+ years in digital marketing, 200+ brands, 20+ industries.
 What matters most: the quality of the decision.
 #SayTamm"""),
  "TikTok": ("""بدأنا 2021… بس الخبرة أقدم بكتير.
