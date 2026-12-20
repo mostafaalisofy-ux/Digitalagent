@@ -213,7 +213,7 @@ export const SERVICE_SEO: ServiceSeo[] = [
   },
   {
     id: 'seo',
-    title: { en: 'SEO Services in Arabic & English, Saudi Arabia & Egypt | SayTamm', ar: 'خدمات SEO وتحسين محركات البحث بالعربية والإنجليزية | قول تم' },
+    title: { en: 'Arabic & English SEO for Saudi Arabia & Egypt | SayTamm', ar: 'خدمات SEO وتحسين محركات البحث بالعربية والإنجليزية | قول تم' },
     desc: { en: 'Technical SEO, Arabic and English keyword research for buying intent, on-page work and a sound bilingual setup, reported monthly as organic enquiries.', ar: 'تحسين تقني، وبحث كلمات مفتاحية بالعربية والإنجليزية بنية الشراء، وتحسين الصفحات، وإعداد صحيح للموقع ثنائي اللغة، مع تقرير شهري عن الطلبات التي يجلبها البحث.' },
     h1: { en: 'SEO: search engine optimisation', ar: 'تحسين محركات البحث SEO' },
     lead: {
