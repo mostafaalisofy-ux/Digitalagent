@@ -12,6 +12,8 @@ Internal record — categories:
 | **B — Team experience** | Brands the founder and team worked on in previous roles, including at other agencies | Home and About: «علامات عملنا معها / Brands we've worked with» (names as text); Work: team track record case studies | "Professional experience of the team, not SayTamm clients"; cases: "led by members of the SayTamm team, including work delivered at other agencies" |
 | **C — Illustrative examples** | Brands used only to illustrate | **None used on the site** | — |
 
+> **2026-12-20 (D-041):** the owner confirms he holds the clients' permission to show their names, logos and work («العملاء معايا اذن منهم»). The permissions are held by the owner; copies are not in this repository. Government bodies are not covered by this statement and stay hidden in production until their display permission is documented.
+
 ## Status definitions
 
 - **Relationship:** *Owner-confirmed* = the owner stated it in this project (date given). No contract or client letter is on file for any brand.
