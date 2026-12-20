@@ -2,6 +2,8 @@
 
 Pre-launch review of every film made so far: what can be published, what blocks it, and what fixes it. Sources: the repo (`film/<name>/` sources and READMEs), the masters in `handover/`, the Drive folder «ST videos» (index of 100 videos, 2026-12-05) and the 14-day content book (`docs/launch/content/posts_v2.json`). Nothing has been published.
 
+> **Owner decision (D-042, 2026-12-20):** the films publish with the existing ElevenLabs free-tier voices; the plan stays free. Section 1 is kept as the record of the risk. What still blocks publishing is section 2: The Receipt (Muriya) must be re-edited first; the other three items are quick fixes.
+
 ## 1. The blocker that applies to almost everything: the voices
 
 - The ElevenLabs account is on the **free tier** (checked 2026-12-20: tier `free`, 10,000 characters a month). Free-tier audio may not be used commercially, so **every ElevenLabs take in our films is a draft** (CLAUDE.md, Voice rule).
