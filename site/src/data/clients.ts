@@ -123,7 +123,6 @@ export const CLIENT_WALL: WallClient[] = [
   { name: { en: 'EIPICO', ar: 'إيبيكو' }, logo: { src: '/clients/wall/eipico.webp', w: 520, h: 454 } },
   { name: { en: 'Air Arabia', ar: 'العربية للطيران' }, logo: { src: '/clients/wall/air-arabia.webp', w: 520, h: 192 } },
   { name: { en: 'Edita', ar: 'إيديتا' }, logo: { src: '/clients/wall/edita.webp', w: 520, h: 191 } },
-  { name: { en: 'Saudi Falcons Club', ar: 'نادي الصقور السعودي' }, logo: { src: '/clients/wall/saudi-falcons-club.webp', w: 520, h: 436 } },
   { name: { en: 'Baheya', ar: 'بهية' }, logo: { src: '/clients/wall/baheya.webp', w: 520, h: 184 } },
   { name: { en: 'Dar Al Fouad Hospitals', ar: 'مستشفيات دار الفؤاد' }, logo: { src: '/clients/wall/dar-al-fouad.webp', w: 520, h: 181 } },
   { name: { en: 'Sun Capital', ar: 'صن كابيتال' }, logo: { src: '/clients/wall/sun-capital.webp', w: 520, h: 117 } },
