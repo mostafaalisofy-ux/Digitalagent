@@ -47,6 +47,34 @@ Use `PROFILE_MODE=print` for the print PDF.
 
 **Outputs** (`handover/profile/out/`): `SayTamm_Company_Profile_2026_EN_v8.pdf` (11 MB) and `_v8_print.pdf` (22 MB).
 
+### v8 Arabic edition (2026-12-21)
+
+`build_profile_v8_ar.py` builds the same 32 pages, with the same pictures and order, right to left.
+
+- **Copy.** The Arabic is written natively in professional MSA, not translated line by line. It uses «» quotes, the Arabic comma and Western digits.
+  - The services, the three cases, the journey, the mission, the vision, the founding story and the creator figures are the website's approved Arabic, exported to `site_data.json` from `site/src/data` and `i18n/v1.ts`.
+  - The cases keep their measurement notes and the team track-record line, verbatim.
+  - Client names stay as in the English v8 («K.S Furniture», «Tim Hortons»), not in Arabic letters (owner, 2026-12-21).
+  - The rest is new copy in the same voice: the chapters, the values, the sector briefs, the founding note and the start page.
+- **Testimonials** stay in the clients' own English words, with a line saying so, as on the Arabic website.
+- **Type.** Arabic is set in Cairo, embedded as data URIs (OFL). Only the Arabic Unicode ranges are embedded, so Latin text, digits and brand names fall through to Satoshi. Figures sit in `<bdi dir="ltr">`.
+- **Mirroring.** Every block and picture position is mirrored, and card tilts are reversed.
+- **Never mirrored:**
+  - The pictures themselves.
+  - Tamm's key visuals. His T marks would read backwards, so the cover, hello and close keep the English placement. The cover text is held to the left of the dark shape behind him.
+  - The symbol and the 45° blade.
+- **QR codes** carry `/ar/` URLs with `utm_campaign=profile_2026_ar`. The WhatsApp message is kept short, because Arabic percent-encodes to about 6 bytes a letter, and the code is 164 px. All three codes were checked with cv2 in both PDFs.
+
+```bash
+PROFILE_MODE=send python3 docs/profile/build_profile_v8_ar.py handover/profile/out/profile_v8_ar_send.html
+```
+
+```bash
+NODE_PATH=$(npm root -g) node docs/profile/render_pdf.cjs handover/profile/out/profile_v8_ar_send.html handover/profile/out/SayTamm_Company_Profile_2026_AR_v8.pdf
+```
+
+**Outputs:** `SayTamm_Company_Profile_2026_AR_v8.pdf` (11 MB) and `_AR_v8_print.pdf` (22 MB). The Arabic copy needs the owner's review before it is sent.
+
 ## v7 (2026-12-21): superseded by v8
 
 The owner judged v5 and v6 a step down: flat pages, small type, cards that cropped Tamm, and type set inside the art. v7 goes back to the v4 design the owner preferred and keeps v4's content and order: six questions, full-bleed dividers, large work per sector, the cases, the influencer pages, work in motion, the films, 36 + 32 client logos and the testimonials.
