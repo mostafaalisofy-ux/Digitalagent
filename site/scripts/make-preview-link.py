@@ -59,6 +59,7 @@ def rewrite(html: str, depth: int, lang: str) -> str:
             if bits[0].startswith('/'): note(bits[0]); bits[0] = rel(bits[0], depth)
             parts.append(' '.join(bits))
         return f'srcset="{", ".join(parts)}"'
+    html = re.sub(r'\sdata-src-m="[^"]*"', '', html)   # file limit: phones play the same video file as desktop in the preview (the real site keeps the lighter -m files)
     html = ATTR.sub(attr, html)
     html = re.sub(r'srcset="([^"]*)"', srcset, html)
     html = html.replace('_astro/', 'assets/')
