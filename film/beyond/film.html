@@ -1,0 +1,420 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- SayTamm Brand Film 02 «Beyond the Mark» (30 s, 25 fps). Film 01's last frame; the blade leaves the symbol and becomes the cut
+     that opens the real work: four disciplines in real client pieces, client video and the team's own website; everything meets
+     in one grid on the blade's axis; the blade returns to the symbol. Portfolio pieces are drawn unaltered (aspect kept; cropping
+     only where a frame shape differs, centred). The symbol is the two original paths of brand/production/logo, never redrawn: the T
+     is revealed through clips, the blade only translates and scales uniformly (never rotated, mirrored or distorted).
+     World: 1920×1080 (16:9), 1080×1920 (9:16) or 1080×1080 (1:1); every size scales with the output width. -->
+<style>
+@font-face{font-family:Satoshi;src:url(__SAT__/Satoshi-500.woff2);font-weight:500}
+@font-face{font-family:Satoshi;src:url(__SAT__/Satoshi-700.woff2);font-weight:700}
+@font-face{font-family:Cairo;src:url(__CAIRO__/cairo-arabic-700.woff2);font-weight:700}
+html,body{margin:0;padding:0;background:#09090D;overflow:hidden}canvas{display:block}
+</style></head><body><canvas id="c"></canvas><script>
+const CFG = __CFG__;   // { w, h, aspect: 'L'|'P'|'Q', T, AS (assets.json), base (assets dir URL), paths: { t, b }, fills: { t, b } }
+const W = CFG.w, H = CFG.h, A = CFG.aspect, T = CFG.T, AS = CFG.AS, FPS = T.FPS, SHUTTER = 0.5, KMAX = 48;
+const VW = A === 'L' ? 1920 : 1080, VH = A === 'P' ? 1920 : 1080, Z = W / VW, CX = VW / 2, CY = VH / 2;
+const pick = (o) => o[A];
+const cv = document.getElementById('c'); cv.width = W; cv.height = H; cv.style.width = W + 'px'; cv.style.height = H + 'px';
+const main = cv.getContext('2d'), off = new OffscreenCanvas(W, H), og = off.getContext('2d', { willReadFrequently: true });
+const meas = new OffscreenCanvas(8, 8).getContext('2d');
+const PT = new Path2D(CFG.paths.t), PB = new Path2D(CFG.paths.b);
+const C = { white: '#F5F3FA', muted: '#96939F', graphite: '#17171E', purple: CFG.fills.b, tFill: CFG.fills.t };
+const rgba = (hex, a) => `rgba(${parseInt(hex.slice(1, 3), 16)},${parseInt(hex.slice(3, 5), 16)},${parseInt(hex.slice(5, 7), 16)},${a})`;
+
+// ---------- easing ----------
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, u) => a + (b - a) * u, seg = (t, a, b) => clamp((t - a) / (b - a));
+const expoOut = (u) => (u <= 0 ? 0 : u >= 1 ? 1 : 1 - Math.pow(2, -10 * u)), quartOut = (u) => 1 - Math.pow(1 - clamp(u), 4), quartIn = (u) => Math.pow(clamp(u), 4);
+const smooth = (u) => { u = clamp(u); return u * u * (3 - 2 * u); };
+const cubicIO = (u) => { u = clamp(u); return u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; };
+const quartIO = (u) => { u = clamp(u); return u < 0.5 ? 8 * u ** 4 : 1 - Math.pow(-2 * u + 2, 4) / 2; };
+const U = [Math.SQRT1_2, -Math.SQRT1_2], N = [Math.SQRT1_2, Math.SQRT1_2];   // the blade's axis (45°, rising right) and its normal
+const dotN = (x, y) => x * N[0] + y * N[1];
+
+// ---------- probe (motion-blur estimate): drawing on a null context records the key moving values ----------
+let REC = null, NEED = null;
+const mv = (k, ...v) => { if (REC) v.forEach((x, i) => REC.set(k + ':' + i, x)); };
+const NULLG = (() => { const st = { font: '10px sans-serif' }; return new Proxy(st, {
+  get: (o, p) => (p === 'measureText' ? (s) => { meas.font = o.font; meas.letterSpacing = o.letterSpacing || '0px'; return meas.measureText(s); } : p in o ? o[p] : () => {}),
+  set: (o, p, v) => { o[p] = v; return true; } }); })();
+
+// ---------- assets ----------
+const IMG = {}, VID = {};
+const loadBitmap = (url) => new Promise((res, rej) => { const im = new Image(); im.onload = () => createImageBitmap(im).then(res, rej); im.onerror = () => rej(new Error('load ' + url)); im.src = url; });
+const arOf = (n) => { const s = AS.stills[n] || AS.site[n] || AS.videos[n]; return s.w / s.h; };
+function vframe(name, t0, t) {
+  const v = AS.videos[name], i = clamp(Math.floor((t - t0) * FPS), 0, v.n - 1);
+  if (NEED) { NEED.add(name + '|' + i); NEED.add(name + '|' + Math.min(v.n - 1, i + 1)); NEED.add(name + '|' + Math.max(0, i - 1)); }
+  return (VID[name] || {})[i] || null;
+}
+async function ensure(keys) {
+  const todo = [];
+  for (const k of keys) { const [n, i] = k.split('|'); VID[n] = VID[n] || {}; if (!VID[n][i]) todo.push(loadBitmap(`${CFG.base}/${AS.videos[n].dir}/${String(+i + 1).padStart(4, '0')}.jpg`).then((b) => (VID[n][i] = b))); }
+  await Promise.all(todo);
+  for (const n in VID) for (const i in VID[n]) if (!keys.has(n + '|' + i)) { VID[n][i].close(); delete VID[n][i]; }   // keep only what this frame needs
+}
+
+// ---------- primitives ----------
+const R = (x, y, h, n) => ({ x, y, w: h * arOf(n), h });           // a frame in the asset's own aspect, from its height
+const RW = (x, y, w, n) => ({ x, y, w, h: w / arOf(n) });
+function halfPlane(g, s, keepLess) {   // clip to dot(p, N) < s (keepLess) or > s
+  const L = 6000, q = [N[0] * s, N[1] * s], d = keepLess ? -1 : 1;
+  g.beginPath(); g.moveTo(q[0] + U[0] * L, q[1] + U[1] * L); g.lineTo(q[0] - U[0] * L, q[1] - U[1] * L);
+  g.lineTo(q[0] - U[0] * L + d * N[0] * L, q[1] - U[1] * L + d * N[1] * L); g.lineTo(q[0] + U[0] * L + d * N[0] * L, q[1] + U[1] * L + d * N[1] * L); g.closePath(); g.clip();
+}
+const spanN = (r) => { const v = [dotN(r.x, r.y), dotN(r.x + r.w, r.y), dotN(r.x, r.y + r.h), dotN(r.x + r.w, r.y + r.h)]; return [Math.min(...v), Math.max(...v)]; };
+// draw a source (still, video frame or site shot) into r, cover-fit about its centre (no stretch), optional zoom and source window
+function drawSrc(g, src, r, zoom = 1, win = null) {
+  const bm = src.img ? IMG[src.img] : src.vid ? vframe(src.vid, src.t0, src.t) : IMG[src.site];
+  if (src.site) mv('scroll' + src.site + r.x, (win ? win.sy : 0) * r.w / AS.site[src.site].w);
+  if (!bm) return;
+  let iw = bm.width, ih = bm.height, sx = 0, sy = 0;
+  if (win) { sy = win.sy; ih = Math.min(win.sh, bm.height - sy); }
+  let sw = iw, sh = ih; const dr = r.w / r.h;
+  if (sw / sh > dr) { const n = sh * dr; sx += (sw - n) / 2; sw = n; } else { const n = sw / dr; if (!win) sy += (sh - n) / 2; sh = n; }
+  if (zoom !== 1) { const nw = sw / zoom, nh = sh / zoom; sx += (sw - nw) / 2; sy += (sh - nh) / 2; sw = nw; sh = nh; }
+  g.drawImage(bm, sx, sy, sw, sh, r.x, r.y, r.w, r.h);
+}
+// a card: diagonal reveal (rev 0→1) and diagonal hide (hide 0→1) along the blade's normal, an optional T-shaped aperture (tee 0→1)
+function card(g, key, src, r, o = {}) {
+  const rev = o.rev ?? 1, hide = o.hide ?? 0; if (rev <= 0 || hide >= 1) return;
+  mv(key, r.x, r.y, r.w, r.h);
+  const [s0, s1] = spanN(r);
+  g.save(); g.beginPath(); g.rect(r.x, r.y, r.w, r.h); g.clip();
+  if (rev < 1) { const s = lerp(s0, s1, rev); mv(key + 'f', s); halfPlane(g, s, true); }
+  if (hide > 0) { const s = lerp(s0, s1, hide); mv(key + 'h', s); halfPlane(g, s, false); }
+  if (o.tee !== undefined && o.tee < 1) {
+    const u = o.tee, bw = 0.06 + 0.94 * quartOut(u / 0.6), sw = u < 0.45 ? lerp(0.06, 0.34, expoOut(u / 0.45)) : lerp(0.34, 1, cubicIO((u - 0.45) / 0.55)),
+      bh = u < 0.45 ? 0.24 : lerp(0.24, 1, cubicIO((u - 0.45) / 0.55));
+    mv(key + 't', bw * r.w, sw * r.w, bh * r.h);
+    g.beginPath(); g.rect(r.x + r.w * (1 - bw) / 2, r.y, r.w * bw, r.h * bh); g.rect(r.x + r.w * (1 - sw) / 2, r.y, r.w * sw, r.h); g.clip();
+  }
+  if (o.bg) { g.fillStyle = C.graphite; g.fillRect(r.x, r.y, r.w, r.h); }
+  if (o.contain) { const a = o.win ? AS.site[src.site].w / o.win.sh : arOf(src.img || src.site || src.vid), c = r.w / r.h > a ? { w: r.h * a, h: r.h } : { w: r.w, h: r.w / a };
+    drawSrc(g, src, { x: r.x + (r.w - c.w) / 2, y: r.y + (r.h - c.h) / 2, w: c.w, h: c.h }, 1, o.win); }
+  else drawSrc(g, src, r, o.zoom ?? 1, o.win);
+  g.restore();
+  if (rev < 1 && rev > 0) {   // the cut's edge, a hairline along the front inside the card
+    const s = lerp(s0, s1, rev); g.save(); g.beginPath(); g.rect(r.x, r.y, r.w, r.h); g.clip();
+    const q = [N[0] * s, N[1] * s]; g.strokeStyle = rgba(C.white, 0.85); g.lineWidth = 1.5; g.beginPath();
+    g.moveTo(q[0] + U[0] * 4000, q[1] + U[1] * 4000); g.lineTo(q[0] - U[0] * 4000, q[1] - U[1] * 4000); g.stroke(); g.restore();
+  }
+}
+// the original blade, uniformly scaled, its centroid at (x, y)
+const BC = [402.9, 482.6];
+function blade(g, x, y, k, a = 1) { mv('blade', x, y, k * 600); g.save(); g.globalAlpha = a; g.translate(x - BC[0] * k, y - BC[1] * k); g.scale(k, k); g.fillStyle = C.purple; g.fill(PB, 'evenodd'); g.restore(); }
+
+// ---------- typography ----------
+const WSZ = pick({ L: 150, P: 132, Q: 112 }), LSZ = pick({ L: 20, P: 20, Q: 17 });
+function word(g, key, txt, x, base, size, tin, tout = 99, align = 'left') {
+  if (TIME < tin) return;
+  const lines = txt.split('\n'), cap = size * 0.72, lh = size * 0.98;
+  lines.forEach((ln, li) => {
+    const b = base + li * lh; g.font = `700 ${size}px Satoshi`; const chs = [...ln];
+    const pre = (n) => g.measureText(chs.slice(0, n).join('')).width, wd = pre(chs.length);
+    const x0 = align === 'center' ? x - wd / 2 : align === 'right' ? x - wd : x;
+    const out = quartIn(seg(TIME, tout + li * 0.04, tout + li * 0.04 + 0.32));
+    if (out >= 1) return;
+    g.save(); g.beginPath(); g.rect(x0 - size, b - cap * 1.12, wd + 2 * size, cap * 1.12 + size * 0.26); g.clip();
+    g.fillStyle = C.white;
+    chs.forEach((ch, i) => {
+      const st = tin + li * 0.08 + Math.min(0.32, i * 0.028), u = expoOut(seg(TIME, st, st + 0.5));
+      const y = b + (1 - u) * cap * 1.15 - out * cap * 1.2; mv(key + li + '_' + i, y);
+      g.fillText(ch, x0 + pre(i), y);
+    });
+    g.restore();
+  });
+}
+function label(g, key, txt, x, base, tin, tout = 99, align = 'left') {
+  if (TIME < tin || TIME > tout + 0.4) return;
+  g.save(); g.font = `700 ${LSZ}px Satoshi`; g.letterSpacing = `${0.22 * LSZ}px`; const wd = g.measureText(txt).width, dash = 28, gap = 14, full = dash + gap + wd;
+  const x0 = align === 'right' ? x - full : align === 'center' ? x - full / 2 : x;
+  const p = quartOut(seg(TIME, tin, tin + 0.45)), q = quartIn(seg(TIME, tout, tout + 0.3)); mv(key, p * full, q * full);
+  g.beginPath(); g.rect(x0 + full * q - 2, base - LSZ * 1.4, full * (p - q) + 4, LSZ * 2); g.clip();
+  g.fillStyle = C.purple; g.fillRect(x0, base - LSZ * 0.42, dash, 3);
+  g.fillStyle = rgba(C.white, 0.88); g.fillText(txt, x0 + dash + gap, base); g.restore();
+}
+const tiny = (g, txt, x, base, a, align = 'left') => { g.save(); g.font = `700 ${LSZ * 0.8}px Satoshi`; g.letterSpacing = `${0.22 * LSZ * 0.8}px`; g.textAlign = align; g.fillStyle = rgba(C.white, 0.85 * a); g.fillText(txt, x, base); g.restore(); };
+
+// ---------- the end-card symbol (Film 01's symbol-only end card) ----------
+const END = pick({ L: { symH: 300, top: 343, tagBase: 737, tf: 30, af: 31 }, Q: { symH: 300, top: 343, tagBase: 737, tf: 30, af: 31 }, P: { symH: 380, top: 717, tagBase: 1203, tf: 36, af: 37 } });
+const SS = END.symH / 708.25, MX = (x) => CX + (x - 300.1) * SS, MY = (y) => END.top + (y - 6.25) * SS;
+const P6 = [MX(594.3), MY(291.7)], BLADE0 = [MX(BC[0]), MY(BC[1])];   // lock point and the blade's centroid on the end card
+const EN = 'Say it. Tamm it.', AR = 'قول. تم.';
+function tagline(g, a) {
+  if (a <= 0) return;
+  g.save(); g.globalAlpha = a; g.font = `500 ${END.tf}px Satoshi`; g.textAlign = 'right'; g.fillStyle = rgba(C.white, 0.9); g.fillText(EN, CX - 30, END.tagBase);
+  g.strokeStyle = rgba(C.muted, 0.8); g.lineWidth = 1.5; g.beginPath(); g.moveTo(CX, END.tagBase - END.tf * 0.83); g.lineTo(CX, END.tagBase + END.tf * 0.17); g.stroke();
+  g.font = `700 ${END.af}px Cairo`; g.direction = 'rtl'; g.textAlign = 'left'; g.fillText(AR, CX + 30, END.tagBase + 2); g.restore();
+}
+const symT = (g) => { g.save(); g.translate(MX(0), MY(0)); g.scale(SS, SS); g.fillStyle = C.tFill; g.fill(PT, 'evenodd'); g.restore(); };
+
+// ---------- background and grid (continued from Film 01) ----------
+const BG = (() => {
+  const c = new OffscreenCanvas(W, H), x = c.getContext('2d'), im = x.createImageData(W, H), d = im.data, c0 = [16, 16, 22], c1 = [8, 8, 11];
+  const Rr = Math.hypot(W, H) * 0.6, ox = W * 0.55, oy = H * 0.44; let sd = 7; const r = () => ((sd = (sd * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff);
+  for (let y = 0; y < H; y++) for (let X = 0; X < W; X++) { const u = Math.min(1, Math.hypot(X - ox, y - oy) / Rr), e = u * u * (3 - 2 * u), p = (y * W + X) * 4, n = (r() + r() - 1) * 1.1;
+    d[p] = c0[0] + (c1[0] - c0[0]) * e + n; d[p + 1] = c0[1] + (c1[1] - c0[1]) * e + n; d[p + 2] = c0[2] + (c1[2] - c0[2]) * e + n; d[p + 3] = 255; }
+  x.putImageData(im, 0, 0); return c;
+})();
+function grid(g, a) {
+  if (a <= 0) return; const m = 120; g.strokeStyle = rgba(C.white, 0.07 * a); g.lineWidth = 1; g.beginPath();
+  for (let x = CX % m; x <= VW; x += m) { g.moveTo(x, 0); g.lineTo(x, VH); } for (let y = CY % m; y <= VH; y += m) { g.moveTo(0, y); g.lineTo(VW, y); } g.stroke();
+}
+
+// ---------- scene 0: Film 01's last frame; the blade detaches ----------
+const TD = T.TDUR, BK = pick({ L: 1.25, P: 1.25, Q: 1.1 });      // blade scale while it cuts (≈ 6% of the frame)
+const cornersN = [dotN(0, 0), dotN(VW, 0), dotN(0, VH), dotN(VW, VH)], FS0 = Math.min(...cornersN) - 380 * BK, FS1 = Math.max(...cornersN) + 380 * BK;
+const frontAt = (t, tc) => lerp(FS0, FS1, cubicIO((t - (tc - TD / 2)) / TD));
+const onFront = (s) => { const c = dotN(CX, CY); return [CX + N[0] * (s - c), CY + N[1] * (s - c)]; };
+function scene0(g, t, withBlade) {
+  symT(g); tagline(g, 1 - seg(t, 0.2, 0.45));
+  if (!withBlade) return;
+  const d = expoOut(seg(t, T.OPEN.detach[0], T.OPEN.detach[1])) * 70 * SS;            // out of its lock, down-left along its axis
+  let x = BLADE0[0] - U[0] * d, y = BLADE0[1] - U[1] * d, k = SS;
+  const u = cubicIO(seg(t, T.OPEN.detach[1], T.OPEN.sweep - TD / 2));                   // then to the top-left, growing, to cut
+  if (u > 0) { const st = onFront(FS0); x = lerp(x, st[0], u); y = lerp(y, st[1], u); k = lerp(k, BK, u); }
+  blade(g, x, y, k);
+}
+
+// ---------- scene 1: beyond the mark ----------
+const L1 = pick({
+  L: { c: [['food_altopiano_2', 216, 150, 650], ['automotive_chery_4', 800, 300, 420], ['electronics_xiaomi_3', 1290, 170, 400]], tx: 216, tb: 940, ts: 118, t: 'BEYOND THE MARK.' },
+  P: { c: [['food_altopiano_2', 90, 200, 650], ['automotive_chery_4', 560, 430, 430], ['electronics_xiaomi_3', 200, 960, 380]], tx: 90, tb: 1500, ts: 124, t: 'BEYOND\nTHE MARK.' },
+  Q: { c: [['food_altopiano_2', 80, 80, 560], ['automotive_chery_4', 568, 170, 360], ['electronics_xiaomi_3', 760, 600, 240]], tx: 80, tb: 960, ts: 80, t: 'BEYOND THE MARK.' } });
+function scene1(g, t) {
+  L1.c.forEach(([n, x, y, h], i) => { const dx = -(t - 1) * (8 + 7 * i); card(g, 's1' + i, { img: n }, R(x + dx, y, h, n), { zoom: 1 + 0.05 * seg(t, 1, 4.3) }); });
+  word(g, 's1w', L1.t, L1.tx, L1.tb, L1.ts, T.OPEN.title);
+}
+
+// ---------- scene 2: strategy & creative ----------
+const L2 = pick({
+  L: { lx: 96, lb: 110, ws: 150,
+    A: { jora: [150, 210, 630], ark: [1080, 210, 360], w: [1080, 840] },
+    B: { b2: [150, 150, 720], b1: [600, 150, 470], z1: [1110, 150, 470], w: [600, 860] },
+    C: { z2: [150, 150, 640], n1: [830, 150, 500], dot: [1270, 150, 500], w: [150, 960], ws: 128 } },
+  P: { lx: 90, lb: 160, ws: 132,
+    A: { jora: [90, 260, 675], ark: [90, 1000, 300], w: [90, 1480] },
+    B: { b1: [90, 220, 430], z1: [90, 690, 430], b2: [560, 220, 760], w: [90, 1400] },
+    C: { z2: [90, 220, 560], n1: [670, 220, 400], dot: [670, 640, 400], w: [90, 1200], ws: 96 } },
+  Q: { lx: 80, lb: 105, ws: 112,
+    A: { jora: [80, 150, 420], ark: [660, 150, 190], w: [80, 900] },
+    B: { b2: [80, 150, 700], b1: [510, 150, 230], z1: [770, 150, 230], w: [510, 560], ws: 100 },
+    C: { z2: [80, 150, 520], n1: [630, 150, 300], dot: [700, 470, 300], w: [80, 930], ws: 76 } } });
+const rv = (t, a, d = 0.5) => quartOut(seg(t, a, a + d)), hd = (t, a, d = 0.36) => cubicIO(seg(t, a, a + d));
+function scene2(g, t) {
+  const S = T.S2, a = L2.A, b = L2.B, c = L2.C;
+  // A: THINK — a brand identity system, opened through a T-shaped aperture; an identity in motion beside it
+  if (t < S.create + 0.5) {
+    card(g, 'jora', { img: 'food_jora_2' }, R(a.jora[0], a.jora[1], a.jora[2], 'food_jora_2'), { tee: seg(t, S.think, S.think + 0.75), hide: hd(t, S.create - 0.25), zoom: 1 + 0.03 * seg(t, S.think, S.create) });
+    card(g, 'ark', { vid: 'momentus', t0: S.think + 0.25, t }, R(a.ark[0], a.ark[1], a.ark[2], 'momentus'), { rev: rv(t, S.think + 0.25), hide: hd(t, S.create - 0.18) });
+    word(g, 'wA', 'THINK.', a.w[0], a.w[1], L2.ws, T.WORDS[1][0], S.create - 0.25);
+  }
+  // B: CREATE — packaging, product and a key visual
+  if (t > S.create - 0.1 && t < S.diff + 0.5) {
+    [['b2', 'beauty_beauty_2'], ['b1', 'beauty_beauty_1'], ['z1', 'appliances_zahid_1']].forEach(([k, n], i) =>
+      card(g, k, { img: n }, R(b[k][0], b[k][1], b[k][2], n), { rev: rv(t, S.create + 0.1 * i), hide: hd(t, S.diff - 0.25 + 0.06 * i), zoom: 1 + 0.035 * seg(t, S.create, S.diff) }));
+    word(g, 'wB', 'CREATE.', b.w[0], b.w[1], b.ws || L2.ws, T.WORDS[2][0], S.diff - 0.25);
+  }
+  // C: DIFFERENTIATE — distinctive art direction, a fashion campaign and its motion piece
+  if (t > S.diff - 0.1) {
+    card(g, 'z2', { img: 'appliances_zahid_2' }, R(c.z2[0], c.z2[1], c.z2[2], 'appliances_zahid_2'), { rev: rv(t, S.diff), zoom: 1 + 0.04 * seg(t, S.diff, 10.3) });
+    card(g, 'n1', { img: 'fashion_niimee_1' }, R(c.n1[0], c.n1[1], c.n1[2], 'fashion_niimee_1'), { rev: rv(t, S.diff + 0.1) });
+    card(g, 'dot', { vid: 'thedot', t0: S.diff + 0.2, t }, R(c.dot[0], c.dot[1], c.dot[2], 'thedot'), { rev: rv(t, S.diff + 0.2) });
+    word(g, 'wC', 'DIFFERENTIATE.', c.w[0], c.w[1], c.ws, T.WORDS[3][0]);
+  }
+  label(g, 'l2a', 'STRATEGY & CONSULTING', L2.lx, L2.lb, S.think, S.labelSwap - 0.3);
+  label(g, 'l2b', 'CREATIVE & CONTENT', L2.lx, L2.lb, S.labelSwap);
+}
+
+// ---------- scene 3: media & performance ----------
+const ROWS = pick({
+  L: { y: [100, 484], h: 360, sp: [-170, 150], w: [96, 1000], lab: [1824, 992, 'right'] },
+  P: { y: [200, 584, 968], h: 360, sp: [-150, 140, -130], w: [90, 1560], lab: [90, 1420, 'left'] },
+  Q: { y: [90, 444], h: 330, sp: [-140, 130], w: [80, 950], lab: [80, 830, 'left'] } });
+const RV = { v: (n) => ({ vid: n, t0: 9.7 }), i: (n) => ({ img: n }) };
+const ROWITEMS = (() => {
+  const a = [RV.i('automotive_chery_1'), RV.v('upgrade'), RV.i('electronics_xiaomi_2'), RV.i('tech_gig_1'), RV.v('fire'), RV.i('food_metro_1'), RV.i('travel_exodus_1'), RV.i('tech_siyaq_1')];
+  const b = [RV.i('automotive_chery_5'), RV.v('jora'), RV.i('tech_tech_1'), RV.i('electronics_xiaomi_4'), RV.v('cherya'), RV.i('fashion_niimee_2'), RV.i('tech_gig_2'), RV.i('travel_exodus_2'), RV.i('food_altopiano_1')];
+  if (A !== 'P') return [a, b];
+  return [a.slice(0, 6), b.slice(0, 6), [...a.slice(6), ...b.slice(6), a[0], b[2]]];
+})();
+const ROWX = ROWITEMS.map((items) => { let x = 0; return items.map((s) => { const w = ROWS.h * arOf(s.img || s.vid), o = { s, x, w }; x += w + 24; return o; }).concat([{ end: x }]); });
+const speedF = (t) => lerp(lerp(1, 0.45, smooth(seg(t, 11.8, 12.4))), 1.5, smooth(seg(t, 13.8, 14.4)));
+const OFS = (() => { const o = [0]; for (let t = 10 - TD; t < 16.6; t += 0.01) o.push(o[o.length - 1] + speedF(t) * 0.01); return o; })();
+const ofs = (t) => { const i = clamp((t - (10 - TD)) / 0.01, 0, OFS.length - 1), i0 = Math.floor(i); return lerp(OFS[i0], OFS[Math.min(OFS.length - 1, i0 + 1)], i - i0); };
+const L3 = pick({
+  L: { x1: [560, 180, 520], wk: [1110, 180, 520], ha: [640, 150, 560], hb: [980, 150, 560] },
+  P: { x1: [90, 380, 520], wk: [640, 380, 622], ha: [140, 300, 700], hb: [560, 300, 700] },
+  Q: { x1: [150, 120, 420], wk: [600, 120, 420], ha: [250, 100, 480], hb: [560, 100, 480] } });
+function scene3(g, t) {
+  const o = ofs(t);
+  ROWX.forEach((row, k) => {
+    const Wr = row[row.length - 1].end, sh = ((ROWS.sp[k] * o) % Wr + Wr) % Wr; mv('row' + k, ROWS.sp[k] * o);
+    row.slice(0, -1).forEach((it, i) => {
+      for (const base of [it.x + sh - Wr, it.x + sh]) {
+        if (base > VW || base + it.w < 0) continue;
+        const s = it.s.vid ? { ...it.s, t } : it.s; card(g, `r${k}_${i}_${base > it.x + sh - Wr + 1 ? 1 : 0}`, s, { x: base, y: ROWS.y[k], w: it.w, h: ROWS.h });
+      }
+    });
+  });
+  const dim = 0.62 * smooth(seg(t, T.S3.engage - 0.1, T.S3.engage + 0.35));
+  if (dim > 0) { g.fillStyle = rgba('#09090D', dim); g.fillRect(0, 0, VW, VH); }
+  const S = T.S3, l = L3;
+  if (t > S.engage - 0.1 && t < S.perform + 0.5) {
+    card(g, 'x1', { img: 'electronics_xiaomi_1' }, R(l.x1[0], l.x1[1], l.x1[2], 'electronics_xiaomi_1'), { rev: rv(t, S.engage), hide: hd(t, S.perform - 0.25), zoom: 1 + 0.04 * seg(t, S.engage, S.perform) });
+    card(g, 'wk', { vid: 'week', t0: S.engage + 0.12, t }, R(l.wk[0], l.wk[1], l.wk[2], 'week'), { rev: rv(t, S.engage + 0.12), hide: hd(t, S.perform - 0.19) });
+  }
+  if (t > S.perform - 0.1) {   // one ad, two opening hooks
+    const ra = R(l.ha[0], l.ha[1], l.ha[2], 'hooka'), rb = R(l.hb[0], l.hb[1], l.hb[2], 'hookb');
+    card(g, 'ha', { vid: 'hooka', t0: S.perform, t }, ra, { rev: rv(t, S.perform) }); card(g, 'hb', { vid: 'hookb', t0: S.perform + 0.1, t }, rb, { rev: rv(t, S.perform + 0.1) });
+    const la = seg(t, S.perform + 0.4, S.perform + 0.7); tiny(g, 'HOOK A', ra.x, ra.y + ra.h + LSZ * 1.9, la); tiny(g, 'HOOK B', rb.x, rb.y + rb.h + LSZ * 1.9, la);
+  }
+  word(g, 'w3a', 'REACH.', ROWS.w[0], ROWS.w[1], WSZ, T.WORDS[4][0], S.engage - 0.25);
+  word(g, 'w3b', 'ENGAGE.', ROWS.w[0], ROWS.w[1], WSZ, T.WORDS[5][0], S.perform - 0.25);
+  word(g, 'w3c', 'PERFORM.', ROWS.w[0], ROWS.w[1], WSZ, T.WORDS[6][0]);
+  label(g, 'l3', 'MEDIA & PERFORMANCE', ROWS.lab[0], ROWS.lab[1], 10.35, 99, ROWS.lab[2]);
+}
+
+// ---------- scene 4: digital & technology (the team's own bilingual website) ----------
+const L4 = pick({
+  L: { en0: [150, 150, 1100], en1: [150, 150, 820], ar: [900, 270, 680], mo: [1560, 150, 640], w: [150, 1010], ws: 120, lab: [96, 110] },
+  P: { en0: [90, 260, 900], en1: [90, 220, 640], ar: [350, 700, 640], mo: [90, 700, 420], w: [90, 1400], ws: 120, lab: [90, 160] },
+  Q: { en0: [80, 140, 760], en1: [80, 140, 560], ar: [400, 330, 500], mo: [820, 140, 330], w: [80, 900], ws: 100, lab: [80, 105] } });
+function browser(g, key, site, x, y, w, o) {
+  const bar = w * 0.035, ch = w / 1.6, r = { x, y, w, h: bar + ch }, rev = o.rev ?? 1; if (rev <= 0) return;
+  const [s0, s1] = spanN(r); mv(key, x, y, w);
+  g.save(); if (rev < 1) halfPlane(g, lerp(s0, s1, rev), true);
+  g.fillStyle = C.graphite; g.beginPath(); g.roundRect(x, y, w, bar + ch, w * 0.012); g.fill();
+  g.fillStyle = rgba(C.muted, 0.7); for (let i = 0; i < 3; i++) { g.beginPath(); g.arc(x + bar * (0.7 + i * 0.55), y + bar / 2, bar * 0.14, 0, 7); g.fill(); }
+  const cr = { x, y: y + bar, w, h: ch }, iw = AS.site[site].w, win = { sy: o.scroll || 0, sh: iw / 1.6 };
+  g.beginPath(); g.roundRect(cr.x, cr.y, cr.w, cr.h, [0, 0, w * 0.012, w * 0.012]); g.clip();
+  if (o.build !== undefined && o.build < 1.2) {   // built in modules: each cell is outlined, then filled, in reading order
+    const cols = 6, rows = 4, cw = cr.w / cols, chh = cr.h / rows, fill = new Path2D(); let outl = [];
+    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) { const ti = (j * cols + i) * 0.035, cx = cr.x + i * cw, cy = cr.y + j * chh;
+      if (o.build >= ti + 0.12) fill.rect(cx, cy, cw + 0.5, chh + 0.5); else if (o.build >= ti) outl.push([cx, cy]); }
+    mv(key + 'b', o.build * 100);
+    g.save(); g.clip(fill); drawSrc(g, { site }, cr, 1, win); g.restore();
+    g.strokeStyle = rgba(C.muted, 0.6); g.lineWidth = 1; outl.forEach(([cx, cy]) => g.strokeRect(cx + 4, cy + 4, cw - 8, chh - 8));
+  } else drawSrc(g, { site }, cr, 1, win);
+  g.restore();
+}
+function phone(g, key, site, x, y, h, o) {
+  const bz = h * 0.018, sw = (h - 2 * bz) * (390 / 844), w = sw + 2 * bz, rev = o.rev ?? 1; if (rev <= 0) return;
+  const r = { x, y, w, h }, [s0, s1] = spanN(r); mv(key, x, y, h);
+  g.save(); if (rev < 1) halfPlane(g, lerp(s0, s1, rev), true);
+  g.fillStyle = C.graphite; g.beginPath(); g.roundRect(x, y, w, h, w * 0.13); g.fill();
+  const iw = AS.site[site].w; g.beginPath(); g.roundRect(x + bz, y + bz, sw, h - 2 * bz, w * 0.11); g.clip();
+  drawSrc(g, { site }, { x: x + bz, y: y + bz, w: sw, h: h - 2 * bz }, 1, { sy: o.scroll || 0, sh: iw * 844 / 390 }); g.restore();
+}
+function scene4(g, t) {
+  const S = T.S4, l = L4, m = cubicIO(seg(t, S.connect, S.connect + 0.5)), en = [lerp(l.en0[0], l.en1[0], m), lerp(l.en0[1], l.en1[1], m), lerp(l.en0[2], l.en1[2], m)];
+  const scEN = 2300 * cubicIO(seg(t, S.optimise, S.optimise + 1.8)), scM = 2600 * cubicIO(seg(t, S.optimise + 0.1, S.optimise + 1.9));
+  browser(g, 'en', 'site_en_desktop_top', en[0], en[1], en[2], { build: t - S.build, scroll: scEN });
+  if (t > S.connect) { browser(g, 'ar', 'site_ar_desktop_top', l.ar[0], l.ar[1], l.ar[2], { rev: rv(t, S.connect + 0.15) }); phone(g, 'mo', 'site_en_mobile_top', l.mo[0], l.mo[1], l.mo[2], { rev: rv(t, S.connect + 0.3), scroll: scM }); }
+  word(g, 'w4a', 'BUILD.', l.w[0], l.w[1], l.ws, T.WORDS[7][0], S.connect - 0.25);
+  word(g, 'w4b', 'CONNECT.', l.w[0], l.w[1], l.ws, T.WORDS[8][0], S.optimise - 0.25);
+  word(g, 'w4c', 'OPTIMISE.', l.w[0], l.w[1], l.ws, T.WORDS[9][0]);
+  label(g, 'l4', 'DIGITAL & TECHNOLOGY', l.lab[0], l.lab[1], 16.45);
+}
+
+// ---------- scene 5: one connected approach ----------
+const L5 = pick({ L: { cell: 240, gx: 48, gy: 24, y0: 170, hb: 150, tb: 1025, ts: 60, t: 'ONE CONNECTED APPROACH.' },
+  P: { cell: 210, gx: 24, gy: 24, y0: 400, hb: 375, tb: 1260, ts: 84, t: 'ONE CONNECTED\nAPPROACH.' },
+  Q: { cell: 190, gx: 30, gy: 20, y0: 160, hb: 140, tb: 900, ts: 60, t: 'ONE CONNECTED APPROACH.' } });
+const COLS = [['STRATEGY', ['food_jora_2', 'appliances_zahid_2', 'food_altopiano_3']], ['CREATIVE', ['beauty_beauty_1', 'fashion_niimee_1', 'appliances_zahid_1']],
+  ['MEDIA', ['electronics_xiaomi_1', 'tech_gig_1', 'automotive_chery_1']], ['TECHNOLOGY', ['site_en_desktop_top', 'site_ar_desktop_top', 'site_en_mobile_top']]];
+const axisPt = (s) => [P6[0] + U[0] * s, P6[1] + U[1] * s];
+const AXR = (() => { const ss = [(0 - P6[0]) / U[0], (VW - P6[0]) / U[0], (0 - P6[1]) / U[1], (VH - P6[1]) / U[1]].sort((a, b) => a - b); return [ss[1] - 400, ss[2] + 400]; })();
+function scene5(g, t) {
+  const S = T.S5, l = L5, x0 = CX - (4 * l.cell + 3 * l.gx) / 2;
+  COLS.forEach(([name, items], c) => {
+    const x = x0 + c * (l.cell + l.gx);
+    label(g, 'h' + c, name, x, l.hb, S.tiles + 0.25 + c * 0.06, S.collapse[0]);
+    items.forEach((n, r) => {
+      const y = l.y0 + r * (l.cell + l.gy), d = (c + r) * 0.06, site = n.startsWith('site');
+      const win = site ? { sy: 0, sh: n.includes('mobile') ? AS.site[n].w * 844 / 390 : AS.site[n].w / 1.6 } : null;
+      card(g, `m${c}${r}`, site ? { site: n } : { img: n }, { x, y, w: l.cell, h: l.cell }, { rev: rv(t, S.tiles + d), hide: hd(t, S.collapse[0] + (c + r) * 0.04, 0.32), contain: true, bg: true, win });
+    });
+  });
+  // the blade travels its own axis through the grid and leaves the axis behind: one line through every discipline
+  const bp = quartIO(seg(t, S.blade[0], S.blade[1])), rq = cubicIO(seg(t, S.collapse[0] + 0.05, S.collapse[1]));
+  if (bp > 0 && rq < 1) {
+    const sHead = lerp(AXR[0], AXR[1], bp), a0 = lerp(AXR[0] + 400, 0, rq), a1 = lerp(Math.min(sHead, AXR[1] - 400), 0, rq);
+    const p0 = axisPt(a0), p1 = axisPt(a1); mv('axis', a0, a1);
+    g.strokeStyle = C.purple; g.lineWidth = 3; g.beginPath(); g.moveTo(p0[0], p0[1]); g.lineTo(p1[0], p1[1]); g.stroke();
+    if (bp < 1) { const b = axisPt(sHead); blade(g, b[0] - (P6[0] - BLADE0[0]) * BK / SS, b[1] - (P6[1] - BLADE0[1]) * BK / SS, BK); }
+  }
+  word(g, 'w5', l.t, CX, l.tb, l.ts, T.WORDS[10][0], S.collapse[0], 'center');
+}
+
+// ---------- scene 6: the signature (the T is said, the blade locks on its axis) ----------
+const S6 = T.S6, HIT6 = S6.blade + S6.T1;
+const L06 = (() => { const xl = (-80 - CX) / SS + 300.1, yb = (VH + 80 - END.top) / SS + 6.25; return Math.min((594.3 - xl) * Math.SQRT2, (yb - 250.6) * Math.SQRT2) + 60; })();
+const blade6 = (t) => (t < S6.blade ? 0 : t < HIT6 ? 0.97 * (t - S6.blade) / S6.T1 : 1 - 0.03 * Math.exp(-(t - HIT6) / 0.05));
+function scene6(g, t) {
+  const us = (t - S6.say) / 0.34, ub = (t - S6.say - 0.04) / 0.42, xs = 237 + 145 * expoOut(us), xl = 211 - 216 * quartOut(ub), xr = 237 + 365 * quartOut(ub);
+  mv('t6', xs * SS, xl * SS, xr * SS);
+  g.save(); g.translate(MX(0), MY(0)); g.scale(SS, SS);
+  if (us < 1 || ub < 1) { const cp = new Path2D(); cp.rect(209, -10, xs - 209, 740); if (ub > 0) cp.rect(xl, -10, xr - xl, 182); g.clip(cp); }
+  g.fillStyle = C.tFill; g.fill(PT, 'evenodd'); g.restore();
+  if (t >= S6.blade) { const d = (1 - blade6(t)) * L06; mv('b6', d * SS); g.save(); g.translate(MX(-d * U[0]), MY(-d * U[1])); g.scale(SS, SS); g.fillStyle = C.purple; g.fill(PB, 'evenodd'); g.restore(); }
+  if (t >= S6.en) {
+    const ue = expoOut(seg(t, S6.en, S6.en + 0.5)), us2 = quartOut(seg(t, S6.sep, S6.sep + 0.32)), ua = expoOut(seg(t, S6.ar, S6.ar + 0.5));
+    g.save(); g.font = `500 ${END.tf}px Satoshi`; g.textAlign = 'right'; g.fillStyle = rgba(C.white, 0.9 * clamp(ue * 1.5)); g.fillText(EN, CX - 30, END.tagBase + (1 - ue) * 12); g.restore();
+    const y0 = END.tagBase - END.tf * 0.83, y1 = END.tagBase + END.tf * 0.17, ym = (y0 + y1) / 2;
+    g.strokeStyle = rgba(C.muted, 0.8); g.lineWidth = 1.5; g.beginPath(); g.moveTo(CX, ym - (ym - y0) * us2); g.lineTo(CX, ym + (y1 - ym) * us2); g.stroke();
+    g.save(); g.font = `700 ${END.af}px Cairo`; g.direction = 'rtl'; g.textAlign = 'left'; g.fillStyle = rgba(C.white, 0.9 * clamp(ua * 1.5)); g.fillText(AR, CX + 30, END.tagBase + 2 + (1 - ua) * 12); g.restore();
+    mv('tag', ue * 12, ua * 12);
+  }
+}
+
+// ---------- compose one sharp frame ----------
+const SCENES = [scene1, scene2, scene3, scene4, scene5];
+const sceneAt = (t) => (t < T.TRANS[0] ? 0 : t < T.TRANS[1] ? 1 : t < T.TRANS[2] ? 2 : t < T.TRANS[3] ? 3 : 4);
+let TIME = 0;
+const kick = (t) => (t >= HIT6 ? 0.011 * (1 - Math.exp(-(t - HIT6) / 0.018)) * Math.exp(-(t - HIT6) / 0.16) : 0);
+function scene(t, g) {
+  TIME = t;
+  g.setTransform(1, 0, 0, 1, 0, 0); if (g !== NULLG) g.drawImage(BG, 0, 0);
+  const k = 1 + kick(t); mv('cam', k * 1000);   // only the 2-frame kick on the lock: the end card is static and matches Film 01's
+  g.setTransform(Z * k, 0, 0, Z * k, Z * (CX - CX * k), Z * (CY - CY * k));
+  g.textBaseline = 'alphabetic'; g.textAlign = 'left'; g.direction = 'ltr'; g.lineCap = 'butt';
+  grid(g, seg(t, 0.3, 1.2) * (1 - seg(t, 25.3, 25.9)));
+  const sw = T.OPEN.sweep;
+  if (t < sw - TD / 2) return scene0(g, t, true);
+  if (t < sw + TD / 2) { const s = frontAt(t, sw); mv('front', s);
+    g.save(); halfPlane(g, s, false); scene0(g, t, false); g.restore(); g.save(); halfPlane(g, s, true); scene1(g, t); g.restore(); const p = onFront(s); blade(g, p[0], p[1], BK); return; }
+  if (t >= 26) return scene6(g, t);
+  for (const tc of T.TRANS) if (Math.abs(t - tc) < TD / 2) {
+    const i = T.TRANS.indexOf(tc), s = frontAt(t, tc); mv('front', s);
+    g.save(); halfPlane(g, s, false); SCENES[i](g, t); g.restore(); g.save(); halfPlane(g, s, true); SCENES[i + 1](g, t); g.restore();
+    const p = onFront(s); blade(g, p[0], p[1], BK); return;
+  }
+  SCENES[sceneAt(t)](g, t);
+}
+
+// ---------- motion blur: adaptive sub-frames (2 output px between samples) ----------
+function probe(t) { REC = new Map(); scene(t, NULLG); const r = REC; REC = null; return r; }
+function needK(t) {
+  const dt = SHUTTER / FPS, a = probe(t), b = probe(t + dt); let m = 0;
+  for (const [k, v] of a) if (b.has(k)) m = Math.max(m, Math.abs(b.get(k) - v));
+  return Math.max(1, Math.min(KMAX, Math.ceil((m * Z) / 2)));
+}
+let ACC = null;
+window.frame = async (t) => {
+  NEED = new Set(); const K = needK(t); scene(t - SHUTTER / FPS / 2, NULLG); scene(t + SHUTTER / FPS / 2, NULLG); const need = NEED; NEED = null; await ensure(need);
+  if (K === 1) { scene(t, main); return 1; }
+  if (!ACC) ACC = new Float32Array(W * H * 4); ACC.fill(0);
+  for (let i = 0; i < K; i++) { scene(t + ((i + 0.5) / K - 0.5) * SHUTTER / FPS, og); const d = og.getImageData(0, 0, W, H).data; for (let p = 0; p < d.length; p++) ACC[p] += d[p]; }
+  const out = main.createImageData(W, H), o = out.data; for (let p = 0; p < o.length; p++) o[p] = ACC[p] / K + 0.5;
+  main.setTransform(1, 0, 0, 1, 0, 0); main.putImageData(out, 0, 0); return K;
+};
+window.DUR = T.DUR;
+window.ready = (async () => {
+  await Promise.all([document.fonts.load('700 100px Satoshi', 'THINK'), document.fonts.load('500 30px Satoshi', 'Say'), document.fonts.load('700 31px Cairo', AR)]);
+  const names = [...Object.keys(AS.stills).map((n) => [n, AS.stills[n].file]), ...Object.keys(AS.site).map((n) => [n, AS.site[n].file])];
+  await Promise.all(names.map(([n, f]) => loadBitmap(`${CFG.base}/${f}`).then((b) => (IMG[n] = b))));
+  await document.fonts.ready; await window.frame(0); return true;
+})();
+</script></body></html>

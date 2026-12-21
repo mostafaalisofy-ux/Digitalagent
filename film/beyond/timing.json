@@ -1,0 +1,12 @@
+{
+  "_note": "Seconds, 25 fps, 750 frames, 120 BPM (a bar = 2 s). One timing source for the picture (film.html) and the score (sound.py). TRANS = blade sweeps (front crosses the frame centre at that time).",
+  "FPS": 25, "DUR": 30.0, "BPM": 120,
+  "OPEN": { "detach": [0.45, 0.8], "sweep": 1.25, "title": 2.0 },
+  "TRANS": [4.0, 10.0, 16.0, 22.0], "TDUR": 0.6,
+  "S2": { "think": 4.15, "create": 6.0, "diff": 8.0, "labelSwap": 6.0 },
+  "S3": { "engage": 12.0, "perform": 14.0 },
+  "S4": { "build": 16.3, "connect": 18.0, "optimise": 20.0 },
+  "S5": { "tiles": 22.15, "blade": [23.2, 23.9], "text": 23.9, "collapse": [25.25, 25.9] },
+  "S6": { "say": 26.0, "blade": 26.5, "T1": 0.22, "en": 27.3, "sep": 27.5, "ar": 27.6, "static": 28.2 },
+  "WORDS": [[2.0, "BEYOND THE MARK."], [4.5, "THINK."], [6.35, "CREATE."], [8.35, "DIFFERENTIATE."], [10.35, "REACH."], [12.25, "ENGAGE."], [14.25, "PERFORM."], [16.45, "BUILD."], [18.25, "CONNECT."], [20.25, "OPTIMISE."], [23.9, "ONE CONNECTED APPROACH."]]
+}
