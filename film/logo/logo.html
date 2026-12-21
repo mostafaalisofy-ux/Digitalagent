@@ -23,7 +23,7 @@ const TH = THEMES[CFG.theme];
 
 // ---------- layout (mark units: viewBox 600 × 721; the mark's ink box is x 5.7–594.5, y 6.25–714.5) ----------
 const portrait = H > W * 1.05, square = Math.abs(W - H) < W * 0.05;
-const symH = portrait ? 0.42 * W : square ? 0.40 * W : 0.36 * H;
+const symH = portrait ? 0.52 * W : square ? 0.40 * W : 0.36 * H;
 const S = symH / 708.25;                                        // px per mark unit
 const TAG = !!T.TAG, AR = T.lang === 'ar';
 const FS = symH * (AR ? 0.15 : 0.16), GAPY = symH * 0.24;      // tagline size and the space above it
