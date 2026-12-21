@@ -351,7 +351,7 @@ function scene5(g, t) {
 // ---------- scene 6: the signature (the T is said, the blade locks on its axis) ----------
 const S6 = T.S6, HIT6 = S6.blade + S6.T1;
 const L06 = (() => { const xl = (-80 - CX) / SS + 300.1, yb = (VH + 80 - END.top) / SS + 6.25; return Math.min((594.3 - xl) * Math.SQRT2, (yb - 250.6) * Math.SQRT2) + 60; })();
-const blade6 = (t) => (t < S6.blade ? 0 : t < HIT6 ? 0.97 * (t - S6.blade) / S6.T1 : 1 - 0.03 * Math.exp(-(t - HIT6) / 0.05));
+const blade6 = (t) => (t < S6.blade ? 0 : t < HIT6 ? 0.97 * (t - S6.blade) / S6.T1 : t > HIT6 + 0.6 ? 1 : 1 - 0.03 * Math.exp(-(t - HIT6) / 0.05));   // snapped exactly once settled
 function scene6(g, t) {
   const us = (t - S6.say) / 0.34, ub = (t - S6.say - 0.04) / 0.42, xs = 237 + 145 * expoOut(us), xl = 211 - 216 * quartOut(ub), xr = 237 + 365 * quartOut(ub);
   mv('t6', xs * SS, xl * SS, xr * SS);
