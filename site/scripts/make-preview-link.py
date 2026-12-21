@@ -8,7 +8,7 @@ Why a separate bundle:
 - Pages are served from a sub-path, so every root-absolute URL is rewritten to a relative one.
 - The entry page is wrapped by the host, so it ships without <!doctype>/<html>/<head>/<body>.
 """
-import os, re, shutil, sys
+import base64, os, re, shutil, sys
 
 SRC = 'dist-artifact'
 OUT = 'preview-link'
@@ -37,6 +37,13 @@ PAGES = [p for p in PAGES if not SKIP_PAGE.match(p)]
 ATTR = re.compile(r'(href|src|poster|data-poster|data-src|data-src-m)="(/[^"]*)"')
 ASSET_DIRS = ('media/', 'clients/', 'visuals/', 'brand/', 'work/', 'v1/', 'team/')
 USED = set()
+THUMB = re.compile(r'src="/(media/profile-v8-[^"]*\.webp)"')
+_inlined = {}
+
+def inline(path: str) -> str:
+    if path not in _inlined:
+        with open(f'{SRC}/{path}', 'rb') as f: _inlined[path] = 'data:image/webp;base64,' + base64.b64encode(f.read()).decode()
+    return _inlined[path]
 
 def rel(target: str, depth: int) -> str:
     """Root-absolute URL → relative to a page `depth` folders deep; folders → index.html."""
@@ -60,6 +67,7 @@ def rewrite(html: str, depth: int, lang: str) -> str:
             parts.append(' '.join(bits))
         return f'srcset="{", ".join(parts)}"'
     html = re.sub(r'\sdata-src-m="[^"]*"', '', html)   # file limit: phones play the same video file as desktop in the preview (the real site keeps the lighter -m files)
+    html = THUMB.sub(lambda m: f'src="{inline(m.group(1))}"', html)   # file limit: the profile thumbnails travel inside the page
     html = ATTR.sub(attr, html)
     html = re.sub(r'srcset="([^"]*)"', srcset, html)
     html = html.replace('_astro/', 'assets/')
