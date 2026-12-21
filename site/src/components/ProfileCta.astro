@@ -1,18 +1,18 @@
 ---
 // Company profile download (owner 2026-12-02): a band that makes the PDF worth taking — three real pages fanned out, what is
-// inside, and one button. Each language gets its own edition of the v8 profile (D-048), built with PROFILE_MODE=web:
-// docs/profile/build_profile_v8.py (English) and build_profile_v8_ar.py (Arabic).
+// inside, and one button. The PDF is the approved v8 profile (D-048; docs/profile/build_profile_v8.py, PROFILE_MODE=web); Arabic pages get the Arabic edition.
 import { type Lang } from '../config/site';
 interface Props { lang: Lang; location?: string }
 const { lang, location = 'band' } = Astro.props;
+// Arabic pages serve the Arabic edition (build_profile_v8_ar.py, PROFILE_MODE=web), English pages the English one.
+const PDF = lang === 'ar' ? '/media/SayTamm-Company-Profile-AR.pdf' : '/media/SayTamm-Company-Profile.pdf';
 const FILE = lang === 'ar' ? 'SayTamm-Company-Profile-AR.pdf' : 'SayTamm-Company-Profile.pdf';
-const PDF = `/media/${FILE}`;
-const PAGE = lang === 'ar' ? '/media/profile-v8-ar-p' : '/media/profile-v8-p';
+const PG = lang === 'ar' ? 'profile-v8-ar' : 'profile-v8';
 const T = lang === 'ar' ? {
   kick: 'الملف التعريفي', title: ['كل شيء', 'في ملف واحد.'],
   body: 'عشر خدمات، وأعمال حقيقية لعملائنا، ونتائج مقيسة، وحملات صنّاع المحتوى، والأفلام، في 32 صفحة تشاركها مع فريقك.',
   points: ['من نحن ولماذا بدأنا', 'الخدمات العشر وما تشمله', 'أعمال من 8 قطاعات ودراسات حالة', 'العملاء وكيف نبدأ'],
-  btn: 'حمّل الملف التعريفي', meta: '32 صفحة · 6 ميجابايت · ملف PDF', alt: 'صفحات من الملف التعريفي لقول تم',
+  btn: 'حمّل الملف التعريفي', meta: '32 صفحة · 8 ميجابايت · ملف PDF بالعربية', alt: 'صفحات من الملف التعريفي لقول تم',
 } : {
   kick: 'Company profile', title: ['Everything', 'in one file.'],
   body: 'Ten services, real client work, measured results, creator campaigns and the films: 32 pages to share with your team.',
@@ -23,9 +23,9 @@ const T = lang === 'ar' ? {
 <section class="section pcta" aria-labelledby={`pcta-${location}`}>
   <div class="container pcta__in">
     <a class="pcta__fan" href={PDF} download={FILE} data-track="profile_download" data-cta-location={`${location}_pages`} aria-label={T.btn} data-reveal>
-      <img class="pcta__pg pcta__pg--3" src={`${PAGE}24.webp`} width="960" height="540" alt="" loading="lazy" decoding="async" />
-      <img class="pcta__pg pcta__pg--2" src={`${PAGE}14.webp`} width="960" height="540" alt="" loading="lazy" decoding="async" />
-      <img class="pcta__pg pcta__pg--1" src={`${PAGE}01.webp`} width="960" height="540" alt={T.alt} loading="lazy" decoding="async" />
+      <img class="pcta__pg pcta__pg--3" src={`/media/${PG}-p24.webp`} width="960" height="540" alt="" loading="lazy" decoding="async" />
+      <img class="pcta__pg pcta__pg--2" src={`/media/${PG}-p14.webp`} width="960" height="540" alt="" loading="lazy" decoding="async" />
+      <img class="pcta__pg pcta__pg--1" src={`/media/${PG}-p01.webp`} width="960" height="540" alt={T.alt} loading="lazy" decoding="async" />
     </a>
     <div class="pcta__copy">
       <p class="eyebrow" data-reveal><span class="t-rule" aria-hidden="true"></span>{T.kick}</p>

@@ -1,28 +1,5 @@
 # Company profile
 
-## v8 Arabic (2026-12-21): first edition, waiting for the owner's approval
-
-The approved v8, right to left and in Cairo: same 32 pages, pictures, figures and client names. Wording to review is in `ARABIC_V8_REVIEW.md`.
-
-- **Layout.** `build_profile_v8_ar.py` keeps v8's coordinates and mirrors them. Pictures, the logo and the blade's 45° diagonal are never mirrored.
-- **Copy.** `services_ar.json` and `cases_ar.json` are the site's approved Arabic (`services.ts`, `cases.ts`).
-- **Links.** The QR codes and links open the Arabic site, tagged `utm_campaign=profile_2026_ar`.
-- **Pictures.** `prep_v8_from_pdf.py` restores the picture set from the site PDF when `handover/` is empty. That is enough for the web edition. The send and print editions need the original `handover/profile/` folder.
-
-```bash
-python3 docs/profile/prep_v8_from_pdf.py
-```
-
-```bash
-PROFILE_MODE=web python3 docs/profile/build_profile_v8_ar.py handover/profile/out/profile_v8_ar_web.html
-```
-
-```bash
-NODE_PATH=$(npm root -g) node docs/profile/render_pdf.cjs handover/profile/out/profile_v8_ar_web.html site/public/media/SayTamm-Company-Profile-AR.pdf
-```
-
-Needs Pillow, segno, PyMuPDF and ffmpeg.
-
 ## v8 (2026-12-21): «Light Editorial», built from scratch. **Approved, the profile to send (D-048)**
 
 The owner asked for a stronger, completely different profile in light colours, built as if it were the first one. v8 is a new design system on a light ground, with the same approved content.
@@ -69,6 +46,34 @@ NODE_PATH=$(npm root -g) node docs/profile/render_pdf.cjs handover/profile/out/p
 Use `PROFILE_MODE=print` for the print PDF.
 
 **Outputs** (`handover/profile/out/`): `SayTamm_Company_Profile_2026_EN_v8.pdf` (11 MB) and `_v8_print.pdf` (22 MB).
+
+### v8 Arabic edition (2026-12-21)
+
+`build_profile_v8_ar.py` builds the same 32 pages, with the same pictures and order, right to left.
+
+- **Copy.** The Arabic is written natively in professional MSA, not translated line by line. It uses «» quotes, the Arabic comma and Western digits.
+  - The services, the three cases, the journey, the mission, the vision, the founding story and the creator figures are the website's approved Arabic, exported to `site_data.json` from `site/src/data` and `i18n/v1.ts`.
+  - The cases keep their measurement notes and the team track-record line, verbatim.
+  - Client names stay as in the English v8 («K.S Furniture», «Tim Hortons»), not in Arabic letters (owner, 2026-12-21).
+  - The rest is new copy in the same voice: the chapters, the values, the sector briefs, the founding note and the start page.
+- **Testimonials** stay in the clients' own English words, with a line saying so, as on the Arabic website.
+- **Type.** Arabic is set in Cairo, embedded as data URIs (OFL). Only the Arabic Unicode ranges are embedded, so Latin text, digits and brand names fall through to Satoshi. Figures sit in `<bdi dir="ltr">`.
+- **Mirroring.** Every block and picture position is mirrored, and card tilts are reversed.
+- **Never mirrored:**
+  - The pictures themselves.
+  - Tamm's key visuals. His T marks would read backwards, so the cover, hello and close keep the English placement. The cover text is held to the left of the dark shape behind him.
+  - The symbol and the 45° blade.
+- **QR codes** carry `/ar/` URLs with `utm_campaign=profile_2026_ar`. The WhatsApp message is kept short, because Arabic percent-encodes to about 6 bytes a letter, and the code is 164 px. All three codes were checked with cv2 in both PDFs.
+
+```bash
+PROFILE_MODE=send python3 docs/profile/build_profile_v8_ar.py handover/profile/out/profile_v8_ar_send.html
+```
+
+```bash
+NODE_PATH=$(npm root -g) node docs/profile/render_pdf.cjs handover/profile/out/profile_v8_ar_send.html handover/profile/out/SayTamm_Company_Profile_2026_AR_v8.pdf
+```
+
+**Outputs:** `SayTamm_Company_Profile_2026_AR_v8.pdf` (11 MB) and `_AR_v8_print.pdf` (22 MB). The Arabic copy needs the owner's review before it is sent.
 
 ## v7 (2026-12-21): superseded by v8
 
