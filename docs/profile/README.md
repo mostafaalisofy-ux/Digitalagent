@@ -1,5 +1,52 @@
 # Company profile
 
+## v8 (2026-12-21): «Light Editorial», built from scratch
+
+The owner asked for a stronger, completely different profile in light colours, built as if it were the first one. v8 is a new design system on a light ground, with the same approved content.
+
+**Design system**
+- Soft White pages and white cards.
+- Obsidian type in very large Satoshi Black headlines.
+- Electric Purple only as the accent.
+- Soft shadows under real work.
+- The logo's 45° blade as the one recurring device, a corner band on chapter openers.
+
+**Structure: 32 pages.**
+
+| Pages | Content |
+|---|---|
+| 1–3 | Cover (Tamm, light), "We're SayTamm" (Tamm at the desk) and contents |
+| 4–7 | **01 Who we are:** opener, at a glance, why we started, values |
+| 8–11 | **02 What we do:** opener, four disciplines (Tamm art kept whole), ten services, how we work |
+| 12–20 | **03 The work:** opener, eight industries, work in motion, influencer |
+| 21–26 | **04 Results:** opener, overview, K.S Furniture ×2, fashion & beauty, electronics |
+| 27–29 | **05 Who trusts us:** opener, 68 logos recoloured to one-colour Obsidian, testimonials |
+| 30–32 | Founding team note, start a project, close (Tamm sitting) |
+
+**Rules this version keeps**
+- **Client work is never cropped.** Every frame either matches the piece's own aspect (within 10%) or shows the whole piece on a white mat (`FP()`). Opener cards take their picture's aspect.
+- **The Tamm key visuals** are the owner's light generations, cleaned by `prep_v6_visuals.py` (`cover_light`, `hello_light`, `close_light`). No AI text, logo or QR survives. The real symbol, live type and real QR codes sit beside Tamm, never inside him.
+- **Facts and cases** are verbatim from `cases_en.json`, `influencers_en.json` and the v4 content, with each measurement note.
+- **QR codes:** all three were decoded from both PDFs (work in motion, WhatsApp, site).
+
+**Build (repo root)**
+
+```bash
+python3 docs/profile/prep_v6_visuals.py
+```
+
+```bash
+PROFILE_MODE=send python3 docs/profile/build_profile_v8.py handover/profile/out/profile_v8_send.html
+```
+
+```bash
+NODE_PATH=$(npm root -g) node docs/profile/render_pdf.cjs handover/profile/out/profile_v8_send.html handover/profile/out/SayTamm_Company_Profile_2026_EN_v8.pdf
+```
+
+Use `PROFILE_MODE=print` for the print PDF.
+
+**Outputs** (`handover/profile/out/`): `SayTamm_Company_Profile_2026_EN_v8.pdf` (11 MB) and `_v8_print.pdf` (22 MB).
+
 ## v7 (2026-12-21): the current profile
 
 The owner judged v5 and v6 a step down: flat pages, small type, cards that cropped Tamm, and type set inside the art. v7 goes back to the v4 design the owner preferred and keeps v4's content and order: six questions, full-bleed dividers, large work per sector, the cases, the influencer pages, work in motion, the films, 36 + 32 client logos and the testimonials.
