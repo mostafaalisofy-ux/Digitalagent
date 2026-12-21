@@ -54,12 +54,15 @@ def rewrite(html: str, depth: int, lang: str) -> str:
         note(m.group(2)); return f'{m.group(1)}="{rel(m.group(2), depth)}"'
     def srcset(m):
         parts = []
-        for part in m.group(1).split(','):
+        items = [x for x in m.group(1).split(',') if x.strip()]
+        if len(items) > 1: items = [x for x in items if not x.strip().split(' ')[0].endswith('-s.webp')] or items   # file limit: drop the small phone sizes
+        for part in items:
             bits = part.strip().split(' ', 1)
             if bits[0].startswith('/'): note(bits[0]); bits[0] = rel(bits[0], depth)
             parts.append(' '.join(bits))
         return f'srcset="{", ".join(parts)}"'
-    html = re.sub(r'\sdata-src-m="[^"]*"', '', html)   # file limit: phones play the same video file as desktop in the preview (the real site keeps the lighter -m files)
+    html = re.sub(r'\sdata-src-m="[^"]*"', '', html)
+    html = re.sub(r'\sdata-poster-s="[^"]*"', '', html)  # same limit: phones get the regular poster (the real site keeps the small ones)   # file limit: phones play the same video file as desktop in the preview (the real site keeps the lighter -m files)
     html = ATTR.sub(attr, html)
     html = re.sub(r'srcset="([^"]*)"', srcset, html)
     html = html.replace('_astro/', 'assets/')
