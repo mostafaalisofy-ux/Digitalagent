@@ -1,6 +1,6 @@
 # Company profile
 
-## v8 (2026-12-21): «Light Editorial», built from scratch
+## v8 (2026-12-21): «Light Editorial», built from scratch. **Approved, the profile to send (D-048)**
 
 The owner asked for a stronger, completely different profile in light colours, built as if it were the first one. v8 is a new design system on a light ground, with the same approved content.
 
@@ -47,7 +47,7 @@ Use `PROFILE_MODE=print` for the print PDF.
 
 **Outputs** (`handover/profile/out/`): `SayTamm_Company_Profile_2026_EN_v8.pdf` (11 MB) and `_v8_print.pdf` (22 MB).
 
-## v7 (2026-12-21): the current profile
+## v7 (2026-12-21): superseded by v8
 
 The owner judged v5 and v6 a step down: flat pages, small type, cards that cropped Tamm, and type set inside the art. v7 goes back to the v4 design the owner preferred and keeps v4's content and order: six questions, full-bleed dividers, large work per sector, the cases, the influencer pages, work in motion, the films, 36 + 32 client logos and the testimonials.
 
