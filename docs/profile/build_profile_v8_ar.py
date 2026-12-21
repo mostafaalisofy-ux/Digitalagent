@@ -33,6 +33,8 @@ QUOTES, JIMG = D['QUOTES'], D['JIMG']                       # testimonials stay 
 SD = json.load(open(os.path.join(HERE, 'site_data.json'), encoding='utf-8'))   # the website's approved bilingual data
 SVC = SD['DISCIPLINES']; CASES = {c['slug']: c for c in SD['CASES']}
 INF_T = SD['INF']['INF_TOTALS']; INF = SD['INF']['INFLUENCER_CASES']
+for c in [CASES['ks-furniture']]: c['client'] = {**c['client'], 'ar': c['client']['en']}   # client names stay as in the English v8 (owner, 2026-12-21)
+for c in INF: c['name'] = {**c['name'], 'ar': c['name']['en']}
 SEL = {x['slug']: x for x in json.load(open(os.path.join(V5, 'work/selection.json'), encoding='utf-8'))}
 LOGOS = json.load(open(os.path.join(V5, 'logos/logos.json'), encoding='utf-8'))
 TRACK = 'مشاريع قادها أعضاء من فريق قول تم، ومنها أعمال نُفّذت في وكالات أخرى.'

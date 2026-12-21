@@ -54,6 +54,7 @@ Use `PROFILE_MODE=print` for the print PDF.
 - **Copy.** The Arabic is written natively in professional MSA, not translated line by line. It uses «» quotes, the Arabic comma and Western digits.
   - The services, the three cases, the journey, the mission, the vision, the founding story and the creator figures are the website's approved Arabic, exported to `site_data.json` from `site/src/data` and `i18n/v1.ts`.
   - The cases keep their measurement notes and the team track-record line, verbatim.
+  - Client names stay as in the English v8 («K.S Furniture», «Tim Hortons»), not in Arabic letters (owner, 2026-12-21).
   - The rest is new copy in the same voice: the chapters, the values, the sector briefs, the founding note and the start page.
 - **Testimonials** stay in the clients' own English words, with a line saying so, as on the Arabic website.
 - **Type.** Arabic is set in Cairo, embedded as data URIs (OFL). Only the Arabic Unicode ranges are embedded, so Latin text, digits and brand names fall through to Satoshi. Figures sit in `<bdi dir="ltr">`.
