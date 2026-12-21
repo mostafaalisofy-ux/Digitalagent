@@ -1,5 +1,22 @@
 # Company profile
 
+## v7 (2026-12-21): the current profile
+
+The owner judged v5 and v6 a step down: flat pages, small type, cards that cropped Tamm, and type set inside the art. v7 goes back to the v4 design the owner preferred and keeps v4's content and order: six questions, full-bleed dividers, large work per sector, the cases, the influencer pages, work in motion, the films, 36 + 32 client logos and the testimonials.
+
+It adds:
+- **Cover and close.** The owner's Tamm key visuals (cleaned plates from `prep_v6_visuals.py`), full figure and never cropped. No type sits inside the art. The real symbol, live type and a real QR code sit on the clean side.
+- **Contents page.** It now shows the wall of work (v4's cover mosaic), so Tamm does not repeat.
+- **A note from the founding team.** No name, no photo (D-044).
+- **WhatsApp QR** on the start page.
+- **Discipline frames.** They take the Tamm art's own aspect, so the whole figure stays in frame.
+
+Build: `build_profile_v7.py` with `profile_v2.css`, `profile_v3.css` and `profile_v7.css`. For the print master, set `PROFILE_PRINT=1`. Render with `render_pdf.cjs`.
+
+Outputs, in `handover/profile/out/`: `SayTamm_Company_Profile_2026_EN_v7.pdf` (38 pages, 12.6 MB) and `_v7_print.pdf` (18.8 MB). Both QR codes were decoded from both PDFs.
+
+v5 and v6 are kept for reference only.
+
 ## v6 (2026-12-21): v5 with the Tamm key visuals
 
 v6 is the v5 English master (23 pages, same content and facts) with the owner's Tamm visuals (AI-generated, made from the prompts in this folder) on three pages:
