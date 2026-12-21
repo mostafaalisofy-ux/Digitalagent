@@ -3,6 +3,10 @@
 /ar/contact/
 /ar/privacy/
 /ar/services/
+/ar/services/google-ads/
+/ar/services/meta-ads/
+/ar/services/snapchat-ads/
+/ar/services/tiktok-ads/
 /ar/work/
 /ar/work/electronics-q4/
 /ar/work/fashion-beauty-scale/
@@ -12,6 +16,10 @@
 /en/contact/
 /en/privacy/
 /en/services/
+/en/services/google-ads/
+/en/services/meta-ads/
+/en/services/snapchat-ads/
+/en/services/tiktok-ads/
 /en/work/
 /en/work/electronics-q4/
 /en/work/fashion-beauty-scale/

@@ -34,7 +34,7 @@ Date: 2026-11-07. **Nothing has been deployed, published or indexed.** No DNS, h
 | 13 | Hosting configuration | **Prepared for Cloudflare Pages** (`_redirects`, `_headers`, guide; tested again with `wrangler pages dev` 2026-12-21) — not deployed. **A Vercel project is also connected and misconfigured**, see "What is deployed" | **Host chosen: Cloudflare Pages (D-049).** Disconnect the Vercel project, then follow `DEPLOY_CLOUDFLARE.md` after the launch instruction |
 | 14 | Domain configuration | **Not done** (do not change DNS without the owner) | `saytamm.com` → `www.saytamm.com` 301; keep existing MX/SPF/DKIM records for email |
 | 15 | Redirects | **Done for Pages:** `/` → `/en/` 301 in `_redirects`; 404 page served automatically | Apex → www as a Cloudflare Redirect Rule (guide §3) |
-| 16 | Sitemap | **Done** — 218 URLs with hreflang (2026-12-20) | — |
+| 16 | Sitemap | **Done** — 106 URLs with hreflang (2026-12-21) | — |
 | 17 | robots.txt | **Done** — by stage | Confirm production file after deploy |
 | 18 | Final smoke test | After deploy | Open every page in both languages; submit the form; check `robots.txt`, `sitemap.xml`, no `noindex` on content pages |
 | 19 | Launch authorisation | **Pending** | Owner's explicit instruction |
@@ -55,6 +55,10 @@ Run on commit `123f171` plus the fixes below, in a cloud container. After mergin
 | `figs.js` | 18 pages, 0 unapproved figures |
 | Internal links and media, every page | 9,049 references, 0 broken |
 | Cloudflare's local server | Redirects 301, unknown page 404, security headers served, 8 pages load under the CSP with no errors |
+
+**Second pass the same day,** with the four ads platform pages and the SEO changes (`d96b917`): 228 pages build; `seo.js` production 6215 passed, 11 known false positives; production layout 234 checks and all 226 pages at 3 widths (678 checks), 0 problems; `func.js` 241/0; `a11y.js` staging 110/0, production 136/0; 0 broken references of 10,112. The sitemap now lists 106 URLs on purpose (60 articles are held as `noindex`). One line on the English Meta ads page was reworded for D-037.
+
+**On the publishing day:** set the articles' published and updated dates (now 2026-12-03) to the real date.
 
 **Limitation:** Fontshare was not reachable from this container, so the browser checks used Cairo's Latin letters in place of Satoshi. English line breaks need one look on a build with Satoshi.
 
