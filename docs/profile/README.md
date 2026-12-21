@@ -75,6 +75,27 @@ NODE_PATH=$(npm root -g) node docs/profile/render_pdf.cjs handover/profile/out/p
 
 **Outputs:** `SayTamm_Company_Profile_2026_AR_v8.pdf` (11 MB) and `_AR_v8_print.pdf` (22 MB). The Arabic copy needs the owner's review before it is sent.
 
+### v8 mobile edition (2026-12-21)
+
+`build_profile_v8_mobile.py` re-sets the approved v8 for phones: portrait 4:5 pages (1080 × 1350), one column, type sized to read without zooming. One builder makes both languages (`PROFILE_LANG=en` or `ar`).
+
+- **Content.** The same chapters, pictures, facts and cases as v8. The copy is read from the desktop builders, so the editions cannot drift apart. Nothing new is claimed.
+- **Order.** 32 pages: cover, hello, contents, three Who-we-are pages, four What-we-do pages (the ten services over two pages), eight sector pages, work in motion, creators, the results summary, three case pages, the logos, testimonials over two pages, the founding note, the start page, the brief checklist and the close.
+- **Links are buttons.** A QR code cannot be scanned on the phone it is shown on, so WhatsApp, the website, work in motion and email are tappable buttons. All four links were checked with pypdf in both PDFs. The UTM is `profile_2026_mobile_<lang>`.
+- **Tamm's visuals** are framed around him: never cut through him, never mirrored, and the window never runs past the picture's edge. A gradient in the page colour joins each visual to the text area above it.
+- **Kept from v8.** Client work keeps its own aspect or sits on a white mat. The real symbol is used. Arabic is set in Cairo and Latin in Satoshi. Client names are in Latin letters in both languages.
+- **Overflow check.** Every page was checked in Chromium for content running into the footer or past the side margins.
+
+```bash
+PROFILE_LANG=en python3 docs/profile/build_profile_v8_mobile.py handover/profile/out/profile_v8_mobile_en_send.html
+```
+
+```bash
+NODE_PATH=$(npm root -g) node docs/profile/render_pdf.cjs handover/profile/out/profile_v8_mobile_en_send.html handover/profile/out/SayTamm_Company_Profile_2026_EN_v8_mobile.pdf 1080 1350
+```
+
+**Outputs:** `SayTamm_Company_Profile_2026_EN_v8_mobile.pdf` and `_AR_v8_mobile.pdf`, 6 MB each. `render_pdf.cjs` now takes an optional page size; the default is still 1920 × 1080.
+
 ## v7 (2026-12-21): superseded by v8
 
 The owner judged v5 and v6 a step down: flat pages, small type, cards that cropped Tamm, and type set inside the art. v7 goes back to the v4 design the owner preferred and keeps v4's content and order: six questions, full-bleed dividers, large work per sector, the cases, the influencer pages, work in motion, the films, 36 + 32 client logos and the testimonials.
