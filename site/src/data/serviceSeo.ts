@@ -63,9 +63,9 @@ export const SERVICE_SEO: ServiceSeo[] = [
   },
   {
     id: 'branding',
-    title: { en: 'Branding & Visual Identity in Arabic and English | SayTamm', ar: 'تصميم الهوية التجارية وبناء العلامة بالعربية والإنجليزية | قول تم' },
-    desc: { en: 'Brand strategy, naming, tone of voice, logo and visual identity system, developed in Arabic and English together, with brand guidelines your team can use.', ar: 'استراتيجية العلامة، والتسمية، ونبرة الصوت، والشعار ونظام الهوية البصرية، تُطوَّر بالعربية والإنجليزية معاً، مع دليل هوية يستخدمه فريقك.' },
-    h1: { en: 'Branding and visual identity', ar: 'الهوية التجارية وبناء العلامة' },
+    title: { en: 'Branding Agency: Logo & Visual Identity Design | SayTamm', ar: 'تصميم هوية تجارية وشعار بالعربية والإنجليزية | قول تم' },
+    desc: { en: 'Brand strategy, naming, tone of voice, logo and visual identity system, developed in Arabic and English together, with brand guidelines your team can use.', ar: 'تصميم الشعار والهوية البصرية، مع استراتيجية العلامة والتسمية ونبرة الصوت، تُطوَّر بالعربية والإنجليزية معاً، مع دليل هوية يستخدمه فريقك.' },
+    h1: { en: 'Branding, logo and visual identity', ar: 'تصميم الهوية التجارية والشعار' },
     lead: {
       en: 'Branding at SayTamm starts with positioning and ends with a system your team can use every day. We define what the brand stands for and how it differs, then design the logo, the visual identity and the tone of voice, in Arabic and English together, so neither language reads like a translation of the other.',
       ar: 'بناء العلامة في قول تم يبدأ بالتموضع وينتهي بنظام يستخدمه فريقك كل يوم. نحدد ما تمثله العلامة وبماذا تختلف، ثم نصمم الشعار والهوية البصرية ونبرة الصوت بالعربية والإنجليزية معاً، حتى لا تبدو إحدى اللغتين ترجمة للأخرى.',
@@ -93,12 +93,12 @@ export const SERVICE_SEO: ServiceSeo[] = [
   },
   {
     id: 'social-media-marketing',
-    title: { en: 'Social Media Marketing & Management | SayTamm', ar: 'إدارة حسابات التواصل الاجتماعي والتسويق عبر السوشيال | قول تم' },
+    title: { en: 'Social Media Agency: Marketing & Management | SayTamm', ar: 'إدارة حسابات التواصل الاجتماعي والسوشيال ميديا | قول تم' },
     desc: { en: 'Platform-native social content, bilingual community management and monthly reporting for brands in Saudi Arabia, Egypt and the Gulf, measured by what it moves.', ar: 'محتوى بلغة كل منصة، وإدارة للمجتمع بالعربية والإنجليزية، وتقارير شهرية للعلامات في السعودية ومصر والخليج، يُقاس بما يحققه.' },
-    h1: { en: 'Social media marketing', ar: 'التسويق عبر منصات التواصل الاجتماعي' },
+    h1: { en: 'Social media marketing and management', ar: 'إدارة حسابات التواصل الاجتماعي' },
     lead: {
       en: 'Social media marketing at SayTamm means content made for each platform, a monthly calendar built around each market’s cultural moments, community management in Arabic and English, and a monthly report on what the content moved. Creator and influencer campaigns are part of the same plan when they suit the objective.',
-      ar: 'التسويق عبر منصات التواصل في قول تم يعني محتوى يُصنع لكل منصة، وتقويماً شهرياً مبنياً على المناسبات الثقافية في كل سوق، وإدارة للمجتمع بالعربية والإنجليزية، وتقريراً شهرياً عما حققه المحتوى. وحملات المؤثرين وصنّاع المحتوى جزء من الخطة نفسها حين تناسب الهدف.',
+      ar: 'إدارة السوشيال ميديا في قول تم تعني محتوى يُصنع لكل منصة، وتقويماً شهرياً مبنياً على المناسبات الثقافية في كل سوق، وإدارة للمجتمع بالعربية والإنجليزية، وتقريراً شهرياً عما حققه المحتوى. وحملات المؤثرين وصنّاع المحتوى جزء من الخطة نفسها حين تناسب الهدف.',
     },
     forWho: {
       en: ['A brand posting regularly without knowing what the posts achieve', 'A business that needs one team for design, copy, short video and replies', 'A brand present in both Saudi Arabia and Egypt that needs each market’s tone and moments'],
@@ -123,9 +123,9 @@ export const SERVICE_SEO: ServiceSeo[] = [
   },
   {
     id: 'content-marketing',
-    title: { en: 'Content Marketing & Arabic Content Writing | SayTamm', ar: 'تسويق المحتوى وكتابة المحتوى العربي والإنجليزي | قول تم' },
+    title: { en: 'Content Marketing & Arabic Content Writing | SayTamm', ar: 'كتابة محتوى تسويقي بالعربية والإنجليزية | قول تم' },
     desc: { en: 'Content built on the questions buyers ask before deciding, written natively in Arabic and English, with seasonal content for Ramadan and national days.', ar: 'خطة محتوى مبنية على الأسئلة التي يطرحها المشتري قبل قراره، تُكتب أصلاً بالعربية والإنجليزية، مع محتوى المواسم مثل رمضان واليوم الوطني ويوم التأسيس.' },
-    h1: { en: 'Content marketing', ar: 'تسويق المحتوى' },
+    h1: { en: 'Content marketing and content writing', ar: 'تسويق المحتوى وكتابة المحتوى' },
     lead: {
       en: 'Content marketing is content that earns attention and moves a buyer closer to a decision. SayTamm builds the plan around the questions your buyers ask before they buy, writes each piece natively in Arabic and English with one clear message, and reviews what every piece moved so the next plan is better than the last.',
       ar: 'تسويق المحتوى هو محتوى يكسب الانتباه ويقرّب المشتري من قراره. في قول تم نبني الخطة حول الأسئلة التي يطرحها عملاؤك قبل الشراء، ونكتب كل قطعة أصلاً بالعربية والإنجليزية برسالة واحدة واضحة، ونراجع ما حققته كل قطعة لتكون الخطة التالية أفضل من سابقتها.',
@@ -153,9 +153,9 @@ export const SERVICE_SEO: ServiceSeo[] = [
   },
   {
     id: 'media-production',
-    title: { en: 'Video Production, Product Photos & Motion for Social | SayTamm', ar: 'إنتاج الفيديو والتصوير الإعلاني والموشن جرافيك | قول تم' },
-    desc: { en: 'Product photography, short-form video, motion and campaign key visuals, each produced for the platform and aspect ratio it will run in: 1:1, 4:5 and 9:16.', ar: 'تصوير المنتجات، والفيديو القصير، والموشن، والتصاميم الرئيسية للحملات، كل قطعة تُنتج للمنصة والمقاس الذي ستُعرض فيه: 1:1 و4:5 و9:16.' },
-    h1: { en: 'Media production', ar: 'الإنتاج الإعلامي' },
+    title: { en: 'Video Production, Product Photos & Motion for Social | SayTamm', ar: 'تصوير منتجات وإنتاج فيديو وموشن جرافيك | قول تم' },
+    desc: { en: 'Product photography, short-form video, motion and campaign key visuals, each produced for the platform and aspect ratio it will run in: 1:1, 4:5 and 9:16.', ar: 'تصوير المنتجات، والفيديو القصير، والموشن جرافيك، والتصاميم الرئيسية للحملات، كل قطعة تُنتج للمنصة والمقاس الذي ستُعرض فيه: 1:1 و4:5 و9:16.' },
+    h1: { en: 'Video, product photography and motion', ar: 'تصوير المنتجات والفيديو والموشن جرافيك' },
     lead: {
       en: 'Media production at SayTamm is photography, video and motion made for the feed it will run in. Each piece is planned for its platform and its aspect ratio, 1:1, 4:5 or 9:16, so it is ready for organic posts and for ads without being cropped into shape afterwards.',
       ar: 'الإنتاج الإعلامي في قول تم هو تصوير وفيديو وموشن يُصنع للمنصة التي سيُعرض عليها. كل قطعة تُخطط لمنصتها ومقاسها، 1:1 أو 4:5 أو 9:16، فتكون جاهزة للنشر وللإعلانات دون قصّها لاحقاً لتناسب المكان.',
@@ -183,9 +183,9 @@ export const SERVICE_SEO: ServiceSeo[] = [
   },
   {
     id: 'performance-marketing',
-    title: { en: 'Performance Marketing: Google, Meta, Snapchat, TikTok | SayTamm', ar: 'إدارة الإعلانات الممولة: جوجل وسناب شات وتيك توك وميتا | قول تم' },
-    desc: { en: 'Paid search and paid social for brands in Saudi Arabia and Egypt, planned, tested and scaled against revenue: Google Ads, Meta, Snapchat, TikTok and LinkedIn.', ar: 'إعلانات البحث ومنصات التواصل للعلامات في السعودية ومصر، تُخطط وتُختبر وتتوسع وفق الإيراد: إعلانات جوجل وميتا وسناب شات وتيك توك ولينكدإن.' },
-    h1: { en: 'Performance marketing and paid ads', ar: 'التسويق بالأداء والإعلانات الممولة' },
+    title: { en: 'Performance Marketing: Google, Meta, Snapchat, TikTok | SayTamm', ar: 'إدارة إعلانات جوجل وسناب شات وتيك توك وميتا | قول تم' },
+    desc: { en: 'Paid search and paid social for brands in Saudi Arabia and Egypt, planned, tested and scaled against revenue: Google Ads, Meta, Snapchat, TikTok and LinkedIn.', ar: 'إدارة الحملات الإعلانية الممولة للعلامات في السعودية ومصر، تُخطط وتُختبر وتتوسع وفق الإيراد: إعلانات جوجل وميتا وسناب شات وتيك توك ولينكدإن.' },
+    h1: { en: 'Performance marketing and paid ads', ar: 'إدارة الإعلانات الممولة والتسويق بالأداء' },
     lead: {
       en: 'Performance marketing is paid advertising managed against a business result, such as sales, qualified leads or revenue, rather than reach. SayTamm plans and runs Google Ads, Meta (Facebook and Instagram), Snapchat, TikTok and LinkedIn campaigns in Arabic and English, tests creative before budgets scale, and moves budget toward what is working.',
       ar: 'التسويق بالأداء هو إعلانات مدفوعة تُدار وفق نتيجة تجارية، مثل المبيعات أو العملاء المؤهلين أو الإيراد، لا وفق الوصول. في قول تم نخطط وندير حملات إعلانات جوجل وميتا (فيسبوك وإنستغرام) وسناب شات وتيك توك ولينكدإن بالعربية والإنجليزية، ونختبر المحتوى الإعلاني قبل رفع الميزانيات، ونحرك الميزانية نحو ما ينجح.',
@@ -213,12 +213,12 @@ export const SERVICE_SEO: ServiceSeo[] = [
   },
   {
     id: 'seo',
-    title: { en: 'Arabic & English SEO for Saudi Arabia & Egypt | SayTamm', ar: 'خدمات SEO وتحسين محركات البحث بالعربية والإنجليزية | قول تم' },
-    desc: { en: 'Technical SEO, Arabic and English keyword research for buying intent, on-page work and a sound bilingual setup, reported monthly as organic enquiries.', ar: 'تحسين تقني، وبحث كلمات مفتاحية بالعربية والإنجليزية بنية الشراء، وتحسين الصفحات، وإعداد صحيح للموقع ثنائي اللغة، مع تقرير شهري عن الطلبات التي يجلبها البحث.' },
-    h1: { en: 'SEO: search engine optimisation', ar: 'تحسين محركات البحث SEO' },
+    title: { en: 'SEO Agency: Arabic & English SEO Services | SayTamm', ar: 'شركة سيو: خدمات SEO وتحسين محركات البحث | قول تم' },
+    desc: { en: 'SEO for brands in Saudi Arabia and Egypt: technical SEO, Arabic and English keyword research, on-page work and a monthly report on organic enquiries.', ar: 'خدمات سيو للعلامات في السعودية ومصر: سيو تقني، وبحث كلمات مفتاحية بالعربية والإنجليزية، وتحسين الصفحات، وتقرير شهري عن الطلبات التي يجلبها البحث.' },
+    h1: { en: 'SEO services in Arabic and English', ar: 'خدمات سيو وتحسين محركات البحث' },
     lead: {
       en: 'SEO puts your website in front of buyers who are already searching. SayTamm reviews the technical health of your site, researches the Arabic and English searches that signal buying intent, optimises titles, content and internal links, sets up Arabic and English pages so search engines read them correctly, and reports monthly on organic visibility and the enquiries it brings. We also structure pages so AI assistants such as ChatGPT, Gemini and Google AI Overviews can understand and cite them.',
-      ar: 'تحسين محركات البحث يضع موقعك أمام من يبحث بالفعل. في قول تم نراجع الصحة التقنية لموقعك، ونبحث عن الكلمات العربية والإنجليزية التي تدل على نية الشراء، ونحسّن العناوين والمحتوى والروابط الداخلية، ونُعد الصفحات العربية والإنجليزية لتقرأها محركات البحث بشكل صحيح، ونرفع تقريراً شهرياً عن الظهور في البحث والطلبات التي يجلبها. ونبني الصفحات أيضاً بطريقة تفهمها أدوات الذكاء الاصطناعي مثل ChatGPT وGemini وملخصات جوجل وتستشهد بها.',
+      ar: 'السيو (SEO)، أو تحسين محركات البحث، يضع موقعك أمام من يبحث بالفعل. في قول تم نراجع الصحة التقنية لموقعك، ونبحث عن الكلمات العربية والإنجليزية التي تدل على نية الشراء، ونحسّن العناوين والمحتوى والروابط الداخلية، ونُعد الصفحات العربية والإنجليزية لتقرأها محركات البحث بشكل صحيح، ونرفع تقريراً شهرياً عن الظهور في البحث والطلبات التي يجلبها. ونبني الصفحات أيضاً بطريقة تفهمها أدوات الذكاء الاصطناعي مثل ChatGPT وGemini وملخصات جوجل وتستشهد بها.',
     },
     forWho: {
       en: ['A business whose website gets little traffic from Google', 'A bilingual site where the Arabic and English pages compete with each other or are not indexed', 'A brand that wants to appear when buyers ask AI assistants for recommendations'],
@@ -232,8 +232,8 @@ export const SERVICE_SEO: ServiceSeo[] = [
         { q: 'Do you build links?', a: 'We focus on technical health, useful content and accurate listings that earn visibility. We do not buy links or use tactics that put a site at risk with search engines.' },
       ],
       ar: [
-        { q: 'متى تظهر نتائج تحسين محركات البحث؟', a: 'الإصلاحات التقنية قد تُلتقط خلال أسابيع، أما النمو المستقر في البحث فيحتاج عادة عدة أشهر، حسب المنافسة وتاريخ الموقع وكمية المحتوى المفيد الذي ينشره. نرفع تقريراً شهرياً ليكون التقدم واضحاً.' },
-        { q: 'لماذا يختلف تحسين البحث بالعربية؟', a: 'الباحث العربي يستخدم كلمات وتهجئات ولهجات مختلفة للحاجة نفسها، والصفحات العربية تحتاج ترميزاً صحيحاً من اليمين إلى اليسار وعناوين خاصة بها. لذلك يُجرى بحث الكلمات بالعربية لا يُترجم من الإنجليزية.' },
+        { q: 'متى تظهر نتائج السيو؟', a: 'الإصلاحات التقنية قد تُلتقط خلال أسابيع، أما النمو المستقر في البحث فيحتاج عادة عدة أشهر، حسب المنافسة وتاريخ الموقع وكمية المحتوى المفيد الذي ينشره. نرفع تقريراً شهرياً ليكون التقدم واضحاً.' },
+        { q: 'لماذا يختلف السيو بالعربية؟', a: 'الباحث العربي يستخدم كلمات وتهجئات ولهجات مختلفة للحاجة نفسها، والصفحات العربية تحتاج ترميزاً صحيحاً من اليمين إلى اليسار وعناوين خاصة بها. لذلك يُجرى بحث الكلمات بالعربية لا يُترجم من الإنجليزية.' },
         { q: 'ما هو GEO وهل تقدمونه؟', a: 'GEO أو تحسين الظهور في محركات الذكاء الاصطناعي يعني جعل صفحاتك سهلة الفهم والثقة والاستشهاد لأدوات الذكاء الاصطناعي: إجابات واضحة، وبيانات منظمة، وحقائق ثابتة عن عملك، وصفحات مفتوحة لزواحفها. وهو جزء من طريقة بنائنا للصفحات.' },
         { q: 'هل تبنون روابط خارجية؟', a: 'نركز على الصحة التقنية والمحتوى المفيد والقوائم الدقيقة التي تكسب الظهور. ولا نشتري روابط ولا نستخدم أساليب تعرّض الموقع لعقوبات محركات البحث.' },
       ],
@@ -243,12 +243,12 @@ export const SERVICE_SEO: ServiceSeo[] = [
   },
   {
     id: 'website-development-cro',
-    title: { en: 'Website Development & CRO in Arabic and English | SayTamm', ar: 'تصميم وتطوير المواقع وصفحات الهبوط وتحسين التحويل | قول تم' },
-    desc: { en: 'Fast bilingual websites and landing pages, built right-to-left and left-to-right around one objective, ready for conversion tracking and A/B testing.', ar: 'مواقع وصفحات هبوط سريعة بلغتين، تُبنى من اليمين إلى اليسار ومن اليسار إلى اليمين حول هدف واحد، وجاهزة لقياس التحويل واختبارات A/B.' },
-    h1: { en: 'Website development and CRO', ar: 'تطوير المواقع وتحسين التحويل' },
+    title: { en: 'Web Design & Development in Arabic and English | SayTamm', ar: 'تصميم مواقع وصفحات هبوط بالعربية والإنجليزية | قول تم' },
+    desc: { en: 'Fast bilingual websites and landing pages, built right-to-left and left-to-right around one objective, ready for conversion tracking and A/B testing.', ar: 'تصميم مواقع وصفحات هبوط سريعة بلغتين، تُبنى من اليمين إلى اليسار ومن اليسار إلى اليمين حول هدف واحد، وجاهزة لقياس التحويل واختبارات A/B.' },
+    h1: { en: 'Web design, development and CRO', ar: 'تصميم المواقع وتحسين التحويل' },
     lead: {
       en: 'SayTamm builds fast, lightweight websites and landing pages in Arabic and English, each page designed around one objective, a clear offer and a short path to contact. Forms and buttons are ready for conversion tracking from day one, and landing pages and offers are A/B tested to raise the share of visits that become enquiries and sales.',
-      ar: 'في قول تم نبني مواقع وصفحات هبوط سريعة وخفيفة بالعربية والإنجليزية، كل صفحة مصممة حول هدف واحد وعرض واضح وطريق قصير للتواصل. النماذج والأزرار جاهزة لقياس التحويل من اليوم الأول، وتُختبر صفحات الهبوط والعروض لرفع نسبة الزيارات التي تتحول إلى طلبات ومبيعات.',
+      ar: 'في قول تم نصمم ونبني مواقع وصفحات هبوط سريعة وخفيفة بالعربية والإنجليزية، كل صفحة مصممة حول هدف واحد وعرض واضح وطريق قصير للتواصل. النماذج والأزرار جاهزة لقياس التحويل من اليوم الأول، وتُختبر صفحات الهبوط والعروض لرفع نسبة الزيارات التي تتحول إلى طلبات ومبيعات.',
     },
     forWho: {
       en: ['A business running ads to a homepage instead of a landing page', 'A brand that needs a bilingual site where Arabic is designed, not mirrored as an afterthought', 'A site that gets visits but few enquiries'],
