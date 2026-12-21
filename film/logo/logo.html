@@ -1,0 +1,177 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- SayTamm logo animation: «قولها… تمّت». A typing caret (the brief being said) grows into the T; construction guides show the
+     45° channel; the blade slams up the channel and locks against the crossbar's edge (done). Geometry = the two original paths of
+     brand/production/logo (never redrawn): the T is revealed through clips, the blade only translates along its own 45° axis. -->
+<style>
+@font-face{font-family:Satoshi;src:url(__SAT__/Satoshi-700.woff2);font-weight:700}
+@font-face{font-family:Cairo;src:url(__CAIRO__/cairo-arabic-800.woff2);font-weight:800}
+html,body{margin:0;padding:0;background:transparent;overflow:hidden}canvas{display:block}
+</style></head><body><canvas id="c"></canvas><script>
+const CFG = __CFG__;                       // { w, h, theme, cut, T: timing, paths: { t, b }, fills: { t, b } }
+const W = CFG.w, H = CFG.h, T = CFG.T, FPS = 60, SHUTTER = 0.5;
+const cv = document.getElementById('c'); cv.width = W; cv.height = H; cv.style.width = W + 'px'; cv.style.height = H + 'px';
+const main = cv.getContext('2d');
+const off = new OffscreenCanvas(W, H), og = off.getContext('2d', { willReadFrequently: true });
+const PT = new Path2D(CFG.paths.t), PB = new Path2D(CFG.paths.b);
+const THEMES = {
+  dark:          { bg: ['#0E0E14', '#08080B'], t: CFG.fills.t, b: CFG.fills.b, guide: 'rgba(150,147,159,0.55)', text: '#F5F3FA', alpha: false },
+  light:         { bg: ['#F8F7FC', '#EEECF4'], t: CFG.fills.tLight, b: CFG.fills.b, guide: 'rgba(9,9,13,0.32)', text: '#09090D', alpha: false },
+  'alpha-white': { bg: null, t: CFG.fills.t, b: CFG.fills.b, guide: 'rgba(245,243,250,0.5)', text: '#F5F3FA', alpha: true },
+  'alpha-black': { bg: null, t: CFG.fills.tLight, b: CFG.fills.b, guide: 'rgba(9,9,13,0.35)', text: '#09090D', alpha: true },
+};
+const TH = THEMES[CFG.theme];
+
+// ---------- layout (mark units: viewBox 600 × 721; the mark's ink box is x 5.7–594.5, y 6.25–714.5) ----------
+const portrait = H > W * 1.05, square = Math.abs(W - H) < W * 0.05;
+const symH = portrait ? 0.42 * W : square ? 0.40 * W : 0.36 * H;
+const S = symH / 708.25;                                        // px per mark unit
+const TAG = !!T.TAG, AR = T.lang === 'ar';
+const FS = symH * (AR ? 0.15 : 0.16), GAPY = symH * 0.24;      // tagline size and the space above it
+const groupH = symH + (TAG ? GAPY + FS * (AR ? 1.25 : 1.0) : 0);
+const CX = W / 2, markTop = H / 2 - groupH / 2;                  // the group is centred; the mark sits at its top
+const MX = (x) => CX + (x - 300.1) * S, MY = (y) => markTop + (y - 6.25) * S;
+const toMark = (px, py) => [(px - CX) / S + 300.1, (py - markTop) / S + 6.25];
+const LW = Math.max(1, symH / 290);                              // guide line width
+const U = [Math.SQRT1_2, -Math.SQRT1_2];                         // the blade's axis: 45°, rising to the right
+
+// ---------- easing ----------
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const expoOut = (u) => (u <= 0 ? 0 : u >= 1 ? 1 : 1 - Math.pow(2, -10 * u));
+const quartOut = (u) => 1 - Math.pow(1 - clamp(u), 4);
+const smooth = (u) => { u = clamp(u); return u * u * (3 - 2 * u); };
+const HIT = T.BLADE + T.T1;
+
+// the blade's start: just outside the frame, down-left along its axis (whichever edge it leaves first)
+const L0 = (() => {
+  const [xl] = toMark(-40, 0), [, yb] = toMark(0, H + 40);       // the frame's edges (camera at rest), plus a margin
+  const Lx = (594.3 - xl) * Math.SQRT2, Ly = (yb - 250.6) * Math.SQRT2;   // the blade's top-right corner must clear an edge
+  return Math.min(Lx, Ly) + 60;
+})();
+const bladeP = (t) => (t < T.BLADE ? 0 : t < HIT ? 0.97 * (t - T.BLADE) / T.T1 : 1 - 0.03 * Math.exp(-(t - HIT) / 0.05));
+const caretOn = (t) => T.caret.some(([a, b]) => t >= a && (b === null || t < b));
+
+// the reveal of the T: a caret strip at the stem's left edge (x 211–237) that widens to the stem; the crossbar extends both ways
+const reveal = (t) => {
+  const us = (t - T.SAY) / T.dS, ub = (t - T.SAY - 0.04) / T.dB;
+  return { xs: 237 + (382 - 237) * expoOut(us), xl: 211 - 216 * quartOut(ub), xr: 237 + 365 * quartOut(ub), bar: ub > 0, done: us >= 1 && ub >= 1 };
+};
+const cam = (t) => 1 + 0.035 * smooth(t / T.DUR) + (t >= HIT ? 0.011 * (1 - Math.exp(-(t - HIT) / 0.018)) * Math.exp(-(t - HIT) / 0.16) : 0);   // the push on the lock rises over ~2 frames, then eases off
+// construction guides: the 45° route of the blade (from off-frame to where it meets the crossbar's right edge) and that edge (x 594.3)
+const GA = [402.9 - 1800 * U[0], 482.6 - 1800 * U[1]], GB = [594.3 + 26 * U[0], 291.7 + 26 * U[1]];
+const RET = 0.34;                                                // after the lock, the guides retract into the lock point
+const guideA = (t) => (t < T.G0 || t >= HIT + RET ? 0 : t < HIT ? 1 : 1 + 0.6 * Math.exp(-(t - HIT) / 0.05));
+const guideR = (t) => (t < HIT ? 0 : quartOut((t - HIT) / RET));
+const guideP = (t) => quartOut((t - T.G0) / (T.G1 - T.G0));
+const guideV = (t) => quartOut((t - T.G0 - 0.06) / (T.G1 - T.G0 - 0.06));
+
+// ---------- tagline (typed, as the brief was) ----------
+const segs = (T.segs || []).map(([txt, c]) => ({ txt, col: c === 'b' ? TH.b : TH.text }));
+const fontCss = AR ? `800 ${FS}px Cairo` : `700 ${FS}px Satoshi`;
+const chars = segs.flatMap((s, si) => [...s.txt].map((ch) => ({ ch, si })));
+const charT = chars.map((c, i) => T.TAG + i * T.DT + (c.si > 0 ? T.GAP : 0));
+const tagEnd = TAG ? charT[charT.length - 1] + T.DT : 0;
+const caretTag = (t) => { if (!TAG || t < T.TAG - 0.25) return false; if (t < tagEnd) return true; const k = Math.floor((t - tagEnd) / 0.32); return k < 4 && k % 2 === 1 ? false : k < 4; };
+
+// ---------- background: a soft radial lift, dithered once so it never bands after compression ----------
+const BG = (() => {
+  if (!TH.bg) return null;
+  const c = new OffscreenCanvas(W, H), x = c.getContext('2d'), im = x.createImageData(W, H), d = im.data;
+  const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)), c0 = hex(TH.bg[0]), c1 = hex(TH.bg[1]);
+  const R = Math.hypot(W, H) * 0.62, ox = W / 2, oy = H * 0.46; let seed = 7;
+  const rnd = () => ((seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff);
+  for (let y = 0; y < H; y++) for (let X = 0; X < W; X++) {
+    const u = Math.min(1, Math.hypot(X - ox, y - oy) / R), e = u * u * (3 - 2 * u), p = (y * W + X) * 4, n = (rnd() + rnd() - 1) * 1.1;
+    d[p] = c0[0] + (c1[0] - c0[0]) * e + n; d[p + 1] = c0[1] + (c1[1] - c0[1]) * e + n; d[p + 2] = c0[2] + (c1[2] - c0[2]) * e + n; d[p + 3] = 255;
+  }
+  x.putImageData(im, 0, 0); return c;
+})();
+
+// ---------- one sharp frame of the scene ----------
+function scene(t, g) {
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  if (BG) g.drawImage(BG, 0, 0);
+  else g.clearRect(0, 0, W, H);
+  const k = cam(t), cy = markTop + symH * 0.5;
+  g.setTransform(k, 0, 0, k, CX - CX * k, cy - cy * k);         // the camera scales about the mark's centre
+  // guides
+  const ga = guideA(t);
+  if (ga > 0) {
+    g.save(); g.strokeStyle = TH.guide; g.lineWidth = LW; g.globalAlpha = Math.min(1, ga); g.lineCap = 'butt';
+    const p = guideP(t), q = guideR(t), lerp = (a, b, u) => a + (b - a) * u;
+    const fa = [lerp(GA[0], GB[0], q), lerp(GA[1], GB[1], q)], fb = [lerp(GA[0], GB[0], p), lerp(GA[1], GB[1], p)];
+    g.beginPath(); g.moveTo(MX(fa[0]), MY(fa[1])); g.lineTo(MX(fb[0]), MY(fb[1])); g.stroke();
+    const v = guideV(t), y0 = lerp(-20, 291.7, q), y1 = lerp(-20 + 360 * v, 291.7, q);
+    g.beginPath(); g.moveTo(MX(594.3), MY(y0)); g.lineTo(MX(594.3), MY(y1)); g.stroke();
+    g.restore();
+  }
+  // the T (caret → T)
+  const r = reveal(t), showT = t >= T.SAY || caretOn(t);
+  if (showT) {
+    g.save();
+    g.translate(MX(0), MY(0)); g.scale(S, S);
+    if (!r.done || t < T.SAY) {
+      const cp = new Path2D(); const xs = t < T.SAY ? 237 : r.xs;
+      cp.rect(209, -10, xs - 209, 740);
+      if (t >= T.SAY && r.bar) cp.rect(r.xl, -10, r.xr - r.xl, 182);
+      g.clip(cp);
+    }
+    g.fillStyle = TH.t; g.fill(PT, 'evenodd'); g.restore();
+  }
+  // the blade: slams up its 45° channel, locks under the crossbar's edge, then settles the last 3%
+  if (t >= T.BLADE) {
+    const d = (1 - bladeP(t)) * L0;
+    g.save();
+    g.translate(MX(-d * U[0]), MY(-d * U[1])); g.scale(S, S);
+    g.fillStyle = TH.b; g.fill(PB, 'evenodd'); g.restore();
+  }
+  // tagline
+  if (TAG && t >= T.TAG - 0.25) {
+    g.save(); g.font = fontCss; g.textBaseline = 'alphabetic';
+    const base = markTop + symH + GAPY + FS * (AR ? 0.92 : 0.78);
+    const full = segs.map((s) => s.txt).join(''); const wAll = g.measureText(full).width;
+    let n = 0; for (const ct of charT) if (t >= ct) n++;
+    let shown = 0; const typed = [];
+    segs.forEach((s) => { const m = clamp(n - shown, 0, s.txt.length); typed.push([...s.txt].slice(0, m).join('')); shown += s.txt.length; });
+    const typedAll = typed.join('');
+    if (!AR) {
+      let x = CX - wAll / 2; g.textAlign = 'left'; g.direction = 'ltr';
+      segs.forEach((s, i) => { g.fillStyle = s.col; g.fillText(typed[i], x, base); x += g.measureText(s.txt).width; });
+      if (caretTag(t)) { const cx = CX - wAll / 2 + g.measureText(typedAll).width + FS * 0.05; g.fillStyle = TH.text; g.fillRect(cx, base - FS * 0.74, Math.max(2, FS * 0.07), FS * 0.86); }
+    } else {
+      let x = CX + wAll / 2; g.textAlign = 'right'; g.direction = 'rtl';
+      segs.forEach((s, i) => { g.fillStyle = s.col; g.fillText(typed[i], x, base); x -= g.measureText(s.txt).width; });
+      if (caretTag(t)) { const cx = CX + wAll / 2 - g.measureText(typedAll).width - FS * 0.12; g.fillStyle = TH.text; g.fillRect(cx, base - FS * 0.95, Math.max(2, FS * 0.075), FS * 1.2); }
+    }
+    g.restore();
+  }
+}
+
+// ---------- motion blur: how many sub-frames this frame needs (2 px between samples, at most 64) ----------
+function needK(t) {
+  const dt = SHUTTER / FPS, k = cam(t) * S;
+  const r0 = reveal(t), r1 = reveal(t + dt);
+  const moves = [Math.abs(bladeP(t + dt) - bladeP(t)) * L0 * k, Math.abs(r1.xs - r0.xs) * k, Math.abs(r1.xl - r0.xl) * k, Math.abs(r1.xr - r0.xr) * k,
+    Math.abs(guideP(t + dt) - guideP(t)) * 1800 * k, Math.abs(guideR(t + dt) - guideR(t)) * 1800 * k, Math.abs(cam(t + dt) - cam(t)) * Math.max(W, H) * 0.5];
+  return Math.max(1, Math.min(64, Math.ceil(Math.max(...moves) / 2)));
+}
+let ACC = null;
+window.frame = (t) => {
+  const K = needK(t);
+  if (K === 1) { scene(t, main); return 1; }
+  if (!ACC) ACC = new Float32Array(W * H * 4);
+  ACC.fill(0);
+  for (let i = 0; i < K; i++) {
+    scene(t + ((i + 0.5) / K - 0.5) * SHUTTER / FPS, og);
+    const d = og.getImageData(0, 0, W, H).data;
+    if (TH.alpha) { for (let p = 0; p < d.length; p += 4) { const a = d[p + 3]; ACC[p] += d[p] * a; ACC[p + 1] += d[p + 1] * a; ACC[p + 2] += d[p + 2] * a; ACC[p + 3] += a; } }
+    else { for (let p = 0; p < d.length; p++) ACC[p] += d[p]; }
+  }
+  const out = main.createImageData(W, H), o = out.data;
+  if (TH.alpha) { for (let p = 0; p < o.length; p += 4) { const a = ACC[p + 3]; if (a > 0) { o[p] = ACC[p] / a; o[p + 1] = ACC[p + 1] / a; o[p + 2] = ACC[p + 2] / a; } o[p + 3] = a / K; } }
+  else { for (let p = 0; p < o.length; p++) o[p] = ACC[p] / K + 0.5; }
+  main.setTransform(1, 0, 0, 1, 0, 0); main.clearRect(0, 0, W, H); main.putImageData(out, 0, 0);
+  return K;
+};
+window.DUR = T.DUR; window.HIT = HIT;
+window.ready = (async () => { await document.fonts.load(fontCss, segs.map((s) => s.txt).join('') || 'A'); await document.fonts.ready; scene(0, main); return true; })();
+</script></body></html>

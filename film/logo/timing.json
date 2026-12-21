@@ -1,0 +1,9 @@
+{
+  "_note": "Seconds. One timing source for the picture (logo.html) and the sound (sound.py). caret: [on, off] pairs, off=null means it stays on until SAY. HIT = BLADE + T1 (the frame the blade locks).",
+  "full":   { "DUR": 3.80, "caret": [[0.30, 0.62], [0.92, null]], "SAY": 1.20, "dS": 0.36, "dB": 0.46, "G0": 1.66, "G1": 1.98, "BLADE": 1.98, "T1": 0.15, "GF0": 2.26, "GF1": 2.62 },
+  "sting":  { "DUR": 2.30, "caret": [[0.08, null]], "SAY": 0.24, "dS": 0.26, "dB": 0.34, "G0": 0.50, "G1": 0.66, "BLADE": 0.66, "T1": 0.13, "GF0": 0.90, "GF1": 1.20 },
+  "tag-en": { "DUR": 5.00, "caret": [[0.30, 0.62], [0.92, null]], "SAY": 1.20, "dS": 0.36, "dB": 0.46, "G0": 1.66, "G1": 1.98, "BLADE": 1.98, "T1": 0.15, "GF0": 2.26, "GF1": 2.62,
+              "TAG": 2.62, "DT": 0.058, "GAP": 0.16, "lang": "en", "segs": [["Say it.", "t"], [" Tamm it.", "b"]] },
+  "tag-ar": { "DUR": 4.70, "caret": [[0.30, 0.62], [0.92, null]], "SAY": 1.20, "dS": 0.36, "dB": 0.46, "G0": 1.66, "G1": 1.98, "BLADE": 1.98, "T1": 0.15, "GF0": 2.26, "GF1": 2.62,
+              "TAG": 2.62, "DT": 0.075, "GAP": 0.18, "lang": "ar", "segs": [["قول.", "t"], [" تم.", "b"]] }
+}
