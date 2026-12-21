@@ -4,7 +4,7 @@ import { SITE, LOCALES } from '../config/site';
 import { href, caseHref, serviceHref, articleHref, type PageKey } from '../i18n/paths';
 import { CASES } from '../data/cases';
 import { SERVICE_SEO } from '../data/serviceSeo';
-import { ARTICLES } from '../data/articles';
+import { ARTICLES, isOpen } from '../data/articles';
 const PAGES: PageKey[] = ['home', 'about', 'services', 'influencers', 'motion', 'work', 'insights', 'glossary', 'saudi', 'egypt', 'contact', 'privacy'];
 export function GET() {
   type L = (typeof LOCALES)[number];
@@ -12,7 +12,7 @@ export function GET() {
   const routes: [((l: L) => string), string?][] = [
     ...PAGES.map((p) => [(l: L) => href(l, p)] as [(l: L) => string]),
     ...SERVICE_SEO.map((s) => [(l: L) => serviceHref(l, s.id)] as [(l: L) => string]),
-    ...ARTICLES.map((a) => [(l: L) => articleHref(l, a.slug), a.updated] as [(l: L) => string, string]),
+    ...ARTICLES.filter(isOpen).map((a) => [(l: L) => articleHref(l, a.slug), a.updated] as [(l: L) => string, string]),
     ...CASES.map((c) => [(l: L) => caseHref(l, c.slug)] as [(l: L) => string]),
   ];
   const body = routes.flatMap(([r, mod]) => LOCALES.map((l) => `  <url><loc>${abs(r(l))}</loc>${mod ? `<lastmod>${mod}</lastmod>` : ''}${LOCALES.map((a) => `<xhtml:link rel="alternate" hreflang="${a}" href="${abs(r(a))}"/>`).join('')}<xhtml:link rel="alternate" hreflang="x-default" href="${abs(r('en'))}"/></url>`)).join('\n');

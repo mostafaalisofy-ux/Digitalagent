@@ -5,7 +5,7 @@ import Base from '../../../layouts/Base.astro';
 import Crumbs from '../../../components/seo/Crumbs.astro';
 import Faq from '../../../components/seo/Faq.astro';
 import FinalCta from '../../../components/home/FinalCta.astro';
-import { ARTICLES, getArticle } from '../../../data/articles';
+import { ARTICLES, getArticle, isOpen } from '../../../data/articles';
 import { TERMS } from '../../../data/glossary';
 import { SERVICES } from '../../../data/services';
 import { LOCALES, type Lang } from '../../../config/site';
@@ -37,7 +37,7 @@ const schema = [{
   ...(sources.length ? { citation: sources.map((x) => ({ '@type': 'WebPage', name: x.label[lang], url: x.url })) } : {}),
 }, faqSchema(a.faqs[lang])];
 ---
-<Base lang={lang} page="insights" title={a.title[lang]} description={a.desc[lang]} paths={paths} schema={schema} crumbs={crumbs} ogType="article">
+<Base lang={lang} page="insights" title={a.title[lang]} description={a.desc[lang]} paths={paths} schema={schema} crumbs={crumbs} ogType="article" held={!isOpen(a)}>
   <article class="ar">
     <header class="section ar__hero">
       <div class="container ar__col">

@@ -308,4 +308,16 @@ import { BATCH5 } from './articles5';
 import { BATCH6 } from './articles6';
 import { BATCH7 } from './articles7';
 export const ARTICLES: Article[] = [...BASE, ...BATCH2, ...BATCH3, ...BATCH4, ...BATCH5, ...BATCH6, ...BATCH7];
+// Open to search at launch (owner, 2026-12-21): only these articles are indexable and in the sitemap. Every other article stays
+// on the site, linked, with "noindex, follow". Once an article has been deepened, add its slug here to open it.
+const OPEN = new Set([
+  'how-to-choose-a-digital-marketing-agency', 'digital-marketing-agency-pricing', 'what-is-performance-marketing', 'what-is-roas',
+  'snapchat-ads-cost-saudi-arabia', 'snapchat-ads-step-by-step', 'tiktok-ads-for-online-stores', 'facebook-instagram-ads-cost',
+  'performance-max-campaigns', 'click-to-whatsapp-ads', 'how-to-set-up-meta-snapchat-tiktok-pixels', 'google-analytics-4-guide',
+  'keyword-research', 'google-business-profile-guide', 'website-speed', 'how-to-appear-in-chatgpt-and-ai-answers',
+  'mawthooq-licence-influencer-campaigns', 'influencer-advertising-prices', 'how-to-measure-an-influencer-campaign', 'do-hashtags-increase-views',
+  'trademark-registration-saudi-arabia-egypt', 'email-marketing-guide', 'marketing-salla-zid-store', 'ramadan-marketing-plan', 'saudi-national-day-marketing-plan',
+]);
+for (const slug of OPEN) if (!ARTICLES.some((a) => a.slug === slug)) throw new Error(`OPEN lists an unknown article: ${slug}`);
+export const isOpen = (a: Article) => OPEN.has(a.slug);
 export const getArticle = (slug: string) => ARTICLES.find((a) => a.slug === slug);
