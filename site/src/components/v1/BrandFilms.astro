@@ -1,0 +1,81 @@
+---
+// Brand films (owner 2026-12-21): the two launch films side by side, under the showreel. Film 01 «One direction. One impact.»
+// (film/reveal, the symbol-only release cut, D-046) and Film 02 «Beyond the Mark» (film/beyond). Muted loops while on screen
+// (the in-view loader in Base.astro), a sound toggle each; web encodes in public/media/film-*.mp4 (-m: phones).
+import { type Lang } from '../../config/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const T = lang === 'ar' ? {
+  kick: 'أفلام العلامة', title: 'العلامة، على الشاشة.', on: 'شغّل الصوت', off: 'اكتم الصوت',
+  films: [
+    { id: 'reveal', name: 'اتجاه واحد. أثر واحد.', len: '20 ثانية', desc: 'التخصصات الأربعة تلتقي على خط واحد، ثم يستقر النصل في مكانه.' },
+    { id: 'beyond', name: 'ما وراء الشعار', len: '30 ثانية', desc: 'ما نفعله فعلًا: التخصصات الأربعة في أعمال حقيقية لعملائنا، ونهج واحد متكامل.' },
+  ],
+} : {
+  kick: 'Brand films', title: 'The brand, on film.', on: 'Turn sound on', off: 'Mute',
+  films: [
+    { id: 'reveal', name: 'One direction. One impact.', len: '20 s', desc: 'Four disciplines meet on one line, then the blade locks into place.' },
+    { id: 'beyond', name: 'Beyond the Mark', len: '30 s', desc: 'What we actually do: the four disciplines in real client work, and one connected approach.' },
+  ],
+};
+---
+<section class="section bfilm" aria-labelledby="bfilm-title">
+  <div class="container">
+    <header class="bfilm__head">
+      <p class="eyebrow" data-reveal><span class="t-rule" aria-hidden="true"></span>{T.kick}</p>
+      <h2 class="bfilm__title" id="bfilm-title" data-reveal>{T.title}</h2>
+    </header>
+    <div class="bfilm__grid">
+      {T.films.map((f) => (
+        <figure class="bfilm__card" data-reveal>
+          <div class="bfilm__film">
+            <video class="js-inview" muted loop playsinline preload="none" data-poster={`/media/film-${f.id}.webp`} data-src={`/media/film-${f.id}.mp4`} data-src-m={`/media/film-${f.id}-m.mp4`} aria-label={f.name}></video>
+            <button class="bfilm__sound" type="button" data-on={T.on} data-off={T.off} aria-pressed="false">
+              <span class="bfilm__ico" aria-hidden="true"></span><span class="bfilm__lbl">{T.on}</span>
+            </button>
+          </div>
+          <figcaption><b>{f.name}</b><span class="bfilm__len">{f.len}</span><p>{f.desc}</p></figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.bfilm__sound').forEach((b) => {
+    const v = b.parentElement!.querySelector('video')!; const lbl = b.querySelector('.bfilm__lbl')!;
+    b.addEventListener('click', () => {
+      // one film with sound at a time
+      document.querySelectorAll<HTMLButtonElement>('.bfilm__sound').forEach((o) => {
+        if (o === b) return; const ov = o.parentElement!.querySelector('video')!; ov.muted = true; o.setAttribute('aria-pressed', 'false'); o.querySelector('.bfilm__lbl')!.textContent = o.dataset.on!;
+      });
+      v.muted = !v.muted; if (!v.muted) { (window as any).stArm?.(v); v.currentTime = 0; v.play(); }
+      b.setAttribute('aria-pressed', String(!v.muted)); lbl.textContent = v.muted ? b.dataset.on! : b.dataset.off!;
+    });
+  });
+</script>
+
+<style>
+  .bfilm__head { display: grid; gap: var(--s-4); margin-bottom: var(--s-7); }
+  .bfilm .eyebrow .t-rule { color: var(--accent); width: 32px; height: 4px; }
+  .bfilm__title { font-size: var(--fs-h2, var(--fs-display)); line-height: var(--lh-tight); letter-spacing: var(--track-tight); max-width: 18ch; }
+  .bfilm__grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-6); }
+  .bfilm__card { margin: 0; }
+  .bfilm__film { position: relative; aspect-ratio: 16 / 9; background: #000; overflow: hidden; border-radius: 18px;
+    clip-path: polygon(0 0, calc(100% - 44px) 0, 100% 44px, 100% 100%, 0 100%); }
+  .bfilm__film video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .bfilm__sound { position: absolute; inset-block-end: 14px; inset-inline-start: 14px; display: inline-flex; align-items: center; gap: 10px; min-height: 44px;
+    padding: 0 16px; border-radius: 999px; border: 1px solid var(--line-strong); background: rgb(9 9 13 / .72); color: var(--text-strong);
+    font: 700 var(--fs-small) / 1 var(--font); cursor: pointer; backdrop-filter: blur(8px); }
+  .bfilm__sound:hover { border-color: var(--text-muted); }
+  .bfilm__ico { width: 10px; height: 10px; border-radius: 2px; background: var(--accent); transform: rotate(45deg); }
+  .bfilm__sound[aria-pressed='true'] .bfilm__ico { background: var(--text-strong); }
+  .bfilm__card figcaption { margin-top: var(--s-4); display: grid; grid-template-columns: 1fr auto; gap: 6px var(--s-4); align-items: baseline; }
+  .bfilm__card figcaption b { font-size: var(--fs-h4, 1.35rem); color: var(--text-strong); }
+  .bfilm__len { color: var(--text-muted); font-size: var(--fs-caption); }
+  .bfilm__card figcaption p { grid-column: 1 / -1; color: var(--text-muted); font-size: var(--fs-small); max-width: 52ch; }
+  @media (max-width: 767px) {
+    .bfilm__grid { grid-template-columns: 1fr; gap: var(--s-7); }
+    .bfilm__film { clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 0 100%); border-radius: 12px; }
+  }
+</style>

@@ -131,3 +131,7 @@ The editable project is this folder: change the layout tables (`L1`–`L5`, `ROW
 4. **Packaging.** The only packaging available is Beauty Lab (product in context) and the JORA identity stamps; both are used. There is no structural packaging project in the material.
 
 QC: see `QC.md`.
+
+## On the website
+
+The film plays on the homepage under the showreel, in the «Brand films» section (`site/src/components/v1/BrandFilms.astro`). The web encodes are `site/public/media/film-beyond.mp4` (1280×720) and `film-beyond-m.mp4` (854×480, for phones), with the poster `film-beyond.webp`. They come from the 1080p release cut. The site is staging only until the owner says "launch".

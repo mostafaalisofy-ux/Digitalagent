@@ -10,7 +10,7 @@ three approved cases verbatim with their measurement notes; real, tested QR code
 
 Content sources: build_profile_v4.py (facts, story, mission, values, journey, quotes, next steps), services_en.json, cases_en.json,
 influencers_en.json, handover/profile/v5 (work at original resolution, logos). Pages are 1920×1080 HTML; render with render_pdf.cjs.
-PROFILE_MODE=print (2× display size, JPEG 90) or send (1.15×, JPEG 80).
+PROFILE_MODE=print (2× display size, JPEG 90), send (1.15×, JPEG 80) or web (0.85×, JPEG 66: the site download, site/public/media).
 Usage (repo root): PROFILE_MODE=send python3 docs/profile/build_profile_v8.py <out.html>"""
 import ast, base64, html, io, json, os, re, sys
 from PIL import Image
@@ -21,7 +21,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '../..')); HERE =
 V5 = os.path.join(ROOT, 'handover/profile/v5'); A = os.path.join(ROOT, 'handover/profile/assets'); SITE = os.path.join(ROOT, 'site/public')
 VIS = os.path.join(ROOT, 'handover/profile/v6/visuals'); V8 = os.path.join(ROOT, 'handover/profile/v8'); os.makedirs(os.path.join(V8, 'logos_ink'), exist_ok=True)
 OUT = sys.argv[1]; MODE = os.environ.get('PROFILE_MODE', 'print')
-DENS, Q = (2.0, 90) if MODE == 'print' else (1.15, 80)
+DENS, Q = {'print': (2.0, 90), 'send': (1.15, 80), 'web': (0.85, 66)}[MODE]   # web: the site download
 esc = html.escape
 
 # ---------- approved content ----------

@@ -157,3 +157,7 @@ The lossless FFV1 masters stay in `handover/launch-film/reveal/reveal_4k*/master
 ## QC
 
 See `QC.md`, written after the render. It covers frame-by-frame checks of timing, logo geometry, Arabic, typography, colour, transitions, continuity, A/V sync and the final frame, plus the 10-question check.
+
+## On the website
+
+The film plays on the homepage under the showreel, in the «Brand films» section (`site/src/components/v1/BrandFilms.astro`). The web encodes are `site/public/media/film-reveal.mp4` (1280×720) and `film-reveal-m.mp4` (854×480, for phones), with the poster `film-reveal.webp`. They come from the 1080p release cut. The site is staging only until the owner says "launch".

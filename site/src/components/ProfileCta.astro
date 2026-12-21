@@ -1,28 +1,28 @@
 ---
 // Company profile download (owner 2026-12-02): a band that makes the PDF worth taking — three real pages fanned out, what is
-// inside, and one button. The PDF is the v3 profile (docs/profile/build_profile_v3.py, PROFILE_WEB=1), English only.
+// inside, and one button. The PDF is the approved v8 profile (D-048; docs/profile/build_profile_v8.py, PROFILE_MODE=web), English only.
 import { type Lang } from '../config/site';
 interface Props { lang: Lang; location?: string }
 const { lang, location = 'band' } = Astro.props;
 const PDF = '/media/SayTamm-Company-Profile.pdf';
 const T = lang === 'ar' ? {
   kick: 'الملف التعريفي', title: ['كل شيء', 'في ملف واحد.'],
-  body: 'عشر خدمات، وأعمال حقيقية لعملائنا، ونتائج مقيسة، وحملات صنّاع المحتوى، والأفلام، في 37 صفحة تشاركها مع فريقك.',
-  points: ['من نحن ولماذا بدأنا', 'الخدمات العشر وما تشمله', 'أعمال من 7 قطاعات ودراسات حالة', 'العملاء وكيف نبدأ'],
-  btn: 'حمّل الملف التعريفي', meta: '37 صفحة · 8 ميجابايت · ملف PDF بالإنجليزية', alt: 'صفحات من الملف التعريفي لقول تم',
+  body: 'عشر خدمات، وأعمال حقيقية لعملائنا، ونتائج مقيسة، وحملات صنّاع المحتوى، والأفلام، في 32 صفحة تشاركها مع فريقك.',
+  points: ['من نحن ولماذا بدأنا', 'الخدمات العشر وما تشمله', 'أعمال من 8 قطاعات ودراسات حالة', 'العملاء وكيف نبدأ'],
+  btn: 'حمّل الملف التعريفي', meta: '32 صفحة · 8 ميجابايت · ملف PDF بالإنجليزية', alt: 'صفحات من الملف التعريفي لقول تم',
 } : {
   kick: 'Company profile', title: ['Everything', 'in one file.'],
-  body: 'Ten services, real client work, measured results, creator campaigns and the films — 37 pages to share with your team.',
-  points: ['Who we are and why we started', 'The ten services and what each includes', 'Work from 7 industries, and case studies', 'Our clients, and how we start'],
-  btn: 'Download the profile', meta: 'PDF · 37 pages · 8 MB', alt: 'Pages from the SayTamm company profile',
+  body: 'Ten services, real client work, measured results, creator campaigns and the films: 32 pages to share with your team.',
+  points: ['Who we are and why we started', 'The ten services and what each includes', 'Work from 8 industries, and case studies', 'Our clients, and how we start'],
+  btn: 'Download the profile', meta: 'PDF · 32 pages · 8 MB', alt: 'Pages from the SayTamm company profile',
 };
 ---
 <section class="section pcta" aria-labelledby={`pcta-${location}`}>
   <div class="container pcta__in">
     <a class="pcta__fan" href={PDF} download="SayTamm-Company-Profile.pdf" data-track="profile_download" data-cta-location={`${location}_pages`} aria-label={T.btn} data-reveal>
-      <img class="pcta__pg pcta__pg--3" src="/media/profile-p29.webp" width="960" height="540" alt="" loading="lazy" decoding="async" />
-      <img class="pcta__pg pcta__pg--2" src="/media/profile-p27.webp" width="960" height="540" alt="" loading="lazy" decoding="async" />
-      <img class="pcta__pg pcta__pg--1" src="/media/profile-p01.webp" width="960" height="540" alt={T.alt} loading="lazy" decoding="async" />
+      <img class="pcta__pg pcta__pg--3" src="/media/profile-v8-p24.webp" width="960" height="540" alt="" loading="lazy" decoding="async" />
+      <img class="pcta__pg pcta__pg--2" src="/media/profile-v8-p14.webp" width="960" height="540" alt="" loading="lazy" decoding="async" />
+      <img class="pcta__pg pcta__pg--1" src="/media/profile-v8-p01.webp" width="960" height="540" alt={T.alt} loading="lazy" decoding="async" />
     </a>
     <div class="pcta__copy">
       <p class="eyebrow" data-reveal><span class="t-rule" aria-hidden="true"></span>{T.kick}</p>
