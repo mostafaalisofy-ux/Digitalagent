@@ -183,7 +183,7 @@ export const SERVICE_SEO: ServiceSeo[] = [
   },
   {
     id: 'performance-marketing',
-    title: { en: 'Performance Marketing: Google, Meta, Snapchat, TikTok | SayTamm', ar: 'إدارة إعلانات جوجل وسناب شات وتيك توك وميتا | قول تم' },
+    title: { en: 'Performance Marketing Agency: Paid Search & Social | SayTamm', ar: 'إدارة الحملات الإعلانية الممولة والتسويق بالأداء | قول تم' },
     desc: { en: 'Paid search and paid social for brands in Saudi Arabia and Egypt, planned, tested and scaled against revenue: Google Ads, Meta, Snapchat, TikTok and LinkedIn.', ar: 'إدارة الحملات الإعلانية الممولة للعلامات في السعودية ومصر، تُخطط وتُختبر وتتوسع وفق الإيراد: إعلانات جوجل وميتا وسناب شات وتيك توك ولينكدإن.' },
     h1: { en: 'Performance marketing and paid ads', ar: 'إدارة الإعلانات الممولة والتسويق بالأداء' },
     lead: {

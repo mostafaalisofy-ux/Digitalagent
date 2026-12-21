@@ -6,6 +6,7 @@ import Crumbs from '../../../components/seo/Crumbs.astro';
 import Faq from '../../../components/seo/Faq.astro';
 import FinalCta from '../../../components/home/FinalCta.astro';
 import { ARTICLES, getArticle, isOpen } from '../../../data/articles';
+import { platformsForArticle } from '../../../data/platforms';
 import { TERMS } from '../../../data/glossary';
 import { SERVICES } from '../../../data/services';
 import { LOCALES, type Lang } from '../../../config/site';
@@ -23,6 +24,7 @@ const fmt = (d: string) => new Date(d).toLocaleDateString(AR ? 'ar-EG-u-nu-latn'
 const date = fmt(a.updated);
 const crumbs = [{ name: L.hub, path: href(lang, 'insights') }, { name: a.h1[lang], path: paths[lang] }];
 const services = a.services.map((id) => SERVICES.find((s) => s.id === id)!).filter(Boolean);
+const platforms = platformsForArticle(a.slug);
 const terms = a.terms.map((id) => TERMS.find((t) => t.id === id)!).filter(Boolean);
 // Related: same topic first, then shared services and glossary terms; ties keep the data order.
 const score = (x: typeof a) => (x.topic.en === a.topic.en ? 3 : 0) + x.services.filter((s) => a.services.includes(s)).length * 2 + x.terms.filter((t) => a.terms.includes(t)).length;
@@ -76,7 +78,7 @@ const schema = [{
     <Faq title={L.faq} items={a.faqs[lang]} />
     <section class="section ar__rel" aria-label={L.svc}>
       <div class="container ar__grid">
-        <div><h2 class="ar__h2">{L.svc}</h2><ul role="list" class="ar__links">{services.map((s) => <li><a href={serviceHref(lang, s.id)}>{s.name[lang]}</a></li>)}</ul></div>
+        <div><h2 class="ar__h2">{L.svc}</h2><ul role="list" class="ar__links">{platforms.map((p) => <li><a href={serviceHref(lang, p.id)}>{p.h1[lang]}</a></li>)}{services.map((s) => <li><a href={serviceHref(lang, s.id)}>{s.name[lang]}</a></li>)}</ul></div>
         <div><h2 class="ar__h2">{L.more}</h2><ul role="list" class="ar__links">{others.map((x) => <li><a href={articleHref(lang, x.slug)}>{x.h1[lang]}</a></li>)}<li><a href={href(lang, 'glossary')}>{L.glossary}</a></li></ul></div>
       </div>
     </section>
