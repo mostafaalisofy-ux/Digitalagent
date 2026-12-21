@@ -41,7 +41,7 @@ Date: 2026-11-07. **Nothing has been deployed, published or indexed.** No DNS, h
 
 ## Rerun 2026-12-21
 
-Run on commit `123f171` plus the fixes below, in a cloud container.
+Run on commit `123f171` plus the fixes below, in a cloud container. After merging `4038c91` (Arabic profile download), the production build, `seo.js`, the links check, and the layout and accessibility checks of both home pages passed again.
 
 | Check | Result |
 |---|---|
