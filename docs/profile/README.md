@@ -1,5 +1,28 @@
 # Company profile
 
+## v8 Arabic (2026-12-21): first edition, waiting for the owner's approval
+
+The approved v8, right to left and in Cairo: same 32 pages, pictures, figures and client names. Wording to review is in `ARABIC_V8_REVIEW.md`.
+
+- **Layout.** `build_profile_v8_ar.py` keeps v8's coordinates and mirrors them. Pictures, the logo and the blade's 45° diagonal are never mirrored.
+- **Copy.** `services_ar.json` and `cases_ar.json` are the site's approved Arabic (`services.ts`, `cases.ts`).
+- **Links.** The QR codes and links open the Arabic site, tagged `utm_campaign=profile_2026_ar`.
+- **Pictures.** `prep_v8_from_pdf.py` restores the picture set from the site PDF when `handover/` is empty. That is enough for the web edition. The send and print editions need the original `handover/profile/` folder.
+
+```bash
+python3 docs/profile/prep_v8_from_pdf.py
+```
+
+```bash
+PROFILE_MODE=web python3 docs/profile/build_profile_v8_ar.py handover/profile/out/profile_v8_ar_web.html
+```
+
+```bash
+NODE_PATH=$(npm root -g) node docs/profile/render_pdf.cjs handover/profile/out/profile_v8_ar_web.html site/public/media/SayTamm-Company-Profile-AR.pdf
+```
+
+Needs Pillow, segno, PyMuPDF and ffmpeg.
+
 ## v8 (2026-12-21): «Light Editorial», built from scratch. **Approved, the profile to send (D-048)**
 
 The owner asked for a stronger, completely different profile in light colours, built as if it were the first one. v8 is a new design system on a light ground, with the same approved content.

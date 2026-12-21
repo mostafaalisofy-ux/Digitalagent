@@ -1,0 +1,19 @@
+/* Arabic edition of profile v8: loaded after profile_v8.css. Cairo throughout (D-045); joined letters take no tracking and need more
+   line height; quotes are «». The blade keeps its corner and its 45° direction: the brand diagonal is never mirrored. */
+:root{--f:'Cairo',sans-serif}
+.kick,.disp,.h1,.h2,.h3,.lead,.q,.num,.pf{letter-spacing:0}
+.kick{font-size:22px;text-transform:none;display:block}
+.kick::before{display:inline-block;vertical-align:middle;margin-left:18px}
+.disp,.h1,.h2,.h3,.lead,.body,.small,.q{text-wrap:pretty}
+.disp{font-weight:800;line-height:1.22}
+.h1{font-weight:800;line-height:1.28}
+.h2{line-height:1.35}
+.h3{line-height:1.4}
+.lead{line-height:1.65}
+.body{line-height:1.65}
+.small{line-height:1.6}
+.cap{line-height:1.5}
+.num{font-weight:800;line-height:1}
+.q{line-height:1.5}
+.q::before{content:"«"} .q::after{content:"»"}
+.pf .sec{text-align:left;margin-right:0;margin-left:36px}

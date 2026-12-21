@@ -11,6 +11,7 @@ const d = t(lang);
 const alt = other(lang);
 const year = new Date().getFullYear();
 const AR = lang === 'ar';
+const profilePdf = AR ? 'SayTamm-Company-Profile-AR.pdf' : 'SayTamm-Company-Profile.pdf';
 const nav: [PageKey, string][] = [['work', d.nav.work], ['motion', d.nav.motion], ['services', d.nav.services], ['insights', AR ? 'مقالات' : 'Insights'], ['glossary', AR ? 'قاموس التسويق' : 'Glossary'], ['about', d.nav.about], ['contact', d.nav.contact]];
 const markets: [PageKey, string][] = [['saudi', AR ? 'التسويق الرقمي في السعودية' : 'Digital marketing in Saudi Arabia'], ['egypt', AR ? 'التسويق الرقمي في مصر' : 'Digital marketing in Egypt']];
 ---
@@ -26,7 +27,7 @@ const markets: [PageKey, string][] = [['saudi', AR ? 'التسويق الرقم�
         <h2 class="ftr__h">{d.footer.contact}</h2>
         <a class="link-diag latin ftr__mail" href={`mailto:${SITE.email}`} data-track="email_click" data-cta-location="footer">{SITE.email}</a>
         <WhatsApp lang={lang} variant="list" location="footer" />
-        <a class="ftr__pdf" href="/media/SayTamm-Company-Profile.pdf" download="SayTamm-Company-Profile.pdf" data-track="profile_download" data-cta-location="footer">{lang === 'ar' ? 'الملف التعريفي (PDF)' : 'Company profile (PDF)'}<span aria-hidden="true"> ↓</span></a>
+        <a class="ftr__pdf" href={`/media/${profilePdf}`} download={profilePdf} data-track="profile_download" data-cta-location="footer">{lang === 'ar' ? 'الملف التعريفي (PDF)' : 'Company profile (PDF)'}<span aria-hidden="true"> ↓</span></a>
         <a class="ftr__start" href={href(lang, 'contact')} data-track="cta_click" data-cta-id="start_project" data-cta-location="footer">{d.nav.cta}<span class="arrow" aria-hidden="true"></span></a>
       </div>
       <nav class="ftr__col ftr__nav" aria-label={d.footer.nav}>
