@@ -14,9 +14,9 @@ export interface Market {
 export const MARKETS: Market[] = [
   {
     key: 'saudi', country: 'Saudi Arabia',
-    title: { en: 'Digital Marketing for Brands in Saudi Arabia | SayTamm', ar: 'شركة تسويق إلكتروني وأداء للعلامات في السعودية | قول تم' },
+    title: { en: 'Digital Marketing Agency for Saudi Arabia Brands | SayTamm', ar: 'شركة تسويق إلكتروني للعلامات في السعودية | قول تم' },
     desc: { en: 'Digital marketing for brands selling in Saudi Arabia: strategy, Arabic content, Snapchat, TikTok, Google and Meta ads, SEO and websites, measured by sales.', ar: 'قول تم تخطط وتدير التسويق الرقمي للعلامات التي تبيع في السعودية: الاستراتيجية، والمحتوى العربي، وإعلانات سناب شات وتيك توك وجوجل وميتا، وتقيسها بالمبيعات.' },
-    h1: { en: 'Digital marketing for brands in Saudi Arabia', ar: 'التسويق الرقمي للعلامات في السعودية' },
+    h1: { en: 'A digital marketing agency for brands in Saudi Arabia', ar: 'شركة تسويق إلكتروني للعلامات في السعودية' },
     lead: {
       en: 'SayTamm is a digital marketing and performance agency that works with brands selling in Saudi Arabia. One team plans the strategy, writes the Arabic and English content, runs Snapchat, TikTok, Google, Meta and LinkedIn campaigns, builds the website and measures everything against sales, qualified leads or revenue. Saudi Arabia is one of the five markets in the team’s track record, with campaigns planned around Ramadan, National Day and Founding Day.',
       ar: 'قول تم وكالة تسويق رقمي وأداء تعمل مع العلامات التي تبيع في السعودية. فريق واحد يخطط الاستراتيجية، ويكتب المحتوى بالعربية والإنجليزية، ويدير حملات سناب شات وتيك توك وجوجل وميتا ولينكدإن، ويبني الموقع، ويقيس كل ذلك بالمبيعات أو العملاء المؤهلين أو الإيراد. والسعودية أحد الأسواق الخمسة في سجل خبرة الفريق، بحملات تُخطط حول رمضان واليوم الوطني ويوم التأسيس.',
@@ -55,9 +55,9 @@ export const MARKETS: Market[] = [
   },
   {
     key: 'egypt', country: 'Egypt',
-    title: { en: 'Digital Marketing for Brands in Egypt | SayTamm', ar: 'شركة تسويق إلكتروني وأداء للعلامات في مصر | قول تم' },
+    title: { en: 'Digital Marketing Agency for Brands in Egypt | SayTamm', ar: 'شركة تسويق إلكتروني للعلامات في مصر | قول تم' },
     desc: { en: 'Digital marketing for brands selling in Egypt: strategy, Egyptian Arabic content, Meta, TikTok and Google ads, SEO and websites, measured against sales.', ar: 'قول تم تخطط وتدير التسويق الرقمي للعلامات التي تبيع في مصر: الاستراتيجية، والمحتوى باللهجة المصرية، وإعلانات ميتا وتيك توك وجوجل، وتقيسها بالمبيعات.' },
-    h1: { en: 'Digital marketing for brands in Egypt', ar: 'التسويق الرقمي للعلامات في مصر' },
+    h1: { en: 'A digital marketing agency for brands in Egypt', ar: 'شركة تسويق إلكتروني للعلامات في مصر' },
     lead: {
       en: 'SayTamm is a digital marketing and performance agency that works with brands selling in Egypt. One team plans the strategy, writes content in Arabic, Egyptian dialect and English, runs Meta, TikTok and Google campaigns, builds fast websites and landing pages, and measures everything against sales, qualified leads or revenue. Egypt is one of the five markets in the team’s track record, including e-commerce campaigns in fashion, beauty and electronics.',
       ar: 'قول تم وكالة تسويق رقمي وأداء تعمل مع العلامات التي تبيع في مصر. فريق واحد يخطط الاستراتيجية، ويكتب المحتوى بالعربية واللهجة المصرية والإنجليزية، ويدير حملات ميتا وتيك توك وجوجل، ويبني المواقع وصفحات الهبوط السريعة، ويقيس كل ذلك بالمبيعات أو العملاء المؤهلين أو الإيراد. ومصر أحد الأسواق الخمسة في سجل خبرة الفريق، ومنها حملات تجارة إلكترونية في الأزياء والتجميل والإلكترونيات.',

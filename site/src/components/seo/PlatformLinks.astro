@@ -1,0 +1,27 @@
+---
+// Links to the four ad platform pages: chips inside a service or market block, cards on the performance marketing page and
+// between the platform pages themselves (`skip` leaves out the current one).
+import { PLATFORMS } from '../../data/platforms';
+import { serviceHref } from '../../i18n/paths';
+import type { Lang } from '../../config/site';
+interface Props { lang: Lang; variant?: 'chips' | 'cards'; skip?: string }
+const { lang, variant = 'chips', skip } = Astro.props;
+const items = PLATFORMS.filter((p) => p.id !== skip);
+---
+<ul role="list" class:list={['pl', `pl--${variant}`]}>
+  {items.map((p) => (
+    <li><a href={serviceHref(lang, p.id)}><span class="pl__n">{p.name[lang]}</span>{variant === 'cards' && <span class="pl__f">{p.fit[lang][0]}</span>}</a></li>
+  ))}
+</ul>
+<style>
+  .pl { margin: 0; padding: 0; list-style: none; }
+  .pl--chips { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+  .pl--chips a { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 16px; border: 1px solid var(--line-strong); border-radius: 99px; font-size: var(--fs-small); color: var(--text-strong); text-decoration: none; }
+  .pl--cards { display: grid; gap: var(--s-3); }
+  .pl--cards li { display: grid; }
+  .pl--cards a { display: grid; align-content: start; gap: 6px; padding: var(--s-5); background: var(--bg); border: 1px solid var(--line); border-radius: 14px; color: var(--text-strong); text-decoration: none; }
+  .pl--cards .pl__n { font-size: var(--fs-h3); font-weight: 700; }
+  .pl__f { color: var(--text-muted); line-height: 1.55; }
+  .pl a:hover { border-color: var(--accent); }
+  @media (min-width: 768px) { .pl--cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
