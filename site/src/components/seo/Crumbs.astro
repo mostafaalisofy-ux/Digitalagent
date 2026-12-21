@@ -12,7 +12,8 @@ const all = [{ name: lang === 'ar' ? 'الرئيسية' : 'Home', path: href(lan
   </ol>
 </nav>
 <style>
-  .crumbs { min-width: 0; overflow: hidden; }
+  /* the 6px inset, cancelled by the margin, keeps the links' focus outline (2px + 3px offset) inside the clipping box */
+  .crumbs { min-width: 0; overflow: hidden; padding: 6px; margin: -6px; }
   /* One line always (the current page's name is cut with an ellipsis, the h1 below has it in full): a second line that came and
      went as the web fonts loaded pushed the article down (CLS, 2026-12-21). */
   .crumbs ol { display: flex; gap: 10px; margin: 0; padding: 0; list-style: none; font-size: var(--fs-small); color: var(--text-muted); }
