@@ -115,15 +115,18 @@ This needs Node 20+, Playwright's Chromium, ffmpeg, Python 3 with numpy and scip
 
 All deliverables are in `handover/launch-film/reveal/deliver/` (not in git):
 
+**Release cut = symbol-only end card (D-046).** Every file in `deliver/` is the release cut:
+
 | File | Spec |
 |---|---|
 | `SayTamm_Brand_Reveal_4K.mp4` | 3840×2160, 25 fps, 500 frames, H.264 High crf 16, BT.709, AAC 320k |
-| `SayTamm_Brand_Reveal_1080p.mp4` | 1920×1080 preview (Lanczos from the 4K master), crf 15 |
-| `SayTamm_Brand_Reveal_SymbolOnly_1080p.mp4` | The same film with the end card as symbol + tagline only (no name line) |
+| `SayTamm_Brand_Reveal_1080p.mp4` | 1920×1080 (Lanczos from the 4K master), crf 15 |
 | `SayTamm_Brand_Reveal_4K_ProRes422HQ.mov` | Editing mezzanine, 10-bit 4:2:2, PCM 24-bit |
 | `styleframes/*.png` | 5 frames at 4K |
-| `SayTamm_Brand_Reveal_cover.png`, `…_SymbolOnly_cover.png` | The end cards (frame 499) |
-| `../audio/reveal.wav` | The score alone |
+| `SayTamm_Brand_Reveal_cover.png` | The end card (frame 499) |
+| `SayTamm_Brand_Reveal_Score.wav` (= `../audio/reveal.wav`) | The score alone |
+
+The version with the Satoshi name line is kept in `handover/launch-film/reveal/internal_not_for_release/`. It is not for release.
 
 The lossless FFV1 masters stay in `handover/launch-film/reveal/reveal_4k*/master.mkv`.
 
@@ -145,7 +148,7 @@ The lossless FFV1 masters stay in `handover/launch-film/reveal/reveal_4k*/master
 2. **Brand name on the end card.** No wordmark artwork exists (D-008, OQ-05), and the guidelines say no lockup ships until it is drawn. So:
    - The name is set as a plain typographic line in Satoshi 700, "SayTamm" (the approved spelling, mixed case), separated from the symbol by clear space.
    - It is not drawn as a wordmark, and the symbol, name and line are not presented as an official lockup.
-   - A **symbol-only** version is delivered too (symbol + "Say it. Tamm it." | «قول. تم.»). It is safe to publish today.
+   - **The owner chose the symbol-only end card for release (D-046):** symbol + "Say it. Tamm it." | «قول. تم.». The name-line version is internal only.
    - Once the drawn wordmark exists, swap it in for the Satoshi line in `reveal.html` (`NAME`, `layoutName`) and re-render frames 400–499.
 3. **Optional lines.** "NOTHING IS RANDOM" and "ONE CONNECTED APPROACH" are used as offered in the brief. They are not approved taglines, so they need the owner's OK. To remove them, delete their two blocks in `reveal.html` and re-render.
 4. **No claims.** The film has no numbers, clients, results, awards or partners.

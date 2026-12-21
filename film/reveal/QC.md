@@ -16,6 +16,7 @@ Checks run on the rendered FFV1 master `handover/launch-film/reveal/reveal_4k/ma
 | A/V sync | Onsets in the WAV | Impacts at 3.302 / 4.302 / 5.302 / 6.302 s; the lock transient at 14.202 s (frame 355) ✔ |
 | Silence before reveal | RMS | −34 dB at 11.9–12.2 s, against −12 dB at the lock ✔ |
 | Loudness | Two-pass loudnorm | −13.9 LUFS integrated, −1.0 dBTP, LRA 10.7 ✔ |
+| Release cut (symbol-only, D-046) | Frames 0–399 are copied bit for bit from the master; frames 400–499 were rendered with the same engine without the name line | 500 frames ✔ |
 | Final frame | Frames 470/480/490/498 compared with 499 | Max pixel difference 0, so the frame is fully static and usable as an end card ✔ |
 
 ## The 10 questions

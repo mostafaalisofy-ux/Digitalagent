@@ -2,7 +2,7 @@
 """Render and encode the SayTamm master brand reveal.
 1. The 4K lossless master (FFV1, 3840×2160, 25 fps, 500 frames), rendered in 6 parts, 2 at a time (4K frames are memory-heavy), with a frame-count guard.
 2. The symbol-only end card variant: frames 400–499 re-rendered without the name line, spliced onto frames 0–399 of the master.
-3. Deliverables with the score: 4K H.264 master (BT.709), 1080p preview (Lanczos from the 4K master), ProRes 422 HQ 4K mezzanine,
+3. Deliverables with the score, from the symbol-only master (the release cut, D-046): 4K H.264 (BT.709), 1080p (Lanczos), ProRes 422 HQ 4K,
    styleframes (one per chapter, 4K PNG from the master), the cover (last frame).
 Usage (repo root): python3 film/reveal/build.py [render|encode|all]      → handover/launch-film/reveal/deliver/"""
 import os, subprocess, sys
@@ -56,14 +56,16 @@ if __name__ == '__main__':
         assert nframes(MS) == 500, 'symbol-only master is short'
         print('masters ok', flush=True)
     if what in ('encode', 'all'):
-        mp4(M, os.path.join(DEL, 'SayTamm_Brand_Reveal_4K.mp4'))
-        mp4(M, os.path.join(DEL, 'SayTamm_Brand_Reveal_1080p.mp4'), '1920:1080', '15')
-        mp4(MS, os.path.join(DEL, 'SayTamm_Brand_Reveal_SymbolOnly_1080p.mp4'), '1920:1080', '15')
-        run(['ffmpeg', '-y', '-loglevel', 'error', '-i', M, '-i', WAV, '-map', '0:v', '-map', '1:a', '-vf', 'scale=out_color_matrix=bt709,format=yuv422p10le',
+        # release cut = symbol-only end card (D-046); the name-line version is internal only, not for release
+        mp4(MS, os.path.join(DEL, 'SayTamm_Brand_Reveal_4K.mp4'))
+        mp4(MS, os.path.join(DEL, 'SayTamm_Brand_Reveal_1080p.mp4'), '1920:1080', '15')
+        run(['ffmpeg', '-y', '-loglevel', 'error', '-i', MS, '-i', WAV, '-map', '0:v', '-map', '1:a', '-vf', 'scale=out_color_matrix=bt709,format=yuv422p10le',
              '-c:v', 'prores_ks', '-profile:v', '3', '-vendor', 'apl0', *COL, '-c:a', 'pcm_s24le', '-shortest', os.path.join(DEL, 'SayTamm_Brand_Reveal_4K_ProRes422HQ.mov')])
         sf = os.path.join(DEL, 'styleframes'); os.makedirs(sf, exist_ok=True)
         for t, n in STYLE:
-            run(['ffmpeg', '-y', '-loglevel', 'error', '-i', M, '-vf', f"select=eq(n\\,{round(t * 25)})", '-frames:v', '1', os.path.join(sf, f'Styleframe_{n}.png')])
-        run(['ffmpeg', '-y', '-loglevel', 'error', '-i', M, '-vf', 'select=eq(n\\,499)', '-frames:v', '1', os.path.join(DEL, 'SayTamm_Brand_Reveal_cover.png')])
-        run(['ffmpeg', '-y', '-loglevel', 'error', '-i', MS, '-vf', 'select=eq(n\\,499)', '-frames:v', '1', os.path.join(DEL, 'SayTamm_Brand_Reveal_SymbolOnly_cover.png')])
+            run(['ffmpeg', '-y', '-loglevel', 'error', '-i', MS, '-vf', f"select=eq(n\\,{round(t * 25)})", '-frames:v', '1', os.path.join(sf, f'Styleframe_{n}.png')])
+        run(['ffmpeg', '-y', '-loglevel', 'error', '-i', MS, '-vf', 'select=eq(n\\,499)', '-frames:v', '1', os.path.join(DEL, 'SayTamm_Brand_Reveal_cover.png')])
+        INT = os.path.join(BASE, 'internal_not_for_release'); os.makedirs(INT, exist_ok=True)
+        if what == 'all' or '--internal' in sys.argv:
+            mp4(M, os.path.join(INT, 'SayTamm_Brand_Reveal_NameLine_1080p_INTERNAL.mp4'), '1920:1080', '15')
         print('ALL_DONE', flush=True)
