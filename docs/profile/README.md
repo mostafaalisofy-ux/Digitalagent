@@ -1,5 +1,37 @@
 # Company profile
 
+## v6 (2026-12-21): v5 with the Tamm key visuals
+
+v6 is the v5 English master (23 pages, same content and facts) with the owner's Tamm visuals (AI-generated, made from the prompts in this folder) on three pages:
+
+| Page | Visual |
+|---|---|
+| 1, cover | Tamm giving a thumbs-up against the blade, dark (`COVER=dark`, the default). A light alternative cover (Tamm with arms crossed) is built with `COVER=light`. |
+| 22, start a project | Tamm leaning on a blank speech bubble, which now reads "Tell us the goal." |
+| 23, close | Tamm walking forward |
+
+The generations came with baked-in text, an AI-drawn copy of the logo and fake QR codes. `prep_v6_visuals.py` removes everything left of the character by refilling the background from a smooth fit of the clean pixels plus matching grain; the character and scene are untouched. The live page then sets the real symbol (`brand/production/logo`), Satoshi type and real QR codes on top.
+
+Sources: `handover/profile/v6/visuals/ai_1…12.webp`. Cleaned plates: `cover_dark.png`, `cover_light.png`, `start_bubble.png`, `close_dark.png`.
+
+Build (repo root):
+
+```bash
+python3 docs/profile/prep_v6_visuals.py
+```
+
+```bash
+PROFILE_MODE=send python3 docs/profile/build_profile_v6.py handover/profile/out/profile_v6_send.html
+```
+
+```bash
+NODE_PATH=$(npm root -g) node docs/profile/render_pdf.cjs handover/profile/out/profile_v6_send.html handover/profile/out/SayTamm_Company_Profile_2026_EN_v6.pdf
+```
+
+Use `PROFILE_MODE=print` for the print PDF, and `COVER=light` for the light cover.
+
+The QR codes on pages 22 (WhatsApp) and 23 (site) were decoded from all three PDFs. The links were checked with pypdf.
+
 ## v5 (2026-12-21, in progress): the rebuilt profile
 
 The plan behind it: proof first, real work at original resolution, AR + EN, a mobile edition and sector inserts (owner go-ahead 2026-12-20, D-044).
