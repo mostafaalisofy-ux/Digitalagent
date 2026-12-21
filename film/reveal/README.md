@@ -150,7 +150,7 @@ The lossless FFV1 masters stay in `handover/launch-film/reveal/reveal_4k*/master
    - It is not drawn as a wordmark, and the symbol, name and line are not presented as an official lockup.
    - **The owner chose the symbol-only end card for release (D-046):** symbol + "Say it. Tamm it." | «قول. تم.». The name-line version is internal only.
    - Once the drawn wordmark exists, swap it in for the Satoshi line in `reveal.html` (`NAME`, `layoutName`) and re-render frames 400–499.
-3. **Optional lines.** "NOTHING IS RANDOM" and "ONE CONNECTED APPROACH" are used as offered in the brief. They are not approved taglines, so they need the owner's OK. To remove them, delete their two blocks in `reveal.html` and re-render.
+3. **Optional lines.** "NOTHING IS RANDOM" and "ONE CONNECTED APPROACH" are approved by the owner (D-047) as film lines. They are not taglines.
 4. **No claims.** The film has no numbers, clients, results, awards or partners.
 5. **Purple.** Purple appears only as the anchor line (chapter 3) and the blade (chapter 4 onwards).
 
