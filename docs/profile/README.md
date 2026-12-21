@@ -1,5 +1,32 @@
 # Company profile
 
+## v5 (2026-12-21, in progress): the rebuilt profile
+
+The plan behind it: proof first, real work at original resolution, AR + EN, a mobile edition and sector inserts (owner go-ahead 2026-12-20, D-044).
+
+**Phase one (done).**
+- 40 pieces of client work were picked from the owner's Drive folders. They are at original resolution (1024–2880 px) and come only from clients already on the website. The files are in `handover/profile/v5/work/`, and `selection.json` lists each one's Drive source.
+- 68 client logos were made one-colour Soft White, in `handover/profile/v5/logos/`.
+  - Xiaomi, BITUMAT, illy, wtrBoost and Beans Hub were adjusted by hand so their letters still show.
+
+**Phase two (English master, 23 pages).** Built by `build_profile_v5.py` with `profile_v5.css`.
+
+| Output | Command | Size |
+|---|---|---|
+| Print / presentation PDF | `PROFILE_MODE=print python3 docs/profile/build_profile_v5.py handover/profile/out/profile_v5_print.html`, then `render_pdf.cjs` | ~16 MB, pictures at 2× their display size |
+| Send PDF (e-mail / WhatsApp) | `PROFILE_MODE=send …` | ~6.5 MB |
+
+**Content.** The content comes from the same approved sources: `cases_en.json`, `influencers_en.json`, `services_en.json`, and the v4 lists (FACTS, WHY, QUOTES, the journey).
+- Case figures are verbatim, each with its measurement note and the team track-record line.
+- Sector briefs are illustrative and say so on the page.
+- The founding-team letter carries no name or photo.
+
+**Links and QR codes.** Every link and QR code carries `utm_source=profile`. The WhatsApp link opens with a message ready to send, and the number is never printed. The QR codes were checked by decoding them.
+
+**Next.** The Arabic master (written natively), the mobile 4:5 edition, the editable PowerPoint, sector inserts and an A4 credentials sheet.
+
+---
+
 Current version: **v4 (2026-12-20)**, English, 37 pages, 16:9.
 
 | File | Built by | Output |
