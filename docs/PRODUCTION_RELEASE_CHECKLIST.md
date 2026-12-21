@@ -2,6 +2,8 @@
 
 Date: 2026-11-07. **Nothing has been deployed, published or indexed.** No DNS, hosting or account settings were changed. Legal and Arabic review completion were confirmed by the project owner on 2026-11-07. The final decision to release belongs to the owner.
 
+**Rerun 2026-12-21** on the site with profile v8 and the brand films: see "Rerun" below. Still nothing launched.
+
 ## Environments
 
 | | Staging | Production |
@@ -21,15 +23,15 @@ Date: 2026-11-07. **Nothing has been deployed, published or indexed.** No DNS, h
 | 2 | Case studies | **Done for presentation**; figures withheld in production | Exports needed to publish figures (OQ-32) |
 | 3 | Client identities | **Done — owner holds the clients' permission (D-041, 2026-12-20)**; government bodies stay hidden in production | Copies held by the owner, not in the repository |
 | 4 | Legal review | **Done — confirmed 2026-11-07** | Review completion recorded in `LEGAL_AND_PRIVACY_REVIEW.md` |
-| 5 | Privacy requirements | **Done — legal review confirmed; no cookies or tracking** | `SITE.legalReviewed = true`; missing public legal facts remain intentionally unpublished |
+| 5 | Privacy requirements | **Owner to confirm** — legal review confirmed; no cookies or tracking | The notice does not name the company's legal entity, the email provider or the host. This row called that intentional, while `OWNER_APPROVAL_REGISTER.md` (OQ-09) says the entity name blocks release. The owner supplies them or accepts launching without them |
 | 6 | Contact functionality | **Done** — mailto, tested; honest wording | Optional: backend (`CONTACT_AND_CRM_INTEGRATION.md`) |
 | 7 | SEO configuration | **Done** — `seo.js` 2026-12-20: 5879 passed, 11 false positives (D-040) | Submit sitemap after launch |
 | 8 | Analytics and consent | Not installed (correct) | IDs + consent mechanism before adding any tag |
-| 9 | Responsive QA | **Done 2026-12-20** — 9 viewports, 162 checks, 0 problems; `func.js` 230/0 | `tools/qa` |
-| 10 | Accessibility QA | **Done 2026-12-20** — axe WCAG 2.2 AA: staging 74/0, production 92/0 | `tools/qa` |
+| 9 | Responsive QA | **Done 2026-12-21** — 9 viewports, 162 checks on each build, 0 problems; `func.js` 230/0 | `tools/qa` |
+| 10 | Accessibility QA | **Done 2026-12-21** — axe WCAG 2.2 AA: staging 76/0, production 94/0 | `tools/qa` |
 | 11 | Build success | `npm ci`, `npm run check`, both builds | See `QA_REPORT.md` |
 | 12 | Final Arabic review | **Done — approved 2026-11-07** | `ARABIC_ENGLISH_QA.md` |
-| 13 | Hosting configuration | **Prepared for Cloudflare Pages** (`_redirects`, `_headers`, guide; tested with `wrangler pages dev`) — not deployed | Follow `DEPLOY_CLOUDFLARE.md` after the launch instruction |
+| 13 | Hosting configuration | **Prepared for Cloudflare Pages** (`_redirects`, `_headers`, guide; tested again with `wrangler pages dev` 2026-12-21) — not deployed. **A Vercel project is also connected and misconfigured**, see "What is deployed" | **Host chosen: Cloudflare Pages (D-049).** Disconnect the Vercel project, then follow `DEPLOY_CLOUDFLARE.md` after the launch instruction |
 | 14 | Domain configuration | **Not done** (do not change DNS without the owner) | `saytamm.com` → `www.saytamm.com` 301; keep existing MX/SPF/DKIM records for email |
 | 15 | Redirects | **Done for Pages:** `/` → `/en/` 301 in `_redirects`; 404 page served automatically | Apex → www as a Cloudflare Redirect Rule (guide §3) |
 | 16 | Sitemap | **Done** — 218 URLs with hreflang (2026-12-20) | — |
@@ -37,6 +39,36 @@ Date: 2026-11-07. **Nothing has been deployed, published or indexed.** No DNS, h
 | 18 | Final smoke test | After deploy | Open every page in both languages; submit the form; check `robots.txt`, `sitemap.xml`, no `noindex` on content pages |
 | 19 | Launch authorisation | **Pending** | Owner's explicit instruction |
 
+## Rerun 2026-12-21
+
+Run on commit `123f171` plus the fixes below, in a cloud container.
+
+| Check | Result |
+|---|---|
+| `astro check` | 0 errors, 0 warnings, 3 hints |
+| Staging and production builds | 220 pages each |
+| `seo.js` | 5879 passed, 11 known false positives (D-040), both builds |
+| `qa.js sweep` | 162 checks per build, 0 problems. The two home pages and the privacy pages were rerun after the fixes |
+| All 218 pages at 360, 768 and 1440 (production) | 654 checks, 0 with overflow, console errors or failed requests |
+| `func.js` | 230 passed, 0 failed (49 links) |
+| `a11y.js` | staging 76/0, production 94/0 |
+| `figs.js` | 18 pages, 0 unapproved figures |
+| Internal links and media, every page | 9,049 references, 0 broken |
+| Cloudflare's local server | Redirects 301, unknown page 404, security headers served, 8 pages load under the CSP with no errors |
+
+**Limitation:** Fontshare was not reachable from this container, so the browser checks used Cairo's Latin letters in place of Satoshi. English line breaks need one look on a build with Satoshi.
+
+**Fixed:**
+- The public privacy notice said a retention period "will be added here after legal review", in both languages, although the review is complete. The sentence is removed; `a11y.js --production` now fails if such wording returns.
+- On phones the sound button covered the picture in the showreel and the two brand films. It now sits under the film.
+- `npm audit`: Astro 7.5.3 and Vite 8.4.5 clear the critical Vite advisory (development server only). Four moderate advisories remain in `svgo` / `css-what`, build-time tools that never reach visitors.
+
+## What is deployed (checked 2026-12-21)
+
+- The Vercel project `saytamm` deploys every push and reports success, but it **never builds the site**: it has no framework or root directory set, so it serves the repository's raw files. `saytamm.vercel.app/` returns 404, while `saytamm.vercel.app/PROJECT_HANDOVER.md` opens.
+- Its production deployment is `main` at `ca31fbc`. **A merge to `main` deploys there automatically**, internal documents included.
+- `saytamm.com` is not attached to that project.
+
 ## Readiness
 
-**Technically ready.** The completed legal and Arabic review gates are recorded above. Hosting configuration, domain configuration, the post-deploy smoke test and the owner's explicit launch instruction (items 13, 14, 18 and 19) remain before a public launch.
+**Technically ready.** The completed legal and Arabic review gates are recorded above. The privacy facts, hosting, domain, the post-deploy smoke test and the owner's explicit launch instruction (items 5, 13, 14, 18 and 19) remain before a public launch.
