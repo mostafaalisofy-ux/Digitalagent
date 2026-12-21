@@ -3,11 +3,14 @@
 // Services whose scope is unconfirmed (OQ-34) show their summary only; no capability list is implied.
 import Base from '../../../layouts/Base.astro';
 import PageHero from '../../../components/PageHero.astro';
+import PlatformLinks from '../../../components/seo/PlatformLinks.astro';
 import FinalCta from '../../../components/home/FinalCta.astro';
 import { DISCIPLINES } from '../../../data/services';
+import { PLATFORM_SERVICE } from '../../../data/platforms';
 import { SITE, type Lang } from '../../../config/site';
 import { staticLangPaths, href, serviceHref } from '../../../i18n/paths';
 import { t } from '../../../i18n/ui';
+import { ORG } from '../../../data/seo';
 import { inf } from '../../../i18n/influencers';
 export const getStaticPaths = staticLangPaths;
 const lang = Astro.params.lang as Lang;
@@ -16,7 +19,7 @@ const d = t(lang);
 const schema = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: d.meta.servicesTitle,
   itemListElement: DISCIPLINES.flatMap((p) => p.services).map((s, i) => ({ '@type': 'ListItem', position: i + 1,
     item: { '@type': 'Service', name: s.name[lang], description: s.summary[lang], serviceType: s.name.en,
-      provider: { '@type': 'Organization', name: SITE.name, url: SITE.url }, url: new URL(serviceHref(lang, s.id), SITE.url).href } })) }];
+      provider: ORG, url: new URL(serviceHref(lang, s.id), SITE.url).href } })) }];
 ---
 <Base lang={lang} page="services" title={d.meta.servicesTitle} description={d.meta.servicesDesc} schema={schema}>
   <PageHero eyebrow={d.services.eyebrow} title={d.services.title} intro={d.services.intro} />
@@ -51,6 +54,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: d
                   <ul role="list" class="svc__items">{s.includes[lang].map((x) => <li>{x}</li>)}</ul>
                 </div>
               )}
+              {s.id === PLATFORM_SERVICE && <PlatformLinks lang={lang} />}
               {s.scopePending && SITE.preview && <span class="tag-pending">{d.services.pending}</span>}
               {s.page && <a class="btn btn--primary svc__page" href={href(lang, s.page)} data-track="cta_click" data-cta-id={`service_page_${s.id}`} data-cta-location="services">{s.page === 'motion' ? (lang === 'ar' ? 'شاهد أعمالنا بالفيديو' : 'Watch the video work') : inf(lang).svc}</a>}
               {s.id !== 'influencer-marketing' && <a class="link-diag svc__more" href={serviceHref(lang, s.id)}>{lang === 'ar' ? `كل شيء عن ${s.name[lang]}` : `Explore ${s.name.en}`}<span class="arrow" aria-hidden="true"></span></a>}

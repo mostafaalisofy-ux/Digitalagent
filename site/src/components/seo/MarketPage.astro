@@ -3,6 +3,7 @@
 import Base from '../../layouts/Base.astro';
 import Crumbs from './Crumbs.astro';
 import Faq from './Faq.astro';
+import PlatformLinks from './PlatformLinks.astro';
 import FinalCta from '../home/FinalCta.astro';
 import { market } from '../../data/markets';
 import { SERVICES } from '../../data/services';
@@ -45,6 +46,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'WebPage', '@id': `
     <div class="container">
       <h2 class="mk__h2" id="mk-s">{L.svc}</h2>
       <ul role="list" class="mk__list">{services.map((s) => <li><a href={serviceHref(lang, s.id)}><span>{s.name[lang]}</span><span class="mk__sum">{s.summary[lang]}</span></a></li>)}</ul>
+      <div class="mk__all"><PlatformLinks lang={lang} /></div>
     </div>
   </section>
   {cases.length > 0 && (

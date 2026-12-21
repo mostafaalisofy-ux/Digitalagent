@@ -5,6 +5,7 @@ import { SITE, ANALYTICS, type Lang } from '../config/site';
 import { href, other, serviceHref, type PageKey } from '../i18n/paths';
 import { SERVICES } from '../data/services';
 import { t } from '../i18n/ui';
+import { profileAttrs } from '../data/profile';
 interface Props { lang: Lang; page: PageKey; altHref?: string }
 const { lang, page, altHref } = Astro.props;
 const d = t(lang);
@@ -26,7 +27,7 @@ const markets: [PageKey, string][] = [['saudi', AR ? 'التسويق الرقم�
         <h2 class="ftr__h">{d.footer.contact}</h2>
         <a class="link-diag latin ftr__mail" href={`mailto:${SITE.email}`} data-track="email_click" data-cta-location="footer">{SITE.email}</a>
         <WhatsApp lang={lang} variant="list" location="footer" />
-        <a class="ftr__pdf" href={lang === 'ar' ? '/media/SayTamm-Company-Profile-AR.pdf' : '/media/SayTamm-Company-Profile.pdf'} download={lang === 'ar' ? 'SayTamm-Company-Profile-AR.pdf' : 'SayTamm-Company-Profile.pdf'} data-track="profile_download" data-cta-location="footer">{lang === 'ar' ? 'الملف التعريفي (PDF)' : 'Company profile (PDF)'}<span aria-hidden="true"> ↓</span></a>
+        <a class="ftr__pdf" {...profileAttrs(lang)} data-track="profile_download" data-cta-location="footer">{lang === 'ar' ? 'الملف التعريفي (PDF)' : 'Company profile (PDF)'}<span aria-hidden="true"> ↓</span></a>
         <a class="ftr__start" href={href(lang, 'contact')} data-track="cta_click" data-cta-id="start_project" data-cta-location="footer">{d.nav.cta}<span class="arrow" aria-hidden="true"></span></a>
       </div>
       <nav class="ftr__col ftr__nav" aria-label={d.footer.nav}>
@@ -85,3 +86,16 @@ const markets: [PageKey, string][] = [['saudi', AR ? 'التسويق الرقم�
   .ftr__legal { margin-inline-start: var(--s-3); color: inherit; text-decoration: underline; text-underline-offset: 3px; }
   .ftr__legal:hover { color: var(--text-strong); }
 </style>
+
+<script>
+  // Company profile: phones get the 4:5 phone edition, larger screens the widescreen one (data/profile.ts). Runs on every page,
+  // since the footer link is everywhere; the band's "other edition" link offers the opposite one.
+  const phone = matchMedia('(max-width: 760px)').matches || (matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 600);
+  document.querySelectorAll<HTMLAnchorElement>('a[data-profile]').forEach((a) => {
+    const alt = a.dataset.profile === 'alt'; const m = alt ? !phone : phone;
+    a.href = (m ? a.dataset.m : a.dataset.d)!; a.setAttribute('download', (m ? a.dataset.mf : a.dataset.df)!);
+    a.dataset.ctaId = m ? 'profile_mobile' : 'profile_desktop';
+    if (alt) a.textContent = (phone ? a.dataset.td : a.dataset.tm)!;
+  });
+  document.querySelectorAll<HTMLElement>('[data-profile-meta]').forEach((el) => { el.textContent = (phone ? el.dataset.mm : el.dataset.md)!; });
+</script>

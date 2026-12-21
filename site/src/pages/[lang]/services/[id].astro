@@ -5,6 +5,7 @@
 import Base from '../../../layouts/Base.astro';
 import Crumbs from '../../../components/seo/Crumbs.astro';
 import Faq from '../../../components/seo/Faq.astro';
+import PlatformLinks from '../../../components/seo/PlatformLinks.astro';
 import FinalCta from '../../../components/home/FinalCta.astro';
 import { SERVICES } from '../../../data/services';
 import { SERVICE_SEO, PROCESS, serviceSeo } from '../../../data/serviceSeo';
@@ -13,6 +14,7 @@ import { LOCALES, type Lang } from '../../../config/site';
 import { href, serviceHref, caseHref, articleHref } from '../../../i18n/paths';
 import { t } from '../../../i18n/ui';
 import { ORG, abs, faqSchema, AREA } from '../../../data/seo';
+import { PLATFORM_SERVICE } from '../../../data/platforms';
 import { serviceGuides } from '../../../data/guides';
 
 export function getStaticPaths() {
@@ -31,11 +33,11 @@ const G = AR ? { h: 'أدلة عن هذه الخدمة', all: 'كل المقال
 const related = seo.related.map((r) => SERVICES.find((s) => s.id === r)!).filter(Boolean);
 const L = AR ? {
   inShort: 'باختصار', includes: 'ماذا تشمل الخدمة', forWho: 'لمن تناسب', how: 'كيف نعمل', cases: 'من أعمال الفريق', read: 'اقرأ دراسة الحالة',
-  faq: 'أسئلة شائعة', related: 'خدمات مرتبطة', cta: 'ناقش هذه الخدمة', all: 'كل الخدمات', facts: ['تُقدَّم بالعربية والإنجليزية', 'للعلامات في السعودية ومصر والخليج', 'جزء من تخصص'],
+  faq: 'أسئلة شائعة', related: 'خدمات مرتبطة', cta: 'ناقش هذه الخدمة', all: 'كل الخدمات', facts: ['تُقدَّم بالعربية والإنجليزية', 'جزء من تخصص'], mk: ['للعلامات في', 'السعودية', ' و', 'مصر', ' والخليج'],
   track: 'مشاريع قادها أعضاء من فريق قول تم، ومنها أعمال نُفّذت في وكالات أخرى.',
 } : {
   inShort: 'In short', includes: 'What the service includes', forWho: 'Who it suits', how: 'How we work', cases: 'From the team’s work', read: 'Read the case study',
-  faq: 'Frequently asked questions', related: 'Related services', cta: 'Discuss this service', all: 'All services', facts: ['Delivered in Arabic and English', 'For brands in Saudi Arabia, Egypt and the Gulf', 'Part of'],
+  faq: 'Frequently asked questions', related: 'Related services', cta: 'Discuss this service', all: 'All services', facts: ['Delivered in Arabic and English', 'Part of'], mk: ['For brands in', 'Saudi Arabia', ', ', 'Egypt', ' and the Gulf'],
   track: 'Results from projects led by members of the SayTamm team, including work delivered at other agencies.',
 };
 const crumbs = [{ name: d.nav.services, path: href(lang, 'services') }, { name: seo.h1[lang], path: paths[lang] }];
@@ -60,7 +62,7 @@ const schema = [{
           <p class="sv__lead">{seo.lead[lang]}</p>
         </div>
         <ul role="list" class="sv__facts">
-          <li>{L.facts[0]}</li><li>{L.facts[1]}</li><li>{L.facts[2]} <a href={`${href(lang, 'services')}#${svc.discipline.id}`}>{svc.discipline.name[lang]}</a></li>
+          <li>{L.facts[0]}</li><li>{L.mk[0]} <a href={href(lang, 'saudi')}>{L.mk[1]}</a>{L.mk[2]}<a href={href(lang, 'egypt')}>{L.mk[3]}</a>{L.mk[4]}</li><li>{L.facts[1]} <a href={`${href(lang, 'services')}#${svc.discipline.id}`}>{svc.discipline.name[lang]}</a></li>
         </ul>
         <div class="sv__ctas">
           <a class="btn btn--primary" href={`${href(lang, 'contact')}?service=${svc.discipline.id}`} data-track="cta_click" data-cta-id={`service_${id}`} data-cta-location="service_page">{L.cta}<span class="arrow" aria-hidden="true"></span></a>
@@ -75,6 +77,15 @@ const schema = [{
         <ul role="list" class="sv__list">{svc.includes[lang].map((x) => <li>{x}</li>)}</ul>
       </div>
     </section>
+
+    {id === PLATFORM_SERVICE && (
+      <section class="section sv__block" aria-labelledby="pl-h">
+        <div class="container sv__two">
+          <h2 class="sv__h2" id="pl-h">{AR ? 'اختر المنصة' : 'Choose a platform'}</h2>
+          <PlatformLinks lang={lang} variant="cards" />
+        </div>
+      </section>
+    )}
 
     <section class="section sv__block sv__alt" aria-labelledby="who-h">
       <div class="container sv__two">

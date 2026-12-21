@@ -14,8 +14,9 @@ import { pageCard } from '../data/seo';
 
 /** noindex: pages that must never be indexed in any stage (404). They get no canonical or hreflang. */
 /** crumbs: breadcrumb trail after Home (name + path), emitted as BreadcrumbList. ogType: 'article' for articles. */
-interface Props { lang: Lang; page: PageKey; title: string; description: string; paths?: Record<Lang, string>; schema?: object[]; noindex?: boolean; crumbs?: { name: string; path: string }[]; ogType?: string; ogImage?: string }
-const { lang, page, title, description, paths, schema = [], noindex = false, crumbs = [], ogType = 'website', ogImage } = Astro.props;
+/** held: a real page kept out of search for now (noindex, follow). It keeps its canonical and hreflang, and stays out of the sitemap. */
+interface Props { lang: Lang; page: PageKey; title: string; description: string; paths?: Record<Lang, string>; schema?: object[]; noindex?: boolean; held?: boolean; crumbs?: { name: string; path: string }[]; ogType?: string; ogImage?: string }
+const { lang, page, title, description, paths, schema = [], noindex = false, held = false, crumbs = [], ogType = 'website', ogImage } = Astro.props;
 const d = t(lang);
 // `paths` = this page's URL in each language (pages outside the fixed PageKey set, e.g. case studies)
 const path = (l: Lang) => paths?.[l] ?? href(l, page);
@@ -65,7 +66,7 @@ const jsonLd = [{
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
   <meta name="description" content={description} />
-  {(SITE.preview || noindex) && <meta name="robots" content="noindex, nofollow" />}
+  {SITE.preview || noindex ? <meta name="robots" content="noindex, nofollow" /> : held ? <meta name="robots" content="noindex, follow" /> : <meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1" />}
   {!noindex && <>
     <link rel="canonical" href={url(lang)} />
     <link rel="alternate" hreflang="en" href={url('en')} />
@@ -89,6 +90,10 @@ const jsonLd = [{
   <meta name="theme-color" content={SITE.theme === 'light' ? '#F5F3FA' : '#09090D'} />
   <!-- Light / dark switch (owner 2026-12-01): the visitor's choice is kept in this browser and applied before first paint. -->
   <script is:inline>try{var st=localStorage.getItem('st-theme');if(st==='light'||st==='dark'){document.documentElement.setAttribute('data-st-theme',st);var mt=document.querySelector('meta[name="theme-color"]');if(mt)mt.setAttribute('content',st==='light'?'#F5F3FA':'#09090D');}}catch(e){}</script>
+  <!-- Raster icon first: Google's favicon crawler does not list SVG among its supported formats (PNG and ICO are). -->
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" href="/brand/favicon-192.png" type="image/png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
   <link rel="icon" href="/brand/SayTamm_Symbol_Signature_Black-Purple.svg" type="image/svg+xml" media="(prefers-color-scheme: light)" />
   <link rel="icon" href="/brand/SayTamm_Symbol_Signature_White-Purple.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)" />
   {lang === 'en' && <link rel="preload" href="/fonts/satoshi/Satoshi-700.woff2" as="font" type="font/woff2" crossorigin />}

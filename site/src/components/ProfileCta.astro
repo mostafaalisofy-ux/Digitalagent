@@ -2,27 +2,27 @@
 // Company profile download (owner 2026-12-02): a band that makes the PDF worth taking — three real pages fanned out, what is
 // inside, and one button. The PDF is the approved v8 profile (D-048; docs/profile/build_profile_v8.py, PROFILE_MODE=web); Arabic pages get the Arabic edition.
 import { type Lang } from '../config/site';
+import { PROFILE, profileAttrs } from '../data/profile';
 interface Props { lang: Lang; location?: string }
 const { lang, location = 'band' } = Astro.props;
-// Arabic pages serve the Arabic edition (build_profile_v8_ar.py, PROFILE_MODE=web), English pages the English one.
-const PDF = lang === 'ar' ? '/media/SayTamm-Company-Profile-AR.pdf' : '/media/SayTamm-Company-Profile.pdf';
-const FILE = lang === 'ar' ? 'SayTamm-Company-Profile-AR.pdf' : 'SayTamm-Company-Profile.pdf';
+// Each language gets its own edition, and phones get the 4:5 phone edition (data/profile.ts; switch script in Footer.astro).
+const P = PROFILE[lang];
 const PG = lang === 'ar' ? 'profile-v8-ar' : 'profile-v8';
 const T = lang === 'ar' ? {
   kick: 'الملف التعريفي', title: ['كل شيء', 'في ملف واحد.'],
   body: 'عشر خدمات، وأعمال حقيقية لعملائنا، ونتائج مقيسة، وحملات صنّاع المحتوى، والأفلام، في 32 صفحة تشاركها مع فريقك.',
   points: ['من نحن ولماذا بدأنا', 'الخدمات العشر وما تشمله', 'أعمال من 8 قطاعات ودراسات حالة', 'العملاء وكيف نبدأ'],
-  btn: 'حمّل الملف التعريفي', meta: '32 صفحة · 8 ميجابايت · ملف PDF بالعربية', alt: 'صفحات من الملف التعريفي لقول تم',
+  btn: 'حمّل الملف التعريفي', alt: 'صفحات من الملف التعريفي لقول تم',
 } : {
   kick: 'Company profile', title: ['Everything', 'in one file.'],
   body: 'Ten services, real client work, measured results, creator campaigns and the films: 32 pages to share with your team.',
   points: ['Who we are and why we started', 'The ten services and what each includes', 'Work from 8 industries, and case studies', 'Our clients, and how we start'],
-  btn: 'Download the profile', meta: 'PDF · 32 pages · 8 MB', alt: 'Pages from the SayTamm company profile',
+  btn: 'Download the profile', alt: 'Pages from the SayTamm company profile',
 };
 ---
 <section class="section pcta" aria-labelledby={`pcta-${location}`}>
   <div class="container pcta__in">
-    <a class="pcta__fan" href={PDF} download={FILE} data-track="profile_download" data-cta-location={`${location}_pages`} aria-label={T.btn} data-reveal>
+    <a class="pcta__fan" {...profileAttrs(lang)} data-track="profile_download" data-cta-location={`${location}_pages`} aria-label={T.btn} data-reveal>
       <img class="pcta__pg pcta__pg--3" src={`/media/${PG}-p24.webp`} width="960" height="540" alt="" loading="lazy" decoding="async" />
       <img class="pcta__pg pcta__pg--2" src={`/media/${PG}-p14.webp`} width="960" height="540" alt="" loading="lazy" decoding="async" />
       <img class="pcta__pg pcta__pg--1" src={`/media/${PG}-p01.webp`} width="960" height="540" alt={T.alt} loading="lazy" decoding="async" />
@@ -33,11 +33,12 @@ const T = lang === 'ar' ? {
       <p class="pcta__body" data-reveal>{T.body}</p>
       <ul class="pcta__pts" role="list" data-reveal>{T.points.map((p) => <li>{p}</li>)}</ul>
       <div class="pcta__act" data-reveal>
-        <a class="btn btn--primary" href={PDF} download={FILE} data-track="profile_download" data-cta-location={location}>
+        <a class="btn btn--primary" {...profileAttrs(lang)} data-track="profile_download" data-cta-location={location}>
           {T.btn}<span class="pcta__dl" aria-hidden="true">↓</span>
         </a>
-        <span class="pcta__meta">{T.meta}</span>
+        <span class="pcta__meta" data-profile-meta data-md={P.desktop.meta} data-mm={P.mobile.meta}>{P.desktop.meta}</span>
       </div>
+      <a class="pcta__alt" {...profileAttrs(lang, true)} data-track="profile_download" data-cta-location={`${location}_alt`} data-tm={P.toMobile} data-td={P.toDesktop}>{P.toMobile}</a>
     </div>
   </div>
 </section>
@@ -67,6 +68,8 @@ const T = lang === 'ar' ? {
   .pcta__act .btn:hover .pcta__dl { animation: pcta-bob .6s ease-in-out infinite alternate; }
   @keyframes pcta-bob { to { transform: translateY(3px); } }
   .pcta__meta { font-size: var(--fs-small); color: var(--text-muted); }
+  .pcta__alt { display: inline-block; margin-top: var(--s-4); font-size: var(--fs-small); color: var(--text-muted); text-decoration: underline; text-underline-offset: 4px; }
+  .pcta__alt:hover { color: var(--text-strong); }
   @media (min-width: 1024px) { .pcta__in { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--s-9, 96px); } }
   @media (prefers-reduced-motion: reduce) { .pcta__pg { transition: none; } .pcta__act .btn:hover .pcta__dl { animation: none; } }
   /* one screen per section (owner 2026-12-02) */
