@@ -31,7 +31,7 @@ Date: 2026-11-07. **Nothing has been deployed, published or indexed.** No DNS, h
 | 10 | Accessibility QA | **Done 2026-12-21** — axe WCAG 2.2 AA: staging 76/0, production 94/0 | `tools/qa` |
 | 11 | Build success | `npm ci`, `npm run check`, both builds | See `QA_REPORT.md` |
 | 12 | Final Arabic review | **Done — approved 2026-11-07** | `ARABIC_ENGLISH_QA.md` |
-| 13 | Hosting configuration | **Prepared for Cloudflare Pages** (`_redirects`, `_headers`, guide; tested again with `wrangler pages dev` 2026-12-21) — not deployed. **A Vercel project is also connected and misconfigured**, see "What is deployed" | **Host chosen: Cloudflare Pages (D-050).** Disconnect the Vercel project, then follow `DEPLOY_CLOUDFLARE.md` after the launch instruction |
+| 13 | Hosting configuration | **Live on Cloudflare Pages** since 2026-12-22 (D-050), deployed from `claude/saytamm-brand-strategy-d2shzo`. The Vercel project was found deleted the same day | Nothing |
 | 14 | Domain configuration | **Not done** (do not change DNS without the owner) | `saytamm.com` → `www.saytamm.com` 301; keep existing MX/SPF/DKIM records for email |
 | 15 | Redirects | **Done for Pages:** `/` → `/en/` 301 in `_redirects`; 404 page served automatically | Apex → www as a Cloudflare Redirect Rule (guide §3) |
 | 16 | Sitemap | **Done** — 108 URLs with hreflang (2026-12-22) | — |
@@ -60,7 +60,7 @@ Run on commit `123f171` plus the fixes below, in a cloud container. After mergin
 
 **2026-12-22, after the owner's site audit** (`c588b9b`: Tamm Sprint page, shorter home, Arabic default, Plex Arabic, sending contact form): 230 pages build; `seo.js` production 6269 passed, 11 known false positives; all 228 pages at 3 widths (684 checks) and the ten changed pages at 9 sizes (90 checks), 0 problems; `func.js` 243/0 on staging; `a11y.js` production 142/0; 0 broken references of 10,213. The Tamm Sprint meta descriptions were shortened to fit search results. Not rerun: `a11y.js` on staging, `wrangler` and `perf.js`. The form sends only after the Resend variables are set; until then it opens the visitor's email app.
 
-**On the publishing day:** set the articles' published and updated dates (now 2026-12-03) to the real date.
+**The site went live on 2026-12-22 (D-050).** www.saytamm.com answers in both languages, the bare domain redirects to the Arabic home, `robots.txt` allows search, and the real Satoshi files are served. The articles' published and updated dates are set to that day. Not checked on the live site: form delivery, email routing, performance.
 
 **Limitation:** Fontshare was not reachable from this container, so the browser checks used Cairo's Latin letters in place of Satoshi. English line breaks need one look on a build with Satoshi.
 

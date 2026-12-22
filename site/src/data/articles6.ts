@@ -3,12 +3,13 @@
 // content ideas, Instagram followers, click-to-WhatsApp ads, cafés and coffee, training courses).
 // Platform facts come only from the platform's own pages (see `sources`), with the date read. No prices, no statistics, no guarantees.
 import type { Article } from './articles';
-const D = '2026-12-03';
+const D = '2026-12-03'; // the day the sources were read
+const LIVE = '2026-12-22'; // the day the site went live: published and updated dates
 
 export const BATCH6: Article[] = [
   {
     slug: 'performance-max-campaigns',
-    published: D, updated: D,
+    published: LIVE, updated: LIVE,
     topic: { en: 'Paid media', ar: 'الإعلانات' },
     title: { en: 'Performance Max: How It Works and When to Use It | SayTamm', ar: 'حملات Performance Max: كيف تعمل ومتى تستخدمها؟ | قول تم' },
     desc: { en: 'What Google’s Performance Max campaigns are, where the ads run, what to give them (goals, assets, audience signals, product feed) and how to judge results.', ar: 'ما هي حملات Performance Max من جوجل، وأين تظهر الإعلانات، وماذا تحتاج أن تعطيها (الأهداف والملفات وإشارات الجمهور وملف المنتجات)، وكيف تحكم على نتائجها.' },
@@ -46,7 +47,7 @@ export const BATCH6: Article[] = [
   },
   {
     slug: 'how-to-write-ad-copy',
-    published: D, updated: D,
+    published: LIVE, updated: LIVE,
     topic: { en: 'Content', ar: 'المحتوى' },
     title: { en: 'How to Write Ad Copy That Sells, in Arabic and English | SayTamm', ar: 'كيف تكتب إعلاناً يبيع؟ كتابة المحتوى الإعلاني | قول تم' },
     desc: { en: 'How to write ad copy for social and search: one message, the buyer’s words, the hook, proof, the offer and the call to action, plus Arabic tips.', ar: 'طريقة عملية لكتابة نص الإعلان على السوشيال والبحث: رسالة واحدة، وكلمات المشتري، والافتتاحية، والدليل، والعرض، والدعوة للإجراء، مع نصائح للعربية.' },
@@ -85,7 +86,7 @@ export const BATCH6: Article[] = [
   },
   {
     slug: 'app-marketing',
-    published: D, updated: D,
+    published: LIVE, updated: LIVE,
     topic: { en: 'Planning', ar: 'التخطيط' },
     title: { en: 'App Marketing: How to Get Installs That Stay | SayTamm', ar: 'تسويق التطبيقات: كيف تحصل على تثبيتات تبقى؟ | قول تم' },
     desc: { en: 'How to market a mobile app in Saudi Arabia and Egypt: the store listing, install campaigns, measuring in-app actions and keeping users after first open.', ar: 'كيف تسوّق تطبيق جوال في السعودية ومصر: صفحة المتجر، وحملات تثبيت التطبيقات، وقياس الأفعال داخل التطبيق، والاحتفاظ بالمستخدمين بعد أول فتح.' },
@@ -123,7 +124,7 @@ export const BATCH6: Article[] = [
   },
   {
     slug: 'restaurant-marketing-on-delivery-apps',
-    published: D, updated: D,
+    published: LIVE, updated: LIVE,
     topic: { en: 'Sectors', ar: 'القطاعات' },
     title: { en: 'Restaurant Marketing on Delivery Apps: Get Chosen More | SayTamm', ar: 'تسويق المطاعم على تطبيقات التوصيل: كيف يختارك العميل؟ | قول تم' },
     desc: { en: 'How restaurants in Saudi Arabia and Egypt sell more on delivery apps: menu photos, the menu, ratings, offers, prep time and getting direct orders.', ar: 'كيف تبيع المطاعم في السعودية ومصر أكثر على تطبيقات التوصيل: صور الأطباق، وترتيب المنيو، والتقييمات، والعروض، ووقت التحضير، وجذب العملاء للطلب المباشر.' },
@@ -160,7 +161,7 @@ export const BATCH6: Article[] = [
   },
   {
     slug: 'google-analytics-4-guide',
-    published: D, updated: D,
+    published: LIVE, updated: LIVE,
     topic: { en: 'Measurement', ar: 'القياس' },
     title: { en: 'Google Analytics 4 and Tag Manager: A Practical Guide | SayTamm', ar: 'جوجل أناليتكس 4 وTag Manager: دليل عملي | قول تم' },
     desc: { en: 'What Google Analytics 4 measures, how events and key events work, what Google Tag Manager does, and the first reports a marketing team should set up.', ar: 'ماذا يقيس جوجل أناليتكس 4، وكيف تعمل الأحداث والأحداث الرئيسية، وماذا تفعل أداة Google Tag Manager، وأول التقارير التي يجهزها فريق التسويق.' },
@@ -202,7 +203,7 @@ export const BATCH6: Article[] = [
   },
   {
     slug: 'keyword-research',
-    published: D, updated: D,
+    published: LIVE, updated: LIVE,
     topic: { en: 'Search and AI', ar: 'البحث والذكاء الاصطناعي' },
     title: { en: 'Keyword Research: Finding the Words Your Buyers Search | SayTamm', ar: 'البحث عن الكلمات المفتاحية: كيف تعرف ما يبحث عنه عملاؤك؟ | قول تم' },
     desc: { en: 'How to research keywords in Arabic and English for SEO and Google Ads: sources, search intent, Saudi and Egyptian wording, and grouping them into pages.', ar: 'كيف تبحث عن الكلمات المفتاحية بالعربية والإنجليزية لمحركات البحث وإعلانات جوجل: المصادر، ونية البحث، والصياغة السعودية والمصرية، وتوزيعها على الصفحات.' },
@@ -242,7 +243,7 @@ export const BATCH6: Article[] = [
   },
   {
     slug: 'website-speed',
-    published: D, updated: D,
+    published: LIVE, updated: LIVE,
     topic: { en: 'Websites', ar: 'المواقع' },
     title: { en: 'Website Speed: How to Test It and What to Fix First | SayTamm', ar: 'سرعة الموقع: كيف تقيسها وماذا تصلح أولاً؟ | قول تم' },
     desc: { en: 'How to test website speed with Google’s tools, what the Core Web Vitals (LCP, INP, CLS) mean and their targets, and the fixes that matter most for stores.', ar: 'كيف تقيس سرعة موقعك بأدوات جوجل، وماذا تعني مؤشرات Core Web Vitals (LCP وINP وCLS) والأهداف الموصى بها، وأهم الإصلاحات للمتاجر وصفحات الهبوط.' },
@@ -280,7 +281,7 @@ export const BATCH6: Article[] = [
   },
   {
     slug: 'abandoned-cart-recovery',
-    published: D, updated: D,
+    published: LIVE, updated: LIVE,
     topic: { en: 'E-commerce', ar: 'التجارة الإلكترونية' },
     title: { en: 'Abandoned Carts: Why Shoppers Leave, How to Recover | SayTamm', ar: 'السلة المتروكة: لماذا يترك العميل السلة وكيف تستعيده؟ | قول تم' },
     desc: { en: 'Why shoppers abandon carts, what to fix in checkout first, and how to win them back with reminders and retargeting on Salla, Zid, Shopify and custom sites.', ar: 'لماذا يترك المتسوقون السلة، وماذا تصلح في خطوات الدفع أولاً، وكيف تستعيدهم بالتذكير وإعادة الاستهداف، لمتاجر سلة وزد وشوبيفاي والمواقع الخاصة.' },
@@ -317,7 +318,7 @@ export const BATCH6: Article[] = [
   },
   {
     slug: 'customer-retention-and-loyalty',
-    published: D, updated: D,
+    published: LIVE, updated: LIVE,
     topic: { en: 'Sales', ar: 'المبيعات' },
     title: { en: 'Customer Retention Strategies and Loyalty Programmes | SayTamm', ar: 'استراتيجيات الاحتفاظ بالعملاء وبرامج الولاء | قول تم' },
     desc: { en: 'How to keep customers buying again: measuring retention, the first 30 days after purchase, service, wanted messages, and when a loyalty programme pays.', ar: 'كيف تجعل العملاء يعودون للشراء: قياس الاحتفاظ، وأول 30 يوماً بعد الشراء، والخدمة، والرسائل التي يريدها العميل، ومتى يستحق برنامج الولاء.' },
@@ -354,7 +355,7 @@ export const BATCH6: Article[] = [
   },
   {
     slug: 'x-twitter-ads',
-    published: D, updated: D,
+    published: LIVE, updated: LIVE,
     topic: { en: 'Paid media', ar: 'الإعلانات' },
     title: { en: 'X (Twitter) Ads: When They Fit and How to Start | SayTamm', ar: 'إعلانات تويتر (إكس): متى تناسبك وكيف تبدأ؟ | قول تم' },
     desc: { en: 'When advertising on X (formerly Twitter) suits a brand in Saudi Arabia, choosing an objective in X Ads Manager, keyword targeting and what to measure.', ar: 'متى يناسب الإعلان على إكس (تويتر سابقاً) علامة في السعودية، وكيف تختار الهدف في مدير إعلانات إكس، والاستهداف بالكلمات والمحادثات، وماذا تقيس.' },
@@ -392,7 +393,7 @@ export const BATCH6: Article[] = [
   },
   {
     slug: 'content-ideas-for-reels-and-tiktok',
-    published: D, updated: D,
+    published: LIVE, updated: LIVE,
     topic: { en: 'Social media', ar: 'السوشيال ميديا' },
     title: { en: '30 Content Ideas for Reels and TikTok for Businesses | SayTamm', ar: '30 فكرة محتوى للريلز وتيك توك للشركات والمتاجر | قول تم' },
     desc: { en: 'Thirty content ideas for Reels, TikTok and Snapchat for brands in Saudi Arabia and Egypt, by goal: show the product, prove it, teach, show the people.', ar: 'ثلاثون فكرة محتوى عملية للريلز وتيك توك وسناب شات للعلامات في السعودية ومصر، مقسمة حسب الهدف: اعرض المنتج، وأثبته، وعلّم، وأظهر من يقف خلفه.' },
@@ -431,7 +432,7 @@ export const BATCH6: Article[] = [
   },
   {
     slug: 'grow-instagram-followers',
-    published: D, updated: D,
+    published: LIVE, updated: LIVE,
     topic: { en: 'Social media', ar: 'السوشيال ميديا' },
     title: { en: 'How to Grow Real Instagram Followers for a Business | SayTamm', ar: 'كيف تزيد متابعين إنستغرام حقيقيين لنشاطك التجاري؟ | قول تم' },
     desc: { en: 'Why bought followers hurt a business account, what Meta’s rules say about artificial engagement, and practical ways to grow real followers on Instagram.', ar: 'لماذا يضر شراء المتابعين بحساب النشاط، وماذا تقول قواعد ميتا عن التفاعل المصطنع، والطرق العملية لزيادة المتابعين الحقيقيين والتفاعل على إنستغرام.' },
@@ -469,7 +470,7 @@ export const BATCH6: Article[] = [
   },
   {
     slug: 'click-to-whatsapp-ads',
-    published: D, updated: D,
+    published: LIVE, updated: LIVE,
     topic: { en: 'Paid media', ar: 'الإعلانات' },
     title: { en: 'Click-to-WhatsApp Ads: How to Set Them Up and Sell | SayTamm', ar: 'إعلانات واتساب: كيف تعمل إعلاناً ينقل العميل للمحادثة؟ | قول تم' },
     desc: { en: 'How ads that click to WhatsApp work in Meta Ads Manager, what you need before you start, how to set them up, and how to turn the conversations into sales.', ar: 'كيف تعمل الإعلانات التي تنقل العميل إلى واتساب في مدير إعلانات ميتا، وماذا تحتاج قبل البدء، وكيف تجهزها، وكيف تحوّل المحادثات إلى مبيعات.' },
@@ -507,7 +508,7 @@ export const BATCH6: Article[] = [
   },
   {
     slug: 'cafe-and-coffee-marketing',
-    published: D, updated: D,
+    published: LIVE, updated: LIVE,
     topic: { en: 'Sectors', ar: 'القطاعات' },
     title: { en: 'Café and Coffee Marketing: Ideas That Bring People Back | SayTamm', ar: 'تسويق الكافيهات والقهوة: أفكار تعيد العميل | قول تم' },
     desc: { en: 'How cafés and specialty coffee brands in Saudi Arabia and Egypt win and keep customers: maps, the space on camera, the menu, regulars and delivery.', ar: 'كيف تجذب الكافيهات وعلامات القهوة المختصة في السعودية ومصر العملاء وتحتفظ بهم: الخرائط، والمكان أمام الكاميرا، والمنيو، والزبائن الدائمون، والتوصيل.' },
@@ -544,7 +545,7 @@ export const BATCH6: Article[] = [
   },
   {
     slug: 'training-courses-marketing',
-    published: D, updated: D,
+    published: LIVE, updated: LIVE,
     topic: { en: 'Sectors', ar: 'القطاعات' },
     title: { en: 'How to Market Training Courses and Online Programmes | SayTamm', ar: 'كيف تسوّق الدورات التدريبية والبرامج أونلاين؟ | قول تم' },
     desc: { en: 'How training providers and course creators in Saudi Arabia and Egypt fill courses: the outcome, instructor proof, free lessons, webinars, ads, follow-up.', ar: 'كيف يملأ مقدمو التدريب وصنّاع الدورات في السعودية ومصر دوراتهم: النتيجة، ودليل خبرة المدرب، والدروس المجانية، والندوات، والإعلانات، والمتابعة.' },

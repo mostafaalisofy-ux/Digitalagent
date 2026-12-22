@@ -2,12 +2,13 @@
 // content plans, TikTok hashtags, pixels, marketplaces, Eid, back to school, motion graphics, perfume and fashion brands).
 // Platform facts come only from the platform's own pages (see `sources`), with the date read. No prices, no statistics, no guarantees.
 import type { Article } from './articles';
-const D = '2026-12-03';
+const D = '2026-12-03'; // the day the sources were read
+const LIVE = '2026-12-22'; // the day the site went live: published and updated dates
 
 export const BATCH5: Article[] = [
   {
     slug: 'snapchat-ads-step-by-step',
-    published: D, updated: D,
+    published: LIVE, updated: LIVE,
     topic: { en: 'Paid media', ar: 'الإعلانات' },
     title: { en: 'How to Create a Snapchat Ad, Step by Step | SayTamm', ar: 'كيف تعمل إعلان سناب شات؟ خطوة بخطوة | قول تم' },
     desc: { en: 'How to create a Snapchat ad in Ads Manager: the business account, the Snap Pixel, objective, ad set, vertical creative, review and the first numbers to watch.', ar: 'كيف تنشئ إعلان سناب شات من مدير الإعلانات: حساب الأعمال، وبكسل سناب، والهدف، والمجموعة الإعلانية، والمحتوى العمودي، والمراجعة، وأول الأرقام التي تراقبها.' },
@@ -47,7 +48,7 @@ export const BATCH5: Article[] = [
   },
   {
     slug: 'digital-marketing-agency-pricing',
-    published: D, updated: D,
+    published: LIVE, updated: LIVE,
     topic: { en: 'Choosing an agency', ar: 'اختيار الوكالة' },
     title: { en: 'How Digital Marketing Agencies Price Their Work | SayTamm', ar: 'كيف تُسعّر شركات التسويق الإلكتروني خدماتها؟ | قول تم' },
     desc: { en: 'Agency pricing models in Saudi Arabia and Egypt (retainer, project, performance-linked), what drives price, what a package should include, warning signs.', ar: 'نماذج تسعير شركات التسويق في السعودية ومصر (اشتراك شهري، مشروع، مرتبط بالأداء)، وما الذي يحدد السعر، وماذا يجب أن تشمل الباقة، وعلامات التحذير.' },
@@ -86,7 +87,7 @@ export const BATCH5: Article[] = [
   },
   {
     slug: 'social-media-content-plan',
-    published: D, updated: D,
+    published: LIVE, updated: LIVE,
     topic: { en: 'Social media', ar: 'السوشيال ميديا' },
     title: { en: 'Social Media Content Plan: A Monthly Template | SayTamm', ar: 'خطة محتوى سوشيال ميديا: نموذج شهري جاهز | قول تم' },
     desc: { en: 'How to build a monthly social media content plan: pillars, formats by platform, a weekly rhythm, a calendar template and how to review what worked.', ar: 'كيف تبني خطة محتوى شهرية للسوشيال ميديا: المحاور، والصيغ حسب المنصة، والإيقاع الأسبوعي، ونموذج التقويم، وكيف تراجع ما نجح.' },
@@ -123,7 +124,7 @@ export const BATCH5: Article[] = [
   },
   {
     slug: 'do-hashtags-increase-views',
-    published: D, updated: D,
+    published: LIVE, updated: LIVE,
     topic: { en: 'Social media', ar: 'السوشيال ميديا' },
     title: { en: 'Do TikTok Hashtags Increase Views? What TikTok Says | SayTamm', ar: 'هل تزيد هاشتاقات تيك توك المشاهدات؟ ماذا تقول تيك توك | قول تم' },
     desc: { en: 'What TikTok says about how videos are recommended, the real role of hashtags, how many to use, and why copy-paste hashtag lists rarely help.', ar: 'ماذا تقول تيك توك عن طريقة اقتراح الفيديوهات، والدور الحقيقي للهاشتاقات، وكم هاشتاقاً تستخدم، ولماذا لا تفيد غالباً قوائم الهاشتاقات الجاهزة للنسخ.' },
@@ -164,7 +165,7 @@ export const BATCH5: Article[] = [
   },
   {
     slug: 'how-to-define-your-target-audience',
-    published: D, updated: D,
+    published: LIVE, updated: LIVE,
     topic: { en: 'Planning', ar: 'التخطيط' },
     title: { en: 'How to Define Your Target Audience in Marketing | SayTamm', ar: 'كيف تحدد الجمهور المستهدف في التسويق؟ | قول تم' },
     desc: { en: 'A practical way to define a target audience for marketing and ads: the buyer, the problem, where they look, what stops them, and how it becomes targeting.', ar: 'طريقة عملية لتحديد الجمهور المستهدف في التسويق والحملات الإعلانية: المشتري، والمشكلة، وأين يبحث، وما الذي يوقفه، وكيف يتحول ذلك إلى استهداف.' },
@@ -201,7 +202,7 @@ export const BATCH5: Article[] = [
   },
   {
     slug: 'how-to-set-up-meta-snapchat-tiktok-pixels',
-    published: D, updated: D,
+    published: LIVE, updated: LIVE,
     topic: { en: 'Measurement', ar: 'القياس' },
     title: { en: 'How to Set Up the Meta, Snapchat and TikTok Pixels | SayTamm', ar: 'كيف تثبّت بكسل ميتا وسناب شات وتيك توك على متجرك؟ | قول تم' },
     desc: { en: 'What a pixel does, how to install the Meta, Snapchat and TikTok pixels on a website or a Salla or Zid store, which events to set up and how to check they work.', ar: 'ماذا يفعل البكسل، وكيف تثبّت بكسل ميتا وسناب شات وتيك توك على موقعك أو متجرك في سلة أو زد، وأي الأحداث تجهّز، وكيف تتأكد أنها تعمل.' },
@@ -244,7 +245,7 @@ export const BATCH5: Article[] = [
   },
   {
     slug: 'sales-funnel-and-customer-journey',
-    published: D, updated: D,
+    published: LIVE, updated: LIVE,
     topic: { en: 'Basics', ar: 'أساسيات' },
     title: { en: 'What Is a Sales Funnel? The Customer Journey Explained | SayTamm', ar: 'ما هو قمع المبيعات؟ ورحلة العميل في التسويق | قول تم' },
     desc: { en: 'The sales funnel and customer journey in plain words: the stages from first sight to repeat purchase, the content and ads for each stage, and what to measure.', ar: 'قمع المبيعات ورحلة العميل بكلمات بسيطة: المراحل من أول مشاهدة حتى تكرار الشراء، والمحتوى والإعلانات لكل مرحلة، وماذا تقيس.' },
@@ -281,7 +282,7 @@ export const BATCH5: Article[] = [
   },
   {
     slug: 'selling-on-noon-and-amazon',
-    published: D, updated: D,
+    published: LIVE, updated: LIVE,
     topic: { en: 'E-commerce', ar: 'التجارة الإلكترونية' },
     title: { en: 'Selling on noon and Amazon, or on Your Own Store? | SayTamm', ar: 'البيع على نون وأمازون: المنصة أم متجرك الخاص؟ | قول تم' },
     desc: { en: 'When selling on noon or Amazon in Saudi Arabia and Egypt makes sense, how it compares with your own store, and how to market your products on a marketplace.', ar: 'متى يكون البيع على نون أو أمازون في السعودية ومصر منطقياً، وكيف يقارن بمتجرك الخاص، وكيف تسوّق منتجاتك داخل منصة البيع.' },
@@ -318,7 +319,7 @@ export const BATCH5: Article[] = [
   },
   {
     slug: 'eid-marketing-plan',
-    published: D, updated: D,
+    published: LIVE, updated: LIVE,
     topic: { en: 'Seasons', ar: 'المواسم' },
     title: { en: 'Eid Marketing Plan: Eid al-Fitr and Eid al-Adha Offers | SayTamm', ar: 'خطة تسويق العيد: عروض عيد الفطر وعيد الأضحى | قول تم' },
     desc: { en: 'How to plan Eid al-Fitr and Eid al-Adha campaigns in Saudi Arabia and Egypt: timing around moving dates, gifting and travel, offers, delivery and content.', ar: 'كيف تخطط لحملات عيد الفطر وعيد الأضحى في السعودية ومصر: التوقيت مع تغير المواعيد، ولحظات الهدايا والسفر، والعروض، والتوصيل، والمحتوى.' },
@@ -355,7 +356,7 @@ export const BATCH5: Article[] = [
   },
   {
     slug: 'back-to-school-marketing',
-    published: D, updated: D,
+    published: LIVE, updated: LIVE,
     topic: { en: 'Seasons', ar: 'المواسم' },
     title: { en: 'Back-to-School Marketing: Plan and Offer Ideas | SayTamm', ar: 'تسويق العودة للمدارس: خطة وأفكار عروض | قول تم' },
     desc: { en: 'How retailers and services in Saudi Arabia and Egypt can plan back-to-school campaigns: timing from the official calendar, bundles, parents’ needs and content.', ar: 'كيف يخطط التجار ومقدمو الخدمات في السعودية ومصر لحملات العودة للمدارس: التوقيت من التقويم الرسمي، والباقات، واحتياجات الأهل، والمحتوى.' },
@@ -392,7 +393,7 @@ export const BATCH5: Article[] = [
   },
   {
     slug: 'motion-graphics-for-ads',
-    published: D, updated: D,
+    published: LIVE, updated: LIVE,
     topic: { en: 'Production', ar: 'الإنتاج' },
     title: { en: 'Motion Graphics for Ads: When It Works, How to Brief It | SayTamm', ar: 'الموشن جرافيك في الإعلانات: متى ينجح وكيف تكتب البريف؟ | قول تم' },
     desc: { en: 'When a motion graphics ad beats filmed video, the formats and lengths for each platform, how to brief a motion piece, and where AI motion tools help.', ar: 'متى يتفوق إعلان الموشن جرافيك على الفيديو المصوّر، والصيغ والمدد لكل منصة، وكيف تكتب بريف الموشن، وأين تفيد أدوات الموشن بالذكاء الاصطناعي.' },
@@ -431,7 +432,7 @@ export const BATCH5: Article[] = [
   },
   {
     slug: 'startup-marketing',
-    published: D, updated: D,
+    published: LIVE, updated: LIVE,
     topic: { en: 'Planning', ar: 'التخطيط' },
     title: { en: 'Startup Marketing: Where to Start on a Small Budget | SayTamm', ar: 'التسويق للشركات الناشئة: من أين تبدأ بميزانية صغيرة؟ | قول تم' },
     desc: { en: 'A practical marketing approach for startups in Saudi Arabia and Egypt: find first customers, choose one channel, measure from day one, know when to scale.', ar: 'طريقة تسويق عملية للشركات الناشئة في السعودية ومصر: اكسب أول العملاء، واختر قناة واحدة، وقِس من اليوم الأول، واعرف متى تتوسع.' },
@@ -468,7 +469,7 @@ export const BATCH5: Article[] = [
   },
   {
     slug: 'perfume-marketing',
-    published: D, updated: D,
+    published: LIVE, updated: LIVE,
     topic: { en: 'Sectors', ar: 'القطاعات' },
     title: { en: 'Perfume Marketing Online: Selling a Scent on a Screen | SayTamm', ar: 'تسويق العطور أونلاين: كيف تبيع رائحة عبر الشاشة؟ | قول تم' },
     desc: { en: 'How perfume and oud brands in Saudi Arabia and the Gulf can sell online: describing a scent, samples, creators, gifting seasons, bundles and product pages.', ar: 'كيف تبيع علامات العطور والعود في السعودية والخليج عبر الإنترنت: وصف الرائحة، والعينات، وصنّاع المحتوى، ومواسم الهدايا، والباقات، وصفحات المنتجات.' },
@@ -505,7 +506,7 @@ export const BATCH5: Article[] = [
   },
   {
     slug: 'fashion-brand-marketing',
-    published: D, updated: D,
+    published: LIVE, updated: LIVE,
     topic: { en: 'Sectors', ar: 'القطاعات' },
     title: { en: 'How to Market a Clothing Brand Online | SayTamm', ar: 'كيف تسوّق براند ملابس أونلاين؟ | قول تم' },
     desc: { en: 'How clothing brands in Egypt and Saudi Arabia can grow online: product drops, sizing confidence, short video, creators, retargeting and returning customers.', ar: 'كيف تنمو علامات الملابس في مصر والسعودية عبر الإنترنت: الإصدارات، والثقة في المقاسات، والفيديو القصير، وصنّاع المحتوى، وإعادة الاستهداف، والعملاء العائدون.' },

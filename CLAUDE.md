@@ -8,6 +8,7 @@ SayTamm is a digital marketing & performance agency. This repo holds the website
 - Work autonomously: do not come back with questions on creative or technical choices; pick a sensible default and say which.
 - When a video is finished, send the MP4 straight away (and a cover frame), then explain briefly.
 - Nothing is posted, published, deployed or sent outside without the owner's explicit approval. No DNS changes or deploy without the owner saying "launch".
+- **The website is live** (D-050): www.saytamm.com on Cloudflare Pages, deployed automatically from this branch. Every push to `claude/saytamm-brand-strategy-d2shzo` goes live within minutes, so build and check before pushing site changes, and push work that is not approved for the public site to another branch.
 - Never ask for tokens or passwords in chat.
 
 ## Rules that never bend
