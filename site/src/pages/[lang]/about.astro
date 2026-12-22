@@ -8,6 +8,7 @@ import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import Facts from '../../components/Facts.astro';
 import Clients from '../../components/home/Clients.astro';
+import Journey from '../../components/v1/Journey.astro';   // moved from the home page (owner audit 2026-12-22)
 import Logo from '../../components/Logo.astro';
 import Skyline from '../../components/v1/Skyline.astro';
 import ProfileCta from '../../components/ProfileCta.astro';
@@ -106,6 +107,7 @@ const schema = [{
     </div>
   </section>
 
+  <Journey lang={lang} />
   <Clients lang={lang} />
 
   <!-- 06 Closing -->

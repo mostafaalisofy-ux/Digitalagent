@@ -67,10 +67,11 @@ export const HOME = {
       nameTitle: 'Why “SayTamm”?',
       name: 'In everyday Gulf Arabic, “قول تم” is what you hear when a request is as good as done. You tell us the goal; we take responsibility for getting there.',
       facts: [
-        { v: '2021', k: 'SayTamm founded' },
-        { v: '30', k: 'People on the SayTamm team' },
+        // owner audit 2026-12-22: the team's experience, not the company's age (approved facts only)
         { v: '20+', k: 'Industries in the team’s track record' },
         { v: '5', k: 'Markets in the team’s track record: Saudi Arabia, UAE, Kuwait, Oman, Egypt' },
+        { v: '200+', k: 'Brands in the founder’s track record' },
+        { v: '15+', k: 'Years of founder leadership in digital marketing' },
       ],
       more: 'More about us',
     },
@@ -222,10 +223,10 @@ export const HOME = {
       nameTitle: 'لماذا «قول تم»؟',
       name: '«قول تم» عبارة نقولها حين يكون الطلب في حكم المُنجَز. أنت تحدد الهدف، ونحن نتحمل مسؤولية الوصول إليه.',
       facts: [
-        { v: '2021', k: 'سنة تأسيس قول تم' },
-        { v: '30', k: 'عضواً في فريق قول تم' },
         { v: '+20', k: 'قطاعاً في سجل الفريق' },
         { v: '5', k: 'أسواق في سجل الفريق: السعودية، الإمارات، الكويت، عُمان، مصر' },
+        { v: '+200', k: 'علامة في سجل المؤسس' },
+        { v: '+15', k: 'عاماً من قيادة المؤسس للتسويق الرقمي' },
       ],
       more: 'المزيد عنّا',
     },

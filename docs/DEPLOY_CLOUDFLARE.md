@@ -6,7 +6,7 @@ Date: 2026-11-07. **Prepared, not deployed.** Nothing has been published and no 
 
 | File | What it does |
 |---|---|
-| `site/public/_redirects` | `/` and `/index.html` → `/en/` (301); `/en` → `/en/`, `/ar` → `/ar/` |
+| `site/public/_redirects` | `/` and `/index.html` → `/ar/` (301, Arabic is the default since D-049); `/en` → `/en/`, `/ar` → `/ar/` |
 | `site/public/_headers` | Security headers on every page (CSP, X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy, COOP); `X-Robots-Tag: noindex` on every `*.pages.dev` address; long caching for `/_astro/*` and fonts, one week for images |
 | `site/.nvmrc` | Node 22.23.4 (Cloudflare reads it) |
 
@@ -62,7 +62,7 @@ The privacy notice already describes the delivery service. Analytics receives a 
 
 ## 2. Check the `pages.dev` address
 
-Open `https://<project>.pages.dev/` and check: redirects to `/en/`, both languages, the form (before step 5 it falls back to opening the email app; after it, it sends), `/robots.txt` says `Allow: /` with the sitemap, response headers include `x-robots-tag: noindex` (so this address never competes with the real domain in search).
+Open `https://<project>.pages.dev/` and check: redirects to `/ar/`, both languages, the form (before step 5 it falls back to opening the email app; after it, it sends), `/robots.txt` says `Allow: /` with the sitemap, response headers include `x-robots-tag: noindex` (so this address never competes with the real domain in search).
 
 ## 3. Domain (needs the owner, changes DNS)
 

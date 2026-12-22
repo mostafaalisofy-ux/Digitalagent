@@ -1,8 +1,8 @@
 import { LOCALES, type Lang } from '../config/site';
 
-export type PageKey = 'home' | 'about' | 'services' | 'work' | 'contact' | 'privacy' | 'influencers' | 'motion' | 'insights' | 'glossary' | 'saudi' | 'egypt';
+export type PageKey = 'home' | 'about' | 'services' | 'work' | 'contact' | 'privacy' | 'influencers' | 'motion' | 'insights' | 'glossary' | 'saudi' | 'egypt' | 'sprint';
 const SLUG: Record<PageKey, string> = { home: '', about: 'about/', services: 'services/', work: 'work/', contact: 'contact/', privacy: 'privacy/', influencers: 'influencer-marketing/', motion: 'work-in-motion/',
-  insights: 'insights/', glossary: 'insights/glossary/', saudi: 'saudi-arabia/', egypt: 'egypt/' };
+  insights: 'insights/', glossary: 'insights/glossary/', saudi: 'saudi-arabia/', egypt: 'egypt/', sprint: 'tamm-sprint/' };
 
 /** Locale-prefixed path, e.g. href('ar','work') → "/ar/work/" ; hash optional. */
 export const href = (lang: Lang, page: PageKey = 'home', hash = '') => `/${lang}/${SLUG[page]}${hash ? `#${hash}` : ''}`;

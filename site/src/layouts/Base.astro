@@ -1,5 +1,5 @@
 ---
-import '../styles/cairo.css';
+import '../styles/plex-arabic.css';   // Arabic: IBM Plex Sans Arabic (owner audit 2026-12-22; was Cairo)
 import '../styles/global.css';
 import '../styles/motion.css';
 import Header from '../components/Header.astro';
@@ -15,8 +15,8 @@ import { pageCard } from '../data/seo';
 /** noindex: pages that must never be indexed in any stage (404). They get no canonical or hreflang. */
 /** crumbs: breadcrumb trail after Home (name + path), emitted as BreadcrumbList. ogType: 'article' for articles. */
 /** held: a real page kept out of search for now (noindex, follow). It keeps its canonical and hreflang, and stays out of the sitemap. */
-interface Props { lang: Lang; page: PageKey; title: string; description: string; paths?: Record<Lang, string>; schema?: object[]; noindex?: boolean; held?: boolean; crumbs?: { name: string; path: string }[]; ogType?: string; ogImage?: string }
-const { lang, page, title, description, paths, schema = [], noindex = false, held = false, crumbs = [], ogType = 'website', ogImage } = Astro.props;
+interface Props { lang: Lang; page: PageKey; title: string; description: string; paths?: Record<Lang, string>; schema?: object[]; noindex?: boolean; held?: boolean; crumbs?: { name: string; path: string }[]; ogType?: string; ogImage?: string; minimal?: boolean }
+const { lang, page, title, description, paths, schema = [], noindex = false, held = false, crumbs = [], ogType = 'website', ogImage , minimal = false } = Astro.props;
 const d = t(lang);
 // `paths` = this page's URL in each language (pages outside the fixed PageKey set, e.g. case studies)
 const path = (l: Lang) => paths?.[l] ?? href(l, page);
@@ -71,7 +71,7 @@ const jsonLd = [{
     <link rel="canonical" href={url(lang)} />
     <link rel="alternate" hreflang="en" href={url('en')} />
     <link rel="alternate" hreflang="ar" href={url('ar')} />
-    <link rel="alternate" hreflang="x-default" href={url('en')} />
+    <link rel="alternate" hreflang="x-default" href={url('ar')} />
   </>}
   <meta property="og:type" content={ogType} />
   <meta property="og:site_name" content="SayTamm" />
@@ -97,18 +97,17 @@ const jsonLd = [{
   <link rel="icon" href="/brand/SayTamm_Symbol_Signature_Black-Purple.svg" type="image/svg+xml" media="(prefers-color-scheme: light)" />
   <link rel="icon" href="/brand/SayTamm_Symbol_Signature_White-Purple.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)" />
   {lang === 'en' && <link rel="preload" href="/fonts/satoshi/Satoshi-700.woff2" as="font" type="font/woff2" crossorigin />}
-  {lang === 'ar' && <link rel="preload" href="/fonts/cairo/cairo-arabic-800.woff2" as="font" type="font/woff2" crossorigin />}
-  {lang === 'ar' && <link rel="preload" href="/fonts/cairo/cairo-arabic-700.woff2" as="font" type="font/woff2" crossorigin />}
-  {lang === 'ar' && <link rel="preload" href="/fonts/cairo/cairo-arabic-400.woff2" as="font" type="font/woff2" crossorigin />}
+  {lang === 'ar' && <link rel="preload" href="/fonts/plex-arabic/plex-arabic-arabic-700.woff2" as="font" type="font/woff2" crossorigin />}
+  {lang === 'ar' && <link rel="preload" href="/fonts/plex-arabic/plex-arabic-arabic-400.woff2" as="font" type="font/woff2" crossorigin />}
   <script is:inline>document.documentElement.classList.add('js');window.dataLayer=window.dataLayer||[];</script>
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 </head>
 <body data-page={page}>
   <a class="skip-link" href="#main">{lang === 'ar' ? 'تخطَّ إلى المحتوى' : 'Skip to content'}</a>
   {SITE.preview && <div class="preview-bar" role="note"><span class="preview-bar__dot" aria-hidden="true"></span>{d.preview}</div>}
-  <Header lang={lang} page={page} altHref={path(other(lang))} />
+  <Header lang={lang} page={page} altHref={path(other(lang))} minimal={minimal} />
   <main id="main"><slot /></main>
-  <Footer lang={lang} page={page} altHref={path(other(lang))} />
+  <Footer lang={lang} page={page} altHref={path(other(lang))} minimal={minimal} />
   <WhatsApp lang={lang} variant="float" location="floating" />
 
   <script>

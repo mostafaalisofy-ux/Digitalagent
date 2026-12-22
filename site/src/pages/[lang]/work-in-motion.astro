@@ -4,7 +4,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import Base from '../../layouts/Base.astro';
-import Studio from '../../components/v1/Studio.astro';   // our own films (moved from the home page, 2026-12-22)
+import Studio from '../../components/v1/Studio.astro';
+import Showreel from '../../components/v1/Showreel.astro';   // moved from the home page (owner audit 2026-12-22)
+import BrandFilms from '../../components/v1/BrandFilms.astro';   // our own films (moved from the home page, 2026-12-22)
 import { CHAPTERS, motionSrc } from '../../data/motion';
 import { type Lang } from '../../config/site';
 import { staticLangPaths, href } from '../../i18n/paths';
@@ -29,6 +31,8 @@ const T = {
       <p class="mh__n" data-reveal><b class="num latin"><bdi>{total}</bdi></b> {T.clips} · <b class="num latin"><bdi>{chapters.length}</bdi></b> {T.clients}</p>
     </div>
   </section>
+  <Showreel lang={lang} />
+  <BrandFilms lang={lang} />
   <nav class="mnav" aria-label={T.eyebrow}><div class="container mnav__in">
     {chapters.map((ch) => <a href={`#${ch.id}`}>{ch.name[lang]}</a>)}
   </div></nav>

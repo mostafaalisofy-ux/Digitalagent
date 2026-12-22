@@ -1,26 +1,30 @@
 ---
 // v1.0: client testimonials (owner holds written approval of the wording, D-025). Since 2026-12-22 each language shows
 // its own wording (owner's text): Arabic in «», English in “”. Client names stay in Latin letters, isolated in Arabic.
-import { type Lang } from '../../config/site';
+import { SITE, type Lang } from '../../config/site';
 import { v1, QUOTES } from '../../i18n/v1';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const c = v1(lang).quotes;
+// approval gate: live builds show only approved quotes (the section disappears if none is approved yet); preview builds show all, tagged
+const shown = QUOTES.filter((q) => q.approved || SITE.preview);
+const pendingTag = lang === 'ar' ? 'بانتظار موافقة العميل على الصياغة' : 'Awaiting the client’s approval of this wording';
 ---
-<section class="section qt" aria-labelledby="qt-title">
+{shown.length > 0 && <section class="section qt" aria-labelledby="qt-title">
   <div class="container">
     <p class="eyebrow" data-reveal><span class="t-rule" aria-hidden="true"></span>{c.eyebrow}</p>
     <h2 class="qt__title" id="qt-title" data-reveal>{c.title}</h2>
     <div class="qt__grid">
-      {QUOTES.map((q, i) => (
+      {shown.map((q, i) => (
         <blockquote data-reveal style={`--delay:${(i % 3) * 80}ms`}>
           <p>{lang === 'ar' ? `«${q.q.ar}»` : `“${q.q.en}”`}</p>
-          <cite><bdi dir="ltr">{q.who}</bdi></cite>
+          <cite>{q.role && <>{q.role[lang]}{lang === 'ar' ? '، ' : ', '}</>}<bdi dir="ltr">{q.who}</bdi></cite>
+          {!q.approved && <span class="tag-pending">{pendingTag}</span>}
         </blockquote>
       ))}
     </div>
   </div>
-</section>
+</section>}
 <style>
   .qt .eyebrow .t-rule { color: var(--accent); width: 32px; height: 4px; }
   .qt__title { font-size: var(--fs-h1); line-height: 1.05; letter-spacing: var(--track-tight); margin-top: var(--s-3); }
@@ -31,6 +35,7 @@ const c = v1(lang).quotes;
   :global([dir='rtl']) cite { letter-spacing: .04em; }
   blockquote p { font-size: var(--fs-lead); line-height: 1.45; font-weight: 500; }
   cite { font-style: normal; font-size: var(--fs-caption); color: var(--text-muted); letter-spacing: .08em; text-transform: uppercase; font-weight: 700; }
+  .tag-pending { justify-self: start; }
   @media (min-width: 768px) { .qt__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (min-width: 1200px) { .qt__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 </style>
