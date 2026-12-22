@@ -62,26 +62,26 @@ export const JOURNEY: { title: T; text: T; img: string }[] = [
 
 // Client testimonials, one wording per language (owner's text, 2026-12-22; supersedes the English-only quotes, D-025).
 // Client names stay in Latin letters in both languages, as in the Arabic profile. Quote marks are added by Quotes.astro.
-// Approval gate (owner audit 2026-12-22): a quote is shown on the live site only once its client has approved this exact
+// Approval gate (owner audit 2026-12-22; all six approved by the owner 2026-12-22, D-057): a quote is shown on the live site only once its client has approved this exact
 // wording (`approved: true`). Until then it shows only in preview builds, tagged as pending. `role` (the person's title) is
 // added only once the client confirms it, e.g. role: { en: 'Marketing Manager', ar: 'مدير التسويق' }.
 export const QUOTES: { q: T; who: string; approved: boolean; role?: T }[] = [
-  { who: 'DC BLOCK', approved: false, q: {
+  { who: 'DC BLOCK', approved: true, q: {
     en: 'We barely existed online. A few months in, we were on every platform and getting serious enquiries, not just likes.',
     ar: 'كنا تقريبًا مالنا وجود أونلاين. خلال كم شهر صرنا موجودين على كل المنصات، وبدأت توصلنا استفسارات جادة فعلًا، مش مجرد لايكات.' } },
-  { who: 'Musalli Jewelry', approved: false, q: {
+  { who: 'Musalli Jewelry', approved: true, q: {
     en: 'From branding to campaigns, I never had to chase them. The reach and sales came in above what we expected.',
     ar: 'اشتغلوا معنا من الهوية لين الحملات. أكثر شي عجبني إني ما احتجت أتابع وراهم، وكل شي يوصل مضبوط. والنتيجة في الوصول والمبيعات كانت فوق اللي توقعناه.' } },
-  { who: 'Alqimma Equipment', approved: false, q: {
+  { who: 'Alqimma Equipment', approved: true, q: {
     en: 'We were marketing without a direction. They told us exactly who to target, and the leads started coming from people who actually needed equipment.',
     ar: 'كان عندنا تسويق بس بدون اتجاه. الفريق حدد لنا مين نستهدف وليش، وصارت توصلنا طلبات من عملاء فعلًا يبون معدات، مش أي أحد.' } },
-  { who: 'BITUMAT', approved: false, q: {
+  { who: 'BITUMAT', approved: true, q: {
     en: 'They move before you ask. Our digital presence changed, and qualified leads now come in steadily.',
     ar: 'فريق يبادر قبل لا تطلب. حضورنا الرقمي تغير بشكل واضح، والطلبات المؤهلة صارت توصلنا بانتظام.' } },
-  { who: 'ALTOPIANO', approved: false, q: {
+  { who: 'ALTOPIANO', approved: true, q: {
     en: 'They got the feel of the restaurant from the first meeting. The content looks like us, and we didn’t have to explain much.',
     ar: 'فهموا روح المطعم من أول اجتماع. المحتوى يشبهنا، وما احتجنا نشرح كثير.' } },
-  { who: 'K.S Furniture', approved: false, q: {
+  { who: 'K.S Furniture', approved: true, q: {
     en: 'Our campaigns used to be all over the place. Now there’s a plan, and we saw a return we could measure fairly quickly.',
     ar: 'قبلهم كانت حملاتنا عشوائية. صار فيه ترتيب وخطة، وشفنا عائد نقدر نقيسه خلال وقت قصير.' } },
 ];
