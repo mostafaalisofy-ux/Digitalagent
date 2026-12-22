@@ -21,6 +21,7 @@ export function GET() {
     '- Languages: Arabic and English, written natively',
     `- Website: ${SITE.url}`,
     `- Email: ${SITE.email}`,
+    ...SITE.social.map((x) => `- ${x.label}: ${x.href}`),
     '',
     '## Entry offer',
     `- [Tamm Sprint](${u(href('en', 'sprint'))}) | [Tamm Sprint بالعربية](${u(href('ar', 'sprint'))}): a 30-day sprint for online stores with no long-term contract: a tracking audit and the store’s real cost per order in week one, then senior media buyers, 8 Arabic ad creatives and a weekly sales report; on day 30 the client decides whether to continue monthly.`, '',

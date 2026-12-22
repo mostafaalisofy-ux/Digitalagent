@@ -29,6 +29,9 @@ const markets: [PageKey, string][] = [['saudi', AR ? 'التسويق الرقم�
         <h2 class="ftr__h">{d.footer.contact}</h2>
         <a class="link-diag latin ftr__mail" href={`mailto:${SITE.email}`} data-track="email_click" data-cta-location="footer">{SITE.email}</a>
         <WhatsApp lang={lang} variant="list" location="footer" />
+        {SITE.social.length > 0 && <ul class="ftr__social" role="list" aria-label={lang === 'ar' ? 'حساباتنا على منصات التواصل' : 'SayTamm on social media'}>
+          {SITE.social.map((x) => <li><a href={x.href} rel="me noopener" target="_blank" data-track="social_click" data-cta-location="footer"><bdi class="latin">{x.label}</bdi><span class="sr-only">{lang === 'ar' ? ' (تفتح في نافذة جديدة)' : ' (opens in a new tab)'}</span></a></li>)}
+        </ul>}
         <a class="ftr__pdf" {...profileAttrs(lang)} data-track="profile_download" data-cta-location="footer">{lang === 'ar' ? 'الملف التعريفي (PDF)' : 'Company profile (PDF)'}<span aria-hidden="true"> ↓</span></a>
         <a class="ftr__start" href={href(lang, 'contact')} data-track="cta_click" data-cta-id="start_project" data-cta-location="footer">{d.nav.cta}<span class="arrow" aria-hidden="true"></span></a>
       </div>
@@ -56,6 +59,7 @@ const markets: [PageKey, string][] = [['saudi', AR ? 'التسويق الرقم�
 <style>
   .ftr__pdf { color: var(--text-strong); text-decoration: none; border-bottom: 1px solid var(--accent); justify-self: start; padding-bottom: 2px; }
   .ftr__pdf:hover { color: var(--accent-text); }
+  .ftr__col .ftr__social { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); font-size: var(--fs-small); }
   .ftr { border-top: 1px solid var(--line); padding-block: var(--s-10) var(--s-6); background: var(--bg); }
   .ftr__top { display: grid; gap: var(--s-7) var(--gutter); grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ftr__brand { grid-column: 1 / -1; display: grid; gap: var(--s-3); justify-items: start; }

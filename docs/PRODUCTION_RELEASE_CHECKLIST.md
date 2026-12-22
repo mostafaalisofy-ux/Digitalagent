@@ -23,7 +23,7 @@ Date: 2026-11-07. **Nothing has been deployed, published or indexed.** No DNS, h
 | 2 | Case studies | **Done for presentation**; figures withheld in production | Exports needed to publish figures (OQ-32) |
 | 3 | Client identities | **Done — owner holds the clients' permission (D-041, 2026-12-20)**; government bodies stay hidden in production | Copies held by the owner, not in the repository |
 | 4 | Legal review | **Done — confirmed 2026-11-07** | Review completion recorded in `LEGAL_AND_PRIVACY_REVIEW.md` |
-| 5 | Privacy requirements | **Owner to confirm** — legal review confirmed; no cookies or tracking | The notice does not name the company's legal entity, the email provider or the host. This row called that intentional, while `OWNER_APPROVAL_REGISTER.md` (OQ-09) says the entity name blocks release. The owner supplies them or accepts launching without them |
+| 5 | Privacy requirements | **Owner to confirm** — legal review confirmed; the notice names Zoho Mail and Cloudflare, the cookieless visit counts and the functional `lang` cookie (2026-12-22) | The notice does not name the company's legal entity: give the name, or accept that it stays out |
 | 6 | Contact functionality | **Done** — mailto, tested; honest wording | Optional: backend (`CONTACT_AND_CRM_INTEGRATION.md`) |
 | 7 | SEO configuration | **Done** — `seo.js` 2026-12-20: 5879 passed, 11 false positives (D-040) | Submit sitemap after launch |
 | 8 | Analytics and consent | Not installed (correct) | IDs + consent mechanism before adding any tag |

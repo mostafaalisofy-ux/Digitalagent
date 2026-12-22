@@ -12,7 +12,13 @@ export const SITE = {
   legal: { entity: null, cr: null, vat: null } as Record<string, string | null>, // OQ-09
   /** Legal review completion was confirmed by the project owner on 2026-11-07 (docs/LEGAL_AND_PRIVACY_REVIEW.md). */
   legalReviewed: true,
-  social: [] as { label: string; href: string }[], // OQ-24 — verified handles only
+  /** Official accounts (owner, 2026-12-22, D-053). Footer links + Organization `sameAs`. */
+  social: [
+    { label: 'Instagram', href: 'https://www.instagram.com/tammagency/' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/company/saytamm' },
+    { label: 'Facebook', href: 'https://www.facebook.com/saytammagency/' },
+    { label: 'TikTok', href: 'https://www.tiktok.com/@say.tamm' },
+  ] as { label: string; href: string }[],
   /** Staging is the default for every build: review bar + noindex + robots Disallow.
    *  Only `npm run build:production` (PUBLIC_STAGE=production) produces an indexable site —
    *  run it only for the authorised launch. */
