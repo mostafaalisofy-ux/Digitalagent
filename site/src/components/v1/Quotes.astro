@@ -1,6 +1,6 @@
 ---
-// v1.0: client testimonials (owner holds written approval of the wording, D-025). Quotes stay in the client's
-// own language (English) on both language versions; the heading is localised.
+// v1.0: client testimonials (owner holds written approval of the wording, D-025). Since 2026-12-22 each language shows
+// its own wording (owner's text): Arabic in «», English in “”. Client names stay in Latin letters, isolated in Arabic.
 import { type Lang } from '../../config/site';
 import { v1, QUOTES } from '../../i18n/v1';
 interface Props { lang: Lang }
@@ -13,9 +13,9 @@ const c = v1(lang).quotes;
     <h2 class="qt__title" id="qt-title" data-reveal>{c.title}</h2>
     <div class="qt__grid">
       {QUOTES.map((q, i) => (
-        <blockquote lang="en" dir="ltr" data-reveal style={`--delay:${(i % 3) * 80}ms`}>
-          <p>“{q.q}”</p>
-          <cite>{q.who}</cite>
+        <blockquote data-reveal style={`--delay:${(i % 3) * 80}ms`}>
+          <p>{lang === 'ar' ? `«${q.q.ar}»` : `“${q.q.en}”`}</p>
+          <cite><bdi dir="ltr">{q.who}</bdi></cite>
         </blockquote>
       ))}
     </div>
@@ -26,7 +26,9 @@ const c = v1(lang).quotes;
   .qt__title { font-size: var(--fs-h1); line-height: 1.05; letter-spacing: var(--track-tight); margin-top: var(--s-3); }
   :global([dir='rtl']) .qt__title { letter-spacing: 0; line-height: 1.25; }
   .qt__grid { display: grid; gap: var(--s-6) var(--s-5); margin-top: var(--s-6); }
-  blockquote { margin: 0; border-left: 3px solid var(--accent); padding-left: var(--s-4); display: grid; gap: var(--s-3); align-content: start; font-family: var(--font-en); text-align: left; }
+  blockquote { margin: 0; border-inline-start: 3px solid var(--accent); padding-inline-start: var(--s-4); display: grid; gap: var(--s-3); align-content: start; }
+  :global([dir='rtl']) blockquote p { line-height: 1.75; }
+  :global([dir='rtl']) cite { letter-spacing: .04em; }
   blockquote p { font-size: var(--fs-lead); line-height: 1.45; font-weight: 500; }
   cite { font-style: normal; font-size: var(--fs-caption); color: var(--text-muted); letter-spacing: .08em; text-transform: uppercase; font-weight: 700; }
   @media (min-width: 768px) { .qt__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
