@@ -66,6 +66,16 @@ const alt = other(lang);
 </div>}
 
 <script>
+  // Remember a language the visitor picks with the language switch (header, menu or footer), so the root URL opens in it
+  // next time (functions/index.ts, D-051). Only an explicit switch sets it; arriving on a page in a language does not.
+  document.addEventListener('click', (e) => {
+    const a = (e.target as Element | null)?.closest?.('a[hreflang][lang]') as HTMLAnchorElement | null;
+    const l = a?.getAttribute('hreflang');
+    if (l === 'ar' || l === 'en') document.cookie = `lang=${l}; path=/; max-age=31536000; samesite=lax; secure`;
+  });
+</script>
+
+<script>
   // Light / dark switch: flips the root attribute the whole theme hangs on (styles/motion.css) and remembers it in this browser.
   const root = document.documentElement;
   const sync = () => {
