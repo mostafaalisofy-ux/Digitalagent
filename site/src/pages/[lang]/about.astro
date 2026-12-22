@@ -15,15 +15,17 @@ import { DISCIPLINES } from '../../data/services';
 import { staticLangPaths, href } from '../../i18n/paths';
 import { t } from '../../i18n/ui';
 import { h } from '../../i18n/home';
-import { SITE, type Lang } from '../../config/site';
+import { type Lang } from '../../config/site';
+import { ORG } from '../../data/seo';
 export const getStaticPaths = staticLangPaths;
 const lang = Astro.params.lang as Lang;
 const d = t(lang);
 const a = h(lang).aboutPage;
+// The two markets with a page of their own are linked from the markets list.
+const MARKET_PAGE: Record<string, 'saudi' | 'egypt' | undefined> = { 'Saudi Arabia': 'saudi', 'السعودية': 'saudi', Egypt: 'egypt', 'مصر': 'egypt' };
 const schema = [{
   '@context': 'https://schema.org', '@type': 'AboutPage', inLanguage: lang,
-  mainEntity: { '@type': 'Organization', name: SITE.name, url: SITE.url, foundingDate: '2021',
-    description: 'A digital marketing and performance agency that brings strategy, creative, media and technology together under one connected approach to growth.' },
+  mainEntity: ORG, // the full Organization node is in Base.astro
 }];
 ---
 <Base lang={lang} page="about" title={d.meta.aboutTitle} description={d.meta.aboutDesc} schema={schema}>
@@ -58,7 +60,7 @@ const schema = [{
       <div class="ab__body">
         {a.regional.body.map((p, i) => <p class:list={['ab__p', { 'ab__p--lead': i === 0 }]} data-reveal>{p}</p>)}
         <div class="mk" data-reveal>
-          <ul role="list" class="mk__list">{a.regional.markets.map((m) => <li>{m}</li>)}</ul>
+          <ul role="list" class="mk__list">{a.regional.markets.map((m) => <li>{MARKET_PAGE[m] ? <a href={href(lang, MARKET_PAGE[m])}>{m}</a> : m}</li>)}</ul>
           <p class="mk__note">{a.regional.marketsNote}</p>
         </div>
         <div class="ab__sky" data-reveal-group><Skyline /></div>

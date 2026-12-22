@@ -5,7 +5,8 @@ import Base from '../../../layouts/Base.astro';
 import Crumbs from '../../../components/seo/Crumbs.astro';
 import Faq from '../../../components/seo/Faq.astro';
 import FinalCta from '../../../components/home/FinalCta.astro';
-import { ARTICLES, getArticle } from '../../../data/articles';
+import { ARTICLES, getArticle, isOpen } from '../../../data/articles';
+import { platformsForArticle } from '../../../data/platforms';
 import { TERMS } from '../../../data/glossary';
 import { SERVICES } from '../../../data/services';
 import { LOCALES, type Lang } from '../../../config/site';
@@ -23,6 +24,7 @@ const fmt = (d: string) => new Date(d).toLocaleDateString(AR ? 'ar-EG-u-nu-latn'
 const date = fmt(a.updated);
 const crumbs = [{ name: L.hub, path: href(lang, 'insights') }, { name: a.h1[lang], path: paths[lang] }];
 const services = a.services.map((id) => SERVICES.find((s) => s.id === id)!).filter(Boolean);
+const platforms = platformsForArticle(a.slug);
 const terms = a.terms.map((id) => TERMS.find((t) => t.id === id)!).filter(Boolean);
 // Related: same topic first, then shared services and glossary terms; ties keep the data order.
 const score = (x: typeof a) => (x.topic.en === a.topic.en ? 3 : 0) + x.services.filter((s) => a.services.includes(s)).length * 2 + x.terms.filter((t) => a.terms.includes(t)).length;
@@ -37,7 +39,7 @@ const schema = [{
   ...(sources.length ? { citation: sources.map((x) => ({ '@type': 'WebPage', name: x.label[lang], url: x.url })) } : {}),
 }, faqSchema(a.faqs[lang])];
 ---
-<Base lang={lang} page="insights" title={a.title[lang]} description={a.desc[lang]} paths={paths} schema={schema} crumbs={crumbs} ogType="article">
+<Base lang={lang} page="insights" title={a.title[lang]} description={a.desc[lang]} paths={paths} schema={schema} crumbs={crumbs} ogType="article" held={!isOpen(a)}>
   <article class="ar">
     <header class="section ar__hero">
       <div class="container ar__col">
@@ -76,7 +78,7 @@ const schema = [{
     <Faq title={L.faq} items={a.faqs[lang]} />
     <section class="section ar__rel" aria-label={L.svc}>
       <div class="container ar__grid">
-        <div><h2 class="ar__h2">{L.svc}</h2><ul role="list" class="ar__links">{services.map((s) => <li><a href={serviceHref(lang, s.id)}>{s.name[lang]}</a></li>)}</ul></div>
+        <div><h2 class="ar__h2">{L.svc}</h2><ul role="list" class="ar__links">{platforms.map((p) => <li><a href={serviceHref(lang, p.id)}>{p.h1[lang]}</a></li>)}{services.map((s) => <li><a href={serviceHref(lang, s.id)}>{s.name[lang]}</a></li>)}</ul></div>
         <div><h2 class="ar__h2">{L.more}</h2><ul role="list" class="ar__links">{others.map((x) => <li><a href={articleHref(lang, x.slug)}>{x.h1[lang]}</a></li>)}<li><a href={href(lang, 'glossary')}>{L.glossary}</a></li></ul></div>
       </div>
     </section>
@@ -90,6 +92,7 @@ const schema = [{
   .ar__h1 { font-size: var(--fs-h1); line-height: 1.12; letter-spacing: var(--track-tight); }
   :global([dir='rtl']) .ar__h1 { letter-spacing: 0; line-height: 1.35; }
   .ar__meta { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); font-size: var(--fs-small); color: var(--text-muted); margin: 0; }
+  @media (max-width: 767px) { .ar__meta span:first-child { flex-basis: 100%; } } /* fixed line count while fonts load (CLS) */
   .ar__short { border-inline-start: 4px solid var(--accent); padding: var(--s-4) var(--s-5); background: var(--surface); border-radius: 0 12px 12px 0; display: grid; gap: var(--s-2); }
   :global([dir='rtl']) .ar__short { border-radius: 12px 0 0 12px; }
   .ar__short p:last-child { font-size: var(--fs-lead); line-height: 1.65; color: var(--text-strong); }

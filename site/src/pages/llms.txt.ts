@@ -3,6 +3,7 @@
 import { SITE } from '../config/site';
 import { href, serviceHref, articleHref, caseHref } from '../i18n/paths';
 import { SERVICES, DISCIPLINES } from '../data/services';
+import { PLATFORMS } from '../data/platforms';
 import { ARTICLES } from '../data/articles';
 import { CASES } from '../data/cases';
 const u = (p: string) => new URL(p, SITE.url).href;
@@ -23,6 +24,8 @@ export function GET() {
     '',
     '## Services',
     ...DISCIPLINES.flatMap((d) => [`### ${d.name.en} (${d.name.ar})`, ...d.services.map((s) => `- [${s.name.en}](${u(serviceHref('en', s.id))}) | [${s.name.ar}](${u(serviceHref('ar', s.id))}): ${s.summary.en}`)]), '',
+    '### Paid ads by platform',
+    ...PLATFORMS.map((p) => `- [${p.h1.en}](${u(serviceHref('en', p.id))}) | [${p.h1.ar}](${u(serviceHref('ar', p.id))}): ${p.desc.en}`), '',
     '## Markets',
     `- [Digital marketing for brands in Saudi Arabia](${u(href('en', 'saudi'))}) | [التسويق الرقمي في السعودية](${u(href('ar', 'saudi'))})`,
     `- [Digital marketing for brands in Egypt](${u(href('en', 'egypt'))}) | [التسويق الرقمي في مصر](${u(href('ar', 'egypt'))})`, '',

@@ -4,6 +4,7 @@ import { SITE } from '../config/site';
 import { serviceHref, articleHref, caseHref, href } from '../i18n/paths';
 import { SERVICES } from '../data/services';
 import { SERVICE_SEO } from '../data/serviceSeo';
+import { PLATFORMS } from '../data/platforms';
 import { MARKETS } from '../data/markets';
 import { ARTICLES } from '../data/articles';
 import { TERMS } from '../data/glossary';
@@ -18,6 +19,10 @@ export function GET() {
       const seo = SERVICE_SEO.find((x) => x.id === s.id);
       out.push(`## ${s.name[lang]}`, u(serviceHref(lang, s.id)), '', seo ? seo.lead[lang] : s.summary[lang], '', ...s.includes[lang].map((x) => `- ${x}`), '');
       if (seo) for (const f of seo.faqs[lang]) out.push(`Q: ${f.q}`, `A: ${f.a}`, '');
+    }
+    for (const p of PLATFORMS) {
+      out.push(`## ${p.h1[lang]}`, u(serviceHref(lang, p.id)), '', p.lead[lang], '', ...[...p.types[lang], ...p.steps[lang], ...p.watch[lang]].map((x) => `- ${x.h}: ${x.p}`), '');
+      for (const f of p.faqs[lang]) out.push(`Q: ${f.q}`, `A: ${f.a}`, '');
     }
     for (const m of MARKETS) { out.push(`## ${m.h1[lang]}`, u(href(lang, m.key)), '', m.lead[lang], '', ...m.notes[lang].map((n) => `- ${n.h}: ${n.p}`), ''); for (const f of m.faqs[lang]) out.push(`Q: ${f.q}`, `A: ${f.a}`, ''); }
     out.push(lang === 'en' ? '## Case studies' : '## دراسات الحالة', lang === 'en' ? 'Results from projects led by members of the SayTamm team, including work delivered at other agencies.' : 'مشاريع قادها أعضاء من فريق قول تم، ومنها أعمال نُفّذت في وكالات أخرى.', '');
