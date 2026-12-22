@@ -38,7 +38,7 @@ SayTamm is a digital marketing & performance agency. This repo holds the website
 1. Teasers «قولها» (V01): done in another session; the owner supplied the three masters (`handover/launch-film/teasers/`). Their source is not in this repo.
 2. «قاموس الفلوس» (V05): episodes 01–04 built; v2 (real stock, colour, VO cues) is `film/money2/`, v1 (type only) is `film/money/`. Episodes 02–04 still need their VO takes (`film/money2/VO_SCRIPTS.md`). Next episodes from the plan: new vs returning customer, the Boost button, wasted spend, CTR alone.
 3. Filming days for the human series (The Relay, Meet the 30, founder, sketches) need the owner's footage and consent; use the owner's folders on this machine for any material they point to.
-4. Owner decisions still open: Tamm Sprint price (none shown until approved), client approval of each testimonial's new wording and the person's role (D-049), launch date, who appears on camera, publishing our own ad numbers and the test budget, the CTA, dialect per platform, campaign line (D-023), client approvals for any new case.
+4. Owner decisions still open: Tamm Sprint price (none shown until approved), each testimonial person's role/title (wording approved, D-057), launch date, who appears on camera, publishing our own ad numbers and the test budget, the CTA, dialect per platform, campaign line (D-023), client approvals for any new case.
 
 ## Setting up a new machine
 
