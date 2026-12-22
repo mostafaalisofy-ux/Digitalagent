@@ -93,11 +93,13 @@ for page in PAGES:
     open(f'{OUT}/{page}', 'w', encoding='utf-8').write(html)
 
 # Entry page = English home at depth 0, without the document wrapper (the host adds it).
-entry = rewrite(open(f'{SRC}/en/index.html', encoding='utf-8').read(), 0, 'en')
+# entry = the Arabic home (Arabic is the default language, D-049). The host strips <html>, so dir/lang are set by a first script.
+entry = rewrite(open(f'{SRC}/ar/index.html', encoding='utf-8').read(), 0, 'ar')
 entry = re.sub(r'<title>[^<]*</title>', '<title>SayTamm Website</title>', entry, count=1)
 entry = re.sub(r'<!doctype html>', '', entry, flags=re.I)
 entry = re.sub(r'</?html[^>]*>|</?head>|</?body[^>]*>', '', entry)
 entry = re.sub(r'<meta charset="[^"]*"\s*/?>|<meta name="viewport"[^>]*>', '', entry)
+entry = '<script>document.documentElement.lang="ar";document.documentElement.dir="rtl"</script>' + entry
 open(f'{OUT}/index.html', 'w', encoding='utf-8').write(entry)
 
 for u in sorted(USED):   # only the media the included pages use
