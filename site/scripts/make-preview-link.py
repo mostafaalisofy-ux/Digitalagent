@@ -29,9 +29,9 @@ os.makedirs(OUT)
 PAGES = sorted(os.path.relpath(os.path.join(r, 'index.html'), SRC).replace(os.sep, '/')
                for lang in ('en', 'ar') for r, _, fs in os.walk(f'{SRC}/{lang}') if 'index.html' in fs)
 # The preview host holds at most 511 files per version. The full site is about 760 (220 pages, 540 media files),
-# so the preview leaves out the individual Insights guides (the Insights index and the glossary stay) and the
+# so the preview leaves out the individual Insights guides (the Insights index stays; the glossary joined them on 2026-12-22) and the
 # films on Work in motion (their posters stay). Both are on the real site.
-SKIP_PAGE = re.compile(r'^(en|ar)/insights/(?!index\.html$|glossary/)')
+SKIP_PAGE = re.compile(r'^(en|ar)/insights/(?!index\.html$)')   # the glossary joined the guides (file limit, 2026-12-22)
 SKIP_ASSET = re.compile(r'^media/work-motion/.*\.mp4$')
 PAGES = [p for p in PAGES if not SKIP_PAGE.match(p)]
 ATTR = re.compile(r'(href|src|poster|data-poster|data-src|data-src-m)="(/[^"]*)"')
@@ -55,7 +55,7 @@ def rewrite(html: str, depth: int, lang: str) -> str:
     def srcset(m):
         parts = []
         items = [x for x in m.group(1).split(',') if x.strip()]
-        if len(items) > 1: items = [x for x in items if not x.strip().split(' ')[0].endswith('-s.webp')] or items   # file limit: drop the small phone sizes
+        if len(items) > 1: items = [x for x in items if not re.search(r'(-s|-1200)\.webp$', x.strip().split(' ')[0])] or items   # file limit: drop the small phone/1200 px sizes
         for part in items:
             bits = part.strip().split(' ', 1)
             if bits[0].startswith('/'): note(bits[0]); bits[0] = rel(bits[0], depth)
