@@ -17,8 +17,8 @@ export const SPRINT = {
   meta: {
     title: { en: 'Tamm Sprint: a 30-day ads sprint for online stores | SayTamm', ar: 'Tamm Sprint: ‏30 يوماً من الإعلانات لمتجرك الإلكتروني | قول تم' } as T,
     desc: {
-      en: 'A 30-day sprint for online stores with no long-term contract: a tracking audit and your real cost per order in week one, then senior media buyers, 8 Arabic ad creatives and a weekly sales report.',
-      ar: 'برنامج لمدة 30 يوماً للمتاجر الإلكترونية بلا عقد طويل: مراجعة للتتبّع وحساب التكلفة الحقيقية للطلب في الأسبوع الأول، ثم ميديا باير متمرّسون و8 إعلانات بالعربية وتقرير مبيعات أسبوعي.',
+      en: 'A 30-day ads sprint for online stores, no long contract: a tracking audit and your real cost per order, senior media buyers, 8 Arabic ad creatives.',
+      ar: 'برنامج 30 يوماً للمتاجر الإلكترونية بلا عقد طويل: مراجعة التتبّع والتكلفة الحقيقية للطلب، وميديا باير متمرّسون، و8 إعلانات بالعربية، وتقرير أسبوعي.',
     } as T,
   },
   hero: {
