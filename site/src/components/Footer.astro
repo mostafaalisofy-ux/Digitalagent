@@ -6,18 +6,20 @@ import { href, other, serviceHref, type PageKey } from '../i18n/paths';
 import { SERVICES } from '../data/services';
 import { t } from '../i18n/ui';
 import { profileAttrs } from '../data/profile';
-interface Props { lang: Lang; page: PageKey; altHref?: string }
-const { lang, page, altHref } = Astro.props;
+import { SPRINT } from '../data/sprint';
+// minimal (Tamm Sprint landing page): only the bottom line (legal + privacy), no navigation columns.
+interface Props { lang: Lang; page: PageKey; altHref?: string; minimal?: boolean }
+const { lang, page, altHref, minimal = false } = Astro.props;
 const d = t(lang);
 const alt = other(lang);
 const year = new Date().getFullYear();
 const AR = lang === 'ar';
-const nav: [PageKey, string][] = [['work', d.nav.work], ['motion', d.nav.motion], ['services', d.nav.services], ['insights', AR ? 'مقالات' : 'Insights'], ['glossary', AR ? 'قاموس التسويق' : 'Glossary'], ['about', d.nav.about], ['contact', d.nav.contact]];
+const nav: [PageKey, string][] = [['sprint', SPRINT.nav[lang]], ['work', d.nav.work], ['motion', d.nav.motion], ['services', d.nav.services], ['insights', AR ? 'مقالات' : 'Insights'], ['glossary', AR ? 'قاموس التسويق' : 'Glossary'], ['about', d.nav.about], ['contact', d.nav.contact]];
 const markets: [PageKey, string][] = [['saudi', AR ? 'التسويق الرقمي في السعودية' : 'Digital marketing in Saudi Arabia'], ['egypt', AR ? 'التسويق الرقمي في مصر' : 'Digital marketing in Egypt']];
 ---
 <footer class="ftr">
   <div class="container">
-    <div class="ftr__top">
+    {!minimal && <div class="ftr__top">
       <div class="ftr__brand">
         <a href={href(lang)} aria-label={d.nav.home}><Logo variant="signature" height={52} decorative /></a>
         <p class="ftr__line" lang={lang}>{d.footer.line}</p>
@@ -43,7 +45,7 @@ const markets: [PageKey, string][] = [['saudi', AR ? 'التسويق الرقم�
         <h2 class="ftr__h">{d.footer.lang}</h2>
         <a href={altHref ?? href(alt, page)} hreflang={alt} lang={alt} data-track="language_switch">{d.nav.switch}</a>
       </div>
-    </div>
+    </div>}
     <div class="ftr__bottom">
       <p>© {year} SayTamm · <bdi lang="ar">قول تم</bdi>. {d.footer.rights} <a class="ftr__legal" href={href(lang, 'privacy')} aria-current={page === 'privacy' ? 'page' : undefined}>{d.footer.privacy}</a>{ANALYTICS.on && <> · <a class="ftr__legal" href={href(lang, 'privacy')} data-consent-open>{lang === 'ar' ? 'إعدادات ملفات تعريف الارتباط' : 'Cookie settings'}</a></>}</p>
       <p class="latin">saytamm.com</p>

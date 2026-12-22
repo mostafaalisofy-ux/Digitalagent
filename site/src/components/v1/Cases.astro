@@ -8,7 +8,15 @@ import { V1, v1src } from '../../data/v1assets';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const c = v1(lang).cases;
-const SHOW: [string, string][] = [['ks-furniture', 'stk_ks_cushion'], ['fashion-beauty-scale', 'stk_cs_unbox'], ['electronics-q4', 'stk_cs_shop']];
+// pictures (owner audit 2026-12-22: real client work wherever we have it). Fashion & beauty: the team's own product photography
+// from that work (cases.ts visual). K.S Furniture's work is designed posts with type (would be cut by this crop) and the
+// electronics case has no client imagery, so those two keep stock photography, and the note says so.
+const IMG: Record<string, { src: string; w: number; h: number }> = {
+  'stk_ks_cushion': { src: v1src('stk_ks_cushion'), w: V1['stk_ks_cushion'][0], h: V1['stk_ks_cushion'][1] },
+  'fashion-02': { src: '/work/fashion-02.webp', w: 549, h: 824 },
+  'stk_cs_shop': { src: v1src('stk_cs_shop'), w: V1['stk_cs_shop'][0], h: V1['stk_cs_shop'][1] },
+};
+const SHOW: [string, string][] = [['ks-furniture', 'stk_ks_cushion'], ['fashion-beauty-scale', 'fashion-02'], ['electronics-q4', 'stk_cs_shop']];
 ---
 <section class="section cs" aria-labelledby="cs-title">
   <div class="container">
@@ -20,7 +28,7 @@ const SHOW: [string, string][] = [['ks-furniture', 'stk_ks_cushion'], ['fashion-
         const k = getCase(slug); const top = k.kpis[0];
         return (
           <article class="cs__card" data-reveal style={`--delay:${i * 90}ms`}>
-            <img src={v1src(pic)} width={V1[pic][0]} height={V1[pic][1]} alt="" loading="lazy" decoding="async" />
+            <img src={IMG[pic].src} width={IMG[pic].w} height={IMG[pic].h} alt="" loading="lazy" decoding="async" />
             <div class="cs__body">
               <p class="cs__meta">{k.sector[lang]}{k.period ? <> · <bdi>{k.period[lang]}</bdi></> : null}</p>
               <p class="cs__fig latin"><bdi>{top.value}</bdi></p>

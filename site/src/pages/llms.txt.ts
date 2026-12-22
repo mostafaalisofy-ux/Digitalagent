@@ -22,6 +22,8 @@ export function GET() {
     `- Website: ${SITE.url}`,
     `- Email: ${SITE.email}`,
     '',
+    '## Entry offer',
+    `- [Tamm Sprint](${u(href('en', 'sprint'))}) | [Tamm Sprint بالعربية](${u(href('ar', 'sprint'))}): a 30-day sprint for online stores with no long-term contract: a tracking audit and the store’s real cost per order in week one, then senior media buyers, 8 Arabic ad creatives and a weekly sales report; on day 30 the client decides whether to continue monthly.`, '',
     '## Services',
     ...DISCIPLINES.flatMap((d) => [`### ${d.name.en} (${d.name.ar})`, ...d.services.map((s) => `- [${s.name.en}](${u(serviceHref('en', s.id))}) | [${s.name.ar}](${u(serviceHref('ar', s.id))}): ${s.summary.en}`)]), '',
     '### Paid ads by platform',

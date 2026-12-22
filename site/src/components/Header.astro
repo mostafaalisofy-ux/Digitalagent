@@ -3,10 +3,13 @@ import Logo from './Logo.astro';
 import { type Lang } from '../config/site';
 import { href, other, type PageKey } from '../i18n/paths';
 import { t } from '../i18n/ui';
-interface Props { lang: Lang; page: PageKey; altHref?: string }
-const { lang, page, altHref } = Astro.props;
+import { SPRINT, SPRINT_SERVICE } from '../data/sprint';
+// minimal (Tamm Sprint landing page, 2026-12-22): no navigation links or menu, one call to action, so an ad visitor has one path.
+interface Props { lang: Lang; page: PageKey; altHref?: string; minimal?: boolean }
+const { lang, page, altHref, minimal = false } = Astro.props;
 const d = t(lang);
 const links: { key: PageKey; label: string; to: string }[] = [
+  { key: 'sprint', label: SPRINT.nav[lang], to: href(lang, 'sprint') },
   { key: 'work', label: d.nav.work, to: href(lang, 'work') },
   { key: 'motion', label: d.nav.motion, to: href(lang, 'motion') },
   { key: 'services', label: d.nav.services, to: href(lang, 'services') },
@@ -22,13 +25,13 @@ const alt = other(lang);
       <!-- Symbol only: no lockup until the drawn "SayTamm" wordmark exists (D-008, OQ-05) -->
       <Logo variant="signature" height={34} decorative />
     </a>
-    <nav class="hdr__nav" aria-label={lang === 'ar' ? 'الرئيسية' : 'Primary'}>
+    {!minimal && <nav class="hdr__nav" aria-label={lang === 'ar' ? 'الرئيسية' : 'Primary'}>
       <ul role="list">
         {links.map((l) => (
           <li><a class="hdr__link" href={l.to} aria-current={l.key === page ? 'page' : undefined}>{l.label}</a></li>
         ))}
       </ul>
-    </nav>
+    </nav>}
     <div class="hdr__actions">
       <button class="hdr__theme" type="button" data-theme-toggle data-track="theme_switch"
         data-l-light={lang === 'ar' ? 'التبديل إلى الوضع الفاتح' : 'Switch to light mode'} data-l-dark={lang === 'ar' ? 'التبديل إلى الوضع الداكن' : 'Switch to dark mode'}
@@ -37,16 +40,18 @@ const alt = other(lang);
         <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
       </button>
       <a class="hdr__lang" href={altHref ?? href(alt, page)} hreflang={alt} lang={alt} data-track="language_switch">{d.nav.switch}<span class="sr-only" lang={lang}> — {d.nav.switchLabel}</span></a>
-      <a class="btn btn--primary hdr__cta" href={href(lang, 'contact')} data-track="cta_click" data-cta-id="start_project" data-cta-location="header">{d.nav.cta}</a>
-      <button class="hdr__burger" type="button" aria-expanded="false" aria-controls="menu" data-menu-open>
+      {minimal
+        ? <a class="btn btn--primary hdr__cta" href={`${href(lang, 'contact')}?service=${SPRINT_SERVICE}`} data-track="cta_click" data-cta-id="sprint_start" data-cta-location="header">{SPRINT.cta[lang]}</a>
+        : <a class="btn btn--primary hdr__cta" href={href(lang, 'contact')} data-track="cta_click" data-cta-id="start_project" data-cta-location="header">{d.nav.cta}</a>}
+      {!minimal && <button class="hdr__burger" type="button" aria-expanded="false" aria-controls="menu" data-menu-open>
         <span class="visually-hidden">{d.nav.menu}</span><span class="bars" aria-hidden="true"></span>
-      </button>
+      </button>}
     </div>
   </div>
 
 </header>
 <!-- Sibling of <header>: the header's backdrop-filter would otherwise become the containing block for position:fixed -->
-  <div class="menu" id="menu" hidden data-menu>
+  {!minimal && <div class="menu" id="menu" hidden data-menu>
   <div class="container menu__in">
     <ol role="list" class="menu__list">
       {links.map((l, i) => (
@@ -58,7 +63,7 @@ const alt = other(lang);
       <a class="link-diag" href={altHref ?? href(alt, page)} hreflang={alt} lang={alt}>{d.nav.switch}</a>
     </div>
   </div>
-</div>
+</div>}
 
 <script>
   // Light / dark switch: flips the root attribute the whole theme hangs on (styles/motion.css) and remembers it in this browser.
@@ -129,15 +134,17 @@ const alt = other(lang);
   const onScroll = () => hdr.classList.toggle('is-solid', window.scrollY > 12);
   onScroll(); addEventListener('scroll', onScroll, { passive: true });
 
-  const btn = document.querySelector<HTMLButtonElement>('[data-menu-open]')!;
-  const menu = document.querySelector<HTMLElement>('[data-menu]')!;
-  const setOpen = (open: boolean) => {
-    btn.setAttribute('aria-expanded', String(open));
-    document.documentElement.style.overflow = open ? 'hidden' : '';
-    if (open) { menu.hidden = false; requestAnimationFrame(() => menu.classList.add('is-open')); hdr.classList.add('is-solid'); }
-    else { menu.classList.remove('is-open'); menu.hidden = true; onScroll(); }
-  };
-  btn.addEventListener('click', () => setOpen(btn.getAttribute('aria-expanded') !== 'true'));
-  menu.querySelectorAll('[data-menu-link]').forEach((a) => a.addEventListener('click', () => setOpen(false)));
-  addEventListener('keydown', (e) => { if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { setOpen(false); btn.focus(); } });
+  const btn = document.querySelector<HTMLButtonElement>('[data-menu-open]');
+  const menu = document.querySelector<HTMLElement>('[data-menu]');
+  if (btn && menu) {   // the minimal header (Tamm Sprint landing) has no menu
+    const setOpen = (open: boolean) => {
+      btn.setAttribute('aria-expanded', String(open));
+      document.documentElement.style.overflow = open ? 'hidden' : '';
+      if (open) { menu.hidden = false; requestAnimationFrame(() => menu.classList.add('is-open')); hdr.classList.add('is-solid'); }
+      else { menu.classList.remove('is-open'); menu.hidden = true; onScroll(); }
+    };
+    btn.addEventListener('click', () => setOpen(btn.getAttribute('aria-expanded') !== 'true'));
+    menu.querySelectorAll('[data-menu-link]').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { setOpen(false); btn.focus(); } });
+  }
 </script>

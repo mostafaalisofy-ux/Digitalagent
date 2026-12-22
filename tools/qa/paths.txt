@@ -24,3 +24,5 @@
 /en/work/electronics-q4/
 /en/work/fashion-beauty-scale/
 /en/work/ks-furniture/
+/en/tamm-sprint/
+/ar/tamm-sprint/

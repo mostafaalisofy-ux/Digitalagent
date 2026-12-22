@@ -8,7 +8,7 @@ Date: 2026-11-07. **Prepared, not deployed.** Nothing has been published and no 
 
 | File | What it does |
 |---|---|
-| `site/public/_redirects` | `/` and `/index.html` → `/en/` (301); `/en` → `/en/`, `/ar` → `/ar/` |
+| `site/public/_redirects` | `/` and `/index.html` → `/ar/` (301, Arabic is the default since D-049); `/en` → `/en/`, `/ar` → `/ar/` |
 | `site/public/_headers` | Security headers on every page (CSP, X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy, COOP); `X-Robots-Tag: noindex` on every `*.pages.dev` address; long caching for `/_astro/*` and fonts, one week for images |
 | `site/.nvmrc` | Node 22.23.4 (Cloudflare reads it) |
 
@@ -31,9 +31,40 @@ Both files are copied into `dist/` by the build. **Tested locally with Cloudflar
    Leave it **unset for Preview**. Result: production builds are indexable with pending figures hidden; every preview build stays staging (noindex, preview bar).
 5. Save and deploy. The first build downloads the Satoshi font from Fontshare (allowed by its licence for self-hosting; the files are not in Git).
 
+## 1b. Contact form: sending enquiries (needs the owner's accounts)
+
+The form POSTs to `/api/brief` (`site/functions/api/brief.ts`, a Pages Function deployed with the site). The function emails each enquiry to the team through Resend, with the visitor's address as Reply-To. It stores nothing.
+
+Until the variables below are set, the function answers 503 and the form falls back to opening the visitor's email app, as before, so no enquiry is lost.
+
+The function was tested locally with `wrangler pages dev` (v4.176) for these cases:
+- A valid enquiry is accepted.
+- An enquiry with a missing field is rejected, and so is an invalid email.
+- A post from another site is refused.
+- An over-long message is refused.
+- A filled honeypot field is dropped silently.
+- An unconfigured function falls back to the email app.
+
+The success panel and the fallback were both checked in a phone browser, in English and Arabic.
+
+1. Create a Resend account and add the domain `saytamm.com`. Add the DNS records Resend shows (SPF/DKIM) when the domain is moved (section 3).
+2. Pages project → **Settings → Variables and secrets → Production**:
+
+| Name | Type | Value |
+|---|---|---|
+| `RESEND_API_KEY` | Secret | the Resend API key (never in Git or chat) |
+| `BRIEF_TO` | Plain text | the inbox that receives enquiries, e.g. `info@saytamm.com` (several: comma-separated) |
+| `BRIEF_FROM` | Plain text | optional; default `SayTamm website <website@saytamm.com>` |
+
+3. Redeploy, then send one test enquiry from the live site.
+
+Do not set `BRIEF_DRY_RUN` in production: it is a local testing switch that accepts enquiries without sending them.
+
+The privacy notice already describes the delivery service. Analytics receives a `generate_lead` event on each successful send.
+
 ## 2. Check the `pages.dev` address
 
-Open `https://<project>.pages.dev/` and check: redirects to `/en/`, both languages, the form opens the email app, `/robots.txt` says `Allow: /` with the sitemap, response headers include `x-robots-tag: noindex` (so this address never competes with the real domain in search).
+Open `https://<project>.pages.dev/` and check: redirects to `/ar/`, both languages, the form (before step 5 it falls back to opening the email app; after it, it sends), `/robots.txt` says `Allow: /` with the sitemap, response headers include `x-robots-tag: noindex` (so this address never competes with the real domain in search).
 
 ## 3. Domain (needs the owner, changes DNS)
 

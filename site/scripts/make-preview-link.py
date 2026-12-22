@@ -2,7 +2,7 @@
 """Turn dist-artifact/ into a self-contained bundle for a claude.ai preview link (preview-link/).
 
 Why a separate bundle:
-- The preview host only allows fonts from Google Fonts. Cairo (the site's Arabic face) is on Google
+- The preview host only allows fonts from Google Fonts. IBM Plex Sans Arabic (the site's Arabic face) is on Google
   Fonts; Satoshi is not, and its licence (ITF FFL) does not allow uploading it to a third-party
   platform, so the preview uses a labelled Google Fonts stand-in. The real site keeps Satoshi.
 - Pages are served from a sub-path, so every root-absolute URL is rewritten to a relative one.
@@ -15,10 +15,10 @@ OUT = 'preview-link'
 STANDIN = 'Figtree'
 FONTS_LINK = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
               '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-              '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800'
+              '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700'
               f'&family={STANDIN.replace(" ", "+")}:wght@400;500;700&display=swap">')
 OVERRIDE = ('<style>:root:root{color-scheme:dark;--font-en:"Satoshi","%s",ui-sans-serif,system-ui,sans-serif;'
-            '--font-ar:"Cairo","%s",ui-sans-serif,system-ui,sans-serif}</style>') % (STANDIN, STANDIN)
+            '--font-ar:"IBM Plex Sans Arabic","%s",ui-sans-serif,system-ui,sans-serif}</style>') % (STANDIN, STANDIN)
 NOTE = {'en': ' · Typeface shown is a preview stand-in for Satoshi · the individual guides and the client films are on the live site only', 'ar': ' · الخط الإنجليزي هنا بديل مؤقت لخط Satoshi · الأدلة التفصيلية وأفلام العملاء على الموقع الحقيقي فقط'}
 
 if not os.path.isdir(SRC):
@@ -29,9 +29,9 @@ os.makedirs(OUT)
 PAGES = sorted(os.path.relpath(os.path.join(r, 'index.html'), SRC).replace(os.sep, '/')
                for lang in ('en', 'ar') for r, _, fs in os.walk(f'{SRC}/{lang}') if 'index.html' in fs)
 # The preview host holds at most 511 files per version. The full site is about 760 (220 pages, 540 media files),
-# so the preview leaves out the individual Insights guides (the Insights index and the glossary stay) and the
+# so the preview leaves out the individual Insights guides (the Insights index stays; the glossary joined them on 2026-12-22) and the
 # films on Work in motion (their posters stay). Both are on the real site.
-SKIP_PAGE = re.compile(r'^(en|ar)/insights/(?!index\.html$|glossary/)')
+SKIP_PAGE = re.compile(r'^(en|ar)/insights/(?!index\.html$)')   # the glossary joined the guides (file limit, 2026-12-22)
 SKIP_ASSET = re.compile(r'^media/work-motion/.*\.mp4$')
 PAGES = [p for p in PAGES if not SKIP_PAGE.match(p)]
 ATTR = re.compile(r'(href|src|poster|data-poster|data-src|data-src-m)="(/[^"]*)"')
@@ -55,7 +55,7 @@ def rewrite(html: str, depth: int, lang: str) -> str:
     def srcset(m):
         parts = []
         items = [x for x in m.group(1).split(',') if x.strip()]
-        if len(items) > 1: items = [x for x in items if not x.strip().split(' ')[0].endswith('-s.webp')] or items   # file limit: drop the small phone sizes
+        if len(items) > 1: items = [x for x in items if not re.search(r'(-s|-1200)\.webp$', x.strip().split(' ')[0])] or items   # file limit: drop the small phone/1200 px sizes
         for part in items:
             bits = part.strip().split(' ', 1)
             if bits[0].startswith('/'): note(bits[0]); bits[0] = rel(bits[0], depth)
@@ -67,7 +67,7 @@ def rewrite(html: str, depth: int, lang: str) -> str:
     html = re.sub(r'srcset="([^"]*)"', srcset, html)
     html = html.replace('_astro/', 'assets/')
     html = re.sub(r'<link rel="preload"[^>]*satoshi[^>]*>', '', html)          # no Satoshi in the bundle
-    html = re.sub(r'<link[^>]*fonts/cairo[^>]*>', '', html)                    # Arabic font comes from Google Fonts here
+    html = re.sub(r'<link[^>]*fonts/(cairo|plex-arabic)[^>]*>', '', html)      # Arabic font (IBM Plex Sans Arabic) comes from Google Fonts here
     html = re.sub(r'@font-face\{[^}]*\}', '', html)                          # inline faces too: fonts come from Google Fonts here
     html = re.sub(r'<link rel="icon"[^>]*>', '', html)                         # host provides the tab icon
     html = html.replace('</title>', '</title>' + FONTS_LINK + OVERRIDE, 1)

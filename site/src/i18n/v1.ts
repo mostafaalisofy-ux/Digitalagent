@@ -60,13 +60,30 @@ export const JOURNEY: { title: T; text: T; img: string }[] = [
   { img: 'stk_reporting', title: { en: 'Reporting', ar: 'التقارير' }, text: { en: 'Reports that end with the next decision.', ar: 'تقارير تنتهي بالقرار التالي.' } },
 ];
 
-export const QUOTES: { q: string; who: string }[] = [
-  { q: 'SayTamm helped us build a real digital presence from scratch. Within a few months, our brand was visible across all platforms, and we started getting serious inquiries.', who: 'DC BLOCK' },
-  { q: 'From branding to performance campaigns, SayTamm handled everything with precision. The results exceeded our expectations in both reach and sales.', who: 'Musalli Jewelry' },
-  { q: 'SayTamm gave our marketing a clear direction and executed it with precision. We’ve seen stronger brand presence, better audience targeting, and a steady flow of high-quality leads.', who: 'Alqimma Equipment' },
-  { q: 'Working with SayTamm helped us transform our digital presence and generate qualified leads consistently. The team is proactive, creative, and truly understands business needs.', who: 'BITUMAT' },
-  { q: 'SayTamm elevated our brand positioning and delivered high-quality content that reflects our identity perfectly.', who: 'ALTOPIANO' },
-  { q: 'Professional team with strong execution. Our campaigns became more structured, and we started seeing measurable ROI within a short time.', who: 'K.S Furniture' },
+// Client testimonials, one wording per language (owner's text, 2026-12-22; supersedes the English-only quotes, D-025).
+// Client names stay in Latin letters in both languages, as in the Arabic profile. Quote marks are added by Quotes.astro.
+// Approval gate (owner audit 2026-12-22): a quote is shown on the live site only once its client has approved this exact
+// wording (`approved: true`). Until then it shows only in preview builds, tagged as pending. `role` (the person's title) is
+// added only once the client confirms it, e.g. role: { en: 'Marketing Manager', ar: 'مدير التسويق' }.
+export const QUOTES: { q: T; who: string; approved: boolean; role?: T }[] = [
+  { who: 'DC BLOCK', approved: false, q: {
+    en: 'We barely existed online. A few months in, we were on every platform and getting serious enquiries, not just likes.',
+    ar: 'كنا تقريبًا مالنا وجود أونلاين. خلال كم شهر صرنا موجودين على كل المنصات، وبدأت توصلنا استفسارات جادة فعلًا، مش مجرد لايكات.' } },
+  { who: 'Musalli Jewelry', approved: false, q: {
+    en: 'From branding to campaigns, I never had to chase them. The reach and sales came in above what we expected.',
+    ar: 'اشتغلوا معنا من الهوية لين الحملات. أكثر شي عجبني إني ما احتجت أتابع وراهم، وكل شي يوصل مضبوط. والنتيجة في الوصول والمبيعات كانت فوق اللي توقعناه.' } },
+  { who: 'Alqimma Equipment', approved: false, q: {
+    en: 'We were marketing without a direction. They told us exactly who to target, and the leads started coming from people who actually needed equipment.',
+    ar: 'كان عندنا تسويق بس بدون اتجاه. الفريق حدد لنا مين نستهدف وليش، وصارت توصلنا طلبات من عملاء فعلًا يبون معدات، مش أي أحد.' } },
+  { who: 'BITUMAT', approved: false, q: {
+    en: 'They move before you ask. Our digital presence changed, and qualified leads now come in steadily.',
+    ar: 'فريق يبادر قبل لا تطلب. حضورنا الرقمي تغير بشكل واضح، والطلبات المؤهلة صارت توصلنا بانتظام.' } },
+  { who: 'ALTOPIANO', approved: false, q: {
+    en: 'They got the feel of the restaurant from the first meeting. The content looks like us, and we didn’t have to explain much.',
+    ar: 'فهموا روح المطعم من أول اجتماع. المحتوى يشبهنا، وما احتجنا نشرح كثير.' } },
+  { who: 'K.S Furniture', approved: false, q: {
+    en: 'Our campaigns used to be all over the place. Now there’s a plan, and we saw a return we could measure fairly quickly.',
+    ar: 'قبلهم كانت حملاتنا عشوائية. صار فيه ترتيب وخطة، وشفنا عائد نقدر نقيسه خلال وقت قصير.' } },
 ];
 
 const COPY = {
@@ -86,9 +103,9 @@ const COPY = {
       vision: ['Our vision', 'To make «Tamm» the standard brands in the region expect from their marketing: every brief answered quickly, every campaign judged by what it moves.'],
       name: 'In everyday Gulf Arabic, «qul tamm» is what you hear when a request is as good as done. You tell us the goal; we take responsibility for getting there.',
       card: 'Meet Tamm. He says it; the team Tamms it.' },
-    facts: [['2021', 'Founded'], ['30', 'People on the team'], ['20+', 'Industries in the team’s track record'], ['5', 'Markets in the team’s track record']],
+    facts: [['20+', 'Industries in the team’s track record'], ['5', 'Markets in the team’s track record'], ['200+', 'Brands in the founder’s track record'], ['15+', 'Years of founder leadership in digital marketing']],
     work: { eyebrow: 'Show me the work', title: 'Work, by industry.', all: 'See all client work', tabs: 'Industries' },
-    cases: { eyebrow: 'Case studies', title: 'The work, measured.', body: 'Each figure says what it measures and where it comes from. ROAS is revenue divided by ad spend, not profit.', read: 'Read the case', measured: 'How it was measured', photo: 'Photography: stock, for illustration.' },
+    cases: { eyebrow: 'Case studies', title: 'The work, measured.', body: 'Each figure says what it measures and where it comes from. ROAS is revenue divided by ad spend, not profit.', read: 'Read the case', measured: 'How it was measured', photo: 'Photography on the K.S Furniture and electronics cards: stock, for illustration. Fashion & beauty: the team’s own work.' },
     journey: { eyebrow: 'Working with us', title: 'From the brief to the next decision.' },
     quotes: { eyebrow: 'In their words', title: 'What clients say.' },
     end: { eyebrow: 'Where the team has worked', title: ['Tell us the goal.', 'We take it from there.'],
@@ -111,9 +128,9 @@ const COPY = {
       vision: ['رؤيتنا', 'أن تصبح «تم» هي المعيار الذي تنتظره العلامات في المنطقة من تسويقها: كل طلب يُجاب بسرعة، وكل حملة تُقاس بما تحققه.'],
       name: 'في اللهجة الخليجية، «قول تم» هي ما تسمعه حين يصبح طلبك في حكم المنجَز. أخبرنا بالهدف، ونحن نتحمّل مسؤولية الوصول إليه.',
       card: 'هذا تم. يقولها، والفريق يُتمّها.' },
-    facts: [['2021', 'سنة التأسيس'], ['30', 'شخصًا في الفريق'], ['20+', 'قطاعًا في سجل الفريق'], ['5', 'أسواق في سجل الفريق']],
+    facts: [['20+', 'قطاعًا في سجل الفريق'], ['5', 'أسواق في سجل الفريق'], ['200+', 'علامة في سجل المؤسس'], ['15+', 'عامًا من قيادة المؤسس للتسويق الرقمي']],
     work: { eyebrow: 'أرنا أعمالكم', title: 'أعمالنا حسب القطاع.', all: 'كل أعمال العملاء', tabs: 'القطاعات' },
-    cases: { eyebrow: 'دراسات حالة', title: 'العمل، بالأرقام.', body: 'كل رقم يذكر ما يقيسه ومن أين جاء. العائد على الإنفاق الإعلاني (ROAS) هو الإيراد مقسومًا على الإنفاق، وليس ربحًا.', read: 'اقرأ دراسة الحالة', measured: 'كيف قيس الرقم', photo: 'الصور: صور أرشيفية للتوضيح.' },
+    cases: { eyebrow: 'دراسات حالة', title: 'العمل، بالأرقام.', body: 'كل رقم يذكر ما يقيسه ومن أين جاء. العائد على الإنفاق الإعلاني (ROAS) هو الإيراد مقسومًا على الإنفاق، وليس ربحًا.', read: 'اقرأ دراسة الحالة', measured: 'كيف قيس الرقم', photo: 'صور بطاقتَي K.S Furniture والإلكترونيات أرشيفية للتوضيح، وصورة الأزياء والتجميل من أعمال الفريق.' },
     journey: { eyebrow: 'العمل معنا', title: 'من البريف إلى القرار التالي.' },
     quotes: { eyebrow: 'بكلمات عملائنا', title: 'ماذا يقول العملاء.' },
     end: { eyebrow: 'حيث عمل الفريق', title: ['أخبرنا بالهدف.', 'والباقي علينا.'],

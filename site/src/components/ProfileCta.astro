@@ -8,6 +8,8 @@ const { lang, location = 'band' } = Astro.props;
 // Each language gets its own edition, and phones get the 4:5 phone edition (data/profile.ts; switch script in Footer.astro).
 const P = PROFILE[lang];
 const PG = lang === 'ar' ? 'profile-v8-ar' : 'profile-v8';
+// phones see pages of the phone edition they are about to download (4:5 thumbnails, mobile pages 1, 12, 23)
+const PM = `${PG}-m`;
 const T = lang === 'ar' ? {
   kick: 'الملف التعريفي', title: ['كل شيء', 'في ملف واحد.'],
   body: 'عشر خدمات، وأعمال حقيقية لعملائنا، ونتائج مقيسة، وحملات صنّاع المحتوى، والأفلام، في 32 صفحة تشاركها مع فريقك.',
@@ -23,9 +25,9 @@ const T = lang === 'ar' ? {
 <section class="section pcta" aria-labelledby={`pcta-${location}`}>
   <div class="container pcta__in">
     <a class="pcta__fan" {...profileAttrs(lang)} data-track="profile_download" data-cta-location={`${location}_pages`} aria-label={T.btn} data-reveal>
-      <img class="pcta__pg pcta__pg--3" src={`/media/${PG}-p24.webp`} width="960" height="540" alt="" loading="lazy" decoding="async" />
-      <img class="pcta__pg pcta__pg--2" src={`/media/${PG}-p14.webp`} width="960" height="540" alt="" loading="lazy" decoding="async" />
-      <img class="pcta__pg pcta__pg--1" src={`/media/${PG}-p01.webp`} width="960" height="540" alt={T.alt} loading="lazy" decoding="async" />
+      <picture><source media="(max-width: 760px)" srcset={`/media/${PM}-p23.webp`} width="480" height="600" /><img class="pcta__pg pcta__pg--3" src={`/media/${PG}-p24.webp`} width="960" height="540" alt="" loading="lazy" decoding="async" /></picture>
+      <picture><source media="(max-width: 760px)" srcset={`/media/${PM}-p12.webp`} width="480" height="600" /><img class="pcta__pg pcta__pg--2" src={`/media/${PG}-p14.webp`} width="960" height="540" alt="" loading="lazy" decoding="async" /></picture>
+      <picture><source media="(max-width: 760px)" srcset={`/media/${PM}-p01.webp`} width="480" height="600" /><img class="pcta__pg pcta__pg--1" src={`/media/${PG}-p01.webp`} width="960" height="540" alt={T.alt} loading="lazy" decoding="async" /></picture>
     </a>
     <div class="pcta__copy">
       <p class="eyebrow" data-reveal><span class="t-rule" aria-hidden="true"></span>{T.kick}</p>
@@ -71,6 +73,12 @@ const T = lang === 'ar' ? {
   .pcta__alt { display: inline-block; margin-top: var(--s-4); font-size: var(--fs-small); color: var(--text-muted); text-decoration: underline; text-underline-offset: 4px; }
   .pcta__alt:hover { color: var(--text-strong); }
   @media (min-width: 1024px) { .pcta__in { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--s-9, 96px); } }
+  /* phones: portrait pages of the phone edition */
+  @media (max-width: 760px) {
+    .pcta__fan { aspect-ratio: 1 / 1; max-width: 420px; }
+    .pcta__pg { width: 52%; aspect-ratio: 4 / 5; object-fit: cover; }
+    .pcta__pg--1 { inset-inline-start: 6%; } .pcta__pg--2 { inset-inline-start: 22%; } .pcta__pg--3 { inset-inline-start: 38%; }
+  }
   @media (prefers-reduced-motion: reduce) { .pcta__pg { transition: none; } .pcta__act .btn:hover .pcta__dl { animation: none; } }
   /* one screen per section (owner 2026-12-02) */
   @media (min-width: 1024px) and (min-height: 520px) {
