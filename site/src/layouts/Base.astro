@@ -48,6 +48,8 @@ const jsonLd = [{
   // Positioning D-020: a digital marketing & performance agency (no single-country restriction)
   description: 'A digital marketing and performance agency that brings strategy, creative, media and technology together under one connected approach to growth, for brands in Saudi Arabia, Egypt and the Gulf.',
   foundingDate: '2021',
+  // Founder as named on the About page (home.ts about.founderName), D-058.
+  founder: { '@type': 'Person', name: 'Mostafa Sofy', alternateName: 'مصطفى صوفي', jobTitle: 'Founder', worksFor: { '@id': ORG_ID } },
   numberOfEmployees: { '@type': 'QuantitativeValue', value: 30 },
   areaServed: ['Saudi Arabia', 'Egypt', 'United Arab Emirates', 'Kuwait', 'Oman'].map((name) => ({ '@type': 'Country', name })),
   knowsLanguage: ['ar', 'en'],

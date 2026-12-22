@@ -26,7 +26,7 @@ Date: 2026-11-07. **Nothing has been deployed, published or indexed.** No DNS, h
 | 5 | Privacy requirements | **Owner to confirm** — legal review confirmed; the notice names Zoho Mail and Cloudflare, the cookieless visit counts and the functional `lang` cookie (2026-12-22) | The notice does not name the company's legal entity: give the name, or accept that it stays out |
 | 6 | Contact functionality | **Done** — mailto, tested; honest wording | Optional: backend (`CONTACT_AND_CRM_INTEGRATION.md`) |
 | 7 | SEO configuration | **Done** — `seo.js` 2026-12-20: 5879 passed, 11 false positives (D-040) | Submit sitemap after launch |
-| 8 | Analytics and consent | Not installed (correct) | IDs + consent mechanism before adding any tag |
+| 8 | Analytics and consent | **Live** — GA4 through Google Tag Manager, only after the visitor accepts (D-055); Cloudflare Web Analytics without cookies (D-054) | Nothing |
 | 9 | Responsive QA | **Done 2026-12-21** — 9 viewports, 162 checks on each build, 0 problems; `func.js` 230/0 | `tools/qa` |
 | 10 | Accessibility QA | **Done 2026-12-21** — axe WCAG 2.2 AA: staging 76/0, production 94/0 | `tools/qa` |
 | 11 | Build success | `npm ci`, `npm run check`, both builds | See `QA_REPORT.md` |
@@ -58,9 +58,9 @@ Run on commit `123f171` plus the fixes below, in a cloud container. After mergin
 
 **Second pass the same day,** with the four ads platform pages and the SEO changes (`d96b917`): 228 pages build; `seo.js` production 6215 passed, 11 known false positives; production layout 234 checks and all 226 pages at 3 widths (678 checks), 0 problems; `func.js` 241/0; `a11y.js` staging 110/0, production 136/0; 0 broken references of 10,112. The sitemap now lists 106 URLs on purpose (60 articles are held as `noindex`). One line on the English Meta ads page was reworded for D-037.
 
-**2026-12-22, after the owner's site audit** (`c588b9b`: Tamm Sprint page, shorter home, Arabic default, Plex Arabic, sending contact form): 230 pages build; `seo.js` production 6269 passed, 11 known false positives; all 228 pages at 3 widths (684 checks) and the ten changed pages at 9 sizes (90 checks), 0 problems; `func.js` 243/0 on staging; `a11y.js` production 142/0; 0 broken references of 10,213. The Tamm Sprint meta descriptions were shortened to fit search results. Not rerun: `a11y.js` on staging, `wrangler` and `perf.js`. The form sends only after the Resend variables are set; until then it opens the visitor's email app.
+**2026-12-22, after the owner's site audit** (`c588b9b`: Tamm Sprint page, shorter home, Arabic default, Plex Arabic, sending contact form): 230 pages build; `seo.js` production 6269 passed, 11 known false positives; all 228 pages at 3 widths (684 checks) and the ten changed pages at 9 sizes (90 checks), 0 problems; `func.js` 243/0 on staging; `a11y.js` production 142/0; 0 broken references of 10,213. The Tamm Sprint meta descriptions were shortened to fit search results. Not rerun: `a11y.js` on staging, `wrangler` and `perf.js`. The form delivers by email since the evening of 2026-12-22 (D-056).
 
-**The site went live on 2026-12-22 (D-050).** www.saytamm.com answers in both languages, the bare domain redirects to the Arabic home, `robots.txt` allows search, and the real Satoshi files are served. The articles' published and updated dates are set to that day. Not checked on the live site: form delivery, email routing, performance.
+**The site went live on 2026-12-22 (D-050).** www.saytamm.com answers in both languages, the bare domain redirects to the Arabic home, `robots.txt` allows search, and the real Satoshi files are served. The articles' published and updated dates are set to that day. Form delivery and email were tested live in another session (D-052, D-056). Performance was not checked on the live site.
 
 **Limitation:** Fontshare was not reachable from this container, so the browser checks used Cairo's Latin letters in place of Satoshi. English line breaks need one look on a build with Satoshi.
 

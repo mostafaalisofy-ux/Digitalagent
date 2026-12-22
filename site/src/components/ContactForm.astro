@@ -188,6 +188,8 @@ const opts = [...DISCIPLINES.map((p) => ({ id: p.id, label: p.name[lang] })), { 
       ];
       const subject = `New project enquiry — ${fd.get('company')}`;
       dl.push({ event: 'form_submit', form_id: 'inquiry', services: services.map((s) => s.value).join(','), language: msg.lang });
+      // Also through gtag, like the click events (Base.astro), so the Google tag in GTM forwards it to GA4 (gtag exists only after consent).
+      { const g = (window as any).gtag; if (typeof g === 'function') g('event', 'form_submit', { form_id: 'inquiry', services: services.map((s) => s.value).join(','), language: msg.lang }); }
       lastMessage = `${subject}\n\n${lines.join('\n')}`;
       if (msg.mode === 'preview') { form.querySelector<HTMLElement>('[data-done]')!.hidden = false; return; }
       btn.disabled = true; btnLabel.textContent = msg.msgSending!;
@@ -198,6 +200,7 @@ const opts = [...DISCIPLINES.map((p) => ({ id: p.id, label: p.name[lang] })), { 
       btn.disabled = false; btnLabel.textContent = idle;
       if (delivered) {
         dl.push({ event: 'generate_lead', form_id: 'inquiry', method: 'form', language: msg.lang });
+        { const g = (window as any).gtag; if (typeof g === 'function') g('event', 'generate_lead', { form_id: 'inquiry', method: 'form', language: msg.lang }); }
         const wa = form.querySelector<HTMLAnchorElement>('[data-wa-link]')!; wa.href = `https://wa.me/${msg.wa}?text=${encodeURIComponent(`${msg.waText} ${v('company')}.`)}`;
         form.querySelectorAll<HTMLElement>('.field, .cf__row, .cf__actions, .cf__notice').forEach((el) => (el.hidden = true));
         const sent = form.querySelector<HTMLElement>('[data-sent]')!; sent.hidden = false; sent.tabIndex = -1; sent.focus();
