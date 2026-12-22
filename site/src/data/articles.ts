@@ -312,7 +312,8 @@ export const ARTICLES: Article[] = [...BASE, ...BATCH2, ...BATCH3, ...BATCH4, ..
 import { DEEPEN as DEEPEN1 } from './deepen';
 import { DEEPEN2 } from './deepen2';
 import { DEEPEN3 } from './deepen3';
-const DEEPEN = { ...DEEPEN1, ...DEEPEN2, ...DEEPEN3 };
+import { DEEPEN4 } from './deepen4';
+const DEEPEN = { ...DEEPEN1, ...DEEPEN2, ...DEEPEN3, ...DEEPEN4 };
 for (const a of ARTICLES) {
   const d = DEEPEN[a.slug]; if (!d) continue;
   a.updated = d.updated;
@@ -337,6 +338,8 @@ const OPEN = new Set([
   'abandoned-cart-recovery', 'restaurant-marketing', 'linkedin-ads-for-b2b', 'white-friday-black-friday-plan', 'ai-content-writing-arabic',
   // Batch 3 (D-061)
   'social-media-management-what-to-expect', 'grow-instagram-followers', 'content-ideas-for-reels-and-tiktok', 'x-twitter-ads', 'what-is-digital-marketing',
+  // Batch 4 (D-062)
+  'increase-online-store-sales', 'google-ads-for-beginners', 'seo-for-online-stores', 'whatsapp-business-for-sales', 'how-to-set-a-marketing-budget',
 ]);
 for (const slug of OPEN) if (!ARTICLES.some((a) => a.slug === slug)) throw new Error(`OPEN lists an unknown article: ${slug}`);
 export const isOpen = (a: Article) => OPEN.has(a.slug);
