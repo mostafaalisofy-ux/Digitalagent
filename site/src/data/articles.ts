@@ -311,7 +311,8 @@ export const ARTICLES: Article[] = [...BASE, ...BATCH2, ...BATCH3, ...BATCH4, ..
 // Deepened articles (D-059): extra sections go before the closing "SayTamm" section, FAQs are appended, `updated` moves.
 import { DEEPEN as DEEPEN1 } from './deepen';
 import { DEEPEN2 } from './deepen2';
-const DEEPEN = { ...DEEPEN1, ...DEEPEN2 };
+import { DEEPEN3 } from './deepen3';
+const DEEPEN = { ...DEEPEN1, ...DEEPEN2, ...DEEPEN3 };
 for (const a of ARTICLES) {
   const d = DEEPEN[a.slug]; if (!d) continue;
   a.updated = d.updated;
@@ -334,6 +335,8 @@ const OPEN = new Set([
   'trademark-registration-saudi-arabia-egypt', 'email-marketing-guide', 'marketing-salla-zid-store', 'ramadan-marketing-plan', 'saudi-national-day-marketing-plan',
   // Batch 2 (D-060): deepened and opened
   'abandoned-cart-recovery', 'restaurant-marketing', 'linkedin-ads-for-b2b', 'white-friday-black-friday-plan', 'ai-content-writing-arabic',
+  // Batch 3 (D-061)
+  'social-media-management-what-to-expect', 'grow-instagram-followers', 'content-ideas-for-reels-and-tiktok', 'x-twitter-ads', 'what-is-digital-marketing',
 ]);
 for (const slug of OPEN) if (!ARTICLES.some((a) => a.slug === slug)) throw new Error(`OPEN lists an unknown article: ${slug}`);
 export const isOpen = (a: Article) => OPEN.has(a.slug);
