@@ -308,6 +308,23 @@ import { BATCH5 } from './articles5';
 import { BATCH6 } from './articles6';
 import { BATCH7 } from './articles7';
 export const ARTICLES: Article[] = [...BASE, ...BATCH2, ...BATCH3, ...BATCH4, ...BATCH5, ...BATCH6, ...BATCH7];
+// Deepened articles (D-059): extra sections go before the closing "SayTamm" section, FAQs are appended, `updated` moves.
+import { DEEPEN as DEEPEN1 } from './deepen';
+import { DEEPEN2 } from './deepen2';
+import { DEEPEN3 } from './deepen3';
+import { DEEPEN4 } from './deepen4';
+const DEEPEN = { ...DEEPEN1, ...DEEPEN2, ...DEEPEN3, ...DEEPEN4 };
+for (const a of ARTICLES) {
+  const d = DEEPEN[a.slug]; if (!d) continue;
+  a.updated = d.updated;
+  for (const l of ['en', 'ar'] as const) {
+    const body = a.body[l], last = body[body.length - 1];
+    const closing = last && /SayTamm|قول تم/.test(last.h);
+    a.body[l] = closing ? [...body.slice(0, -1), ...d.body[l], last] : [...body, ...d.body[l]];
+    a.faqs[l] = [...a.faqs[l], ...d.faqs[l]];
+  }
+}
+for (const slug of Object.keys(DEEPEN)) if (!ARTICLES.some((a) => a.slug === slug)) throw new Error(`DEEPEN lists an unknown article: ${slug}`);
 // Open to search at launch (owner, 2026-12-21): only these articles are indexable and in the sitemap. Every other article stays
 // on the site, linked, with "noindex, follow". Once an article has been deepened, add its slug here to open it.
 const OPEN = new Set([
@@ -317,6 +334,12 @@ const OPEN = new Set([
   'keyword-research', 'google-business-profile-guide', 'website-speed', 'how-to-appear-in-chatgpt-and-ai-answers',
   'mawthooq-licence-influencer-campaigns', 'influencer-advertising-prices', 'how-to-measure-an-influencer-campaign', 'do-hashtags-increase-views',
   'trademark-registration-saudi-arabia-egypt', 'email-marketing-guide', 'marketing-salla-zid-store', 'ramadan-marketing-plan', 'saudi-national-day-marketing-plan',
+  // Batch 2 (D-060): deepened and opened
+  'abandoned-cart-recovery', 'restaurant-marketing', 'linkedin-ads-for-b2b', 'white-friday-black-friday-plan', 'ai-content-writing-arabic',
+  // Batch 3 (D-061)
+  'social-media-management-what-to-expect', 'grow-instagram-followers', 'content-ideas-for-reels-and-tiktok', 'x-twitter-ads', 'what-is-digital-marketing',
+  // Batch 4 (D-062)
+  'increase-online-store-sales', 'google-ads-for-beginners', 'seo-for-online-stores', 'whatsapp-business-for-sales', 'how-to-set-a-marketing-budget',
 ]);
 for (const slug of OPEN) if (!ARTICLES.some((a) => a.slug === slug)) throw new Error(`OPEN lists an unknown article: ${slug}`);
 export const isOpen = (a: Article) => OPEN.has(a.slug);

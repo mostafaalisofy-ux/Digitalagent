@@ -18,7 +18,7 @@ const c = v1(lang).journey;
     <ol class="jr__list">
       {items.map((s, i) => (
         <li data-reveal style={`--delay:${(i % 4) * 80}ms`}>
-          <figure><img src={v1src(s.img)} width={V1[s.img][0]} height={V1[s.img][1]} alt="" loading="lazy" decoding="async" /><span class="jr__n latin" aria-hidden="true">{i + 1}</span></figure>
+          <figure><img src={v1src(s.img)} srcset={`/v1/${s.img}-640.webp 640w, ${v1src(s.img)} ${V1[s.img][0]}w`} sizes="(min-width: 1024px) 330px, 45vw" width={V1[s.img][0]} height={V1[s.img][1]} alt="" loading="lazy" decoding="async" /><span class="jr__n latin" aria-hidden="true">{i + 1}</span></figure>
           <h3>{s.title[lang]}</h3>
           <p>{s.text[lang]}</p>
         </li>

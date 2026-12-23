@@ -11,10 +11,10 @@ const c = v1(lang).cases;
 // pictures (owner audit 2026-12-22: real client work wherever we have it). Fashion & beauty: the team's own product photography
 // from that work (cases.ts visual). K.S Furniture's work is designed posts with type (would be cut by this crop) and the
 // electronics case has no client imagery, so those two keep stock photography, and the note says so.
-const IMG: Record<string, { src: string; w: number; h: number }> = {
-  'stk_ks_cushion': { src: v1src('stk_ks_cushion'), w: V1['stk_ks_cushion'][0], h: V1['stk_ks_cushion'][1] },
+const IMG: Record<string, { src: string; w: number; h: number; srcset?: string }> = {
+  'stk_ks_cushion': { srcset: `/v1/stk_ks_cushion-800.webp 800w, ${v1src('stk_ks_cushion')} ${V1['stk_ks_cushion'][0]}w`, src: v1src('stk_ks_cushion'), w: V1['stk_ks_cushion'][0], h: V1['stk_ks_cushion'][1] },
   'fashion-02': { src: '/work/fashion-02.webp', w: 549, h: 824 },
-  'stk_cs_shop': { src: v1src('stk_cs_shop'), w: V1['stk_cs_shop'][0], h: V1['stk_cs_shop'][1] },
+  'stk_cs_shop': { srcset: `/v1/stk_cs_shop-800.webp 800w, ${v1src('stk_cs_shop')} ${V1['stk_cs_shop'][0]}w`, src: v1src('stk_cs_shop'), w: V1['stk_cs_shop'][0], h: V1['stk_cs_shop'][1] },
 };
 const SHOW: [string, string][] = [['ks-furniture', 'stk_ks_cushion'], ['fashion-beauty-scale', 'fashion-02'], ['electronics-q4', 'stk_cs_shop']];
 ---
@@ -28,7 +28,7 @@ const SHOW: [string, string][] = [['ks-furniture', 'stk_ks_cushion'], ['fashion-
         const k = getCase(slug); const top = k.kpis[0];
         return (
           <article class="cs__card" data-reveal style={`--delay:${i * 90}ms`}>
-            <img src={IMG[pic].src} width={IMG[pic].w} height={IMG[pic].h} alt="" loading="lazy" decoding="async" />
+            <img src={IMG[pic].src} srcset={IMG[pic].srcset} sizes={IMG[pic].srcset ? "(min-width: 1024px) 430px, 90vw" : undefined} width={IMG[pic].w} height={IMG[pic].h} alt="" loading="lazy" decoding="async" />
             <div class="cs__body">
               <p class="cs__meta">{k.sector[lang]}{k.period ? <> · <bdi>{k.period[lang]}</bdi></> : null}</p>
               <p class="cs__fig latin"><bdi>{top.value}</bdi></p>

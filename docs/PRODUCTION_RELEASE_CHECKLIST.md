@@ -34,7 +34,7 @@ Date: 2026-11-07. **Nothing has been deployed, published or indexed.** No DNS, h
 | 13 | Hosting configuration | **Live on Cloudflare Pages** since 2026-12-22 (D-050), deployed from `claude/saytamm-brand-strategy-d2shzo`. The Vercel project was found deleted the same day | Nothing |
 | 14 | Domain configuration | **Not done** (do not change DNS without the owner) | `saytamm.com` → `www.saytamm.com` 301; keep existing MX/SPF/DKIM records for email |
 | 15 | Redirects | **Done for Pages:** `/` → `/en/` 301 in `_redirects`; 404 page served automatically | Apex → www as a Cloudflare Redirect Rule (guide §3) |
-| 16 | Sitemap | **Done** — 108 URLs with hreflang (2026-12-22) | — |
+| 16 | Sitemap | **Done** — 138 URLs with hreflang (2026-12-23) | — |
 | 17 | robots.txt | **Done** — by stage | Confirm production file after deploy |
 | 18 | Final smoke test | After deploy | Open every page in both languages; submit the form; check `robots.txt`, `sitemap.xml`, no `noindex` on content pages |
 | 19 | Launch authorisation | **Pending** | Owner's explicit instruction |

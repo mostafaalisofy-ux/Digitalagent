@@ -32,10 +32,14 @@ export const SITE = {
  *  Nothing loads before the visitor accepts the cookie banner (Google Consent Mode v2, default denied). */
 const GA4 = (import.meta.env.PUBLIC_GA4_ID ?? '').trim();
 const GTM = (import.meta.env.PUBLIC_GTM_ID ?? '').trim();
+/** Microsoft Clarity (owner 2026-12-23, D-064): heatmaps and session recordings, loaded with the same consent as GA4. */
+const CLARITY = (import.meta.env.PUBLIC_CLARITY_ID ?? '').trim();
 export const ANALYTICS = {
   ga4: /^G-[A-Z0-9]+$/.test(GA4) ? GA4 : '',
   gtm: /^GTM-[A-Z0-9]+$/.test(GTM) ? GTM : '',
-  get on() { return !SITE.preview && Boolean(this.ga4 || this.gtm); },
+  clarity: /^[a-z0-9]{6,16}$/.test(CLARITY) ? CLARITY : '',
+  get on() { return !SITE.preview && Boolean(this.ga4 || this.gtm || this.clarity); },
+  get clarityOn() { return !SITE.preview && Boolean(this.clarity); },
 };
 
 export const LOCALES = ['en', 'ar'] as const;

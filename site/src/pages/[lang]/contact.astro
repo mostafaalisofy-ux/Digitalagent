@@ -25,7 +25,7 @@ const c = d.contact;
           <p class="eyebrow contact__wa-h">{lang === 'ar' ? 'أو راسلنا مباشرة' : 'Or message us directly'}</p>
           <WhatsApp lang={lang} variant="list" location="contact" />
         </div>
-        <figure class="contact__tamm" aria-hidden="true" data-reveal="mask"><img src={v1src('tamm_welcomecard')} width={V1['tamm_welcomecard'][0]} height={V1['tamm_welcomecard'][1]} alt="" loading="lazy" decoding="async" /></figure>
+        <figure class="contact__tamm" aria-hidden="true" data-reveal="mask"><img src={v1src('tamm_welcomecard')} width={V1['tamm_welcomecard'][0]} height={V1['tamm_welcomecard'][1]} alt="" decoding="async" fetchpriority="high" /></figure>
       </div>
       <div class="contact__form"><ContactForm lang={lang} /></div>  <!-- no reveal: a form must never move while being used -->
     </div>
