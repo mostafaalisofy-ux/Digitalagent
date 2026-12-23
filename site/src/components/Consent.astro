@@ -1,6 +1,6 @@
 ---
 // Cookie consent + analytics loader (owner 2026-12-03). Renders nothing unless ANALYTICS.on
-// (production build AND a GA4/GTM ID set). Google Consent Mode v2: everything denied by default;
+// (production build AND a GA4/GTM/Clarity ID set). Microsoft Clarity loads with the same consent. Google Consent Mode v2: everything denied by default;
 // tags load only after "Accept". The choice is kept in this browser; "Cookie settings" in the footer reopens it.
 import { ANALYTICS, type Lang } from '../config/site';
 interface Props { lang: Lang }
@@ -9,7 +9,7 @@ const C = {
   en: { text: 'We use analytics cookies, only with your consent, to understand how visitors use this website.', more: 'Privacy notice', accept: 'Accept', decline: 'Decline', label: 'Cookie consent' },
   ar: { text: 'نستخدم ملفات تعريف ارتباط للتحليلات، بموافقتك فقط، لنفهم كيف يستخدم الزوار هذا الموقع.', more: 'إشعار الخصوصية', accept: 'موافق', decline: 'رفض', label: 'الموافقة على ملفات تعريف الارتباط' },
 }[lang];
-const cfg = JSON.stringify({ ga4: ANALYTICS.ga4, gtm: ANALYTICS.gtm });
+const cfg = JSON.stringify({ ga4: ANALYTICS.ga4, gtm: ANALYTICS.gtm, clarity: ANALYTICS.clarity, lang });
 ---
 {ANALYTICS.on && <>
   <script is:inline define:vars={{ cfg }}>
@@ -19,6 +19,8 @@ const cfg = JSON.stringify({ ga4: ANALYTICS.ga4, gtm: ANALYTICS.gtm });
       gtag('consent','update',{analytics_storage:'granted'});
       if(c.gtm){dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id='+c.gtm;document.head.appendChild(s);}
       if(c.ga4){var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id='+c.ga4;document.head.appendChild(g);gtag('js',new Date());gtag('config',c.ga4,{anonymize_ip:true});}
+      if(c.clarity){(function(w,d,n,id){w[n]=w[n]||function(){(w[n].q=w[n].q||[]).push(arguments)};var t=d.createElement('script');t.async=1;t.src='https://www.clarity.ms/tag/'+id;d.head.appendChild(t);})(window,document,'clarity',c.clarity);
+        window.clarity('consentv2',{ad_Storage:'denied',analytics_Storage:'granted'});window.clarity('set','lang',c.lang);}
     }
     window.__stConsent={load:load};
     var v=null;try{v=localStorage.getItem('st-consent');}catch(e){}
@@ -35,7 +37,7 @@ const cfg = JSON.stringify({ ga4: ANALYTICS.ga4, gtm: ANALYTICS.gtm });
     (function(){var b=document.getElementById('st-consent');if(!b)return;var v=null;try{v=localStorage.getItem('st-consent');}catch(e){}
     if(v!=='granted'&&v!=='denied')b.hidden=false;
     b.addEventListener('click',function(e){var t=e.target.closest('[data-consent]');if(!t)return;var ch=t.getAttribute('data-consent');try{localStorage.setItem('st-consent',ch);}catch(err){}
-      b.hidden=true;if(ch==='granted')window.__stConsent.load();else if(window.gtag)window.gtag('consent','update',{analytics_storage:'denied'});});
+      b.hidden=true;if(ch==='granted')window.__stConsent.load();else{if(window.gtag)window.gtag('consent','update',{analytics_storage:'denied'});if(window.clarity)window.clarity('consentv2',{ad_Storage:'denied',analytics_Storage:'denied'});}});
     document.addEventListener('click',function(e){var o=e.target.closest('[data-consent-open]');if(!o)return;e.preventDefault();b.hidden=false;});})();
   </script>
 </>}
