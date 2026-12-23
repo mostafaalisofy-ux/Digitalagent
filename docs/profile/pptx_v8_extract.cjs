@@ -77,7 +77,12 @@ const fs = require('node:fs'); const path = require('node:path');
             else if (ch.nodeType === 1) {
               if (ch.tagName === 'BR') { runs.push({ br: true }); continue; }
               if (['IMG', 'svg', 'SVG'].includes(ch.tagName)) continue;
-              const d = cs(ch).display; if (!isInline(d) || !visible(ch)) continue;
+              const cst = cs(ch); const d = cst.display;
+              // a plain inline-block (no box of its own, e.g. an isolated Latin name) reads as part of the sentence
+              const plainIB = d === 'inline-block' && !(rgba(cst.backgroundColor) || { a: 0 }).a && !(parseFloat(cst.paddingLeft) || parseFloat(cst.paddingTop)) && !(parseFloat(cst.borderTopWidth))
+                && ![...ch.querySelectorAll('*')].some((x) => !isInline(cs(x).display));
+              if ((!isInline(d) && !plainIB) || !visible(ch)) continue;
+              if (plainIB) ch.dataset.pxInText = '1';
               const b4 = pseudo(ch, '::before'); if (b4) runs.push(b4); walk(ch, ch); const af = pseudo(ch, '::after'); if (af) runs.push(af);
             }
           }
@@ -109,7 +114,23 @@ const fs = require('node:fs'); const path = require('node:path');
           if (coverImg) el.dataset.pxShape = '1';
           if (hasBgImg && /^linear-gradient/.test(s.backgroundImage) && !clip) { items.push({ t: 'grad', ...box(el), rot: angle(el), r: radius(el), bg: s.backgroundImage }); el.dataset.pxShape = '1'; }
         }
-        if (isInline(s.display) || el === pg && false) continue;
+        if (isInline(s.display) || el.dataset.pxInText) continue;
+        if (/flex|grid/.test(s.display)) {
+          // flex/grid items: each anonymous text run is its own item, placed where the browser put it
+          const styleOf = (e) => { const t = cs(e); return { fs: parseFloat(t.fontSize), fw: +t.fontWeight, ff: t.fontFamily.split(',')[0].replace(/["']/g, '').trim(),
+            c: rgba(t.color), ls: t.letterSpacing === 'normal' ? 0 : parseFloat(t.letterSpacing), tt: t.textTransform, it: t.fontStyle === 'italic',
+            sw: parseFloat(t.webkitTextStrokeWidth) || 0, sc: rgba(t.webkitTextStrokeColor), u: t.textDecorationLine.includes('underline'), href: href(e), dir: t.direction }; };
+          const rtlF = s.direction === 'rtl'; const lhF = s.lineHeight === 'normal' ? parseFloat(s.fontSize) * 1.25 : parseFloat(s.lineHeight);
+          for (const tn of el.childNodes) {
+            if (tn.nodeType !== 3 || !tn.textContent.trim()) continue;
+            const rg = document.createRange(); rg.selectNodeContents(tn); const q = [...rg.getClientRects()].filter((r) => r.width);
+            if (!q.length) continue; const L = Math.min(...q.map((r) => r.left)), T = Math.min(...q.map((r) => r.top)), Rr = Math.max(...q.map((r) => r.right)), B = Math.max(...q.map((r) => r.bottom));
+            const ts = tn.textContent.replace(/\s+/g, ' '); const lead = /^\s/.test(tn.textContent), trail = /\s$/.test(tn.textContent);
+            items.push({ t: 'text', x: L - ox, y: T - oy, ct: T - oy, w: Rr - L, h: B - T, runs: [{ text: ts.trim(), ...styleOf(el) }], align: rtlF ? 'r' : 'l', rtl: rtlF, lh: lhF,
+              ws: 'nowrap', nlines: new Set(q.map((r) => Math.round(r.top))).size, rot: angle(el), tag: '#text', lead, trail });
+          }
+          continue;
+        }
         const { runs, rangeNodes } = textRuns(el);
         if (!runs.some((r) => r.text && r.text.trim())) continue;
         // where the text really is: union of the line boxes of its own text

@@ -268,6 +268,7 @@ def add_text(sl, it):
     nl = max(1, it['nlines']); h = max(it['h'], lh * nl)
     # a little extra width so PowerPoint never wraps a line the browser kept whole
     x, w = it['x'], it['w']; extra = max(6, w * (0.12 if keep else 0.015))
+    if it.get('lead') and not it['rtl']: x += fs0 * 0.26; w -= fs0 * 0.26   # a flex text item's leading space, which PowerPoint drops
     if it['align'] == 'l': w += extra
     elif it['align'] == 'r': x -= extra; w += extra
     else: x -= extra / 2; w += extra
