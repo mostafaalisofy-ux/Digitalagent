@@ -19,3 +19,7 @@
 /ar/work/bio-group/        /ar/work/   301
 /en/work/damac-paramount/  /en/work/   301
 /ar/work/damac-paramount/  /ar/work/   301
+
+# Browsers and iOS ask for these at the root: point them at the real icon
+/apple-touch-icon.png              /brand/apple-touch-icon.png  301
+/apple-touch-icon-precomposed.png  /brand/apple-touch-icon.png  301

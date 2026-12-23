@@ -93,7 +93,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'Service', name: c.
                 <div><h3>{x.name[lang]}</h3><p class="if__goal">{x.goal[lang]}{x.market ? ` · ${x.market[lang]}` : ''}</p></div></div>
               <p class="if__big num latin"><bdi>{n(x.creators)}</bdi>{x.plus && <span class="is__acc">+</span>}</p>
               <p class="if__bigk">{c.k.creators}</p>
-              {x.message && <blockquote class="if__msg"><span>{c.k.message}</span>“{x.message[lang]}”</blockquote>}
+              {x.message && <blockquote class="if__msg"><span>{c.k.message}</span>{lang === 'ar' ? `«${x.message[lang]}»` : `“${x.message[lang]}”`}</blockquote>}
               <p class="if__story">{x.story[lang]}</p>
               <dl class="if__kpis">
                 <div><dt>{c.k.duration}</dt><dd>{x.duration[lang]}</dd></div>

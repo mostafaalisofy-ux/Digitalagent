@@ -39,3 +39,7 @@ https://:version.:project.pages.dev/*
   Cache-Control: public, max-age=604800
 /og/*
   Cache-Control: public, max-age=604800
+/v1/*
+  Cache-Control: public, max-age=604800
+/media/*
+  Cache-Control: public, max-age=604800

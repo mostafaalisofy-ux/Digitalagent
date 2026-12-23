@@ -42,7 +42,7 @@ const BLANK = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAA
     <div class="stage" id="stage" aria-hidden="true">
       <span class="stage__blade"></span>
       <span class="stage__floor"></span>
-      <img class="stage__tamm" id="stageTamm" src="/media/tamm-cut.webp" width="472" height="941" alt="" decoding="async" loading="lazy" />
+      <img class="stage__tamm" id="stageTamm" src="/media/tamm-cut.webp" width="472" height="941" alt="" decoding="async" fetchpriority="high" />
       <p class="stage__bubble" id="stageBubble" data-lines={JSON.stringify(m.bubble)} set:html={m.bubble[0]} />
       {m.chips.map((ch, i) => <span class={`stage__chip stage__chip--${i + 1}`}>{ch}</span>)}
     </div>
