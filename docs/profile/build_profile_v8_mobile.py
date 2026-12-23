@@ -37,7 +37,17 @@ V4, EN8, AR8 = lits('build_profile_v4.py'), lits('build_profile_v8.py'), lits('b
 C = AR8 if AR else {**V4, **EN8}
 FACTS, WHY, MV, VALUES, J, NEXT = (C[k] for k in ('FACTS', 'WHY', 'MV', 'VALUES', 'J', 'NEXT'))
 CH, SECT, SECT2, LETTER, CHECK = (C[k] for k in ('CH', 'SECT', 'SECT2', 'LETTER', 'CHECK'))
-QUOTES, JIMG = V4['QUOTES'], V4['JIMG']
+JIMG = V4['JIMG']
+# Testimonials: the owner's approved wording, one per language (D-057), read from the website so the two never drift.
+def site_quotes(lang):
+    src = open(os.path.join(ROOT, 'site/src/i18n/v1.ts'), encoding='utf-8').read()
+    block = src[src.index('export const QUOTES'):]; block = block[:block.index('];')]
+    out = []
+    for m in re.finditer(r"who: '([^']+)', approved: (true|false), q: \{\s*en: '((?:[^'\\]|\\.)*)',\s*ar: '((?:[^'\\]|\\.)*)' \}", block):
+        if m.group(2) == 'true': out.append((m.group(3 if lang == 'en' else 4).replace("\\'", "'"), m.group(1)))
+    assert len(out) == 6, f'expected 6 approved testimonials, found {len(out)}'
+    return out
+QUOTES = site_quotes(LANG)                                   # the approved wording in each language (D-057)
 SD = json.load(open(os.path.join(HERE, 'site_data.json'), encoding='utf-8'))
 CASES = {c['slug']: c for c in SD['CASES']}; INF_T = SD['INF']['INF_TOTALS']; INF = SD['INF']['INFLUENCER_CASES']
 if AR:
@@ -269,9 +279,10 @@ qmap = {l['en'].lower(): l['slug'] for l in LOGOS}
 def qlogo(w):
     s = qmap.get(w.lower()) or qmap.get(w.lower().replace(' jewelry', '').replace(' equipment', ''))
     return logo(s, 220, 52) if s else f'<span class="body lat" style="font-weight:700;color:var(--ink)">{esc(w)}</span>'
-QN = f'<p class="small" style="margin-top:10px">{S["quotes_note"]}</p>' if AR else ''
+QN = ''
+OQ, CQ = ('«', '»') if AR else ('“', '”')
 for part in (QUOTES[:3], QUOTES[3:]):
-    qs = ''.join(f'<div class="card" dir="ltr" lang="en" style="text-align:left"><p class="lead lat" style="font-size:33px;line-height:1.42"><span class="pu" style="font-weight:900">“</span>{esc(q)}<span class="pu" style="font-weight:900">”</span></p>'
+    qs = ''.join(f'<div class="card"><p class="lead" style="font-size:33px;line-height:{1.6 if AR else 1.42}"><span class="pu" style="font-weight:900">{OQ}</span>{esc(q)}<span class="pu" style="font-weight:900">{CQ}</span></p>'
                  f'<div style="margin-top:18px;height:52px;display:flex;align-items:center">{qlogo(w)}</div></div>' for q, w in part)
     page(f'{kick(S["words"])}{QN}<div style="display:grid;gap:22px;margin-top:30px">{qs}</div>', lab)
 

@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
-"""SayTamm company profile v8, editable PowerPoint (16:9), 2026-12-23 (owner request: the full, uncompressed, editable file).
+"""SayTamm company profile v8, the PowerPoint master (16:9 and 4:5 mobile), 2026-12-23 (owner: one approved, editable master;
+the PDFs are exported from this file, so the PowerPoint and the PDFs can never differ).
 Step 2 of 2: reads the page JSON written by pptx_v8_extract.cjs (the v8 HTML as the browser lays it out) and builds native
 PowerPoint objects at the same positions: text boxes (real text, fonts, sizes, colours, letter-spacing, links), pictures at
 the print master's resolution (cropped, not flattened, so Change Picture and re-cropping work), rounded cards and mats with
-soft shadows, the symbol and QR codes from the original SVGs, and one small decoration picture per slide for what PowerPoint
-cannot draw natively (the 45° blade, kicker bars).
+soft shadows, the 45° blade and kicker bars as shapes, the symbol and QR codes from the original SVGs. Brand colours and fonts
+live in the theme (Design > Variants > Colors / Fonts) and every brand colour in the deck points to the theme, so a change there
+changes every slide. Outlined chapter numbers are set as solid tinted type, which PowerPoint, Keynote, Google Slides and the
+PDF export all draw the same way.
 Fonts are referenced, never embedded: install Satoshi (Fontshare) and, for the Arabic edition, Cairo (Google Fonts).
 Usage (repo root): python3 docs/profile/build_profile_pptx_v8.py <extract_dir> <out.pptx>"""
 import json, math, os, re, sys
@@ -13,16 +16,39 @@ from lxml import etree
 from pptx import Presentation
 from pptx.util import Emu, Pt
 from pptx.dml.color import RGBColor
+from pptx.enum.dml import MSO_THEME_COLOR
 from pptx.enum.text import PP_ALIGN, MSO_ANCHOR, MSO_AUTO_SIZE
 from pptx.enum.shapes import MSO_SHAPE
 from pptx.oxml.ns import qn
 
 SRC, OUT = sys.argv[1], sys.argv[2]
 PAGES = json.load(open(os.path.join(SRC, 'pages.json'), encoding='utf-8'))
-PX = 6350                                   # 1920 px = 13.333 in
+PW, PH = round(PAGES[0].get('W', 1920)), round(PAGES[0].get('H', 1080))
+AR_DECK = any(r.get('ff', '').lower().startswith('cairo') for pg in PAGES for it in pg['items'] if it['t'] == 'text' for r in it['runs'])
+PX = 6350                                   # 1 px = 6350 EMU (1920 px = 13.333 in)
 E = lambda v: Emu(int(round(v * PX)))
-prs = Presentation(); prs.slide_width, prs.slide_height = E(1920), E(1080)
+prs = Presentation(); prs.slide_width, prs.slide_height = E(PW), E(PH)
 BLANK = prs.slide_layouts[6]
+
+# ---------- the brand theme: colours and fonts in one place ----------
+SCHEME = {'09090D': 'dk1', 'FFFFFF': 'lt1', '17171E': 'dk2', 'F5F3FA': 'lt2', '6C35FF': 'accent1', '96939F': 'accent2',
+          '77748A': 'accent3', '4C4957': 'accent4', 'E2DFEA': 'accent5', '25232E': 'accent6'}
+TINT = {'r': 217, 'g': 212, 'b': 230, 'a': 1}          # solid tint for the outlined chapter numbers
+from pptx.opc.constants import RELATIONSHIP_TYPE as RT
+A = 'http://schemas.openxmlformats.org/drawingml/2006/main'
+th = prs.slide_master.part.part_related_by(RT.THEME); tx = etree.fromstring(th.blob)
+cs_ = tx.find(f'.//{{{A}}}clrScheme'); cs_.set('name', 'SayTamm')
+for name, val in [('dk1', '09090D'), ('lt1', 'FFFFFF'), ('dk2', '17171E'), ('lt2', 'F5F3FA'), ('accent1', '6C35FF'), ('accent2', '96939F'),
+                  ('accent3', '77748A'), ('accent4', '4C4957'), ('accent5', 'E2DFEA'), ('accent6', '25232E'), ('hlink', '6C35FF'), ('folHlink', '5A26E8')]:
+    el = cs_.find(f'{{{A}}}{name}')
+    for ch in list(el): el.remove(ch)
+    etree.SubElement(el, f'{{{A}}}srgbClr', val=val)
+fs_ = tx.find(f'.//{{{A}}}fontScheme'); fs_.set('name', 'SayTamm')
+for part, latin in (('majorFont', 'Satoshi Black'), ('minorFont', 'Satoshi')):
+    f = fs_.find(f'{{{A}}}{part}')
+    f.find(f'{{{A}}}latin').set('typeface', latin); f.find(f'{{{A}}}cs').set('typeface', 'Cairo')
+tx.set('name', 'SayTamm')
+th._blob = etree.tostring(tx, xml_declaration=True, encoding='UTF-8', standalone=True)
 
 def hexc(c): return '%02X%02X%02X' % (round(c['r']), round(c['g']), round(c['b']))
 def font_for(ff, fw):
@@ -34,8 +60,12 @@ def font_for(ff, fw):
     if fw >= 650: return ('Satoshi', True)
     if fw >= 500: return ('Satoshi Medium', False)
     return ('Satoshi', False)
+def clr_el(parent, c):
+    """a brand colour as a theme reference, anything else as its exact RGB"""
+    h = hexc(c)
+    return etree.SubElement(parent, qn('a:schemeClr'), val=SCHEME[h]) if h in SCHEME else etree.SubElement(parent, qn('a:srgbClr'), val=h)
 def set_fill(spPr_or_rPr, c, tag='a:solidFill'):
-    sf = etree.SubElement(spPr_or_rPr, qn(tag)); clr = etree.SubElement(sf, qn('a:srgbClr'), val=hexc(c))
+    sf = etree.SubElement(spPr_or_rPr, qn(tag)); clr = clr_el(sf, c)
     if c.get('a', 1) < 1: etree.SubElement(clr, qn('a:alpha'), val=str(int(c['a'] * 100000)))
     return sf
 def shadow_xml(spPr, sh, w, h):
@@ -145,10 +175,70 @@ def add_svg(sl, it):
     if it.get('href'): pic.click_action.hyperlink.address = it['href']
     pic.name = 'QR code' if it['isQr'] else 'SayTamm symbol'
 
-def add_deco(sl, f):
+def add_blade(sl, it):
+    """the logo's 45° diagonal as a corner band: polygon(62% 100%, 100% 62%, 100% 76%, 76% 100%) of its box"""
+    x, y, w, h = it['x'], it['y'], it['w'], it['h']
+    pts = [(x + .62 * w, y + h), (x + w, y + .62 * h), (x + w, y + .76 * h), (x + .76 * w, y + h)]
+    fb = sl.shapes.build_freeform(E(pts[0][0]), E(pts[0][1]), scale=1.0)
+    fb.add_line_segments([(E(px_), E(py_)) for px_, py_ in pts[1:]], close=True)
+    shp = fb.convert_to_shape(); shp.shadow.inherit = False
+    spPr = shp._element.spPr
+    for tag in ('a:solidFill', 'a:noFill', 'a:ln'):
+        for e in spPr.findall(qn(tag)): spPr.remove(e)
+    set_fill(spPr, it.get('c') or {'r': 108, 'g': 53, 'b': 255, 'a': 1}); ln = etree.SubElement(spPr, qn('a:ln')); etree.SubElement(ln, qn('a:noFill')); order_spPr(spPr)
+    st = shp._element.find(qn('p:style'))
+    if st is not None: shp._element.remove(st)
+    shp.name = 'Blade (45°)'
+
+def add_bar(sl, it):
+    shp = sl.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE if it['r'] else MSO_SHAPE.RECTANGLE, E(it['x']), E(it['y']), E(it['w']), E(it['h']))
+    shp.shadow.inherit = False; spPr = shp._element.spPr; round_geom(spPr, it['r'], it['w'], it['h'])
+    for tag in ('a:solidFill', 'a:noFill', 'a:ln'):
+        for e in spPr.findall(qn(tag)): spPr.remove(e)
+    set_fill(spPr, it.get('c') or {'r': 108, 'g': 53, 'b': 255, 'a': 1}); ln = etree.SubElement(spPr, qn('a:ln')); etree.SubElement(ln, qn('a:noFill')); order_spPr(spPr)
+    st = shp._element.find(qn('p:style'))
+    if st is not None: shp._element.remove(st)
+    shp.name = 'Kicker bar'
+
+def add_grad(sl, it):
+    """a CSS linear-gradient as a native gradient fill (stops with transparency)"""
+    g = it['bg'][len('linear-gradient('):-1]
+    parts = [x.strip() for x in re.split(r',(?![^(]*\))', g)]
+    ang = 180
+    if re.match(r'^(-?[\d.]+deg|to )', parts[0]):
+        d = parts.pop(0); ang = float(d[:-3]) if d.endswith('deg') else {'to bottom': 180, 'to top': 0, 'to right': 90, 'to left': 270}.get(d, 180)
+    vertical = ang % 180 == 0; span = it['h'] if vertical else it['w']
+    stops = []
+    for i, st in enumerate(parts):
+        m = re.match(r'(rgba?\([^)]*\))\s*([-\d.]+)?(%|px)?', st); c = re.findall(r'[\d.]+', m.group(1)); c = [float(v) for v in c] + [1]
+        pos = None if m.group(2) is None else (float(m.group(2)) / 100 if m.group(3) == '%' else float(m.group(2)) / max(span, 1))
+        stops.append([{'r': c[0], 'g': c[1], 'b': c[2], 'a': c[3]}, pos])
+    for i, st in enumerate(stops):
+        if st[1] is None: st[1] = 0.0 if i == 0 else 1.0 if i == len(stops) - 1 else None
+    for i, st in enumerate(stops):   # spread unpositioned middle stops evenly
+        if st[1] is None:
+            j = next(k for k in range(i, len(stops)) if stops[k][1] is not None); st[1] = stops[i - 1][1] + (stops[j][1] - stops[i - 1][1]) / (j - i + 1)
+    shp = sl.shapes.add_shape(MSO_SHAPE.RECTANGLE, E(it['x']), E(it['y']), E(it['w']), E(it['h'])); shp.shadow.inherit = False
+    spPr = shp._element.spPr
+    for tag in ('a:solidFill', 'a:noFill', 'a:ln'):
+        for e in spPr.findall(qn(tag)): spPr.remove(e)
+    gf = etree.SubElement(spPr, qn('a:gradFill'), rotWithShape='1'); gl = etree.SubElement(gf, qn('a:gsLst'))
+    for c, pos in stops:
+        gs = etree.SubElement(gl, qn('a:gs'), pos=str(int(max(0, min(1, pos)) * 100000))); el = clr_el(gs, c)
+        if c['a'] < 1: etree.SubElement(el, qn('a:alpha'), val=str(int(c['a'] * 100000)))
+    etree.SubElement(gf, qn('a:lin'), ang=str(int(((ang - 90) % 360) * 60000)), scaled='0')
+    ln = etree.SubElement(spPr, qn('a:ln')); etree.SubElement(ln, qn('a:noFill')); order_spPr(spPr)
+    st = shp._element.find(qn('p:style'))
+    if st is not None: shp._element.remove(st)
+    if it.get('rot'): shp.rotation = it['rot']
+    shp.name = 'Fade'
+
+LEFTOVER = []
+def add_deco(sl, f, n):
     im = Image.open(f); bb = im.getchannel('A').point(lambda a: 255 if a > 6 else 0).getbbox()
     if not bb: return
-    sc = im.width / 1920; pad = 2
+    LEFTOVER.append(n)
+    sc = im.width / PW; pad = 2
     bb = (max(0, bb[0] - pad), max(0, bb[1] - pad), min(im.width, bb[2] + pad), min(im.height, bb[3] + pad))
     out = f.replace('.png', '_crop.png'); im.crop(bb).save(out, optimize=True)
     pic = sl.shapes.add_picture(out, E(bb[0] / sc), E(bb[1] / sc), E((bb[2] - bb[0]) / sc), E((bb[3] - bb[1]) / sc)); pic.name = 'Decoration (blade, rules)'
@@ -200,40 +290,54 @@ def add_text(sl, it):
             if k > 0 and p[k - 1][0] == '\v': t = t.lstrip()
             if not t: continue
             if it['rtl'] and has_ar and r.get('dir') == 'ltr' and not AR.search(t): t = '\u200e' + t + '\u200e'   # keep an isolated Latin span in order
-            run = para.add_run(); run.text = t; f = run.font
-            name, bold = font_for(r['ff'], r['fw']); scale = 0.92 if r['ff'].lower().startswith('cairo') else 1.0
-            f.size = Pt(round(r['fs'] * 0.5 * scale * 2) / 2); f.bold = bold; f.italic = r.get('it', False); f.name = name
-            rPr = run._r.get_or_add_rPr()
-            for tag in ('a:ea', 'a:cs'): etree.SubElement(rPr, qn(tag), typeface=name)
-            if r.get('ls'): rPr.set('spc', str(int(round(r['ls'] * 0.5 * 100))))
-            if r.get('u'): f.underline = True
-            c = r.get('c') or {'r': 9, 'g': 9, 'b': 13, 'a': 1}
-            for e in rPr.findall(qn('a:solidFill')): rPr.remove(e)
-            if r.get('sw', 0) > 0 and c['a'] == 0:           # outlined type (.outline)
-                ln = etree.Element(qn('a:ln'), w=str(int(r['sw'] * PX))); set_fill(ln, r.get('sc') or {'r': 9, 'g': 9, 'b': 13, 'a': 1})
-                rPr.insert(0, ln); etree.SubElement(rPr, qn('a:noFill'))
-                rPr.insert(1, rPr[-1])
-            else:
-                sf = etree.Element(qn('a:solidFill')); clr = etree.SubElement(sf, qn('a:srgbClr'), val=hexc(c))
-                if c['a'] < 1: etree.SubElement(clr, qn('a:alpha'), val=str(int(c['a'] * 100000)))
-                rPr.insert(0, sf)
-            # rPr children order: ln, fill, ..., latin, ea, cs, hlinkClick
-            lat = rPr.find(qn('a:latin'))
-            if lat is not None: rPr.remove(lat); rPr.insert(len([e for e in rPr if e.tag in (qn('a:ln'), qn('a:solidFill'), qn('a:noFill'))]), lat)
+            # arrows are not in Cairo: give them their own run in Satoshi, whatever the script around them
+            pieces = [x for x in re.split('([\u2190-\u21FF]+)', t) if x] if r['ff'].lower().startswith('cairo') else [t]
+            for t in pieces: add_run(para, t, r)
     href = next((r.get('href') for p in paras for _, r in p if r.get('href')), None)
     if href: tb.click_action.hyperlink.address = href   # on the box, so the text keeps its own colour (no hyperlink styling)
     tb.name = 'Text: ' + ''.join(t for p in paras for t, _ in p if t != '\v')[:40]
 
+def add_run(para, t, r):
+            run = para.add_run(); run.text = t; f = run.font
+            is_cairo = r['ff'].lower().startswith('cairo')
+            name, bold = font_for(r['ff'], r['fw']); scale = 0.92 if is_cairo else 1.0
+            # Arabic letters always in Cairo (cs); arrows are not in Cairo, so they take Satoshi (latin), as the browser falls back
+            arrow = bool(re.fullmatch('[\u2190-\u21FF]+', t))
+            cs_name = font_for('satoshi', r['fw'])[0] if arrow else name if is_cairo else font_for('cairo', r['fw'])[0]
+            lat_name = font_for('satoshi', r['fw'])[0] if arrow else name
+            if arrow: scale = 1.0
+            f.size = Pt(round(r['fs'] * 0.5 * scale * 2) / 2); f.bold = bold; f.italic = r.get('it', False); f.name = lat_name
+            rPr = run._r.get_or_add_rPr()
+            etree.SubElement(rPr, qn('a:ea'), typeface=lat_name); etree.SubElement(rPr, qn('a:cs'), typeface=cs_name)
+            if r.get('ls'): rPr.set('spc', str(int(round(r['ls'] * 0.5 * 100))))
+            if r.get('u'): f.underline = True
+            c = r.get('c') or {'r': 9, 'g': 9, 'b': 13, 'a': 1}
+            for e in rPr.findall(qn('a:solidFill')): rPr.remove(e)
+            if r.get('sw', 0) > 0 and c['a'] == 0: c = TINT          # outlined numbers → solid tint (same in every app and in the PDF)
+            sf = etree.Element(qn('a:solidFill')); clr = clr_el(sf, c)
+            if c['a'] < 1: etree.SubElement(clr, qn('a:alpha'), val=str(int(c['a'] * 100000)))
+            rPr.insert(0, sf)
+            # rPr children order: ln, fill, ..., latin, ea, cs, hlinkClick
+            lat = rPr.find(qn('a:latin'))
+            if lat is not None: rPr.remove(lat); rPr.insert(len([e for e in rPr if e.tag in (qn('a:ln'), qn('a:solidFill'), qn('a:noFill'))]), lat)
+
 for i, pg in enumerate(PAGES):
     sl = prs.slides.add_slide(BLANK)
-    if pg['bg']: sl.background.fill.solid(); sl.background.fill.fore_color.rgb = RGBColor.from_string(hexc(pg['bg']))
+    if pg['bg']:
+        sl.background.fill.solid(); h = hexc(pg['bg']); tc = {'F5F3FA': MSO_THEME_COLOR.BACKGROUND_2, 'FFFFFF': MSO_THEME_COLOR.BACKGROUND_1, '17171E': MSO_THEME_COLOR.TEXT_2}.get(h)
+        if tc: sl.background.fill.fore_color.theme_color = tc
+        else: sl.background.fill.fore_color.rgb = RGBColor.from_string(h)
     items = pg['items']
     for it in items:
         if it['t'] == 'shape': add_shape(sl, it)
         elif it['t'] == 'img': add_img(sl, it)
         elif it['t'] == 'svg': add_svg(sl, it)
-    add_deco(sl, pg['deco'])
+        elif it['t'] == 'grad': add_grad(sl, it)
+    add_deco(sl, pg['deco'], i + 1)
+    for it in items:
+        if it['t'] == 'blade': add_blade(sl, it)
+        elif it['t'] == 'bar': add_bar(sl, it)
     for it in items:
         if it['t'] == 'text': add_text(sl, it)
 prs.core_properties.title = 'SayTamm Company Profile 2026'; prs.core_properties.author = 'SayTamm'
-prs.save(OUT); print('wrote', OUT, len(PAGES), 'slides', round(os.path.getsize(OUT) / 1e6, 1), 'MB')
+prs.save(OUT); print('wrote', OUT, len(PAGES), 'slides', f'{PW}x{PH}', round(os.path.getsize(OUT) / 1e6, 1), 'MB', 'decoration pictures left on slides:', LEFTOVER or 'none')

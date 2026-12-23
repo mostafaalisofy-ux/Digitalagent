@@ -8,9 +8,9 @@
 const { chromium } = require('playwright');
 const fs = require('node:fs'); const path = require('node:path');
 (async () => {
-  const [, , src, outDir] = process.argv; fs.mkdirSync(outDir, { recursive: true });
+  const [, , src, outDir, PW = '1920', PH = '1080'] = process.argv;   // mobile edition: 1080 1350 fs.mkdirSync(outDir, { recursive: true });
   const b = await chromium.launch();
-  const p = await b.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 2 });
+  const p = await b.newPage({ viewport: { width: +PW, height: +PH }, deviceScaleFactor: 2 });
   await p.goto('file://' + path.resolve(src), { waitUntil: 'networkidle' });
   await p.addStyleTag({ content: `html,body{background:transparent!important}.deck{display:block!important;padding:0!important;gap:0!important}` });
   await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(800);
@@ -88,6 +88,11 @@ const fs = require('node:fs'); const path = require('node:path');
         const af = pseudo(el, '::after'); if (af) runs.push(af);
         return { runs, rangeNodes };
       }
+      // native decorations: the 45° blade and the kicker bars (drawn as PowerPoint shapes, not pictures)
+      for (const bl of pg.querySelectorAll('.blade')) items.push({ t: 'blade', ...box(bl), c: rgba(cs(bl, '::before').backgroundColor) });
+      for (const k of pg.querySelectorAll('.kick')) { if (!visible(k)) continue; const ps = cs(k, '::before'); if (ps.display === 'none' || ps.content === 'none') continue;
+        const w = parseFloat(ps.width) || 40, h = parseFloat(ps.height) || 4; const kr = k.getBoundingClientRect(); const rtl = cs(k).direction === 'rtl';
+        items.push({ t: 'bar', x: (rtl ? kr.right - w : kr.left) - ox, y: kr.top - oy + (kr.height - h) / 2, w, h, r: parseFloat(ps.borderTopLeftRadius) || 0, c: rgba(ps.backgroundColor) }); }
       const all = [pg, ...pg.querySelectorAll('*')];
       for (const el of all) {
         if (el !== pg && !visible(el)) continue;
@@ -102,6 +107,7 @@ const fs = require('node:fs'); const path = require('node:path');
           const bw = ['Top', 'Right', 'Bottom', 'Left'].some((k) => (parseFloat(s[`border${k}Width`]) || 0) > 0 && s[`border${k}Style`] !== 'none');
           if (!hasBgImg && !clip && !coverImg && ((fill && fill.a > 0) || bw)) addShape(el, isPh ? 'mat' : 'box');
           if (coverImg) el.dataset.pxShape = '1';
+          if (hasBgImg && /^linear-gradient/.test(s.backgroundImage) && !clip) { items.push({ t: 'grad', ...box(el), rot: angle(el), r: radius(el), bg: s.backgroundImage }); el.dataset.pxShape = '1'; }
         }
         if (isInline(s.display) || el === pg && false) continue;
         const { runs, rangeNodes } = textRuns(el);
@@ -120,14 +126,14 @@ const fs = require('node:fs'); const path = require('node:path');
         items.push({ t: 'text', x: x - ox, y: T - oy, ct: er.top + pt - oy, w, h: B - T, runs, align, rtl, lh, ws: s.whiteSpace, nlines: new Set(lines).size, rot: angle(el), tag });
       }
       const bgAll = pgBg; // page background colour becomes the slide background
-      return { items, bg: bgAll, cls: pg.className };
+      return { items, bg: bgAll, cls: pg.className, W: R.width, H: R.height };
     }, i);
     // decoration layer: hide text, pictures, svgs and native shapes, keep the rest (blade, kicker bars, outlines)
     const handle = await p.evaluateHandle((i) => document.querySelectorAll('section.pg')[i], i);
     await p.addStyleTag({ content: `.px-deco *, .px-deco *::before, .px-deco *::after{color:transparent!important;-webkit-text-stroke-color:transparent!important;text-shadow:none!important}
       .px-deco img,.px-deco svg,.px-deco .qr{visibility:hidden!important}
       .px-deco [data-px-shape]{background:transparent!important;box-shadow:none!important;border-color:transparent!important}
-      .px-deco{background:transparent!important}` });
+      .px-deco{background:transparent!important}.px-deco .blade{display:none!important}.px-deco .kick::before{visibility:hidden!important}` });
     await p.evaluate((el) => el.classList.add('px-deco'), handle);
     const deco = path.join(outDir, `deco_${String(i + 1).padStart(2, '0')}.png`);
     await handle.screenshot({ path: deco, omitBackground: true });

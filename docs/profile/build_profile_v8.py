@@ -31,6 +31,18 @@ for node in ast.walk(ast.parse(open(os.path.join(HERE, 'build_profile_v4.py'), e
         try: D[node.targets[0].id] = ast.literal_eval(node.value)
         except Exception: pass
 FACTS, WHY, MV, VALUES, QUOTES, J, JIMG, NEXT = (D[k] for k in ('FACTS', 'WHY', 'MV', 'VALUES', 'QUOTES', 'J', 'JIMG', 'NEXT'))
+
+# Testimonials: the owner's approved wording, one per language (D-057), read from the website so the two never drift.
+def site_quotes(lang):
+    src = open(os.path.join(ROOT, 'site/src/i18n/v1.ts'), encoding='utf-8').read()
+    block = src[src.index('export const QUOTES'):]; block = block[:block.index('];')]
+    out = []
+    for m in re.finditer(r"who: '([^']+)', approved: (true|false), q: \{\s*en: '((?:[^'\\]|\\.)*)',\s*ar: '((?:[^'\\]|\\.)*)' \}", block):
+        if m.group(2) == 'true': out.append((m.group(3 if lang == 'en' else 4).replace("\\'", "'"), m.group(1)))
+    assert len(out) == 6, f'expected 6 approved testimonials, found {len(out)}'
+    return out
+QUOTES = site_quotes('en')
+
 SVC = json.load(open(os.path.join(HERE, 'services_en.json'), encoding='utf-8'))
 CASES = {c['slug']: c for c in json.load(open(os.path.join(HERE, 'cases_en.json'), encoding='utf-8'))}
 INF = json.load(open(os.path.join(HERE, 'influencers_en.json'), encoding='utf-8'))

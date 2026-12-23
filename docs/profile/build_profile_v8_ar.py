@@ -29,7 +29,19 @@ for node in ast.walk(ast.parse(open(os.path.join(HERE, 'build_profile_v4.py'), e
     if isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name):
         try: D[node.targets[0].id] = ast.literal_eval(node.value)
         except Exception: pass
-QUOTES, JIMG = D['QUOTES'], D['JIMG']                       # testimonials stay in the clients' own (English) words
+JIMG = D['JIMG']
+
+# Testimonials: the owner's approved wording, one per language (D-057), read from the website so the two never drift.
+def site_quotes(lang):
+    src = open(os.path.join(ROOT, 'site/src/i18n/v1.ts'), encoding='utf-8').read()
+    block = src[src.index('export const QUOTES'):]; block = block[:block.index('];')]
+    out = []
+    for m in re.finditer(r"who: '([^']+)', approved: (true|false), q: \{\s*en: '((?:[^'\\]|\\.)*)',\s*ar: '((?:[^'\\]|\\.)*)' \}", block):
+        if m.group(2) == 'true': out.append((m.group(3 if lang == 'en' else 4).replace("\\'", "'"), m.group(1)))
+    assert len(out) == 6, f'expected 6 approved testimonials, found {len(out)}'
+    return out
+QUOTES = site_quotes('ar')                                    # the approved Arabic wording (D-057)
+
 SD = json.load(open(os.path.join(HERE, 'site_data.json'), encoding='utf-8'))   # the website's approved bilingual data
 SVC = SD['DISCIPLINES']; CASES = {c['slug']: c for c in SD['CASES']}
 INF_T = SD['INF']['INF_TOTALS']; INF = SD['INF']['INFLUENCER_CASES']
@@ -327,10 +339,9 @@ qmap = {l['en'].lower(): l['slug'] for l in LOGOS}
 def qlogo(w):
     s = qmap.get(w.lower()) or qmap.get(w.lower().replace(' jewelry', '').replace(' equipment', ''))
     return logo(s, 200, 52) if s else f'<span class="body lat" style="font-weight:700;color:var(--ink)">{esc(w)}</span>'
-qs = ''.join(f'<div class="card" dir="ltr" lang="en" style="display:flex;flex-direction:column;justify-content:space-between;padding:36px 38px;text-align:left"><p class="lead lat" style="font-size:25px;line-height:1.45"><span class="pu" style="font-weight:900">“</span>{esc(q)}<span class="pu" style="font-weight:900">”</span></p>'
+qs = ''.join(f'<div class="card" style="display:flex;flex-direction:column;justify-content:space-between;padding:36px 38px"><p class="lead" style="font-size:25px;line-height:1.6"><span class="pu" style="font-weight:900">«</span>{esc(q)}<span class="pu" style="font-weight:900">»</span></p>'
              f'<div style="margin-top:22px;height:52px;display:flex;align-items:center">{qlogo(w)}</div></div>' for q, w in QUOTES)
-page(A_(120, 96, 1680, '<p class="kick">بكلمات عملائنا</p>') + A_(120, 150, 1680, '<p class="small">الشهادات بلغتها الأصلية، كما كتبها العملاء.</p>')
-     + A_(120, 210, 1680, f'<div style="display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:370px;gap:24px">{qs}</div>'), 'من وثق بنا')
+page(A_(120, 96, 1680, '<p class="kick">بكلمات عملائنا</p>') + A_(120, 170, 1680, f'<div style="display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:380px;gap:24px">{qs}</div>'), 'من وثق بنا')
 
 # ===== the founding team =====
 OPN['@START@'] = f'{len(pages) + 1:02d}'
