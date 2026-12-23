@@ -20,7 +20,7 @@ SayTamm is a digital marketing & performance agency. This repo holds the website
 - **Satoshi** font files are never committed (`site/public/fonts/satoshi/` is git-ignored; `npm run fonts` fetches the official files from Fontshare). Licence confirmed for our own website (D-027, ITF FFL): use the files unmodified and never hand them to third parties. Arabic-only films use Cairo only (older ones are in Plex).
 - **Tamm** (the character, files in `handover/launch-film/intro/src`, cut-outs in `docs/profile/prep_tamm.py`) is part of the SayTamm identity (D-026) and appears in the profile and the website.
 - **People.** No AI-generated people presented as real. Stock footage: hands only, no faces; no Mixkit "Restricted" clips; no flags or other brands' billboards. Real team members appear only with written consent.
-- **Voice.** ElevenLabs takes need a paid plan for commercial use and a native-speaker review before publishing. If ElevenLabs answers "Free generations are busy", start no other generation in that turn; retry later.
+- **Voice.** ElevenLabs takes need a paid plan for commercial use and a native-speaker review before publishing. Exception (owner, D-066): the reels already made on the free plan may be published; every new take is made on a paid plan. If ElevenLabs answers "Free generations are busy", start no other generation in that turn; retry later.
 - Arabic copy is written natively (never line-by-line translation): «» quotes, the Arabic comma, Western digits.
 
 ## Where things are
