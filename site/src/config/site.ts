@@ -33,7 +33,8 @@ export const SITE = {
 const GA4 = (import.meta.env.PUBLIC_GA4_ID ?? '').trim();
 const GTM = (import.meta.env.PUBLIC_GTM_ID ?? '').trim();
 /** Microsoft Clarity (owner 2026-12-23, D-064): heatmaps and session recordings, loaded with the same consent as GA4. */
-const CLARITY = (import.meta.env.PUBLIC_CLARITY_ID ?? '').trim();
+// Project ID from the owner (2026-12-23). It is public (it appears in the page source); PUBLIC_CLARITY_ID overrides it.
+const CLARITY = (import.meta.env.PUBLIC_CLARITY_ID ?? 'zxhw2n5yth').trim();
 export const ANALYTICS = {
   ga4: /^G-[A-Z0-9]+$/.test(GA4) ? GA4 : '',
   gtm: /^GTM-[A-Z0-9]+$/.test(GTM) ? GTM : '',
