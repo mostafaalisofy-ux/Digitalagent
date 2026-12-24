@@ -90,6 +90,7 @@ const jsonLd = [{
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content={ogSrc} />
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM summary" />
+  <link rel="alternate" type="application/rss+xml" href={`/${lang}/insights/rss.xml`} title={lang === 'ar' ? 'مقالات قول تم' : 'SayTamm insights'} />
   <meta name="theme-color" content={SITE.theme === 'light' ? '#F5F3FA' : '#09090D'} />
   <!-- Light / dark switch (owner 2026-12-01): the visitor's choice is kept in this browser and applied before first paint. -->
   <script is:inline>try{var st=localStorage.getItem('st-theme');if(st==='light'||st==='dark'){document.documentElement.setAttribute('data-st-theme',st);var mt=document.querySelector('meta[name="theme-color"]');if(mt)mt.setAttribute('content',st==='light'?'#F5F3FA':'#09090D');}}catch(e){}</script>

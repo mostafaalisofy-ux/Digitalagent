@@ -3,7 +3,7 @@
 // statistics or prices without a cited source, no guarantees, no "best/leading". Arabic is written natively.
 import type { Lang } from '../config/site';
 type T = Record<Lang, string>;
-export interface Block { h: string; p?: string[]; ul?: string[]; ol?: string[] }
+export interface Block { h: string; p?: string[]; ul?: string[]; ol?: string[]; table?: { head: string[]; rows: string[][] } }
 export interface Article {
   slug: string; published: string; updated: string;
   topic: T;
@@ -306,14 +306,17 @@ import { BATCH3 } from './articles3';
 import { BATCH4 } from './articles4';
 import { BATCH5 } from './articles5';
 import { BATCH6 } from './articles6';
+import { BATCH8 } from './articles8';
 import { BATCH7 } from './articles7';
-export const ARTICLES: Article[] = [...BASE, ...BATCH2, ...BATCH3, ...BATCH4, ...BATCH5, ...BATCH6, ...BATCH7];
+export const ARTICLES: Article[] = [...BASE, ...BATCH2, ...BATCH3, ...BATCH4, ...BATCH5, ...BATCH6, ...BATCH7, ...BATCH8];
 // Deepened articles (D-059): extra sections go before the closing "SayTamm" section, FAQs are appended, `updated` moves.
 import { DEEPEN as DEEPEN1 } from './deepen';
 import { DEEPEN2 } from './deepen2';
 import { DEEPEN3 } from './deepen3';
 import { DEEPEN4 } from './deepen4';
-const DEEPEN = { ...DEEPEN1, ...DEEPEN2, ...DEEPEN3, ...DEEPEN4 };
+import { DEEPEN5 } from './deepen5';
+import { DEEPEN6 } from './deepen6';
+const DEEPEN = { ...DEEPEN1, ...DEEPEN2, ...DEEPEN3, ...DEEPEN4, ...DEEPEN5, ...DEEPEN6 };
 for (const a of ARTICLES) {
   const d = DEEPEN[a.slug]; if (!d) continue;
   a.updated = d.updated;
@@ -340,6 +343,12 @@ const OPEN = new Set([
   'social-media-management-what-to-expect', 'grow-instagram-followers', 'content-ideas-for-reels-and-tiktok', 'x-twitter-ads', 'what-is-digital-marketing',
   // Batch 4 (D-062)
   'increase-online-store-sales', 'google-ads-for-beginners', 'seo-for-online-stores', 'whatsapp-business-for-sales', 'how-to-set-a-marketing-budget',
+  // Batches 5 and 6 (D-068): deepened and opened, with the agency comparison
+  'ad-campaign-management', 'facebook-instagram-sponsored-ads', 'how-to-define-your-target-audience', 'landing-page-that-converts', 'why-ad-platforms-and-your-store-disagree',
+  'cac-vs-ltv', 'how-to-write-a-marketing-brief', 'social-media-content-plan', 'social-media-kpis-beyond-likes', 'real-estate-marketing',
+  'clinic-marketing', 'founding-day-marketing-plan', 'eid-marketing-plan', 'how-to-write-ad-copy', 'what-is-ugc-content',
+  'furniture-marketing', 'fashion-brand-marketing', 'marketing-report-template', 'youtube-ads-for-beginners', 'brand-identity-design',
+  'agency-vs-in-house-vs-freelancer',
 ]);
 for (const slug of OPEN) if (!ARTICLES.some((a) => a.slug === slug)) throw new Error(`OPEN lists an unknown article: ${slug}`);
 export const isOpen = (a: Article) => OPEN.has(a.slug);

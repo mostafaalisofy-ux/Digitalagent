@@ -1,0 +1,155 @@
+---
+// E-commerce landing page (SEO + GEO, 2026-12-24, D-068): for searches such as «وكالة تسويق للمتاجر الإلكترونية» and
+// "e-commerce marketing agency". Approved facts only: services from data/services.ts, the Tamm Sprint from data/sprint.ts,
+// case figures from data/cases.ts with their measurement note. No prices, no guarantees, no offices.
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/seo/Crumbs.astro';
+import Faq from '../../components/seo/Faq.astro';
+import PlatformLinks from '../../components/seo/PlatformLinks.astro';
+import FinalCta from '../../components/home/FinalCta.astro';
+import { SERVICES } from '../../data/services';
+import { CASES, showFigures } from '../../data/cases';
+import { ARTICLES } from '../../data/articles';
+import { staticLangPaths, href, serviceHref, caseHref, articleHref } from '../../i18n/paths';
+import { type Lang } from '../../config/site';
+import { ORG, abs, faqSchema, AREA } from '../../data/seo';
+export const getStaticPaths = staticLangPaths;
+const lang = Astro.params.lang as Lang, AR = lang === 'ar';
+const c = AR ? {
+  title: 'وكالة تسويق للمتاجر الإلكترونية (سلة وزد) | قول تم',
+  desc: 'قول تم وكالة تسويق للمتاجر الإلكترونية: قياس التكلفة الحقيقية للطلب، وإعلانات ممولة، ومحتوى عربي، وتحسين صفحات المنتج والدفع، وSEO، مع تقارير مبيعات.',
+  h1: 'وكالة تسويق للمتاجر الإلكترونية',
+  lead: 'قول تم وكالة تسويق رقمي وأداء تعمل مع المتاجر الإلكترونية، ومنها متاجر سلة وزد. نبدأ بمعرفة ما يكلّفك كل طلب فعلاً، ثم ندير الإعلانات والمحتوى، ونحسّن صفحات المنتج والدفع، ونتابع المبيعات أسبوعياً.',
+  cta: 'ابدأ مشروعك', sprint: 'اعرف Tamm Sprint', needs: 'ما الذي يحتاجه متجرك ليبيع أكثر؟', svc: 'ما نقدمه للمتاجر', cases: 'من أعمال الفريق في التجارة الإلكترونية', read: 'اقرأ دراسة الحالة', measured: 'طريقة القياس',
+  track: 'مشاريع قادها أعضاء من فريق قول تم، ومنها أعمال نُفّذت في وكالات أخرى. العائد على الإنفاق الإعلاني هو الإيراد مقسوماً على الإنفاق، وليس ربحاً.',
+  sprintH: 'ابدأ بـ 30 يوماً بلا عقد طويل', sprintP: 'Tamm Sprint برنامج للمتاجر الإلكترونية: في الأسبوع الأول مراجعة التتبّع وحساب التكلفة الحقيقية للطلب، ثم يدير ميديا باير متمرّسون إعلاناتك مع 8 إعلانات بالعربية وتقرير مبيعات أسبوعي، وفي اليوم 30 تقرر أنت.',
+  guides: 'أدلة لأصحاب المتاجر', all: 'كل المقالات', faq: 'أسئلة شائعة',
+  notes: [
+    { h: 'رقم صحيح قبل أي ميزانية', p: 'نراجع البكسل والتتبّع ونقارن أرقام المنصات بأرقام المتجر، حتى تُبنى القرارات على التكلفة الحقيقية للطلب.' },
+    { h: 'صفحة المنتج والدفع', p: 'عنوان واضح، وصور وفيديو حقيقي، ومقاسات ومدة توصيل ظاهرة، وخطوات دفع قصيرة. الزيارة المدفوعة تضيع إن كانت الصفحة ضعيفة.' },
+    { h: 'محتوى عربي يُختبر', p: 'نكتب بالعربية من البداية وبالنبرة المناسبة لسوقك، ونختبر عدة مداخل، وننقل الميزانية نحو ما يبيع.' },
+    { h: 'العميل الثاني أرخص', p: 'متابعة بعد الشراء، وسلة متروكة، وعروض لمن اشترى، ليقل اعتمادك على عميل جديد في كل مرة.' },
+  ],
+  faqs: [
+    { q: 'ماذا تفعل وكالة تسويق المتاجر الإلكترونية؟', a: 'تخطط للمبيعات وتنفّذ: تضبط القياس، وتدير الإعلانات على المنصات المناسبة، وتكتب المحتوى وتنتجه، وتحسّن صفحات المتجر، وتقدّم تقريراً يربط الإنفاق بالطلبات.' },
+    { q: 'هل تعملون مع متاجر سلة وزد؟', a: 'نعم. نعمل على ربط البكسل وواجهة التحويلات مع سلة وزد، ثم ننفذ طلباً تجريبياً للتأكد من وصول الشراء وقيمته.' },
+    { q: 'كيف تقيسون النتائج؟', a: 'نعتمد طلبات المتجر وإيراده مرجعاً، ونستخدم أرقام المنصات لمقارنة الحملات. والعائد على الإنفاق الإعلاني هو الإيراد مقسوماً على الإنفاق، وليس ربحاً.' },
+    { q: 'هل يوجد عقد طويل للبدء؟', a: 'يمكنك البدء بـ Tamm Sprint لمدة 30 يوماً، وفي اليوم الثلاثين تقرر هل تكمل على باقة شهرية.' },
+    { q: 'هل تضمنون مبيعات معينة؟', a: 'لا. لا أحد يقدر على ضمان مبيعات من الإعلانات. نلتزم بالقياس الصحيح والاختبار والتقرير الواضح، وبإبلاغك حين لا ينجح شيء.' },
+    { q: 'في أي أسواق عملتم؟', a: 'في سجل خبرة الفريق: السعودية ومصر والإمارات والكويت وعُمان. هذه خبرة عمل وليست مكاتب.' },
+  ],
+} : {
+  title: 'E-commerce Marketing Agency for Online Stores | SayTamm',
+  desc: 'SayTamm is a marketing agency for online stores: real cost per order, paid ads, Arabic and English content, better product and checkout pages, SEO and sales reports.',
+  h1: 'A digital marketing agency for online stores',
+  lead: 'SayTamm is a digital marketing and performance agency that works with online stores, including Salla and Zid stores. We start by finding what each order really costs you, then run ads and content, improve product and checkout pages, and follow sales every week.',
+  cta: 'Start a project', sprint: 'See the Tamm Sprint', needs: 'What does a store need to sell more?', svc: 'What we do for stores', cases: 'From the team’s e-commerce work', read: 'Read the case study', measured: 'How it was measured',
+  track: 'Results from projects led by members of the SayTamm team, including work delivered at other agencies. ROAS is revenue divided by ad spend, not profit.',
+  sprintH: 'Start with 30 days, not a long contract', sprintP: 'The Tamm Sprint is for online stores: a tracking audit and the real cost per order in week one, then senior media buyers run your ads with 8 Arabic ad creatives and a weekly sales report. On day 30, you decide.',
+  guides: 'Guides for store owners', all: 'All insights', faq: 'Frequently asked questions',
+  notes: [
+    { h: 'A true number before any budget', p: 'We check pixels and tracking and compare platform figures with the store’s, so decisions rest on the real cost of an order.' },
+    { h: 'Product page and checkout', p: 'A clear title, real photos and video, sizes and delivery time in view and a short checkout. A paid visit is wasted on a weak page.' },
+    { h: 'Content made to be tested', p: 'Written natively in the voice of your market, with several openings tested, and budget moved toward what sells.' },
+    { h: 'The second order is cheaper', p: 'Follow-up after purchase, abandoned-cart reminders and offers for past buyers, so you depend less on a new customer every time.' },
+  ],
+  faqs: [
+    { q: 'What does an e-commerce marketing agency do?', a: 'It plans for sales and delivers: fixes measurement, runs ads on the right platforms, writes and produces content, improves store pages and reports how spend turns into orders.' },
+    { q: 'Do you work with Salla and Zid stores?', a: 'Yes. We connect the pixels and conversions API with Salla and Zid, then place a test order to confirm the purchase and its value arrive.' },
+    { q: 'How do you measure results?', a: 'The store’s orders and revenue are the reference, and platform figures compare campaigns. ROAS is revenue divided by ad spend, not profit.' },
+    { q: 'Is there a long contract to start?', a: 'You can start with the 30-day Tamm Sprint. On day 30 you decide whether to continue on a monthly plan.' },
+    { q: 'Do you guarantee sales?', a: 'No. Nobody can guarantee sales from ads. We commit to correct measurement, testing and clear reporting, and to telling you when something is not working.' },
+    { q: 'Which markets have you worked in?', a: 'The team’s track record covers Saudi Arabia, Egypt, the UAE, Kuwait and Oman. This is experience, not offices.' },
+  ],
+};
+const services = ['performance-marketing', 'website-development-cro', 'analytics-growth', 'content-marketing', 'social-media-marketing', 'seo', 'media-production'].map((id) => SERVICES.find((s) => s.id === id)!).filter(Boolean);
+const cases = CASES;
+const guides = ['increase-online-store-sales', 'marketing-salla-zid-store', 'seo-for-online-stores', 'abandoned-cart-recovery', 'landing-page-that-converts', 'why-ad-platforms-and-your-store-disagree', 'cac-vs-ltv', 'white-friday-black-friday-plan']
+  .map((s) => ARTICLES.find((a) => a.slug === s)).filter((a) => !!a);
+const path = href(lang, 'ecommerce');
+const crumbs = [{ name: c.h1, path }];
+const schema = [{ '@context': 'https://schema.org', '@type': 'Service', '@id': `${abs(path)}#service`, name: c.h1, serviceType: 'E-commerce marketing', description: c.lead,
+  url: abs(path), inLanguage: lang, provider: ORG, areaServed: AREA, availableLanguage: ['ar', 'en'], audience: { '@type': 'BusinessAudience', name: AR ? 'أصحاب المتاجر الإلكترونية' : 'Online store owners' } }, faqSchema(c.faqs)];
+---
+<Base lang={lang} page="ecommerce" title={c.title} description={c.desc} schema={schema} crumbs={crumbs}>
+  <header class="section mk__hero">
+    <div class="container mk__in">
+      <Crumbs lang={lang} items={crumbs} />
+      <h1 class="mk__h1">{c.h1}</h1>
+      <p class="mk__lead">{c.lead}</p>
+      <div class="mk__ctas">
+        <a class="btn btn--primary" href={href(lang, 'contact')} data-track="cta_click" data-cta-id="ecommerce_start" data-cta-location="ecommerce_page">{c.cta}<span class="arrow" aria-hidden="true"></span></a>
+        <a class="link-diag" href={href(lang, 'sprint')}>{c.sprint}</a>
+      </div>
+    </div>
+  </header>
+  <section class="section mk__notes" aria-labelledby="ec-n">
+    <div class="container">
+      <h2 class="mk__h2" id="ec-n">{c.needs}</h2>
+      <div class="mk__grid">{c.notes.map((n, i) => <div class="mk__note"><span class="num latin">{String(i + 1).padStart(2, '0')}</span><h3>{n.h}</h3><p>{n.p}</p></div>)}</div>
+    </div>
+  </section>
+  <section class="section mk__svc" aria-labelledby="ec-s">
+    <div class="container">
+      <h2 class="mk__h2" id="ec-s">{c.svc}</h2>
+      <ul role="list" class="mk__list">{services.map((s) => <li><a href={serviceHref(lang, s.id)}><span>{s.name[lang]}</span><span class="mk__sum">{s.summary[lang]}</span></a></li>)}</ul>
+      <div class="mk__all"><PlatformLinks lang={lang} /></div>
+    </div>
+  </section>
+  <section class="section mk__cases" aria-labelledby="ec-c">
+    <div class="container">
+      <h2 class="mk__h2" id="ec-c">{c.cases}</h2><p class="mk__track">{c.track}</p>
+      <ul role="list" class="mk__cl">{cases.map((x) => { const k = x.kpis.find((y) => y.accent) ?? x.kpis[0]; return (
+        <li><a href={caseHref(lang, x.slug)}><span class="mk__cs">{x.sector[lang]}{x.market ? ` · ${x.market[lang]}` : ''}</span>{showFigures(x) && <span class="mk__cv latin"><bdi>{k.value}</bdi></span>}{showFigures(x) && <span class="mk__ck">{k.label[lang]}</span>}<span class="mk__ch">{x.headline[lang]}</span>{showFigures(x) && <span class="mk__ck">{c.measured}: {x.evidence.measured[lang]}</span>}<span class="mk__cr">{c.read}</span></a></li>); })}</ul>
+    </div>
+  </section>
+  <section class="section mk__svc" aria-labelledby="ec-sp">
+    <div class="container">
+      <h2 class="mk__h2" id="ec-sp">{c.sprintH}</h2>
+      <p class="mk__lead">{c.sprintP}</p>
+      <p class="mk__all"><a class="link-diag" href={href(lang, 'sprint')}>{c.sprint}</a></p>
+    </div>
+  </section>
+  <section class="section mk__svc" aria-labelledby="ec-g">
+    <div class="container">
+      <h2 class="mk__h2" id="ec-g">{c.guides}</h2>
+      <ul role="list" class="mk__list">{guides.map((a) => <li><a href={articleHref(lang, a!.slug)}><span>{a!.h1[lang]}</span><span class="mk__sum">{a!.topic[lang]}</span></a></li>)}</ul>
+      <p class="mk__all"><a class="link-diag" href={href(lang, 'insights')}>{c.all}</a></p>
+    </div>
+  </section>
+  <Faq title={c.faq} items={c.faqs} />
+  <FinalCta lang={lang} />
+</Base>
+<style>
+  .mk__hero { padding-top: var(--s-7); border-bottom: 1px solid var(--line); }
+  .mk__in { display: grid; gap: var(--s-5); }
+  .mk__h1 { font-size: var(--fs-display); line-height: var(--lh-tight); letter-spacing: var(--track-tight); max-width: 18ch; }
+  :global([dir='rtl']) .mk__h1 { letter-spacing: 0; line-height: 1.2; }
+  .mk__lead { font-size: var(--fs-lead); line-height: 1.7; max-width: 70ch; color: var(--text-strong); border-inline-start: 4px solid var(--accent); padding-inline-start: var(--s-4); }
+  .mk__h2 { font-size: var(--fs-h1); letter-spacing: var(--track-tight); line-height: 1.15; margin-bottom: var(--s-6); }
+  :global([dir='rtl']) .mk__h2 { letter-spacing: 0; line-height: 1.3; }
+  .mk__notes { background: var(--surface); }
+  .mk__grid { display: grid; gap: var(--s-5); }
+  .mk__note { display: grid; gap: var(--s-2); border-top: 1px solid var(--line-strong); padding-top: var(--s-3); }
+  .mk__note .num { color: var(--accent-text); font-weight: 700; font-size: var(--fs-small); }
+  .mk__note h3 { font-size: var(--fs-h3); }
+  .mk__note p { color: var(--text); line-height: 1.65; }
+  .mk__list { margin: 0; padding: 0; list-style: none; display: grid; border-top: 1px solid var(--line-strong); }
+  .mk__list a { display: grid; gap: 4px; padding: var(--s-4) 0; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--text-strong); font-weight: 700; font-size: var(--fs-h3); }
+  .mk__list a:hover { color: var(--accent-text); }
+  .mk__sum { font-weight: 400; font-size: var(--fs-body); color: var(--text-muted); }
+  .mk__cases { background: var(--surface); }
+  .mk__ctas { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4) var(--s-6); }
+  .mk__track { margin: calc(var(--s-6) * -1 + var(--s-2)) 0 var(--s-5); color: var(--text-muted); font-size: var(--fs-small); }
+  .mk__cl { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--s-3); }
+  .mk__cl a { display: grid; gap: 6px; padding: var(--s-5); background: var(--bg); border: 1px solid var(--line); border-radius: 14px; text-decoration: none; color: inherit; }
+  .mk__cl a:hover { border-color: var(--accent); }
+  .mk__cs { font-size: var(--fs-caption); color: var(--text-muted); font-weight: 700; }
+  .mk__cv { font-size: var(--fs-h1); font-weight: 700; color: var(--accent-text); line-height: 1; }
+  .mk__ck { font-size: var(--fs-small); color: var(--text-muted); }
+  .mk__ch { color: var(--text-strong); }
+  .mk__cr { font-size: var(--fs-small); font-weight: 700; }
+  .mk__other { padding-block: var(--s-6); }
+  .mk__all { margin-top: var(--s-5); }
+  @media (min-width: 768px) { .mk__grid, .mk__cl { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mk__list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); } }
+</style>

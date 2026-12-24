@@ -18,7 +18,7 @@ const a = getArticle(Astro.params.slug as string)!;
 const paths = { en: articleHref('en', a.slug), ar: articleHref('ar', a.slug) };
 const L = AR ? { hub: 'مقالات', short: 'الإجابة باختصار', by: 'فريق قول تم', upd: 'آخر تحديث', min: 'دقائق قراءة', faq: 'أسئلة شائعة', svc: 'خدمات مرتبطة', terms: 'مصطلحات في المقال', glossary: 'قاموس التسويق', more: 'مقالات مرتبطة', src: 'المصادر', read: 'اطّلعنا عليه في', srcNote: 'الأرقام والقواعد تتغير؛ راجع المصدر قبل القرار.' }
   : { hub: 'Insights', short: 'The short answer', by: 'The SayTamm team', upd: 'Updated', min: 'min read', faq: 'Frequently asked questions', svc: 'Related services', terms: 'Terms in this article', glossary: 'Marketing glossary', more: 'Related insights', src: 'Sources', read: 'Read on', srcNote: 'Figures and rules change; check the source before you decide.' };
-const words = [a.answer[lang], ...a.body[lang].flatMap((b) => [b.h, ...(b.p ?? []), ...(b.ul ?? []), ...(b.ol ?? [])])].join(' ').split(/\s+/).length;
+const words = [a.answer[lang], ...a.body[lang].flatMap((b) => [b.h, ...(b.p ?? []), ...(b.ul ?? []), ...(b.ol ?? []), ...(b.table ? [...b.table.head, ...b.table.rows.flat()] : [])])].join(' ').split(/\s+/).length;
 const mins = Math.max(2, Math.round(words / 200));
 const fmt = (d: string) => new Date(d).toLocaleDateString(AR ? 'ar-EG-u-nu-latn' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 const date = fmt(a.updated);
@@ -58,6 +58,14 @@ const schema = [{
             {b.p?.map((x) => <p>{x}</p>)}
             {b.ul && <ul>{b.ul.map((x) => <li>{x}</li>)}</ul>}
             {b.ol && <ol>{b.ol.map((x) => <li>{x}</li>)}</ol>}
+            {b.table && (
+              <div class="ar__tablewrap">
+                <table class="ar__table">
+                  <thead><tr>{b.table.head.map((x, i) => <th scope="col">{i === 0 ? <span class="sr-only">{AR ? 'المعيار' : 'Criterion'}</span> : x}</th>)}</tr></thead>
+                  <tbody>{b.table.rows.map((r) => <tr>{r.map((c, i) => i === 0 ? <th scope="row">{c}</th> : <td>{c}</td>)}</tr>)}</tbody>
+                </table>
+              </div>
+            )}
           </section>
         ))}
         {sources.length > 0 && (
@@ -119,4 +127,14 @@ const schema = [{
   .ar__links a { display: block; padding: var(--s-3) 0; border-bottom: 1px solid var(--line); color: var(--text-strong); text-decoration: none; font-weight: 500; }
   .ar__links a:hover { color: var(--accent-text); }
   @media (min-width: 1024px) { .ar__grid { grid-template-columns: 1fr 1fr; column-gap: var(--gutter); } }
+  .ar__tablewrap { overflow-x: auto; margin-block: var(--s-4); border: 1px solid var(--line); border-radius: 12px; }
+  .ar__table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: var(--fs-small); line-height: 1.5; }
+  .ar__table th, .ar__table td { padding: var(--s-3); text-align: start; vertical-align: top; border-bottom: 1px solid var(--line); }
+  .ar__table thead th { color: var(--text-strong); font-weight: 700; background: var(--surface); }
+  .ar__table tbody th { color: var(--text-strong); font-weight: 700; }
+  .ar__table tbody tr:last-child > * { border-bottom: 0; }
+  @media (max-width: 639px) {
+    .ar__table { min-width: 0; table-layout: fixed; font-size: 12px; }
+    .ar__table th, .ar__table td { padding: 8px 6px; overflow-wrap: break-word; }
+  }
 </style>

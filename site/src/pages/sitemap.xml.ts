@@ -6,7 +6,7 @@ import { CASES } from '../data/cases';
 import { SERVICE_SEO } from '../data/serviceSeo';
 import { PLATFORMS } from '../data/platforms';
 import { ARTICLES, isOpen } from '../data/articles';
-const PAGES: PageKey[] = ['home', 'sprint', 'about', 'services', 'influencers', 'motion', 'work', 'insights', 'glossary', 'saudi', 'egypt', 'contact', 'privacy'];
+const PAGES: PageKey[] = ['home', 'sprint', 'about', 'services', 'influencers', 'motion', 'work', 'insights', 'glossary', 'saudi', 'egypt', 'ecommerce', 'contact', 'privacy'];
 export function GET() {
   type L = (typeof LOCALES)[number];
   const abs = (path: string) => new URL(path, SITE.url).href;

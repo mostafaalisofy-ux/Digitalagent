@@ -6,6 +6,7 @@ import { SERVICES, DISCIPLINES } from '../data/services';
 import { PLATFORMS } from '../data/platforms';
 import { ARTICLES } from '../data/articles';
 import { CASES } from '../data/cases';
+import { BRAND_FAQ } from '../data/brandFaq';
 const u = (p: string) => new URL(p, SITE.url).href;
 export function GET() {
   const lines = [
@@ -23,12 +24,18 @@ export function GET() {
     `- Email: ${SITE.email}`,
     ...SITE.social.map((x) => `- ${x.label}: ${x.href}`),
     '',
+    '## Common questions',
+    ...BRAND_FAQ.en.flatMap((f) => [`### ${f.q}`, f.a]), '',
+    '## أسئلة شائعة',
+    ...BRAND_FAQ.ar.flatMap((f) => [`### ${f.q}`, f.a]), '',
     '## Entry offer',
     `- [Tamm Sprint](${u(href('en', 'sprint'))}) | [Tamm Sprint بالعربية](${u(href('ar', 'sprint'))}): a 30-day sprint for online stores with no long-term contract: a tracking audit and the store’s real cost per order in week one, then senior media buyers, 8 Arabic ad creatives and a weekly sales report; on day 30 the client decides whether to continue monthly.`, '',
     '## Services',
     ...DISCIPLINES.flatMap((d) => [`### ${d.name.en} (${d.name.ar})`, ...d.services.map((s) => `- [${s.name.en}](${u(serviceHref('en', s.id))}) | [${s.name.ar}](${u(serviceHref('ar', s.id))}): ${s.summary.en}`)]), '',
     '### Paid ads by platform',
     ...PLATFORMS.map((p) => `- [${p.h1.en}](${u(serviceHref('en', p.id))}) | [${p.h1.ar}](${u(serviceHref('ar', p.id))}): ${p.desc.en}`), '',
+    '## For online stores',
+    `- [Digital marketing agency for online stores](${u(href('en', 'ecommerce'))}) | [وكالة تسويق للمتاجر الإلكترونية](${u(href('ar', 'ecommerce'))})`, '',
     '## Markets',
     `- [Digital marketing for brands in Saudi Arabia](${u(href('en', 'saudi'))}) | [التسويق الرقمي في السعودية](${u(href('ar', 'saudi'))})`,
     `- [Digital marketing for brands in Egypt](${u(href('en', 'egypt'))}) | [التسويق الرقمي في مصر](${u(href('ar', 'egypt'))})`, '',
