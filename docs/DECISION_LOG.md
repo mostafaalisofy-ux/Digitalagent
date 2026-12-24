@@ -117,3 +117,7 @@ Format: ID · date · decision · decided by · rationale · source.
 | P-007 | Minimum symbol size of 24 px digital (the stricter of the conflicting values) | `PROJECT_AUDIT.md` C6 |
 | P-008 | Purple text below 24 px on dark backgrounds uses Purple 200 (an accessibility rule) | `VISUAL_IDENTITY.md` §2 |
 | P-009 | Attribution framework A/B/C/D for all portfolio work | `PORTFOLIO_AND_CASE_STUDIES.md` |
+
+## D-067 — YouTube channel and Google Business Profile (2026-12-24)
+- Owner created the YouTube channel `@saytammagency` and approved adding it to the site: footer social links, Organization `sameAs` and llms.txt (`site/src/config/site.ts`).
+- Google Business Profile set up by the owner as a service-area business with a hidden address, no phone (D-028). Copy and images in `handover/gbp/`; YouTube channel pack in `handover/youtube/` (not in git).
