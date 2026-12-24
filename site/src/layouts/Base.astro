@@ -69,6 +69,7 @@ const jsonLd = [{
   <title>{title}</title>
   <meta name="description" content={description} />
   {SITE.preview || noindex ? <meta name="robots" content="noindex, nofollow" /> : held ? <meta name="robots" content="noindex, follow" /> : <meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1" />}
+  {!SITE.preview && <meta name="msvalidate.01" content="AB04F3B21F6B4F5A19410A5667DF6E8A" />}{/* Bing Webmaster Tools verification (owner, 2026-12-24) */}
   {!noindex && <>
     <link rel="canonical" href={url(lang)} />
     <link rel="alternate" hreflang="en" href={url('en')} />
