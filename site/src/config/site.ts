@@ -6,8 +6,8 @@ export const SITE = {
   email: 'info@saytamm.com', // D-010 — public contact
   emailPrimary: 'tamm@saytamm.com', // D-010
   phone: null as string | null, // OQ-08
-  /** WhatsApp (owner 2026-12-02): one number, shown only as «WhatsApp» (never printed). `wa` is the wa.me form (digits only). */
-  whatsapp: { wa: '201069690040' },
+  /** WhatsApp (Saudi business number, D-070): one number, shown only as «WhatsApp» (never printed). `wa` is the wa.me form (digits only). */
+  whatsapp: { wa: '966548405407' },
   address: null as string | null, // OQ-09
   legal: { entity: null, cr: null, vat: null } as Record<string, string | null>, // OQ-09
   /** Legal review completion was confirmed by the project owner on 2026-11-07 (docs/LEGAL_AND_PRIVACY_REVIEW.md). */

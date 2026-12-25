@@ -1,11 +1,14 @@
 ---
-// WhatsApp contact (owner 2026-12-02): one number (Egypt), labelled «WhatsApp» with no country; the number is never printed.
-//  variant="float": one round button on every page.  variant="list": one link, for the footer and the contact page.
+// WhatsApp contact (owner 2026-12-02): one number (Saudi business number since D-070), labelled «WhatsApp» with no country; the number is never printed.
+//  variant="float": on every page; a labelled pill on wide screens, an icon on phones.  variant="list": one link, for the footer and the contact page.
 import { SITE, type Lang } from '../config/site';
-interface Props { lang: Lang; variant: 'float' | 'list'; location?: string }
-const { lang, variant, location = variant } = Astro.props;
+interface Props { lang: Lang; variant: 'float' | 'list'; location?: string; topic?: string }
+//  topic: the service or sector page the visitor is on. It goes into the opening message, so the team knows what they want.
+const { lang, variant, location = variant, topic } = Astro.props;
 const W = SITE.whatsapp;
-const msg = lang === 'ar' ? 'مرحباً قول تم، أودّ الحديث عن مشروع.' : 'Hello SayTamm, I’d like to talk about a project.';
+const msg = lang === 'ar'
+  ? (topic ? `مرحباً قول تم، أودّ الاستفسار عن: ${topic}.` : 'مرحباً قول تم، أودّ الحديث عن مشروع.')
+  : (topic ? `Hello SayTamm, I’d like to ask about: ${topic}.` : 'Hello SayTamm, I’d like to talk about a project.');
 const link = (n: string) => `https://wa.me/${n}?text=${encodeURIComponent(msg)}`;
 const T = lang === 'ar'
   ? { chat: 'تواصل عبر واتساب', label: 'واتساب' }
@@ -15,7 +18,7 @@ const icon = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><pat
 {variant === 'float' ? (
   <a class="wa-float" href={link(W.wa)} target="_blank" rel="noopener" aria-label={T.chat}
      data-track="whatsapp_click" data-cta-location={location}>
-    <span class="wa-float__ico" set:html={icon} />
+    <span class="wa-float__ico" set:html={icon} /><span class="wa-float__t">{T.chat}</span>
   </a>
 ) : (
   <ul class="wa-list" role="list">
@@ -38,6 +41,14 @@ const icon = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><pat
   .wa-float:focus-visible { outline: 2px solid var(--accent, #6C35FF); outline-offset: 3px; }
   .wa-float__ico, .wa-list__ico { display: inline-grid; }
   .wa-float__ico :global(svg) { width: 26px; height: 26px; }
+  .wa-float__t { display: none; }
+  @media (min-width: 1024px) {
+    .wa-float { display: inline-flex; align-items: center; gap: 10px; width: auto; height: 52px; padding-inline: 18px 22px; border-radius: 26px; }
+    .wa-float__ico :global(svg) { width: 22px; height: 22px; }
+    .wa-float__t { display: inline; font-size: var(--fs-small); font-weight: 500; white-space: nowrap; }
+  }
+  /* the cookie banner sits in the same corner: the button waits until the visitor has chosen */
+  :global(body:has(#st-consent:not([hidden]))) .wa-float { visibility: hidden; }
   .wa-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2, 8px); }
   .wa-list__a { display: inline-flex; align-items: center; gap: 10px; color: var(--text-strong, #F5F3FA); text-decoration: none; }
   .wa-list__a:hover .wa-list__n, .wa-list__a:focus-visible .wa-list__n { text-decoration: underline; text-underline-offset: 4px; }
