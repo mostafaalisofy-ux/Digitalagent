@@ -163,7 +163,7 @@ Every page is generated for both locales via `getStaticPaths` (`staticLangPaths(
 | What | Where |
 |---|---|
 | Business facts (emails, domain, WhatsApp; legal entity, CR/VAT and address stay unpublished until the owner provides them) | `src/config/site.ts` |
-| WhatsApp | `components/WhatsApp.astro`: wa.me links only. The number is never printed, and it is not in JSON-LD or llms.txt (D-028, D-040) |
+| WhatsApp | `components/WhatsApp.astro`: two lines (Saudi Arabia, Egypt), wa.me links only; the visitor picks and the nearest line comes first (D-070). The number is never printed, and it is not in JSON-LD or llms.txt (D-028, D-040) |
 | Page copy EN/AR | `src/i18n/ui.ts`, `src/i18n/home.ts`, `src/i18n/v1.ts` |
 | Case studies (text, KPIs, visuals, measurement note) | `src/data/cases.ts` |
 | Services and disciplines | `src/data/services.ts`, `src/data/serviceSeo.ts` |
@@ -184,7 +184,7 @@ Every page is generated for both locales via `getStaticPaths` (`staticLangPaths(
 - Client-side validation with an error summary, inline errors, `aria-invalid` and focus management.
 - **There is no backend.** Submitting opens the visitor's email app with a pre-filled message to **info@saytamm.com** (`mailto:`), and the form says so on screen, with a **Copy message** fallback.
 - `?service=strategy|creative|media|digital` preselects a discipline.
-- `dataLayer` events: `form_start`, `form_error`, `form_submit`, `cta_click`, `whatsapp_click`, `language_switch`, `email_click`, `case_study_view`.
+- `dataLayer` events: `form_start`, `form_error`, `form_submit`, `cta_click`, `whatsapp_open` (chooser opened), `whatsapp_click` (`cta_id`: `wa_sa` / `wa_eg`), `language_switch`, `email_click`, `case_study_view`.
 
 To connect a real endpoint (OQ-19): choose the destination (CRM, form service or a serverless function on the host); replace the `mailto` step with a `fetch()` POST and show the real success or error; keep secrets server-side in host environment variables (names in `.env.example`); keep the honeypot and add Turnstile if spam appears; name the processor in the privacy notice before switching; update the on-page notice so it no longer mentions the email app.
 

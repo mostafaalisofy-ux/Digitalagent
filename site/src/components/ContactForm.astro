@@ -16,7 +16,7 @@ const notice = preview ? (lang === 'ar' ? 'معاينة: النموذج غير �
 const done = preview ? (lang === 'ar' ? 'تم التحقق من البيانات. في هذه المعاينة لا يُرسل النموذج — راسلنا مباشرة على info@saytamm.com' : 'Details check out. This preview does not send the form — please write to info@saytamm.com.') : d.done;
 const opts = [...DISCIPLINES.map((p) => ({ id: p.id, label: p.name[lang] })), { id: 'unsure', label: d.unsure }];
 ---
-<form class="cf" novalidate data-clarity-mask="true" data-form data-email={SITE.email} data-lang={lang} data-mode={preview ? 'preview' : 'live'} data-wa={SITE.whatsapp.wa} data-wa-text={d.waText} data-msg-sending={d.sending}
+<form class="cf" novalidate data-clarity-mask="true" data-form data-email={SITE.email} data-lang={lang} data-mode={preview ? 'preview' : 'live'} data-wa-text={d.waText} data-msg-sending={d.sending}
   data-msg-required={d.errors.required} data-msg-email={d.errors.email} data-msg-services={d.errors.services} data-msg-consent={d.errors.consent} data-msg-phone={d.errors.phone} data-msg-website={d.errors.website} data-msg-copied={d.copied}>
   <p class="cf__notice" id="cf-notice"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg><span>{notice}</span></p>
   <div class="cf__summary" role="alert" aria-live="assertive" data-summary hidden>{d.errors.summary}</div>
@@ -66,7 +66,7 @@ const opts = [...DISCIPLINES.map((p) => ({ id: p.id, label: p.name[lang] })), { 
   </div>
   <div class="cf__done" role="status" aria-live="polite" data-sent hidden>
     <p>{d.sent}</p>
-    <div class="cf__fallback"><a class="btn btn--primary" href={`https://wa.me/${SITE.whatsapp.wa}`} target="_blank" rel="noopener" data-wa-link data-track="whatsapp_click" data-cta-location="form_sent">{d.wa}<span class="arrow" aria-hidden="true"></span></a></div>
+    <div class="cf__fallback">{SITE.whatsapp.map((l, i) => <a class:list={['btn', i === 0 && 'btn--primary']} href={`https://wa.me/${l.wa}`} target="_blank" rel="noopener" data-wa-link data-track="whatsapp_click" data-cta-id={`wa_${l.id}`} data-cta-location="form_sent">{lang === 'ar' ? 'واتساب' : 'WhatsApp'} {l.name[lang]}<span class="arrow" aria-hidden="true"></span></a>)}</div>
   </div>
   <div class="cf__done" role="status" aria-live="polite" data-done hidden>
     <p data-failed hidden>{d.failed}</p>
@@ -201,7 +201,7 @@ const opts = [...DISCIPLINES.map((p) => ({ id: p.id, label: p.name[lang] })), { 
       if (delivered) {
         dl.push({ event: 'generate_lead', form_id: 'inquiry', method: 'form', language: msg.lang });
         { const g = (window as any).gtag; if (typeof g === 'function') g('event', 'generate_lead', { form_id: 'inquiry', method: 'form', language: msg.lang }); }
-        const wa = form.querySelector<HTMLAnchorElement>('[data-wa-link]')!; wa.href = `https://wa.me/${msg.wa}?text=${encodeURIComponent(`${msg.waText} ${v('company')}.`)}`;
+        form.querySelectorAll<HTMLAnchorElement>('[data-wa-link]').forEach((a) => { a.href = `${a.href.split('?')[0]}?text=${encodeURIComponent(`${msg.waText} ${v('company')}.`)}`; });
         form.querySelectorAll<HTMLElement>('.field, .cf__row, .cf__actions, .cf__notice').forEach((el) => (el.hidden = true));
         const sent = form.querySelector<HTMLElement>('[data-sent]')!; sent.hidden = false; sent.tabIndex = -1; sent.focus();
         return;

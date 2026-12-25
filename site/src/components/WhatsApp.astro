@@ -1,38 +1,92 @@
 ---
-// WhatsApp contact (owner 2026-12-02): one number (Saudi business number since D-070), labelled «WhatsApp» with no country; the number is never printed.
-//  variant="float": on every page; a labelled pill on wide screens, an icon on phones.  variant="list": one link, for the footer and the contact page.
+// WhatsApp contact (D-070): two lines, Saudi Arabia and Egypt, and the visitor picks. The numbers are never printed.
+//  variant="float": the corner button on every page. It opens a small chooser (native popover; a bottom sheet on phones).
+//  variant="list": one link per line, for the footer and the contact page.
+//  The line nearest to the visitor (device time zone, read in the browser only, never stored or sent) comes first.
+//  topic: the service or sector page the visitor is on. It goes into the opening message, so the team knows what they want.
 import { SITE, type Lang } from '../config/site';
 interface Props { lang: Lang; variant: 'float' | 'list'; location?: string; topic?: string }
-//  topic: the service or sector page the visitor is on. It goes into the opening message, so the team knows what they want.
 const { lang, variant, location = variant, topic } = Astro.props;
-const W = SITE.whatsapp;
+const LINES = SITE.whatsapp;
 const msg = lang === 'ar'
   ? (topic ? `مرحباً قول تم، أودّ الاستفسار عن: ${topic}.` : 'مرحباً قول تم، أودّ الحديث عن مشروع.')
   : (topic ? `Hello SayTamm, I’d like to ask about: ${topic}.` : 'Hello SayTamm, I’d like to talk about a project.');
 const link = (n: string) => `https://wa.me/${n}?text=${encodeURIComponent(msg)}`;
 const T = lang === 'ar'
-  ? { chat: 'تواصل عبر واتساب', label: 'واتساب' }
-  : { chat: 'Chat on WhatsApp', label: 'WhatsApp' };
+  ? { chat: 'تواصل عبر واتساب', wa: 'واتساب', title: 'قولها على واتساب.', sub: 'اختر الرقم، ونكمل الحديث من هناك.', near: 'الأقرب إليك', about: 'تبدأ المحادثة عن', close: 'إغلاق', tab: ' (تفتح في نافذة جديدة)' }
+  : { chat: 'Chat on WhatsApp', wa: 'WhatsApp', title: 'Say it on WhatsApp.', sub: 'Pick a line. We’ll take it from there.', near: 'Closest to you', about: 'Your chat opens with', close: 'Close', tab: ' (opens in a new tab)' };
 const icon = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.23 8.24Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></svg>';
 ---
 {variant === 'float' ? (
-  <a class="wa-float" href={link(W.wa)} target="_blank" rel="noopener" aria-label={T.chat}
-     data-track="whatsapp_click" data-cta-location={location}>
+  <>
+  <button class="wa-float" type="button" popovertarget="wa-pop" aria-label={T.chat} aria-haspopup="dialog" data-track="whatsapp_open" data-cta-location={location}>
     <span class="wa-float__ico" set:html={icon} /><span class="wa-float__t">{T.chat}</span>
-  </a>
+  </button>
+  <div class="wa-pop" id="wa-pop" popover="auto" role="dialog" aria-labelledby="wa-pop-t" tabindex="-1" autofocus>
+    <div class="wa-pop__in">
+      <div class="wa-pop__head">
+        <p class="wa-pop__title" id="wa-pop-t">{T.title}</p>
+        <button class="wa-pop__x" type="button" popovertarget="wa-pop" popovertargetaction="hide" aria-label={T.close}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" /></svg></button>
+        <p class="wa-pop__sub">{T.sub}</p>
+      </div>
+      <ul class="wa-pop__rows" role="list" data-wa-lines>
+        {LINES.map((l) => (
+          <li data-near={l.near.join(' ')}>
+            <a class="wa-row" href={link(l.wa)} target="_blank" rel="noopener" data-track="whatsapp_click" data-cta-id={`wa_${l.id}`} data-cta-location={location}>
+              <span class="wa-row__txt">
+                <span class="wa-row__name"><span class="sr-only">{T.wa} </span>{l.name[lang]}</span>
+                <span class="wa-row__meta"><span class="wa-row__near" data-wa-near hidden>{T.near}</span><span data-wa-clock={l.tz} data-suffix={l.clock[lang]}>{T.wa}</span></span>
+              </span>
+              <span class="wa-row__go" aria-hidden="true"></span><span class="sr-only">{T.tab}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      {topic && <p class="wa-pop__about">{T.about} <bdi>{topic}</bdi></p>}
+    </div>
+  </div>
+  </>
 ) : (
-  <ul class="wa-list" role="list">
-    <li><a class="wa-list__a" href={link(W.wa)} target="_blank" rel="noopener" data-track="whatsapp_click" data-cta-location={location}>
-      <span class="wa-list__ico" set:html={icon} /><span class="wa-list__n">{T.label}</span><span class="wa-list__go" aria-hidden="true">↗</span>
-    </a></li>
+  <ul class="wa-list" role="list" data-wa-lines>
+    {LINES.map((l) => (
+      <li data-near={l.near.join(' ')}><a class="wa-list__a" href={link(l.wa)} target="_blank" rel="noopener" data-track="whatsapp_click" data-cta-id={`wa_${l.id}`} data-cta-location={location}>
+        <span class="wa-list__ico" set:html={icon} /><span class="wa-list__n">{T.wa} {l.name[lang]}</span><span class="wa-list__go" aria-hidden="true">↗</span>
+      </a></li>
+    ))}
   </ul>
 )}
 
+<script>
+  // Nearest line first, in every list on the page. Without a match (or without JavaScript) the written order stays.
+  let zone = ''; try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch {}
+  document.querySelectorAll<HTMLElement>('[data-wa-lines]').forEach((ul) => {
+    const li = zone ? [...ul.children].find((x) => (x as HTMLElement).dataset.near!.split(' ').includes(zone)) : undefined;
+    if (!li) return;
+    ul.prepend(li); li.querySelector('[data-wa-near]')?.removeAttribute('hidden');
+  });
+  const pop = document.getElementById('wa-pop');
+  const native = 'popover' in HTMLElement.prototype;
+  if (pop) {
+    const ar = document.documentElement.lang === 'ar';
+    const tick = () => pop.querySelectorAll<HTMLElement>('[data-wa-clock]').forEach((el) => {
+      try { el.textContent = `${new Intl.DateTimeFormat(ar ? 'ar-EG-u-nu-latn' : 'en-US', { hour: 'numeric', minute: '2-digit', timeZone: el.dataset.waClock }).format(new Date())} ${el.dataset.suffix}`; } catch {}
+    });
+    let timer = 0;
+    tick();
+    pop.addEventListener('toggle', (e) => { clearInterval(timer); if ((e as ToggleEvent).newState === 'open') { tick(); timer = window.setInterval(tick, 10000); } });
+    pop.querySelectorAll('.wa-row').forEach((a) => a.addEventListener('click', () => { if (native) setTimeout(() => { if (pop.matches(':popover-open')) pop.hidePopover(); }, 150); else pop.classList.remove('is-open'); }));
+    // Browsers without the popover attribute: the same buttons toggle a class.
+    if (!native) {
+      document.querySelectorAll('[popovertarget="wa-pop"]').forEach((b) => b.addEventListener('click', () => { pop.classList.toggle('is-open'); }));
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') pop.classList.remove('is-open'); });
+    }
+  }
+</script>
 
 <style>
   .wa-float {
     position: fixed; inset-block-end: max(20px, env(safe-area-inset-bottom)); inset-inline-end: 20px; z-index: 80;
-    display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%;
+    display: grid; place-items: center; width: 56px; height: 56px; padding: 0; border-radius: 50%; font: inherit; cursor: pointer;
     background: var(--surface, #17171E); color: var(--text-strong, #F5F3FA);
     border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
     transition: transform .2s ease, border-color .2s ease;
@@ -42,18 +96,84 @@ const icon = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><pat
   .wa-float__ico, .wa-list__ico { display: inline-grid; }
   .wa-float__ico :global(svg) { width: 26px; height: 26px; }
   .wa-float__t { display: none; }
+  /* the cookie banner sits in the same corner: the button waits until the visitor has chosen */
+  :global(body:has(#st-consent:not([hidden]))) .wa-float { visibility: hidden; }
+
+  /* The chooser: a sheet on phones, a card above the button on wide screens, with the brand's 45° cut */
+  .wa-pop {
+    --cut-p: 28px;
+    position: fixed; inset: auto 0 0 0; z-index: 81; margin: 0; width: 100%; max-width: none; max-height: 90dvh; padding: 0; border: 0; overflow: auto; outline: none;
+    background: transparent; color: var(--text); font-size: var(--fs-body);
+    opacity: 0; transform: translateY(24px);
+    transition: opacity var(--d-2) var(--ease-out), transform var(--d-2) var(--ease-out), overlay var(--d-2) allow-discrete, display var(--d-2) allow-discrete;
+  }
+  .wa-pop:popover-open { opacity: 1; transform: none; }
+  @starting-style { .wa-pop:popover-open { opacity: 0; transform: translateY(24px); } }
+  .wa-pop::backdrop { background: rgb(9 9 13 / .62); opacity: 0; transition: opacity var(--d-2) var(--ease-out), overlay var(--d-2) allow-discrete, display var(--d-2) allow-discrete; }
+  .wa-pop:popover-open::backdrop { opacity: 1; }
+  @starting-style { .wa-pop:popover-open::backdrop { opacity: 0; } }
+  @supports not selector(:popover-open) { .wa-pop { display: none; } .wa-pop:global(.is-open) { display: block; opacity: 1; transform: none; } }
+
+  .wa-pop__in { position: relative; background: var(--surface); border-block-start: 1px solid var(--line-strong); padding: var(--s-4) var(--s-4) max(var(--s-4), env(safe-area-inset-bottom)); }
+  .wa-pop__head { display: grid; grid-template-columns: 1fr auto; column-gap: var(--s-3); align-items: start; margin-block-end: var(--s-4); }
+  .wa-pop__title { margin: 0; font-size: 1.625rem; font-weight: 700; line-height: 1.2; letter-spacing: var(--track-head); color: var(--text-strong); }
+  .wa-pop__sub { grid-column: 1 / -1; margin: var(--s-1) 0 0; font-size: var(--fs-small); color: var(--text-muted); }
+  .wa-pop__x { display: grid; place-items: center; width: 44px; height: 44px; margin: -8px; margin-inline-end: -12px; padding: 0; border: 0; background: none; color: var(--text-muted); cursor: pointer; }
+  .wa-pop__x svg { width: 22px; height: 22px; }
+  .wa-pop__x:hover { color: var(--text-strong); }
+  .wa-pop__x:focus-visible, .wa-row:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+
+  .wa-pop__rows { list-style: none; margin: 0 calc(var(--s-4) * -1); padding: 0; border-block-end: 1px solid var(--line); }
+  .wa-row {
+    position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: var(--s-3);
+    min-height: 92px; padding: var(--s-3) var(--s-4); border-block-start: 1px solid var(--line); color: var(--text-strong); text-decoration: none;
+  }
+  .wa-row::before { /* the blade: a 45° wipe, as on the site's buttons */
+    content: ''; position: absolute; inset-block: 0; inset-inline: -30%; z-index: -1; background: var(--c-purple);
+    transform: translate3d(-102%, 0, 0) skewX(-45deg); transition: transform var(--d-3) var(--ease-out);
+  }
+  :global([dir=rtl]) .wa-row::before { transform: translate3d(102%, 0, 0) skewX(45deg); }
+  .wa-row__txt { display: grid; gap: 2px; }
+  .wa-row__name { font-size: 1.75rem; font-weight: 700; line-height: 1.25; letter-spacing: var(--track-head); }
+  .wa-row__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; font-size: var(--fs-caption); line-height: 1.5; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .wa-row__near { display: inline-flex; align-items: center; gap: 8px; color: var(--accent-text); font-weight: 500; }
+  .wa-row__near[hidden] { display: none; }
+  .wa-row__near::before { content: ''; width: 5px; height: 12px; background: currentColor; transform: skewX(-45deg); margin-inline: 4px 2px; }
+  .wa-row__go { flex: none; position: relative; width: 26px; height: 2px; background: currentColor; transition: transform var(--d-3) var(--ease-out); }
+  .wa-row__go::after { content: ''; position: absolute; inset-inline-end: 0; top: -4px; width: 10px; height: 10px; border-top: 2px solid currentColor; border-inline-end: 2px solid currentColor; transform: rotate(45deg); }
+  :global([dir=rtl]) .wa-row__go::after { transform: rotate(-45deg); }
+  @media (hover: hover) {
+    .wa-row:hover::before, :global([dir=rtl]) .wa-row:hover::before { transform: translate3d(0, 0, 0) skewX(-45deg); }
+    :global([dir=rtl]) .wa-row:hover::before { transform: translate3d(0, 0, 0) skewX(45deg); }
+    .wa-row:hover, .wa-row:hover .wa-row__meta, .wa-row:hover .wa-row__near { color: #fff; }
+    .wa-row:hover .wa-row__go { transform: translateX(6px); }
+    :global([dir=rtl]) .wa-row:hover .wa-row__go { transform: translateX(-6px); }
+  }
+  .wa-pop__about { margin: var(--s-3) 0 0; font-size: var(--fs-caption); line-height: 1.5; color: var(--text-muted); }
+  .wa-pop__about bdi { color: var(--text-strong); font-weight: 500; }
+
+  @media (min-width: 768px) {
+    .wa-pop { inset: auto; inset-block-end: 88px; inset-inline-end: 20px; width: 380px; }
+    .wa-pop::backdrop { background: transparent; }
+    .wa-pop__in { padding: var(--s-4); padding-block-end: var(--s-5); border: 1px solid var(--line-strong);
+      clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut-p)), calc(100% - var(--cut-p)) 100%, 0 100%); }
+    :global([dir=rtl]) .wa-pop__in { clip-path: polygon(0 0, 100% 0, 100% 100%, var(--cut-p) 100%, 0 calc(100% - var(--cut-p))); }
+    .wa-pop__in::after { /* the border across the cut, in the accent */
+      content: ''; position: absolute; inset-inline-end: calc(var(--cut-p) * -0.207 - 1px); bottom: calc(var(--cut-p) / 2 - 1px); width: calc(var(--cut-p) * 1.414); height: 3px; background: var(--accent); transform: rotate(-45deg); }
+    :global([dir=rtl]) .wa-pop__in::after { transform: rotate(45deg); }
+  }
   @media (min-width: 1024px) {
     .wa-float { display: inline-flex; align-items: center; gap: 10px; width: auto; height: 52px; padding-inline: 18px 22px; border-radius: 26px; }
     .wa-float__ico :global(svg) { width: 22px; height: 22px; }
     .wa-float__t { display: inline; font-size: var(--fs-small); font-weight: 500; white-space: nowrap; }
   }
-  /* the cookie banner sits in the same corner: the button waits until the visitor has chosen */
-  :global(body:has(#st-consent:not([hidden]))) .wa-float { visibility: hidden; }
+
   .wa-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2, 8px); }
   .wa-list__a { display: inline-flex; align-items: center; gap: 10px; color: var(--text-strong, #F5F3FA); text-decoration: none; }
   .wa-list__a:hover .wa-list__n, .wa-list__a:focus-visible .wa-list__n { text-decoration: underline; text-underline-offset: 4px; }
   .wa-list__ico :global(svg) { width: 18px; height: 18px; color: var(--text-muted, #96939F); }
   .wa-list__go { color: var(--text-muted, #96939F); font-size: .85em; }
   :global([dir=rtl]) .wa-list__go { transform: scaleX(-1); }
-  @media print { .wa-float { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .wa-pop, .wa-pop::backdrop, .wa-row::before, .wa-row__go, .wa-float { transition: none; } }
+  @media print { .wa-float, .wa-pop { display: none; } }
 </style>

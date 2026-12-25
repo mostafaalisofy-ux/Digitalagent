@@ -1,7 +1,7 @@
 /* SayTamm concepts: WhatsApp (owner 2026-12-02, D-028), shared by chat, os, engine and mix — same rule as the site: one number,
    labelled «WhatsApp» with no country and never printed. A floating button and [data-wa] placeholders. Follows <html lang>. */
 (() => {
-  const WA = '966548405407';   // Saudi business number (D-070): one number, labelled «WhatsApp» only
+  const WA = '201069690040';   // owner 2026-12-02: one number, labelled «WhatsApp» only
   const T = {
     ar: { chat: 'تواصل عبر واتساب', head: 'أو راسلنا مباشرة', label: 'واتساب', msg: 'مرحباً قول تم، أودّ الحديث عن مشروع.' },
     en: { chat: 'Chat on WhatsApp', head: 'Or message us directly', label: 'WhatsApp', msg: 'Hello SayTamm, I’d like to talk about a project.' },

@@ -6,8 +6,14 @@ export const SITE = {
   email: 'info@saytamm.com', // D-010 — public contact
   emailPrimary: 'tamm@saytamm.com', // D-010
   phone: null as string | null, // OQ-08
-  /** WhatsApp (Saudi business number, D-070): one number, shown only as «WhatsApp» (never printed). `wa` is the wa.me form (digits only). */
-  whatsapp: { wa: '966548405407' },
+  /** WhatsApp (D-070): two lines, the visitor picks. Shown by country name, the numbers are never printed.
+   *  `wa` is the wa.me form (digits only). `near`: device time zones for which this line is suggested first. */
+  whatsapp: [
+    { id: 'sa', wa: '966548405407', tz: 'Asia/Riyadh', near: ['Asia/Riyadh', 'Asia/Dubai', 'Asia/Kuwait', 'Asia/Muscat', 'Asia/Bahrain', 'Asia/Qatar'],
+      name: { en: 'Saudi Arabia', ar: 'السعودية' }, clock: { en: 'in Riyadh', ar: 'بتوقيت الرياض' } },
+    { id: 'eg', wa: '201069690040', tz: 'Africa/Cairo', near: ['Africa/Cairo'],
+      name: { en: 'Egypt', ar: 'مصر' }, clock: { en: 'in Cairo', ar: 'بتوقيت القاهرة' } },
+  ],
   address: null as string | null, // OQ-09
   legal: { entity: null, cr: null, vat: null } as Record<string, string | null>, // OQ-09
   /** Legal review completion was confirmed by the project owner on 2026-11-07 (docs/LEGAL_AND_PRIVACY_REVIEW.md). */
