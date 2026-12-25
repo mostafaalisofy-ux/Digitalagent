@@ -9,7 +9,7 @@ const fs = require('fs');
 const axeSrc = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 const BASE = process.env.BASE || 'http://localhost:4321';
 const PROD = process.argv.includes('--production');
-const FORBIDDEN = [/to be supplied/i, /to be confirmed/i, /placeholder/i, /pending confirmation/i, /Preview build/i, /بانتظار التزويد/, /قيد التأكيد/, /بانتظار التأكيد/, /نسخة معاينة/, /Display permission pending/i, /Saudi GEA/];
+const FORBIDDEN = [/to be supplied/i, /to be confirmed/i, /placeholder/i, /pending confirmation/i, /Preview build/i, /بانتظار التزويد/, /قيد التأكيد/, /بانتظار التأكيد/, /نسخة معاينة/, /Display permission pending/i, /after legal review/i, /بعد المراجعة القانونية/, /Saudi GEA/];
 let fail = 0, pass = 0;
 const ok = (c, m) => { if (c) pass++; else { fail++; console.log('✗', m); } };
 

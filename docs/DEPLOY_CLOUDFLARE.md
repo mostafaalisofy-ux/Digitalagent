@@ -1,6 +1,6 @@
 # Deploying to Cloudflare Pages
 
-Date: 2026-11-07. **Prepared, not deployed.** Nothing has been published and no DNS has been changed. Follow these steps only after the owner's launch instruction and the release gate in `PRODUCTION_RELEASE_CHECKLIST.md`.
+Date: 2026-11-07. **Live since 2026-12-22 (D-050).** Production deploys from `claude/saytamm-brand-strategy-d2shzo`: every push there goes live. The steps below are kept as the setup record.
 
 ## Files in the repository (tested)
 

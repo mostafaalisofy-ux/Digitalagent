@@ -2,12 +2,13 @@
 // and Egypt. Platform figures and legal rules come only from the platform's or regulator's own pages (see `sources`), with the date read.
 // No market statistics, no prices of our own, no guarantees.
 import type { Article } from './articles';
-const D = '2026-12-03';
+const D = '2026-12-03'; // the day the sources were read
+const LIVE = '2026-12-22'; // the day the site went live: published and updated dates
 
 export const BATCH4: Article[] = [
   {
     slug: 'saudi-national-day-marketing-plan',
-    published: D, updated: D,
+    published: LIVE, updated: LIVE,
     topic: { en: 'Seasons', ar: 'المواسم' },
     title: { en: 'Saudi National Day Marketing Plan (23 September) | SayTamm', ar: 'خطة تسويق اليوم الوطني السعودي (23 سبتمبر) | قول تم' },
     desc: { en: 'How brands can plan Saudi National Day campaigns: the date, a timeline, content ideas that feel genuine, offers that fit, and how to treat national symbols.', ar: 'كيف تخطط العلامات لحملات اليوم الوطني السعودي: التاريخ، والجدول الزمني، وأفكار محتوى صادقة، وعروض مناسبة، والتعامل مع الرموز الوطنية.' },
@@ -47,7 +48,7 @@ export const BATCH4: Article[] = [
   },
   {
     slug: 'how-to-measure-an-influencer-campaign',
-    published: D, updated: D,
+    published: LIVE, updated: LIVE,
     topic: { en: 'Creators', ar: 'صنّاع المحتوى' },
     title: { en: 'How to Measure an Influencer Campaign: Beyond Views | SayTamm', ar: 'كيف تقيس حملة المؤثرين؟ ما بعد المشاهدات | قول تم' },
     desc: { en: 'How to measure influencer campaigns in Saudi Arabia and Egypt: set the goal first, track each creator with links and codes, and compare cost per result.', ar: 'كيف تقيس حملات المؤثرين وصنّاع المحتوى في السعودية ومصر: حدد الهدف أولاً، وتتبع كل صانع محتوى بروابط وأكواد، وقارن تكلفة كل نتيجة.' },
@@ -86,7 +87,7 @@ export const BATCH4: Article[] = [
   },
   {
     slug: 'social-media-kpis-beyond-likes',
-    published: D, updated: D,
+    published: LIVE, updated: LIVE,
     topic: { en: 'Measurement', ar: 'القياس' },
     title: { en: 'Social Media KPIs That Matter More Than Likes | SayTamm', ar: 'مؤشرات السوشيال ميديا: ما الذي يهم أكثر من الإعجابات؟ | قول تم' },
     desc: { en: 'Which social media metrics show business results: reach, saves, shares, profile actions, clicks, messages, leads and sales, and how to report them monthly.', ar: 'أي مؤشرات السوشيال ميديا تُظهر نتيجة تجارية: الوصول والحفظ والمشاركة وأفعال الحساب والنقرات والرسائل والعملاء والمبيعات، وكيف تُعرض في تقرير شهري.' },
@@ -123,7 +124,7 @@ export const BATCH4: Article[] = [
   },
   {
     slug: 'linkedin-ads-for-b2b',
-    published: D, updated: D,
+    published: LIVE, updated: LIVE,
     topic: { en: 'Paid media', ar: 'الإعلانات' },
     title: { en: 'LinkedIn Ads for B2B: When and How to Use Them | SayTamm', ar: 'إعلانات لينكدإن للشركات: متى تستخدمها وكيف؟ | قول تم' },
     desc: { en: 'When LinkedIn ads make sense for B2B companies in Saudi Arabia and Egypt, how job, company and seniority targeting works, and turning clicks into meetings.', ar: 'متى تناسب إعلانات لينكدإن شركات الخدمات للأعمال في السعودية ومصر، وكيف يعمل الاستهداف بالوظيفة والشركة والمستوى الوظيفي، وكيف تتحول النقرات إلى اجتماعات.' },
@@ -161,7 +162,7 @@ export const BATCH4: Article[] = [
   },
   {
     slug: 'brand-identity-design',
-    published: D, updated: D,
+    published: LIVE, updated: LIVE,
     topic: { en: 'Brand', ar: 'الهوية' },
     title: { en: 'Brand Identity Design: What a Full Identity Includes | SayTamm', ar: 'تصميم الهوية التجارية: ماذا تشمل الهوية الكاملة؟ | قول تم' },
     desc: { en: 'What a complete brand identity includes beyond the logo, how the design process works, what to ask for, and where AI logo tools help or fall short.', ar: 'ماذا تشمل الهوية التجارية الكاملة بعد الشعار، وكيف تسير عملية التصميم، وماذا تطلب، وأين تفيد أدوات الشعارات بالذكاء الاصطناعي وأين تقصر.' },
@@ -200,7 +201,7 @@ export const BATCH4: Article[] = [
   },
   {
     slug: 'product-photography-for-online-stores',
-    published: D, updated: D,
+    published: LIVE, updated: LIVE,
     topic: { en: 'Production', ar: 'الإنتاج' },
     title: { en: 'Product Photography for Online Stores: A Guide | SayTamm', ar: 'تصوير المنتجات للمتاجر الإلكترونية: دليل عملي | قول تم' },
     desc: { en: 'The product shots every online store needs, how to shoot well with a phone, when to hire a studio, and how photos and short videos raise conversion.', ar: 'اللقطات التي يحتاجها كل متجر إلكتروني، وكيف تصوّر جيداً بالجوال، ومتى تستعين باستوديو، وكيف ترفع الصور والفيديوهات القصيرة معدل التحويل.' },
@@ -237,7 +238,7 @@ export const BATCH4: Article[] = [
   },
   {
     slug: 'facebook-instagram-ads-cost',
-    published: D, updated: D,
+    published: LIVE, updated: LIVE,
     topic: { en: 'Paid media', ar: 'الإعلانات' },
     title: { en: 'How Much Do Facebook and Instagram Ads Cost? | SayTamm', ar: 'كم سعر الإعلان الممول على فيسبوك وإنستغرام؟ | قول تم' },
     desc: { en: 'There is no fixed price for a sponsored post. How Meta’s ad auction sets cost, what drives it up or down, Meta’s own starting guidance, and how to judge spend.', ar: 'لا يوجد سعر ثابت للإعلان الممول. كيف يحدد مزاد ميتا التكلفة، وما الذي يرفعها أو يخفضها، وتوصية ميتا نفسها للبداية، وكيف تحكم على الإنفاق.' },
@@ -277,7 +278,7 @@ export const BATCH4: Article[] = [
   },
   {
     slug: 'google-business-profile-guide',
-    published: D, updated: D,
+    published: LIVE, updated: LIVE,
     topic: { en: 'Search and AI', ar: 'البحث والذكاء الاصطناعي' },
     title: { en: 'Google Business Profile: Get Found on Google Maps | SayTamm', ar: 'جوجل بزنس بروفايل: كيف تضيف نشاطك على خرائط جوجل؟ | قول تم' },
     desc: { en: 'How to add, claim and verify a Google Business Profile so customers find you on Search and Maps, and how to keep it strong with photos, posts and reviews.', ar: 'كيف تضيف ملف نشاطك التجاري على جوجل وتطالب به وتوثقه ليجدك العملاء في البحث والخرائط، وكيف تحافظ على قوته بالصور والمنشورات والتقييمات.' },
@@ -318,7 +319,7 @@ export const BATCH4: Article[] = [
   },
   {
     slug: 'email-marketing-guide',
-    published: D, updated: D,
+    published: LIVE, updated: LIVE,
     topic: { en: 'Sales', ar: 'المبيعات' },
     title: { en: 'Email Marketing for Stores and Companies: A Guide | SayTamm', ar: 'التسويق عبر البريد الإلكتروني: دليل للمتاجر والشركات | قول تم' },
     desc: { en: 'How to build an email list with consent, the automated emails that sell, what to send and how often, and the consent rules in Saudi Arabia and Egypt.', ar: 'كيف تبني قائمة بريدية بالموافقة، والرسائل الآلية التي تبيع، وماذا ترسل وكل كم، وقواعد الموافقة في السعودية ومصر.' },
@@ -361,7 +362,7 @@ export const BATCH4: Article[] = [
   },
   {
     slug: 'what-is-ugc-content',
-    published: D, updated: D,
+    published: LIVE, updated: LIVE,
     topic: { en: 'Creators', ar: 'صنّاع المحتوى' },
     title: { en: 'What Is UGC Content and How to Use It in Ads | SayTamm', ar: 'ما هو محتوى UGC وكيف تستخدمه في الإعلانات؟ | قول تم' },
     desc: { en: 'What UGC content is, why it works in ads on TikTok, Snapchat and Instagram, how to brief UGC creators, and the rights and rules to agree first.', ar: 'ما هو محتوى UGC، ولماذا ينجح في إعلانات تيك توك وسناب شات وإنستغرام، وكيف تكتب البريف لصانع المحتوى، وما الحقوق والقواعد التي تتفق عليها أولاً.' },
@@ -398,7 +399,7 @@ export const BATCH4: Article[] = [
   },
   {
     slug: 'how-to-market-a-new-product',
-    published: D, updated: D,
+    published: LIVE, updated: LIVE,
     topic: { en: 'Planning', ar: 'التخطيط' },
     title: { en: 'How to Market a New Product: A Six-Step Launch Plan | SayTamm', ar: 'كيف تسوّق لمنتج جديد؟ خطة إطلاق من ست خطوات | قول تم' },
     desc: { en: 'A six-part plan to launch a new product in Saudi Arabia or Egypt: the buyer, the promise, proof, channels, a launch calendar and the numbers to watch.', ar: 'خطة من ست خطوات لتسويق منتج جديد وإطلاقه في السعودية أو مصر: المشتري، والوعد، والدليل، والقنوات، وتقويم الإطلاق، وأول الأرقام التي تراقبها.' },
@@ -435,7 +436,7 @@ export const BATCH4: Article[] = [
   },
   {
     slug: 'competitor-analysis-in-marketing',
-    published: D, updated: D,
+    published: LIVE, updated: LIVE,
     topic: { en: 'Planning', ar: 'التخطيط' },
     title: { en: 'Competitor Analysis in Marketing: A Practical Method | SayTamm', ar: 'تحليل المنافسين في التسويق: طريقة عملية | قول تم' },
     desc: { en: 'How to analyse competitors’ offers, messages, ads, content and search presence using public tools such as the Meta Ad Library, and turn it into decisions.', ar: 'كيف تحلل عروض المنافسين ورسائلهم وإعلاناتهم ومحتواهم وظهورهم في البحث بأدوات عامة مثل مكتبة إعلانات ميتا، وتحوّل ذلك إلى قرارات.' },
@@ -473,7 +474,7 @@ export const BATCH4: Article[] = [
   },
   {
     slug: 'how-to-set-a-marketing-budget',
-    published: D, updated: D,
+    published: LIVE, updated: LIVE,
     topic: { en: 'Planning', ar: 'التخطيط' },
     title: { en: 'How to Set a Digital Marketing Budget From Your Targets | SayTamm', ar: 'كيف تحدد ميزانية التسويق الإلكتروني من أهدافك؟ | قول تم' },
     desc: { en: 'How to set a digital marketing budget by working back from your sales target and the cost you can afford per customer, plus production, team and testing.', ar: 'كيف تحدد ميزانية التسويق الإلكتروني بالرجوع من هدف المبيعات والتكلفة التي تتحملها لكل عميل، مع الإنتاج والفريق والاختبار.' },
@@ -510,7 +511,7 @@ export const BATCH4: Article[] = [
   },
   {
     slug: 'youtube-ads-for-beginners',
-    published: D, updated: D,
+    published: LIVE, updated: LIVE,
     topic: { en: 'Paid media', ar: 'الإعلانات' },
     title: { en: 'YouTube Ads for Beginners: Formats and How to Start | SayTamm', ar: 'إعلانات يوتيوب للمبتدئين: الصيغ وكيف تبدأ | قول تم' },
     desc: { en: 'YouTube ad formats explained (skippable, non-skippable, bumper, in-feed and Shorts ads), which campaign to start with, and how to make videos that are watched.', ar: 'شرح صيغ إعلانات يوتيوب (القابلة للتخطي وغير القابلة والقصيرة جداً وإعلانات الخلاصة وShorts)، وبأي حملة تبدأ، وكيف تصنع فيديوهات تُشاهد.' },

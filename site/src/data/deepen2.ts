@@ -13,7 +13,7 @@ export const DEEPEN2: Record<string, { updated: string; body: Record<Lang, Block
     body: {
       en: [
         { h: 'Find where people leave before you fix anything', p: [
-          'An abandoned cart is a symptom, not a cause. Before writing reminders, look at the steps of your checkout in your store analytics or GA4: product page, cart, shipping details, payment, confirmation. The step where most people leave tells you what to fix first.',
+          'An abandoned cart is a symptom, not a cause. Before writing reminders, look at each stage of your checkout in your store analytics or GA4: product page, cart, shipping details, payment, confirmation. The step where most people leave tells you what to fix first.',
           'Then watch a few real sessions or try the checkout yourself on an ordinary phone, on mobile data, as a first-time customer. Surprises that seem small to the team, such as a delivery fee shown only at the end or a payment page that reloads, are often the whole story.',
         ] },
         { h: 'Write reminders people actually want to read', ul: [
