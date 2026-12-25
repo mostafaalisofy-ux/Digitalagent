@@ -3,6 +3,7 @@
 import Base from '../../../layouts/Base.astro';
 import PageHero from '../../../components/PageHero.astro';
 import End from '../../../components/v1/End.astro';
+import SectorLinks from '../../../components/seo/SectorLinks.astro';
 import Industries from '../../../components/v1/Industries.astro';
 import WorkWall from '../../../components/work/WorkWall.astro';
 import { CASES, showFigures, isPending } from '../../../data/cases';
@@ -19,6 +20,7 @@ const r = h(lang).results;
 <Base lang={lang} page="work" title={d.meta.workTitle} description={d.meta.workDesc}>
   <PageHero eyebrow={d.workPage.eyebrow} title={d.workPage.title} intro={d.workPage.intro} image={{ name: 'work-hero', w: 2352, h: 952, ar: true }} />
   <Industries lang={lang} stacked />
+  <SectorLinks lang={lang} />
   <section class="section idx" aria-label={d.workPage.eyebrow}>
     <div class="container">
       <ol role="list" class="idx__list">

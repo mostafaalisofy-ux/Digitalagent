@@ -15,3 +15,5 @@ export const caseHref = (lang: Lang, slug: string) => `/${lang}/work/${slug}/`;
 export const serviceHref = (lang: Lang, id: string) => (id === 'influencer-marketing' ? href(lang, 'influencers') : `/${lang}/services/${id}/`);
 /** Article page, e.g. articleHref('en','what-is-roas') → "/en/insights/what-is-roas/". */
 export const articleHref = (lang: Lang, slug: string) => `/${lang}/insights/${slug}/`;
+/** Sector page, e.g. sectorHref('ar','restaurants') → "/ar/industries/restaurants/". */
+export const sectorHref = (lang: Lang, id: string) => `/${lang}/industries/${id}/`;

@@ -23,3 +23,7 @@
 # Browsers and iOS ask for these at the root: point them at the real icon
 /apple-touch-icon.png              /brand/apple-touch-icon.png  301
 /apple-touch-icon-precomposed.png  /brand/apple-touch-icon.png  301
+
+# Sectors have no index of their own: the work page lists them (D-069)
+/ar/industries/  /ar/work/  301
+/en/industries/  /en/work/  301

@@ -9,6 +9,7 @@ import Showreel from '../../components/v1/Showreel.astro';   // moved from the h
 import BrandFilms from '../../components/v1/BrandFilms.astro';   // our own films (moved from the home page, 2026-12-22)
 import { CHAPTERS, motionSrc } from '../../data/motion';
 import { type Lang } from '../../config/site';
+import { ORG, abs } from '../../data/seo';
 import { staticLangPaths, href } from '../../i18n/paths';
 export const getStaticPaths = staticLangPaths;
 const lang = Astro.params.lang as Lang;
@@ -21,8 +22,14 @@ const T = {
   ar: { title: 'أعمالنا بالفيديو — قول تم', desc: 'أعمال فيديو لعملاء قول تم: أفلام مطاعم، وإعلانات، وريلز، ومنشورات متحركة، وتحريك شعارات.', eyebrow: 'أعمالنا بالفيديو', h1: ['صُنعت', 'لتُشاهَد.'],
     intro: 'أفلام وإعلانات وريلز وموشن صنعناها لعملائنا، صُوّرت وقُطّعت وحُرّكت للمنصات التي تُعرض عليها.', clips: 'فيديو', clients: 'عملاء', sound: 'شغّل الصوت', mute: 'اكتم الصوت', cta: 'ابدأ مشروعك', end: 'علامتك، بالحركة.', endBody: 'أخبرنا بما تريد تحريكه: إطلاق، أو عرض، أو موسم. ونخبرك بما نصوّره.' },
 }[lang];
+// Up to three clips of each client as VideoObject (D-069). uploadDate = the day the page went live (D-050).
+const videos = chapters.flatMap((ch) => ch.groups.flatMap((g) => g.clips).slice(0, 3).map((x) => ({
+  '@type': 'VideoObject', name: `${ch.name[lang]}: ${x.title[lang]}`, description: ch.intro[lang], uploadDate: '2026-12-22T00:00:00+02:00', inLanguage: lang,
+  thumbnailUrl: abs(motionSrc(ch.id, x.slug, 'webp')), contentUrl: abs(motionSrc(ch.id, x.slug, 'mp4')), publisher: ORG,
+})));
+const schema = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: T.title, itemListElement: videos.map((item, i) => ({ '@type': 'ListItem', position: i + 1, item })) }];
 ---
-<Base lang={lang} page="motion" title={T.title} description={T.desc}>
+<Base lang={lang} page="motion" title={T.title} description={T.desc} schema={schema}>
   <section class="mh">
     <div class="container">
       <p class="eyebrow" data-reveal><span class="t-rule" aria-hidden="true"></span>{T.eyebrow}</p>

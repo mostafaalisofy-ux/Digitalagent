@@ -4,6 +4,7 @@
 import Base from '../../../layouts/Base.astro';
 import PageHero from '../../../components/PageHero.astro';
 import PlatformLinks from '../../../components/seo/PlatformLinks.astro';
+import SectorLinks from '../../../components/seo/SectorLinks.astro';
 import FinalCta from '../../../components/home/FinalCta.astro';
 import { DISCIPLINES } from '../../../data/services';
 import { PLATFORM_SERVICE } from '../../../data/platforms';
@@ -65,6 +66,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: d
       </div>
     </section>
   ))}
+  <SectorLinks lang={lang} />
   <FinalCta lang={lang} />
 </Base>
 <style>

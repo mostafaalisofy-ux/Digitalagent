@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import Crumbs from './Crumbs.astro';
 import Faq from './Faq.astro';
 import PlatformLinks from './PlatformLinks.astro';
+import SectorLinks from './SectorLinks.astro';
 import FinalCta from '../home/FinalCta.astro';
 import { market } from '../../data/markets';
 import { SERVICES } from '../../data/services';
@@ -69,6 +70,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'WebPage', '@id': `
   )}
   <Faq title={L.faq} items={m.faqs[lang]} />
   <p class="container mk__other"><a class="link-diag" href={href(lang, mk === 'saudi' ? 'egypt' : 'saudi')}>{L.other}</a></p>
+  <SectorLinks lang={lang} />
   <FinalCta lang={lang} />
 </Base>
 <style>

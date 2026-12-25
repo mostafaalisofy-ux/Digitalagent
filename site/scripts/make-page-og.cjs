@@ -15,7 +15,7 @@ const LABEL = {
   insights: ['Insights', 'مقالات'], glossary: ['Glossary', 'قاموس التسويق'], services: ['Services', 'خدماتنا'],
   work: ['Case study', 'دراسة حالة'], markets: ['Markets', 'الأسواق'], about: ['About', 'من نحن'], contact: ['Contact', 'تواصل معنا'],
   'influencer-marketing': ['Influencer marketing', 'التسويق عبر المؤثرين'], 'work-in-motion': ['Videos', 'فيديوهات'],
-  privacy: ['Privacy', 'الخصوصية'],
+  privacy: ['Privacy', 'الخصوصية'], industries: ['Sectors', 'القطاعات'], 'ecommerce-marketing': ['Online stores', 'المتاجر الإلكترونية'], 'tamm-sprint': ['Tamm Sprint', 'Tamm Sprint'],
 };
 const label = (rel, ar) => {
   const [, sec, sub] = rel.split('/');
@@ -43,6 +43,7 @@ const pageHtml = (ar, eyebrow, title) => `<html><head><style>
   for (const p of pages.sort()) {
     const rel = path.relative(dist, path.dirname(p)).split(path.sep).join('/'); // e.g. en/insights/what-is-roas
     if (!/^(en|ar)\/.+/.test(rel)) continue; // skip root and the two home pages
+    if (process.argv.includes('--missing') && fs.existsSync(`${out}/${rel}.jpg`)) continue; // only new pages
     const t = fs.readFileSync(p, 'utf8');
     if (/<meta name="robots" content="noindex/.test(t)) continue;
     const m = t.match(/<meta property="og:title" content="([^"]*)"/); if (!m) continue;

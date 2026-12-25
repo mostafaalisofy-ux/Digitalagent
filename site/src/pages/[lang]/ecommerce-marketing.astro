@@ -6,6 +6,7 @@ import Base from '../../layouts/Base.astro';
 import Crumbs from '../../components/seo/Crumbs.astro';
 import Faq from '../../components/seo/Faq.astro';
 import PlatformLinks from '../../components/seo/PlatformLinks.astro';
+import SectorLinks from '../../components/seo/SectorLinks.astro';
 import FinalCta from '../../components/home/FinalCta.astro';
 import { SERVICES } from '../../data/services';
 import { CASES, showFigures } from '../../data/cases';
@@ -40,7 +41,7 @@ const c = AR ? {
   ],
 } : {
   title: 'E-commerce Marketing Agency for Online Stores | SayTamm',
-  desc: 'SayTamm is a marketing agency for online stores: real cost per order, paid ads, Arabic and English content, better product and checkout pages, SEO and sales reports.',
+  desc: 'SayTamm is a marketing agency for online stores: your real cost per order, paid ads, Arabic and English content, better store pages and SEO.',
   h1: 'A digital marketing agency for online stores',
   lead: 'SayTamm is a digital marketing and performance agency that works with online stores, including Salla and Zid stores. We start by finding what each order really costs you, then run ads and content, improve product and checkout pages, and follow sales every week.',
   cta: 'Start a project', sprint: 'See the Tamm Sprint', needs: 'What does a store need to sell more?', svc: 'What we do for stores', cases: 'From the team’s e-commerce work', read: 'Read the case study', measured: 'How it was measured',
@@ -118,6 +119,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'Service', '@id': `
     </div>
   </section>
   <Faq title={c.faq} items={c.faqs} />
+  <SectorLinks lang={lang} skip="ecommerce" title={AR ? 'قطاعات أخرى' : 'Other sectors'} />
   <FinalCta lang={lang} />
 </Base>
 <style>

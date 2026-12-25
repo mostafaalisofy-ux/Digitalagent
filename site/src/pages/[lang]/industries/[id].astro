@@ -1,0 +1,140 @@
+---
+// One page per sector we have published work in (SEO + GEO, 2026-12-25, D-069). Data and copy rules: src/data/sectors.ts.
+import Base from '../../../layouts/Base.astro';
+import Crumbs from '../../../components/seo/Crumbs.astro';
+import Faq from '../../../components/seo/Faq.astro';
+import SectorLinks from '../../../components/seo/SectorLinks.astro';
+import FinalCta from '../../../components/home/FinalCta.astro';
+import { SECTORS, sector } from '../../../data/sectors';
+import { SERVICES } from '../../../data/services';
+import { SAYTAMM_WORK } from '../../../data/work';
+import { CASES, showFigures } from '../../../data/cases';
+import { ARTICLES } from '../../../data/articles';
+import { QUOTES } from '../../../i18n/v1';
+import { LOCALES, type Lang } from '../../../config/site';
+import { href, serviceHref, caseHref, articleHref, sectorHref } from '../../../i18n/paths';
+import { t } from '../../../i18n/ui';
+import { ORG, abs, faqSchema, AREA } from '../../../data/seo';
+export function getStaticPaths() { return LOCALES.flatMap((lang) => SECTORS.map((s) => ({ params: { lang, id: s.id } }))); }
+const lang = Astro.params.lang as Lang, AR = lang === 'ar', id = Astro.params.id as string;
+const s = sector(id);
+const must = <X,>(x: X | undefined, what: string): X => { if (!x) throw new Error(`sector ${id}: unknown ${what}`); return x; };
+const services = s.services.map((k) => must(SERVICES.find((x) => x.id === k), k));
+const works = s.work.map((k) => must(SAYTAMM_WORK.find((x) => x.slug === k), k));
+const quotes = s.quotes.map((k) => must(QUOTES.find((q) => q.who === k && q.approved), k));
+const cases = s.cases.map((k) => must(CASES.find((c) => c.slug === k), k));
+const guides = s.guides.map((k) => must(ARTICLES.find((a) => a.slug === k), k));
+const cover = (w: (typeof works)[number]) => w.media.kind === 'images' ? w.media.images[w.cover ?? 0] : null;
+const L = AR ? { cta: 'ابدأ مشروعك', video: 'شاهد أعمال الفيديو', needs: 'ما الذي ينجح في هذا القطاع؟', work: 'من أعمالنا لعملائنا', quotes: 'ماذا يقول عملاؤنا', svc: 'ما نقدمه', cases: 'من أعمال الفريق', read: 'اقرأ دراسة الحالة', measured: 'طريقة القياس',
+  track: 'مشاريع قادها أعضاء من فريق قول تم، ومنها أعمال نُفّذت في وكالات أخرى. العائد على الإنفاق الإعلاني هو الإيراد مقسوماً على الإنفاق، وليس ربحاً.', guides: 'أدلة تفيدك', all: 'كل المقالات', faq: 'أسئلة شائعة', more: 'قطاعات أخرى' }
+  : { cta: 'Start a project', video: 'Watch the video work', needs: 'What works in this sector?', work: 'From our work for clients', quotes: 'What clients say', svc: 'What we do', cases: 'From the team’s work', read: 'Read the case study', measured: 'How it was measured',
+  track: 'Results from projects led by members of the SayTamm team, including work delivered at other agencies. ROAS is revenue divided by ad spend, not profit.', guides: 'Useful guides', all: 'All insights', faq: 'Frequently asked questions', more: 'Other sectors' };
+const paths = { en: sectorHref('en', id), ar: sectorHref('ar', id) };
+const crumbs = [{ name: t(lang).nav.work, path: href(lang, 'work') }, { name: s.name[lang], path: paths[lang] }];
+const schema = [{ '@context': 'https://schema.org', '@type': 'Service', '@id': `${abs(paths[lang])}#service`, name: s.h1[lang], serviceType: `${s.name.en} marketing`, description: s.lead[lang],
+  url: abs(paths[lang]), inLanguage: lang, provider: ORG, areaServed: AREA, availableLanguage: ['ar', 'en'], audience: { '@type': 'BusinessAudience', name: s.name[lang] } }, faqSchema(s.faqs[lang])];
+---
+<Base lang={lang} page="work" title={s.title[lang]} description={s.desc[lang]} paths={paths} schema={schema} crumbs={crumbs}>
+  <header class="section mk__hero">
+    <div class="container mk__in">
+      <Crumbs lang={lang} items={crumbs} />
+      <h1 class="mk__h1">{s.h1[lang]}</h1>
+      <p class="mk__lead">{s.lead[lang]}</p>
+      <div class="mk__ctas">
+        <a class="btn btn--primary" href={href(lang, 'contact')} data-track="cta_click" data-cta-id={`sector_${id}`} data-cta-location="sector_page">{L.cta}<span class="arrow" aria-hidden="true"></span></a>
+        {s.motion && <a class="link-diag" href={href(lang, 'motion', s.motion[0])}>{L.video}</a>}
+      </div>
+    </div>
+  </header>
+  <section class="section" aria-labelledby="se-w">
+    <div class="container">
+      <h2 class="mk__h2" id="se-w">{L.work}</h2>
+      <ul role="list" class="se__work">{works.map((w) => { const c = cover(w)!; return (
+        <li><figure><span class="se__mat"><img src={c.src} width={c.w} height={c.h} alt={c.alt[lang]} loading="lazy" decoding="async" /></span><figcaption><h3><bdi>{w.client}</bdi></h3><p>{w.summary[lang]}</p></figcaption></figure></li>); })}</ul>
+    </div>
+  </section>
+  <section class="section mk__notes" aria-labelledby="se-n">
+    <div class="container">
+      <h2 class="mk__h2" id="se-n">{L.needs}</h2>
+      <div class="mk__grid">{s.needs[lang].map((n, i) => <div class="mk__note"><span class="num latin">{String(i + 1).padStart(2, '0')}</span><h3>{n.h}</h3><p>{n.p}</p></div>)}</div>
+    </div>
+  </section>
+  {quotes.length > 0 && (
+    <section class="section" aria-labelledby="se-q">
+      <div class="container">
+        <h2 class="mk__h2" id="se-q">{L.quotes}</h2>
+        <ul role="list" class="se__q">{quotes.map((q) => <li><blockquote>{AR ? `«${q.q.ar}»` : `“${q.q.en}”`}<cite><bdi>{q.who}</bdi></cite></blockquote></li>)}</ul>
+      </div>
+    </section>
+  )}
+  {cases.length > 0 && (
+    <section class="section mk__cases" aria-labelledby="se-c">
+      <div class="container">
+        <h2 class="mk__h2" id="se-c">{L.cases}</h2><p class="mk__track">{L.track}</p>
+        <ul role="list" class="mk__cl">{cases.map((x) => { const k = x.kpis.find((y) => y.accent) ?? x.kpis[0]; return (
+          <li><a href={caseHref(lang, x.slug)}><span class="mk__cs">{x.sector[lang]}{x.market ? ` · ${x.market[lang]}` : ''}</span>{showFigures(x) && <span class="mk__cv latin"><bdi>{k.value}</bdi></span>}{showFigures(x) && <span class="mk__ck">{k.label[lang]}</span>}<span class="mk__ch">{x.headline[lang]}</span>{showFigures(x) && <span class="mk__ck">{L.measured}: {x.evidence.measured[lang]}</span>}<span class="mk__cr">{L.read}</span></a></li>); })}</ul>
+      </div>
+    </section>
+  )}
+  <section class="section mk__svc" aria-labelledby="se-s">
+    <div class="container">
+      <h2 class="mk__h2" id="se-s">{L.svc}</h2>
+      <ul role="list" class="mk__list">{services.map((x) => <li><a href={serviceHref(lang, x.id)}><span>{x.name[lang]}</span><span class="mk__sum">{x.summary[lang]}</span></a></li>)}</ul>
+    </div>
+  </section>
+  <section class="section mk__svc" aria-labelledby="se-g">
+    <div class="container">
+      <h2 class="mk__h2" id="se-g">{L.guides}</h2>
+      <ul role="list" class="mk__list">{guides.map((a) => <li><a href={articleHref(lang, a.slug)}><span>{a.h1[lang]}</span><span class="mk__sum">{a.topic[lang]}</span></a></li>)}</ul>
+      <p class="mk__all"><a class="link-diag" href={href(lang, 'insights')}>{L.all}</a></p>
+    </div>
+  </section>
+  <Faq title={L.faq} items={s.faqs[lang]} />
+  <SectorLinks lang={lang} title={L.more} skip={id} />
+  <FinalCta lang={lang} />
+</Base>
+<style>
+  .mk__hero { padding-top: var(--s-7); border-bottom: 1px solid var(--line); }
+  .mk__in { display: grid; gap: var(--s-5); }
+  .mk__h1 { font-size: var(--fs-display); line-height: var(--lh-tight); letter-spacing: var(--track-tight); max-width: 18ch; }
+  :global([dir='rtl']) .mk__h1 { letter-spacing: 0; line-height: 1.2; }
+  .mk__lead { font-size: var(--fs-lead); line-height: 1.7; max-width: 70ch; color: var(--text-strong); border-inline-start: 4px solid var(--accent); padding-inline-start: var(--s-4); }
+  .mk__h2 { font-size: var(--fs-h1); letter-spacing: var(--track-tight); line-height: 1.15; margin-bottom: var(--s-6); }
+  :global([dir='rtl']) .mk__h2 { letter-spacing: 0; line-height: 1.3; }
+  .mk__notes { background: var(--surface); }
+  .mk__grid { display: grid; gap: var(--s-5); }
+  .mk__note { display: grid; gap: var(--s-2); border-top: 1px solid var(--line-strong); padding-top: var(--s-3); }
+  .mk__note .num { color: var(--accent-text); font-weight: 700; font-size: var(--fs-small); }
+  .mk__note h3 { font-size: var(--fs-h3); }
+  .mk__note p { color: var(--text); line-height: 1.65; }
+  .mk__list { margin: 0; padding: 0; list-style: none; display: grid; border-top: 1px solid var(--line-strong); }
+  .mk__list a { display: grid; gap: 4px; padding: var(--s-4) 0; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--text-strong); font-weight: 700; font-size: var(--fs-h3); }
+  .mk__list a:hover { color: var(--accent-text); }
+  .mk__sum { font-weight: 400; font-size: var(--fs-body); color: var(--text-muted); }
+  .mk__cases { background: var(--surface); }
+  .mk__ctas { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4) var(--s-6); }
+  .mk__track { margin: calc(var(--s-6) * -1 + var(--s-2)) 0 var(--s-5); color: var(--text-muted); font-size: var(--fs-small); }
+  .mk__cl { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--s-3); }
+  .mk__cl a { display: grid; gap: 6px; padding: var(--s-5); background: var(--bg); border: 1px solid var(--line); border-radius: 14px; text-decoration: none; color: inherit; }
+  .mk__cl a:hover { border-color: var(--accent); }
+  .mk__cs { font-size: var(--fs-caption); color: var(--text-muted); font-weight: 700; }
+  .mk__cv { font-size: var(--fs-h1); font-weight: 700; color: var(--accent-text); line-height: 1; }
+  .mk__ck { font-size: var(--fs-small); color: var(--text-muted); }
+  .mk__ch { color: var(--text-strong); }
+  .mk__cr { font-size: var(--fs-small); font-weight: 700; }
+  .mk__other { padding-block: var(--s-6); }
+  .mk__all { margin-top: var(--s-5); }
+  @media (min-width: 768px) { .mk__grid, .mk__cl { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mk__list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); } }
+  .se__work { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--s-6) var(--gutter); }
+  .se__work figure { margin: 0; display: grid; gap: var(--s-3); }
+  .se__mat { position: relative; display: block; aspect-ratio: 1; background: var(--surface); border-radius: 14px; overflow: hidden; }
+  .se__mat img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; } /* client work is never cropped */
+  .se__work figcaption { display: grid; gap: var(--s-2); }
+  .se__work h3 { font-size: var(--fs-h3); }
+  .se__work p { color: var(--text); line-height: 1.6; }
+  .se__q { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--s-5); }
+  .se__q blockquote { margin: 0; border-inline-start: 4px solid var(--accent); padding-inline-start: var(--s-4); font-size: var(--fs-lead); line-height: 1.65; color: var(--text-strong); }
+  .se__q cite { display: block; margin-top: var(--s-2); font-style: normal; font-size: var(--fs-small); color: var(--text-muted); }
+  @media (min-width: 768px) { .se__work { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1024px) { .se__work { grid-template-columns: repeat(3, minmax(0, 1fr)); } .se__q { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); } }
+</style>

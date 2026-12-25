@@ -1,11 +1,12 @@
 // llms.txt (GEO, 2026-12-03): a plain summary of SayTamm for language models and AI assistants, built from the same verified data
 // as the site, so the facts never drift. Spec: https://llmstxt.org. The full version with every answer is /llms-full.txt.
 import { SITE } from '../config/site';
-import { href, serviceHref, articleHref, caseHref } from '../i18n/paths';
+import { href, serviceHref, articleHref, caseHref, sectorHref } from '../i18n/paths';
 import { SERVICES, DISCIPLINES } from '../data/services';
 import { PLATFORMS } from '../data/platforms';
 import { ARTICLES } from '../data/articles';
 import { CASES } from '../data/cases';
+import { SECTORS } from '../data/sectors';
 import { BRAND_FAQ } from '../data/brandFaq';
 const u = (p: string) => new URL(p, SITE.url).href;
 export function GET() {
@@ -36,6 +37,8 @@ export function GET() {
     ...PLATFORMS.map((p) => `- [${p.h1.en}](${u(serviceHref('en', p.id))}) | [${p.h1.ar}](${u(serviceHref('ar', p.id))}): ${p.desc.en}`), '',
     '## For online stores',
     `- [Digital marketing agency for online stores](${u(href('en', 'ecommerce'))}) | [وكالة تسويق للمتاجر الإلكترونية](${u(href('ar', 'ecommerce'))})`, '',
+    '## By sector',
+    ...SECTORS.map((s) => `- [${s.h1.en}](${u(sectorHref('en', s.id))}) | [${s.h1.ar}](${u(sectorHref('ar', s.id))}): ${s.lead.en}`), '',
     '## Markets',
     `- [Digital marketing for brands in Saudi Arabia](${u(href('en', 'saudi'))}) | [التسويق الرقمي في السعودية](${u(href('ar', 'saudi'))})`,
     `- [Digital marketing for brands in Egypt](${u(href('en', 'egypt'))}) | [التسويق الرقمي في مصر](${u(href('ar', 'egypt'))})`, '',

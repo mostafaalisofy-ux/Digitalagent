@@ -12,6 +12,7 @@ import { SERVICES } from '../../../data/services';
 import { LOCALES, type Lang } from '../../../config/site';
 import { href, serviceHref, articleHref } from '../../../i18n/paths';
 import { ORG, abs, faqSchema, pageCard } from '../../../data/seo';
+import { linker } from '../../../data/textLinks';
 export function getStaticPaths() { return LOCALES.flatMap((lang) => ARTICLES.map((a) => ({ params: { lang, slug: a.slug } }))); }
 const lang = Astro.params.lang as Lang, AR = lang === 'ar';
 const a = getArticle(Astro.params.slug as string)!;
@@ -30,6 +31,8 @@ const terms = a.terms.map((id) => TERMS.find((t) => t.id === id)!).filter(Boolea
 const score = (x: typeof a) => (x.topic.en === a.topic.en ? 3 : 0) + x.services.filter((s) => a.services.includes(s)).length * 2 + x.terms.filter((t) => a.terms.includes(t)).length;
 const others = ARTICLES.filter((x) => x.slug !== a.slug).map((x, i) => ({ x, i, s: score(x) })).sort((p, q) => q.s - p.s || p.i - q.i).slice(0, 4).map((o) => o.x);
 const sources = a.sources ?? [];
+const link = linker(lang, a.slug); // in reading order: the first mention of a phrase gets the link
+const body = a.body[lang].map((b) => ({ ...b, p: b.p?.map(link), ul: b.ul?.map(link), ol: b.ol?.map(link) }));
 const schema = [{
   '@context': 'https://schema.org', '@type': 'Article', '@id': `${abs(paths[lang])}#article`,
   headline: a.h1[lang], description: a.desc[lang], abstract: a.answer[lang], inLanguage: lang,
@@ -46,18 +49,18 @@ const schema = [{
         <Crumbs lang={lang} items={crumbs} />
         <p class="eyebrow"><span class="t-rule" aria-hidden="true"></span>{a.topic[lang]}</p>
         <h1 class="ar__h1">{a.h1[lang]}</h1>
-        <p class="ar__meta"><span>{L.by}</span><span>{L.upd} <time datetime={a.updated}>{date}</time></span><span>{mins} {L.min}</span></p>
+        <p class="ar__meta"><span><a href={href(lang, 'about')}>{L.by}</a></span><span>{L.upd} <time datetime={a.updated}>{date}</time></span><span>{mins} {L.min}</span></p>
         <div class="ar__short"><p class="ar__k">{L.short}</p><p>{a.answer[lang]}</p></div>
       </div>
     </header>
     <div class="section ar__body">
       <div class="container ar__col">
-        {a.body[lang].map((b) => (
+        {body.map((b) => (
           <section class="ar__sec">
             <h2>{b.h}</h2>
-            {b.p?.map((x) => <p>{x}</p>)}
-            {b.ul && <ul>{b.ul.map((x) => <li>{x}</li>)}</ul>}
-            {b.ol && <ol>{b.ol.map((x) => <li>{x}</li>)}</ol>}
+            {b.p?.map((x) => <p set:html={x} />)}
+            {b.ul && <ul>{b.ul.map((x) => <li set:html={x} />)}</ul>}
+            {b.ol && <ol>{b.ol.map((x) => <li set:html={x} />)}</ol>}
             {b.table && (
               <div class="ar__tablewrap">
                 <table class="ar__table">
@@ -127,6 +130,9 @@ const schema = [{
   .ar__links a { display: block; padding: var(--s-3) 0; border-bottom: 1px solid var(--line); color: var(--text-strong); text-decoration: none; font-weight: 500; }
   .ar__links a:hover { color: var(--accent-text); }
   @media (min-width: 1024px) { .ar__grid { grid-template-columns: 1fr 1fr; column-gap: var(--gutter); } }
+  .ar__sec :global(p a), .ar__sec :global(li a) { color: var(--text-strong); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .ar__sec :global(p a:hover), .ar__sec :global(li a:hover) { color: var(--accent-text); }
+  .ar__meta a { color: inherit; }
   .ar__tablewrap { overflow-x: auto; margin-block: var(--s-4); border: 1px solid var(--line); border-radius: 12px; }
   .ar__table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: var(--fs-small); line-height: 1.5; }
   .ar__table th, .ar__table td { padding: var(--s-3); text-align: start; vertical-align: top; border-bottom: 1px solid var(--line); }

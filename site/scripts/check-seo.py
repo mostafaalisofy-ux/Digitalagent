@@ -62,7 +62,7 @@ for p, t in sorted(pages.items()):
     if set(h) != {'en', 'ar', 'x-default'}: err(p, f'hreflang set {sorted(h)}')
     else:
         if path_of(h[lang]) != p: err(p, 'hreflang self mismatch')
-        if h['x-default'] != h['en']: err(p, 'x-default != en')
+        if h['x-default'] != h['ar']: err(p, 'x-default != ar')  # Arabic is the default since 2026-12-22
         for l in ('en', 'ar'):
             if not exists(path_of(h[l]) or '#'): err(p, f'hreflang {l} target missing {h[l]}')
         alts[p] = {l: path_of(h[l]) for l in ('en', 'ar')}
