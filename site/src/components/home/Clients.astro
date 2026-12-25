@@ -10,13 +10,23 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const d = h(lang).clients;
 // clients with an official logo first, name-only clients after (stable order within each group)
-const list = [...CLIENTS.filter((c) => c.logo), ...CLIENTS.filter((c) => !c.logo)];
-const wall = visibleWall();
+// 2026-11-26 owner: clients without a logo file are not listed
+const list = CLIENTS.filter((c) => c.logo);
+const wall = visibleWall().filter((c) => c.logo);
 // brands without a logo file on the wall are set as their name (one list: "clients who trusted us", owner 2026-11-05)
-const named = visibleBrands();
+const named = visibleBrands().filter((b) => b.logo);
 const moreTitle = lang === 'ar' ? 'ومن عملائنا أيضاً' : 'Also among our clients';
 ---
 <section class="section cl" id="clients" aria-labelledby="cl-title">
+  <div class="cl__marq" aria-hidden="true">
+    {[0, 1].map((row) => (
+      <div class:list={['cl__track', { 'cl__track--rev': row === 1 }]}>
+        {[...list, ...list].filter((_, i) => i % 2 === row || list.length < 8).map((c) => (
+          <span class:list={['cl__mtile', { 'cl__tile--fill': c.fill }]} style={c.tile ? `background:${c.tile}` : undefined}><img src={((lang === 'ar' && c.logoAr) || c.logo)!.src} alt="" loading="lazy" decoding="async" /></span>
+        ))}
+      </div>
+    ))}
+  </div>
   <div class="container cl__grid">
     <header class="cl__head">
       <p class="eyebrow" data-reveal><span class="t-rule" aria-hidden="true"></span>{d.eyebrow}</p>
@@ -25,10 +35,10 @@ const moreTitle = lang === 'ar' ? 'ومن عملائنا أيضاً' : 'Also amo
     </header>
     <ul role="list" class="cl__list" data-reveal-group>
       {list.map((c, i) => (
-        <li class="cl__item" style={`--delay:${Math.min(i, 8) * 60}ms`}>
+        <li class="cl__item" title={c.name[lang]} style={`--delay:${Math.min(i, 8) * 60}ms`}>
           <div class:list={['cl__tile', { 'cl__tile--fill': c.fill }]} style={c.tile ? `background:${c.tile}` : undefined}>
             {(lang === 'ar' && c.logoAr) || c.logo
-              ? (() => { const l = (lang === 'ar' && c.logoAr) || c.logo!; return <img src={l.src} width={l.w} height={l.h} alt={c.name[lang]} loading="lazy" decoding="async" />; })()
+              ? (() => { const l = (lang === 'ar' && c.logoAr) || c.logo!; return <img src={l.src} width={l.w} height={l.h} alt="" loading="lazy" decoding="async" />; })()
               : <span class="cl__word">{c.name[lang]}</span>}
           </div>
           <p class="cl__name">{c.name[lang]}{c.sector && <span class="cl__sector"> · {c.sector[lang]}</span>}</p>
@@ -37,7 +47,7 @@ const moreTitle = lang === 'ar' ? 'ومن عملائنا أيضاً' : 'Also amo
       ))}
     </ul>
     {wall.length > 0 && (
-      <div class="clw">
+      <div class="clw" data-fit>
         <h3 class="clw__h">{moreTitle} <bdi class="num latin clw__n">{wall.length + named.length}</bdi></h3>
         <ul role="list" class="clw__list">
           {wall.map((c) => (
@@ -81,6 +91,16 @@ const moreTitle = lang === 'ar' ? 'ومن عملائنا أيضاً' : 'Also amo
   .cl__name { font-size: var(--fs-caption); font-weight: 500; color: var(--text-strong); line-height: 1.35; }
   .cl__sector { color: var(--text-muted); font-weight: 400; }
   /* logo wall: reverse (light) logos as supplied, on graphite, never recoloured */
+  /* v1.1 motion: two logo rows drift in opposite directions above the list; paused on hover; still under reduced motion */
+  .cl__marq { display: grid; gap: 12px; margin-bottom: var(--s-8); overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+  .cl__track { display: flex; gap: 12px; width: max-content; animation: cl-marq 60s linear infinite; }
+  .cl__track--rev { animation-direction: reverse; animation-duration: 70s; }
+  .cl__marq:hover .cl__track { animation-play-state: paused; }
+  .cl__mtile { position: relative; flex: 0 0 auto; width: 168px; aspect-ratio: 16 / 10; background: var(--c-soft-white); overflow: hidden; clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%); }
+  .cl__mtile img { position: absolute; inset: 16% 18%; width: 64%; height: 68%; object-fit: contain; }
+  .cl__mtile.cl__tile--fill img { inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  @keyframes cl-marq { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .cl__track { animation: none; } }
   .clw { grid-column: 1 / -1; display: grid; gap: var(--s-4); margin-top: var(--s-6); }
   .clw__h { font-size: var(--fs-small); font-weight: 500; color: var(--text-muted); }
   .clw__n { color: var(--accent-text); margin-inline-start: var(--s-2); }
@@ -101,4 +121,17 @@ const moreTitle = lang === 'ar' ? 'ومن عملائنا أيضاً' : 'Also amo
   @media (min-width: 1440px) { .cl__list { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
   }
   @media (prefers-reduced-motion: reduce) { :global(.js) .cl__item { opacity: 1; transform: none; } }
+  /* one screen per section (owner 2026-12-02) */
+  @media (min-width: 1024px) and (min-height: 520px) {
+    .cl { padding-block: 0; }
+    .cl__marq { display: none; }
+    .cl__grid { row-gap: 0; }
+    .cl__head, .cl__list { min-height: var(--fit); padding-block: var(--section); align-content: center; }
+    .cl__list { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 10px; align-content: center; }
+    .cl__item { gap: 0; }
+    /* names stay for screen readers and as a hover title; the logos carry the wall on one screen */
+    .cl__name, .cl__case { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .clw { min-height: var(--fit); margin-top: 0; padding-block: var(--section); align-content: center; }
+    .clw__list { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+  }
 </style>

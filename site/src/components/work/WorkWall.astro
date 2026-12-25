@@ -233,4 +233,18 @@ const count = (t: string) => t === 'all' ? SAYTAMM_WORK.length : SAYTAMM_WORK.fi
     .ww__frame img, .ww__frame::after { transition: none; }
     .ww__open:hover .ww__frame img { transform: none; }
   }
+  /* one screen per section (owner 2026-12-02): the wall becomes one row that scrolls sideways, so the whole section stays on one screen */
+  @media (min-width: 1024px) and (min-height: 520px) {
+    .ww { min-height: var(--fit); padding-block: var(--section); display: flex; flex-direction: column; justify-content: center; }
+    .ww__head { gap: var(--s-2); }
+    .ww__intro { font-size: var(--fs-small); }
+    .ww__title { font-size: min(var(--fs-h1), 6svh); }
+    .ww__filters { margin-top: var(--s-4); }
+    .ww__grid { --ch: clamp(170px, calc(var(--fit) - 2 * var(--section) - 9svh - 250px), 560px);
+      grid-template-columns: none; grid-template-rows: auto; grid-auto-flow: column; grid-auto-columns: calc(var(--ch) * 4 / 5);
+      gap: var(--s-3); margin-top: var(--s-4); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; padding-bottom: var(--s-2); scrollbar-width: thin; }
+    .ww__card { scroll-snap-align: start; }
+    .ww__frame { height: var(--ch); aspect-ratio: auto; }
+    .ww__name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  }
 </style>

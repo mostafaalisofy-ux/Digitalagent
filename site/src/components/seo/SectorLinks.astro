@@ -1,0 +1,23 @@
+---
+// Links to the sector pages and the online-store page (D-069), on the services, work, market and sector pages.
+import { SECTORS } from '../../data/sectors';
+import { href, sectorHref } from '../../i18n/paths';
+import type { Lang } from '../../config/site';
+interface Props { lang: Lang; title?: string; skip?: string }
+const { lang, title = lang === 'ar' ? 'حسب قطاعك' : 'By sector', skip } = Astro.props;
+const items = [{ id: 'ecommerce', name: lang === 'ar' ? 'المتاجر الإلكترونية' : 'Online stores', to: href(lang, 'ecommerce') }, ...SECTORS.map((s) => ({ id: s.id, name: s.name[lang], to: sectorHref(lang, s.id) }))].filter((x) => x.id !== skip);
+---
+<nav class="section sl" aria-label={title}>
+  <div class="container sl__in">
+    <p class="sl__t">{title}</p>
+    <ul role="list">{items.map((x) => <li><a href={x.to}>{x.name}</a></li>)}</ul>
+  </div>
+</nav>
+<style>
+  .sl { border-top: 1px solid var(--line); padding-block: var(--s-6); }
+  .sl__in { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4) var(--s-6); }
+  .sl__t { font-weight: 700; color: var(--text-strong); }
+  .sl ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: var(--s-2); }
+  .sl a { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 16px; border: 1px solid var(--line-strong); border-radius: 99px; font-size: var(--fs-small); color: var(--text-strong); text-decoration: none; }
+  .sl a:hover { border-color: var(--accent); color: var(--accent-text); }
+</style>

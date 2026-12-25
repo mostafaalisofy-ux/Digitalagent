@@ -227,8 +227,8 @@ export const SAYTAMM_WORK: StWork[] = [
     sector: { en: 'Events', ar: 'تنظيم فعاليات' },
     title: { en: 'Posts for an events company', ar: 'منشورات لشركة فعاليات' },
     summary: {
-      en: 'Social posts for MIX presenting events the company has delivered, among them the U20 Riyadh 2020 summit with the Royal Commission for Riyadh City and Saudi participation at The London Book Fair, each led by one short Arabic line.',
-      ar: 'منشورات لمنصات التواصل لشركة مكس تعرض فعاليات نفّذتها الشركة، منها قمة U20 الرياض 2020 مع الهيئة الملكية لمدينة الرياض، والمشاركة السعودية في معرض لندن للكتاب، وكل منشور مبني على جملة عربية قصيرة.',
+      en: 'Social posts for MIX presenting events the company has delivered, among them the U20 Riyadh 2020 summit and Saudi participation at The London Book Fair, each led by one short Arabic line.',
+      ar: 'منشورات لمنصات التواصل لشركة مكس تعرض فعاليات نفّذتها الشركة، منها قمة U20 الرياض 2020، والمشاركة السعودية في معرض لندن للكتاب، وكل منشور مبني على جملة عربية قصيرة.',
     },
     format: { en: 'Social media posts · carousel · 4:5', ar: 'منشورات لمنصات التواصل · كاروسيل · 4:5' },
     media: { kind: 'images', images: [

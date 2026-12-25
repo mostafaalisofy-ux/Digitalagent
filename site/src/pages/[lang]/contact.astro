@@ -1,7 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ContactForm from '../../components/ContactForm.astro';
-import Logo from '../../components/Logo.astro';
+import WhatsApp from '../../components/WhatsApp.astro';
+import { V1, v1src } from '../../data/v1assets';
 import { SITE, type Lang } from '../../config/site';
 import { staticLangPaths } from '../../i18n/paths';
 import { t } from '../../i18n/ui';
@@ -12,7 +13,7 @@ const c = d.contact;
 ---
 <Base lang={lang} page="contact" title={d.meta.contactTitle} description={d.meta.contactDesc}>
   <section class="section contact">
-    <div class="contact__tex" aria-hidden="true"><img src="/visuals/contact-texture.webp" width="1600" height="2000" alt="" decoding="async" /></div>
+    <div class="contact__tex" aria-hidden="true"><img src="/visuals/contact-texture.webp" width="1552" height="1926" alt="" decoding="async" /></div>
     <div class="container contact__grid">
       <div class="contact__intro">
         <p class="eyebrow" data-reveal><span class="t-rule" aria-hidden="true"></span>{c.eyebrow}</p>
@@ -21,8 +22,10 @@ const c = d.contact;
         <div class="contact__direct" data-reveal style="--delay:300ms">
           <p class="eyebrow">{c.direct}</p>
           <a class="link-diag latin contact__mail" href={`mailto:${SITE.email}`} data-track="email_click" data-cta-location="contact">{SITE.email}</a>
+          <p class="eyebrow contact__wa-h">{lang === 'ar' ? 'أو راسلنا مباشرة' : 'Or message us directly'}</p>
+          <WhatsApp lang={lang} variant="list" location="contact" />
         </div>
-        <div class="contact__mark" aria-hidden="true"><Logo variant="signature" height="100%" decorative /></div>
+        <figure class="contact__tamm" aria-hidden="true" data-reveal="mask"><img src={v1src('tamm_welcomecard')} width={V1['tamm_welcomecard'][0]} height={V1['tamm_welcomecard'][1]} alt="" decoding="async" fetchpriority="high" /></figure>
       </div>
       <div class="contact__form"><ContactForm lang={lang} /></div>  <!-- no reveal: a form must never move while being used -->
     </div>
@@ -36,8 +39,11 @@ const c = d.contact;
   .contact .eyebrow .t-rule { color: var(--accent); width: 32px; height: 4px; }
   .contact__title { font-size: var(--fs-display); line-height: var(--lh-tight); letter-spacing: var(--track-tight); }
   .contact__direct { display: grid; gap: var(--s-2); margin-top: var(--s-4); }
+  .contact__wa-h { margin-top: var(--s-3); }
   .contact__mail { font-size: var(--fs-h3); color: var(--text-strong); justify-self: start; }
   .contact__mark { display: none; }
+  .contact__tamm { margin: var(--s-4) 0 0; max-width: 260px; border-radius: 14px; overflow: hidden; background: var(--surface); }
+  .contact__tamm img { display: block; width: 100%; height: auto; }
   @media (min-width: 1024px) {
     .contact__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
     .contact__intro { grid-column: 1 / span 5; position: sticky; top: 120px; align-self: start; }

@@ -1,18 +1,25 @@
 ---
+import WhatsApp from './WhatsApp.astro';
 import Logo from './Logo.astro';
-import { SITE, type Lang } from '../config/site';
-import { href, other, type PageKey } from '../i18n/paths';
+import { SITE, ANALYTICS, type Lang } from '../config/site';
+import { href, other, serviceHref, type PageKey } from '../i18n/paths';
+import { SERVICES } from '../data/services';
 import { t } from '../i18n/ui';
-interface Props { lang: Lang; page: PageKey; altHref?: string }
-const { lang, page, altHref } = Astro.props;
+import { profileAttrs } from '../data/profile';
+import { SPRINT } from '../data/sprint';
+// minimal (Tamm Sprint landing page): only the bottom line (legal + privacy), no navigation columns.
+interface Props { lang: Lang; page: PageKey; altHref?: string; minimal?: boolean }
+const { lang, page, altHref, minimal = false } = Astro.props;
 const d = t(lang);
 const alt = other(lang);
 const year = new Date().getFullYear();
-const nav: [PageKey, string][] = [['work', d.nav.work], ['services', d.nav.services], ['about', d.nav.about], ['contact', d.nav.contact]];
+const AR = lang === 'ar';
+const nav: [PageKey, string][] = [['sprint', SPRINT.nav[lang]], ['work', d.nav.work], ['motion', d.nav.motion], ['services', d.nav.services], ['insights', AR ? 'مقالات' : 'Insights'], ['glossary', AR ? 'قاموس التسويق' : 'Glossary'], ['about', d.nav.about], ['contact', d.nav.contact]];
+const markets: [PageKey, string][] = [['ecommerce', AR ? 'تسويق المتاجر الإلكترونية' : 'E-commerce marketing'], ['saudi', AR ? 'التسويق الرقمي في السعودية' : 'Digital marketing in Saudi Arabia'], ['egypt', AR ? 'التسويق الرقمي في مصر' : 'Digital marketing in Egypt']];
 ---
 <footer class="ftr">
   <div class="container">
-    <div class="ftr__top">
+    {!minimal && <div class="ftr__top">
       <div class="ftr__brand">
         <a href={href(lang)} aria-label={d.nav.home}><Logo variant="signature" height={52} decorative /></a>
         <p class="ftr__line" lang={lang}>{d.footer.line}</p>
@@ -21,25 +28,38 @@ const nav: [PageKey, string][] = [['work', d.nav.work], ['services', d.nav.servi
       <div class="ftr__col ftr__contact">
         <h2 class="ftr__h">{d.footer.contact}</h2>
         <a class="link-diag latin ftr__mail" href={`mailto:${SITE.email}`} data-track="email_click" data-cta-location="footer">{SITE.email}</a>
+        <WhatsApp lang={lang} variant="list" location="footer" />
+        {SITE.social.length > 0 && <ul class="ftr__social" role="list" aria-label={lang === 'ar' ? 'حساباتنا على منصات التواصل' : 'SayTamm on social media'}>
+          {SITE.social.map((x) => <li><a href={x.href} rel="me noopener" target="_blank" data-track="social_click" data-cta-location="footer"><bdi class="latin">{x.label}</bdi><span class="sr-only">{lang === 'ar' ? ' (تفتح في نافذة جديدة)' : ' (opens in a new tab)'}</span></a></li>)}
+        </ul>}
+        <a class="ftr__pdf" {...profileAttrs(lang)} data-track="profile_download" data-cta-location="footer">{lang === 'ar' ? 'الملف التعريفي (PDF)' : 'Company profile (PDF)'}<span aria-hidden="true"> ↓</span></a>
         <a class="ftr__start" href={href(lang, 'contact')} data-track="cta_click" data-cta-id="start_project" data-cta-location="footer">{d.nav.cta}<span class="arrow" aria-hidden="true"></span></a>
       </div>
       <nav class="ftr__col ftr__nav" aria-label={d.footer.nav}>
         <h2 class="ftr__h">{d.footer.nav}</h2>
         <ul role="list">{nav.map(([k, label]) => <li><a href={href(lang, k)} aria-current={k === page ? 'page' : undefined}>{label}</a></li>)}</ul>
       </nav>
+      <nav class="ftr__col ftr__svc" aria-label={d.nav.services}>
+        <h2 class="ftr__h">{d.nav.services}</h2>
+        <ul role="list">{SERVICES.map((x) => <li><a href={serviceHref(lang, x.id)}>{x.name[lang]}</a></li>)}</ul>
+        <ul role="list" class="ftr__mk">{markets.map(([k, label]) => <li><a href={href(lang, k)} aria-current={k === page ? 'page' : undefined}>{label}</a></li>)}</ul>
+      </nav>
       <div class="ftr__col ftr__lang">
         <h2 class="ftr__h">{d.footer.lang}</h2>
         <a href={altHref ?? href(alt, page)} hreflang={alt} lang={alt} data-track="language_switch">{d.nav.switch}</a>
       </div>
-    </div>
+    </div>}
     <div class="ftr__bottom">
-      <p>© {year} SayTamm · <bdi lang="ar">قول تم</bdi>. {d.footer.rights} <a class="ftr__legal" href={href(lang, 'privacy')} aria-current={page === 'privacy' ? 'page' : undefined}>{d.footer.privacy}</a></p>
+      <p>© {year} SayTamm · <bdi lang="ar">قول تم</bdi>. {d.footer.rights} <a class="ftr__legal" href={href(lang, 'privacy')} aria-current={page === 'privacy' ? 'page' : undefined}>{d.footer.privacy}</a>{ANALYTICS.on && <> · <a class="ftr__legal" href={href(lang, 'privacy')} data-consent-open>{lang === 'ar' ? 'إعدادات ملفات تعريف الارتباط' : 'Cookie settings'}</a></>}</p>
       <p class="latin">saytamm.com</p>
     </div>
   </div>
 </footer>
 
 <style>
+  .ftr__pdf { color: var(--text-strong); text-decoration: none; border-bottom: 1px solid var(--accent); justify-self: start; padding-bottom: 2px; }
+  .ftr__pdf:hover { color: var(--accent-text); }
+  .ftr__col .ftr__social { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); font-size: var(--fs-small); }
   .ftr { border-top: 1px solid var(--line); padding-block: var(--s-10) var(--s-6); background: var(--bg); }
   .ftr__top { display: grid; gap: var(--s-7) var(--gutter); grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ftr__brand { grid-column: 1 / -1; display: grid; gap: var(--s-3); justify-items: start; }
@@ -62,11 +82,26 @@ const nav: [PageKey, string][] = [['work', d.nav.work], ['services', d.nav.servi
   .ftr__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-3); margin-top: var(--s-9); padding-top: var(--s-5); border-top: 1px solid var(--line); font-size: var(--fs-caption); color: var(--text-muted); }
   @media (min-width: 768px) {
     .ftr__top { grid-template-columns: repeat(12, minmax(0, 1fr)); }
-    .ftr__brand { grid-column: 1 / span 5; }
-    .ftr__contact { grid-column: 6 / span 3; }
-    .ftr__nav { grid-column: 9 / span 2; }
-    .ftr__lang { grid-column: 11 / span 2; }
+    .ftr__brand { grid-column: 1 / span 4; }
+    .ftr__contact { grid-column: 5 / span 3; }
+    .ftr__nav { grid-column: 8 / span 2; }
+    .ftr__svc { grid-column: 10 / span 3; }
+    .ftr__lang { grid-column: 1 / -1; flex-direction: row; align-items: baseline; gap: var(--s-4); }
   }
+  .ftr__mk { margin-top: var(--s-3); padding-top: var(--s-3); border-top: 1px solid var(--line); }
   .ftr__legal { margin-inline-start: var(--s-3); color: inherit; text-decoration: underline; text-underline-offset: 3px; }
   .ftr__legal:hover { color: var(--text-strong); }
 </style>
+
+<script>
+  // Company profile: phones get the 4:5 phone edition, larger screens the widescreen one (data/profile.ts). Runs on every page,
+  // since the footer link is everywhere; the band's "other edition" link offers the opposite one.
+  const phone = matchMedia('(max-width: 760px)').matches || (matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 600);
+  document.querySelectorAll<HTMLAnchorElement>('a[data-profile]').forEach((a) => {
+    const alt = a.dataset.profile === 'alt'; const m = alt ? !phone : phone;
+    a.href = (m ? a.dataset.m : a.dataset.d)!; a.setAttribute('download', (m ? a.dataset.mf : a.dataset.df)!);
+    a.dataset.ctaId = m ? 'profile_mobile' : 'profile_desktop';
+    if (alt) a.textContent = (phone ? a.dataset.td : a.dataset.tm)!;
+  });
+  document.querySelectorAll<HTMLElement>('[data-profile-meta]').forEach((el) => { el.textContent = (phone ? el.dataset.mm : el.dataset.md)!; });
+</script>

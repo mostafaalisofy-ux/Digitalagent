@@ -1,0 +1,89 @@
+---
+// v1.0: the three published case studies (D-025/D-026), each with its figure and how it was measured.
+import { type Lang } from '../../config/site';
+import { caseHref } from '../../i18n/paths';
+import { v1 } from '../../i18n/v1';
+import { getCase } from '../../data/cases';
+import { V1, v1src } from '../../data/v1assets';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = v1(lang).cases;
+// pictures (owner audit 2026-12-22: real client work wherever we have it). Fashion & beauty: the team's own product photography
+// from that work (cases.ts visual). K.S Furniture's work is designed posts with type (would be cut by this crop) and the
+// electronics case has no client imagery, so those two keep stock photography, and the note says so.
+const IMG: Record<string, { src: string; w: number; h: number; srcset?: string }> = {
+  'stk_ks_cushion': { srcset: `/v1/stk_ks_cushion-800.webp 800w, ${v1src('stk_ks_cushion')} ${V1['stk_ks_cushion'][0]}w`, src: v1src('stk_ks_cushion'), w: V1['stk_ks_cushion'][0], h: V1['stk_ks_cushion'][1] },
+  'fashion-02': { src: '/work/fashion-02.webp', w: 549, h: 824 },
+  'stk_cs_shop': { srcset: `/v1/stk_cs_shop-800.webp 800w, ${v1src('stk_cs_shop')} ${V1['stk_cs_shop'][0]}w`, src: v1src('stk_cs_shop'), w: V1['stk_cs_shop'][0], h: V1['stk_cs_shop'][1] },
+};
+const SHOW: [string, string][] = [['ks-furniture', 'stk_ks_cushion'], ['fashion-beauty-scale', 'fashion-02'], ['electronics-q4', 'stk_cs_shop']];
+---
+<section class="section cs" aria-labelledby="cs-title">
+  <div class="container">
+    <p class="eyebrow" data-reveal><span class="t-rule" aria-hidden="true"></span>{c.eyebrow}</p>
+    <h2 class="cs__title" id="cs-title" data-reveal>{c.title}</h2>
+    <p class="cs__lead" data-reveal>{c.body}</p>
+    <div class="cs__grid">
+      {SHOW.map(([slug, pic], i) => {
+        const k = getCase(slug); const top = k.kpis[0];
+        return (
+          <article class="cs__card" data-reveal style={`--delay:${i * 90}ms`}>
+            <img src={IMG[pic].src} srcset={IMG[pic].srcset} sizes={IMG[pic].srcset ? "(min-width: 1024px) 430px, 90vw" : undefined} width={IMG[pic].w} height={IMG[pic].h} alt="" loading="lazy" decoding="async" />
+            <div class="cs__body">
+              <p class="cs__meta">{k.sector[lang]}{k.period ? <> · <bdi>{k.period[lang]}</bdi></> : null}</p>
+              <p class="cs__fig latin"><bdi>{top.value}</bdi></p>
+              <p class="cs__lab">{top.label[lang]}</p>
+              <h3>{k.client[lang]}</h3>
+              <p class="cs__head">{k.headline[lang]}</p>
+              <p class="cs__how"><span>{c.measured}: </span>{k.evidence.measured[lang]}</p>
+              <a class="link-diag cs__link" href={caseHref(lang, slug)}>{c.read}</a>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+    <p class="cs__note">{c.photo}</p>
+  </div>
+</section>
+<style>
+  .cs .eyebrow .t-rule { color: var(--accent); width: 32px; height: 4px; }
+  .cs__title { font-size: var(--fs-h1); line-height: 1.05; letter-spacing: var(--track-tight); margin-top: var(--s-3); }
+  :global([dir='rtl']) .cs__title { letter-spacing: 0; line-height: 1.25; }
+  .cs__lead { color: var(--text-muted); max-width: 56ch; margin-top: var(--s-3); }
+  .cs__grid { display: grid; gap: var(--s-4); margin-top: var(--s-6); }
+  .cs__card { background: var(--surface); border-radius: 14px; overflow: hidden; display: grid; grid-template-rows: auto 1fr; }
+  .cs__card img { width: 100%; height: auto; aspect-ratio: 16 / 8; object-fit: cover; display: block; filter: saturate(.85); }
+  .cs__body { padding: var(--s-5); display: grid; gap: var(--s-2); align-content: start; }
+  .cs__meta { font-size: var(--fs-caption); color: var(--text-muted); letter-spacing: .06em; text-transform: uppercase; font-weight: 700; }
+  .cs__fig { font-size: clamp(2.8rem, 1.8rem + 3vw, 4.4rem); font-weight: 700; line-height: 1; letter-spacing: -0.04em; margin-top: var(--s-2); }
+  .cs__card:first-child .cs__fig { color: var(--accent); }
+  .cs__lab { color: var(--accent-text); font-weight: 700; font-size: var(--fs-small); }
+  .cs__card h3 { font-size: var(--fs-h3); margin-top: var(--s-3); }
+  .cs__head { color: var(--text); }
+  .cs__how { font-size: var(--fs-caption); color: var(--text-muted); border-top: 1px solid var(--line); padding-top: var(--s-3); margin-top: var(--s-2); line-height: 1.5; }
+  .cs__how span { font-weight: 700; }
+  .cs__link { justify-self: start; margin-top: var(--s-3); font-size: var(--fs-small); }
+  .cs__note { margin-top: var(--s-4); font-size: var(--fs-caption); color: var(--text-muted); }
+  @media (min-width: 1024px) { .cs__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  /* one screen per section (owner 2026-12-02) */
+  @media (min-width: 1024px) and (min-height: 520px) {
+    .cs { min-height: var(--fit); display: flex; flex-direction: column; justify-content: center; }
+    .cs > .container { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gutter); }
+    .cs .eyebrow, .cs__title { grid-column: 1; }
+    .cs__lead { grid-column: 2; grid-row: 1 / span 2; align-self: end; justify-self: end; }
+    .cs__grid, .cs__note { grid-column: 1 / -1; }
+    .cs__title { margin-top: var(--s-2); }
+    .cs__lead { margin-top: var(--s-2); font-size: var(--fs-small); }
+    .cs__grid { margin-top: var(--s-4); }
+    /* the photo shrinks first on short screens and disappears below ~620 px of usable height */
+    .cs__card img { aspect-ratio: auto; height: clamp(0px, calc(var(--fit) - 640px), 180px); }
+    .cs__meta { font-size: 0.7rem; }
+    .cs__body { padding: var(--s-3) var(--s-4); gap: 3px; }
+    .cs__fig { font-size: min(clamp(2.8rem, 1.8rem + 3vw, 4.4rem), 7svh); margin-top: 2px; }
+    .cs__card h3 { margin-top: var(--s-2); font-size: var(--fs-body); }
+    .cs__head { font-size: var(--fs-small); line-height: 1.45; }
+    .cs__how { padding-top: var(--s-2); margin-top: 4px; font-size: 0.75rem; line-height: 1.45; }
+    .cs__link { margin-top: var(--s-2); }
+    .cs__note { margin-top: var(--s-2); }
+  }
+</style>

@@ -1,0 +1,26 @@
+---
+// Visible breadcrumb (the BreadcrumbList schema comes from Base `crumbs`). Last item is the current page.
+import { href } from '../../i18n/paths';
+import type { Lang } from '../../config/site';
+interface Props { lang: Lang; items: { name: string; path: string }[] }
+const { lang, items } = Astro.props;
+const all = [{ name: lang === 'ar' ? 'الرئيسية' : 'Home', path: href(lang) }, ...items];
+---
+<nav class="crumbs" aria-label={lang === 'ar' ? 'مسار التصفح' : 'Breadcrumb'}>
+  <ol role="list">
+    {all.map((c, i) => <li>{i < all.length - 1 ? <a href={c.path}>{c.name}</a> : <span aria-current="page">{c.name}</span>}</li>)}
+  </ol>
+</nav>
+<style>
+  /* the 6px inset, cancelled by the margin, keeps the links' focus outline (2px + 3px offset) inside the clipping box */
+  .crumbs { min-width: 0; overflow: hidden; padding: 6px; margin: -6px; }
+  /* One line always (the current page's name is cut with an ellipsis, the h1 below has it in full): a second line that came and
+     went as the web fonts loaded pushed the article down (CLS, 2026-12-21). */
+  .crumbs ol { display: flex; gap: 10px; margin: 0; padding: 0; list-style: none; font-size: var(--fs-small); color: var(--text-muted); }
+  .crumbs li { flex: none; white-space: nowrap; }
+  .crumbs li:last-child { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .crumbs li + li::before { content: '/'; margin-inline-end: 10px; opacity: .5; }
+  .crumbs a { color: var(--text-muted); text-decoration: none; }
+  .crumbs a:hover { color: var(--text-strong); }
+  .crumbs [aria-current] { color: var(--text-strong); }
+</style>

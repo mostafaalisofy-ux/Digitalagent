@@ -3,20 +3,23 @@
 // inline-end edge (a cropped logo-derived shape — the element alone, never the full mark).
 import { SYMBOL } from '../lib/logo';
 // Optional illustrative background image (decorative, AI-generated — docs/AI_VISUAL_PROMPTS_BATCH_2.md)
-interface Props { eyebrow: string; title: readonly string[]; intro: string | readonly string[]; image?: { name: string; w: number; h: number } }
+interface Props { eyebrow: string; title: readonly string[]; intro: string | readonly string[]; image?: { name: string; w: number; h: number; ar?: boolean } }
 const { eyebrow, title, intro, image } = Astro.props;
+// a page may supply its own Arabic render (subject on the left, never a mirrored image): `${name}-ar`
+const rtl = Astro.currentLocale === 'ar' || Astro.url.pathname.startsWith('/ar/');
+const imgName = image && image.ar && rtl ? `${image.name}-ar` : image?.name;
 const { x, y, w, h } = SYMBOL.bladeBox;
 ---
 <section class="ph">
   {image
-    ? <div class="ph__img" aria-hidden="true"><img src={`/visuals/${image.name}.webp`} srcset={`/visuals/${image.name}-1200.webp 1200w, /visuals/${image.name}.webp ${image.w}w`} sizes="100vw" width={image.w} height={image.h} alt="" decoding="async" fetchpriority="high" /></div>
+    ? <div class:list={['ph__img', { 'ph__img--ar': image.ar && rtl }]} aria-hidden="true"><img src={`/visuals/${imgName}.webp`} srcset={`/visuals/${imgName}-1200.webp 1200w, /visuals/${imgName}.webp ${image.w}w`} sizes="100vw" width={image.w} height={image.h} alt="" decoding="async" fetchpriority="high" /></div>
     : <svg class="ph__blade" viewBox={`${x} ${y} ${w} ${h}`} aria-hidden="true" focusable="false" data-reveal="wipe"><path d={SYMBOL.blade} /></svg>}
   <div class="container ph__in">
     <p class="eyebrow" data-reveal><span class="t-rule" aria-hidden="true"></span>{eyebrow}</p>
     <h1 class="ph__title" data-reveal-group>{title.map((l, i) => <span class="line" style={`--delay:${i * 100}ms`}><span>{l}</span></span>)}</h1>
     {typeof intro === 'string'
-      ? <p class="lead ph__intro" data-reveal style="--delay:220ms">{intro}</p>
-      : <div class="ph__intros">{intro.map((p, i) => <p class:list={['ph__intro', i === 0 ? 'lead' : 'ph__intro--more']} data-reveal style={`--delay:${220 + i * 60}ms`}>{p}</p>)}</div>}
+      ? <p class="lead ph__intro">{intro}</p>
+      : <div class="ph__intros">{intro.map((p, i) => <p class:list={['ph__intro', i === 0 ? 'lead' : 'ph__intro--more']}>{p}</p>)}</div>}
   </div>
 </section>
 <style>
@@ -28,6 +31,7 @@ const { x, y, w, h } = SYMBOL.bladeBox;
   /* RTL: the headline sits on the right, over the subject — dim the image so text stays legible
      (the brand diagonal is never mirrored, so the image itself is not flipped) */
   :global([dir='rtl']) .ph__img img { opacity: 0.38; -webkit-mask-image: none; mask-image: none; }
+  :global([dir='rtl']) .ph__img--ar img { opacity: 0.8; object-position: 25% 60%; -webkit-mask-image: linear-gradient(270deg, transparent 0%, #000 45%); mask-image: linear-gradient(270deg, transparent 0%, #000 45%); }
   @media (max-width: 767px) { .ph__img img { opacity: 0.45; object-position: 85% 50%; } }
   .ph__in { display: grid; gap: var(--s-5); }
   .ph .eyebrow .t-rule { color: var(--accent); width: 32px; height: 4px; }
@@ -36,4 +40,12 @@ const { x, y, w, h } = SYMBOL.bladeBox;
   @media (min-width: 1024px) { .ph { padding-block: var(--s-11) var(--s-10); } }
   .ph__intros { display: grid; gap: var(--s-3); }
   .ph__intro--more { color: var(--text-muted); font-size: var(--fs-body, 1rem); line-height: 1.65; max-width: 60ch; }
+  /* one screen per section (owner 2026-12-02) */
+  @media (min-width: 1024px) and (min-height: 520px) {
+    .ph { min-height: min(var(--fit), 720px); padding-block: var(--section); display: flex; flex-direction: column; justify-content: center; }
+    .ph__title { font-size: min(var(--fs-display), 12svh); }
+    .ph__intro { font-size: var(--fs-body); line-height: 1.55; }
+    .ph__intro.lead { font-size: var(--fs-lead); }
+    .ph__intros { gap: var(--s-2); }
+  }
 </style>

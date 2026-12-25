@@ -1,0 +1,41 @@
+/* v3 additions (2026-12-01): influencer marketing, work in motion, films, WhatsApp links. Same tokens and cqw units as v2. */
+.infstats { display:grid; grid-template-columns:1.9fr .8fr 1.3fr 1.2fr 1.2fr; gap:1.6cqw; margin-top:2.6cqw; border-top:1px solid var(--line); padding-top:2cqw; }
+.infstats .is { display:grid; gap:.6cqw; align-content:start; }
+.infstats b { font-size:4cqw; letter-spacing:-.03em; line-height:1; }
+.infstats .big b { font-size:6.4cqw; color:var(--wh); }
+.infstats .big b::after { content:''; display:block; width:3cqw; height:.35cqw; background:var(--pu); margin-top:.8cqw; }
+.infstats span { font-size:1.15cqw; color:var(--li); line-height:1.35; }
+.inflogos { display:grid; grid-template-columns:repeat(11,1fr); gap:.8cqw; margin-top:auto; }
+.inflogos .il { aspect-ratio:1; background:var(--wh); border-radius:.7cqw; display:grid; place-items:center; padding:.5cqw; }
+.inflogos img { max-width:100%; max-height:100%; object-fit:contain; }
+.inf .note { margin-top:1.4cqw; max-width:70%; }
+.icg { display:grid; grid-template-columns:repeat(4,1fr); gap:1.6cqw; margin-top:1.4cqw; flex:1; min-height:0; }
+.ic { display:flex; flex-direction:column; gap:.4cqw; min-height:0; }
+.ic figure { margin:0 0 .8cqw; flex:1; min-height:0; border-radius:1cqw; overflow:hidden; background:var(--gr); }
+.ic figure img { width:100%; height:100%; object-fit:cover; display:block; }
+.icv { font-size:2.8cqw; letter-spacing:-.03em; line-height:1; }
+.icl { font-size:.95cqw; color:var(--pu-ink); font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+.ic h3 { font-size:1.5cqw; margin-top:.4cqw; }
+.ic p { font-size:1cqw; color:var(--mu); line-height:1.35; }
+.motion { flex-direction:row; gap:3cqw; }
+.mtext { width:34%; display:flex; flex-direction:column; }
+.mtext .lead.small { margin-top:1.6cqw; max-width:100%; }
+.mstat { display:flex; gap:2.6cqw; margin-top:2.4cqw; }
+.mstat b { font-size:5cqw; letter-spacing:-.04em; line-height:1; display:block; }
+.mstat span { font-size:1.05cqw; color:var(--li); }
+.motion .wb { margin-top:auto; }
+.watch { margin-top:1.4cqw; font-size:1.15cqw; font-weight:700; color:var(--wh); text-decoration:none; border-bottom:.2cqw solid var(--pu); align-self:flex-start; padding-bottom:.3cqw; }
+.mgrid { flex:1; display:grid; grid-template-columns:repeat(6,1fr); grid-template-rows:repeat(2,1fr); gap:.9cqw; min-height:0; }
+.mgrid figure, .fl figure { position:relative; margin:0; border-radius:.9cqw; overflow:hidden; background:var(--gr); }
+.mgrid img { width:100%; height:100%; object-fit:cover; display:block; }
+.play { position:absolute; inset:auto auto .8cqw .8cqw; width:2.2cqw; height:2.2cqw; border-radius:50%; background:rgba(9,9,13,.72); }
+.play::after { content:''; position:absolute; left:42%; top:30%; border-style:solid; border-width:.45cqw 0 .45cqw .75cqw; border-color:transparent transparent transparent var(--wh); }
+.fgrid { display:grid; grid-template-columns:1.25fr 1.25fr .75fr; gap:1.8cqw; margin-top:2.4cqw; align-items:start; }
+.fl { display:grid; gap:.6cqw; color:var(--wh); text-decoration:none; }
+.fl figure { aspect-ratio:16/9; margin-bottom:.6cqw; }
+.fl:last-child figure { aspect-ratio:2/3; }
+.fl img { width:100%; height:100%; object-fit:cover; display:block; }
+.fl b { font-size:1.6cqw; }
+.fl span:not(.play) { font-size:1.05cqw; color:var(--mu); }
+.films .play { width:3cqw; height:3cqw; }
+.cont a { color:var(--wh); text-decoration:none; border-bottom:.15cqw solid var(--pu); }

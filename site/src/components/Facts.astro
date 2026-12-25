@@ -1,6 +1,7 @@
 ---
 // Company facts grid (Home "About" and the About page). Figures are verified facts only (D-015):
-// founding year, team size, founder's years of experience, markets in the team's track record.
+// since the owner audit of 2026-12-22, experience rather than the company's age: industries and markets in the team's track
+// record, brands in the founder's track record, years of founder leadership.
 // Layout fix (2026-11-05): numbers were set at --fs-display inside a narrow cell and ran under the
 // next cell's divider. The grid is now a size container and every number scales with it (cqi), so
 // all four share one size and none can outgrow its own column, in LTR or RTL, at any viewport.
@@ -37,4 +38,10 @@ const facts = h(lang).about.facts;
   }
   .facts--2 .facts__cell:nth-child(odd) { padding-inline-start: 0; }
   @supports not (container-type: inline-size) { .facts__v { font-size: clamp(2.25rem, 1.5rem + 3vw, 4.5rem); } }
+  /* one screen per section (owner 2026-12-02) */
+  @media (min-width: 1024px) and (min-height: 520px) {
+    .facts--4 .facts__cell { padding: var(--s-4) var(--s-4) var(--s-4); gap: var(--s-2); }
+    .facts--4 .facts__v { font-size: min(clamp(2.5rem, 6.5cqi, 5.5rem), 8svh); }
+    .facts__k { font-size: var(--fs-caption); }
+  }
 </style>

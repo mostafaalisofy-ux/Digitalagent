@@ -1,81 +1,120 @@
 ---
-import '@fontsource/ibm-plex-sans-arabic/400.css';
-import '@fontsource/ibm-plex-sans-arabic/500.css';
-import '@fontsource/ibm-plex-sans-arabic/700.css';
+import '../styles/plex-arabic.css';   // Arabic: IBM Plex Sans Arabic (owner audit 2026-12-22; was Cairo)
 import '../styles/global.css';
+import '../styles/motion.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import WhatsApp from '../components/WhatsApp.astro';
+import Consent from '../components/Consent.astro';
 import { SITE, DIR, type Lang } from '../config/site';
 import { href, other, type PageKey } from '../i18n/paths';
 import { t } from '../i18n/ui';
+import { SERVICES } from '../data/services';
+import { pageCard } from '../data/seo';
 
 /** noindex: pages that must never be indexed in any stage (404). They get no canonical or hreflang. */
-interface Props { lang: Lang; page: PageKey; title: string; description: string; paths?: Record<Lang, string>; schema?: object[]; noindex?: boolean }
-const { lang, page, title, description, paths, schema = [], noindex = false } = Astro.props;
+/** crumbs: breadcrumb trail after Home (name + path), emitted as BreadcrumbList. ogType: 'article' for articles. */
+/** held: a real page kept out of search for now (noindex, follow). It keeps its canonical and hreflang, and stays out of the sitemap. */
+interface Props { lang: Lang; page: PageKey; title: string; description: string; paths?: Record<Lang, string>; schema?: object[]; noindex?: boolean; held?: boolean; crumbs?: { name: string; path: string }[]; ogType?: string; ogImage?: string; minimal?: boolean }
+const { lang, page, title, description, paths, schema = [], noindex = false, held = false, crumbs = [], ogType = 'website', ogImage , minimal = false } = Astro.props;
 const d = t(lang);
 // `paths` = this page's URL in each language (pages outside the fixed PageKey set, e.g. case studies)
 const path = (l: Lang) => paths?.[l] ?? href(l, page);
+// WhatsApp opening message: name the service or sector the visitor is reading about; every other page uses the general line
+const waTopic = page === 'services' || page === 'work' ? crumbs.at(-1)?.name : undefined;
 const url = (l: Lang) => new URL(path(l), SITE.url).href;
+// share image: the page's own title card when one exists, else the owner's Tamm card
+const card = ogImage ?? pageCard(path(lang));
+const ogSrc = new URL(card ?? `/og/saytamm-og-${lang}.png`, SITE.url).href;
+// Entity graph (SEO + GEO, 2026-12-03): one Organization node with a stable @id that every page and article points to, so
+// search engines and AI assistants read the same verified facts everywhere. Facts only from docs/DECISION_LOG.md: founded 2021,
+// 30 people, the markets in the team's track record (experience, not offices: no address, no LocalBusiness), the ten services.
+const ORG_ID = `${SITE.url}/#organization`, SITE_ID = `${SITE.url}/#website`;
 const jsonLd = [{
   '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  name: 'SayTamm',
+  '@type': 'WebSite', '@id': SITE_ID,
+  name: SITE.name, alternateName: SITE.nameAr,
   url: SITE.url,
   inLanguage: ['en', 'ar'],
+  publisher: { '@id': ORG_ID },
 }, {
   '@context': 'https://schema.org',
-  '@type': 'Organization',
+  '@type': 'Organization', '@id': ORG_ID,
   name: SITE.name,
-  alternateName: SITE.nameAr,
+  alternateName: [SITE.nameAr, 'Say Tamm', 'SayTamm Agency'],
   url: SITE.url,
   email: SITE.email,
-  logo: new URL('/brand/SayTamm_Symbol_Black.png', SITE.url).href,
+  logo: { '@type': 'ImageObject', url: new URL('/brand/SayTamm_Symbol_Black.png', SITE.url).href },
+  image: new URL(`/og/saytamm-og-en.png`, SITE.url).href,
   slogan: 'Say it. Tamm it.',
   // Positioning D-020: a digital marketing & performance agency (no single-country restriction)
-  description: 'A digital marketing and performance agency that brings strategy, creative, media and technology together under one connected approach to growth.',
-  knowsLanguage: ['en', 'ar'],
-}, ...schema];
+  description: 'A digital marketing and performance agency that brings strategy, creative, media and technology together under one connected approach to growth, for brands in Saudi Arabia, Egypt and the Gulf.',
+  foundingDate: '2021',
+  // Founder as named on the About page (home.ts about.founderName), D-058.
+  founder: { '@type': 'Person', name: 'Mostafa Sofy', alternateName: 'مصطفى صوفي', jobTitle: 'Founder', worksFor: { '@id': ORG_ID } },
+  numberOfEmployees: { '@type': 'QuantitativeValue', value: 30 },
+  areaServed: ['Saudi Arabia', 'Egypt', 'United Arab Emirates', 'Kuwait', 'Oman'].map((name) => ({ '@type': 'Country', name })),
+  knowsLanguage: ['ar', 'en'],
+  knowsAbout: SERVICES.map((x) => x.name.en).concat(['Google Ads', 'Meta ads', 'Snapchat ads', 'TikTok ads', 'Arabic content', 'Bilingual websites', 'Generative engine optimisation']),
+  contactPoint: [{ '@type': 'ContactPoint', contactType: 'sales', email: SITE.email, availableLanguage: ['Arabic', 'English'] }],
+  ...(SITE.social.length ? { sameAs: SITE.social.map((x) => x.href) } : {}),
+}, ...(crumbs.length ? [{
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: [{ name: lang === 'ar' ? 'الرئيسية' : 'Home', path: href(lang) }, ...crumbs].map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: new URL(c.path, SITE.url).href })),
+}] : []), ...schema];
 ---
 <!doctype html>
-<html lang={lang} dir={DIR[lang]}>
+<html lang={lang} dir={DIR[lang]} data-st-theme={SITE.theme}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
   <meta name="description" content={description} />
-  {(SITE.preview || noindex) && <meta name="robots" content="noindex, nofollow" />}
+  {SITE.preview || noindex ? <meta name="robots" content="noindex, nofollow" /> : held ? <meta name="robots" content="noindex, follow" /> : <meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1" />}
+  {!SITE.preview && <meta name="msvalidate.01" content="AB04F3B21F6B4F5A19410A5667DF6E8A" />}{/* Bing Webmaster Tools verification (owner, 2026-12-24) */}
   {!noindex && <>
     <link rel="canonical" href={url(lang)} />
     <link rel="alternate" hreflang="en" href={url('en')} />
     <link rel="alternate" hreflang="ar" href={url('ar')} />
-    <link rel="alternate" hreflang="x-default" href={url('en')} />
+    <link rel="alternate" hreflang="x-default" href={url('ar')} />
   </>}
-  <meta property="og:type" content="website" />
+  <meta property="og:type" content={ogType} />
   <meta property="og:site_name" content="SayTamm" />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:url" content={url(lang)} />
   <meta property="og:locale" content={lang === 'ar' ? 'ar_SA' : 'en_US'} />
-  <meta property="og:image" content={new URL(`/og/saytamm-og-${lang}.png`, SITE.url).href} />
+  <meta property="og:image" content={ogSrc} />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content={lang === 'ar' ? 'قول تم — شعار SayTamm' : 'SayTamm logo — Say it. Tamm it.'} />
+  <meta property="og:image:alt" content={card ? title : lang === 'ar' ? 'قول تم — شعار SayTamm' : 'SayTamm logo — Say it. Tamm it.'} />
   <meta property="og:locale:alternate" content={lang === 'ar' ? 'en_US' : 'ar_SA'} />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content={new URL(`/og/saytamm-og-${lang}.png`, SITE.url).href} />
-  <meta name="theme-color" content="#09090D" />
+  <meta name="twitter:image" content={ogSrc} />
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM summary" />
+  <link rel="alternate" type="application/rss+xml" href={`/${lang}/insights/rss.xml`} title={lang === 'ar' ? 'مقالات قول تم' : 'SayTamm insights'} />
+  <meta name="theme-color" content={SITE.theme === 'light' ? '#F5F3FA' : '#09090D'} />
+  <!-- Light / dark switch (owner 2026-12-01): the visitor's choice is kept in this browser and applied before first paint. -->
+  <script is:inline>try{var st=localStorage.getItem('st-theme');if(st==='light'||st==='dark'){document.documentElement.setAttribute('data-st-theme',st);var mt=document.querySelector('meta[name="theme-color"]');if(mt)mt.setAttribute('content',st==='light'?'#F5F3FA':'#09090D');}}catch(e){}</script>
+  <!-- Raster icon first: Google's favicon crawler does not list SVG among its supported formats (PNG and ICO are). -->
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" href="/brand/favicon-192.png" type="image/png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
   <link rel="icon" href="/brand/SayTamm_Symbol_Signature_Black-Purple.svg" type="image/svg+xml" media="(prefers-color-scheme: light)" />
   <link rel="icon" href="/brand/SayTamm_Symbol_Signature_White-Purple.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)" />
   {lang === 'en' && <link rel="preload" href="/fonts/satoshi/Satoshi-700.woff2" as="font" type="font/woff2" crossorigin />}
+  {lang === 'ar' && <link rel="preload" href="/fonts/plex-arabic/plex-arabic-arabic-700.woff2" as="font" type="font/woff2" crossorigin />}
+  {lang === 'ar' && <link rel="preload" href="/fonts/plex-arabic/plex-arabic-arabic-400.woff2" as="font" type="font/woff2" crossorigin />}
   <script is:inline>document.documentElement.classList.add('js');window.dataLayer=window.dataLayer||[];</script>
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 </head>
 <body data-page={page}>
   <a class="skip-link" href="#main">{lang === 'ar' ? 'تخطَّ إلى المحتوى' : 'Skip to content'}</a>
   {SITE.preview && <div class="preview-bar" role="note"><span class="preview-bar__dot" aria-hidden="true"></span>{d.preview}</div>}
-  <Header lang={lang} page={page} altHref={path(other(lang))} />
+  <Header lang={lang} page={page} altHref={path(other(lang))} minimal={minimal} />
   <main id="main"><slot /></main>
-  <Footer lang={lang} page={page} altHref={path(other(lang))} />
+  <Footer lang={lang} page={page} altHref={path(other(lang))} minimal={minimal} />
+  <WhatsApp lang={lang} variant="float" location="floating" topic={waTopic} />
 
   <script>
     // Reveal-on-scroll. A rAF-throttled position check (not IntersectionObserver): IO treats a
@@ -94,13 +133,96 @@ const jsonLd = [{
     addEventListener('resize', onScroll, { passive: true });
     check();
 
+    // In-view video (v1.1): muted loops play only while at least ~40% on screen and pause when they leave, so a page of
+    // films costs nothing off screen. Same rAF position check as the reveals (clip-path frames would fool IO).
+    // Reduced motion: nothing autoplays; the studio buttons still play with sound on request.
+    // Page weight (2026-12-01): in-view videos carry data-src / data-poster instead of src / poster. A poster is set when
+    // the video comes within ~1.5 screens, the file only when it is about to play (data-src-m: lighter file for phones).
+    // data-wide: decorative wall videos that play on wide screens only; phones keep their poster (data-poster-s: a smaller one).
+    const vids = [...document.querySelectorAll<HTMLVideoElement>('video.js-inview')];
+    const arm = (v: HTMLVideoElement) => { if (!v.getAttribute('src') && v.dataset.src) v.src = (innerWidth < 760 && v.dataset.srcM) || v.dataset.src; };
+    (window as unknown as { stArm: typeof arm }).stArm = arm;
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (vids.length) {
+      let vt = false;
+      const vcheck = () => {
+        vt = false;
+        for (const v of vids) {
+          const r = v.getBoundingClientRect();
+          if (v.dataset.poster && !v.poster && r.top < innerHeight * 2.5 && r.bottom > -innerHeight && r.left < innerWidth * 2.5 && r.right > -innerWidth * 1.5) v.poster = (innerWidth < 760 && v.dataset.posterS) || v.dataset.poster;
+          if (still) continue;
+          const vis = Math.max(0, Math.min(r.bottom, innerHeight) - Math.max(r.top, 0)) / (r.height || 1);
+          const hvis = Math.max(0, Math.min(r.right, innerWidth) - Math.max(r.left, 0)) / (r.width || 1);
+          const ok = vis > 0.4 && hvis > 0.5 && !(v.dataset.wide !== undefined && innerWidth < 760);
+          if (ok) { if (v.paused) { arm(v); v.preload = 'auto'; v.play().catch(() => {}); } } else if (!v.paused) v.pause();
+        }
+      };
+      const vs = () => { if (!vt) { vt = true; requestAnimationFrame(vcheck); } };
+      // capture: also hears the horizontal rails (studio row, video chapters) scrolling
+      document.addEventListener('scroll', vs, { passive: true, capture: true }); addEventListener('resize', vs, { passive: true });
+      vcheck();
+    }
+
+    // v1.2 motion layer (styles/motion.css). Everything here is skipped under reduced motion.
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      // scroll progress
+      const bar = document.createElement('div'); bar.className = 'progress'; bar.setAttribute('aria-hidden', 'true'); document.body.append(bar);
+      // section titles rise word by word (split on spaces, so Arabic words keep their shaping)
+      document.querySelectorAll<HTMLElement>('main h2[data-reveal]').forEach((h) => {
+        if (h.querySelector('.w') || h.children.length) return;
+        const words = (h.textContent || '').trim().split(/\s+/);
+        h.innerHTML = words.map((w, i) => `<span class="w" style="--i:${i}">${w.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</span>`).join(' ');
+      });
+      // the blade wipe on framed pictures
+      const wipes = [...document.querySelectorAll<HTMLElement>('.cs__card img, .jr figure, .studio__frame')];
+      wipes.forEach((el) => el.setAttribute('data-wipe', ''));
+      // figures count up once, keeping their prefix, suffix, decimals and separators
+      const counts = [...document.querySelectorAll<HTMLElement>('.who__facts dt, .cs__fig bdi')].map((el) => ({ el, txt: el.textContent || '', done: false }));
+      const countUp = (o: { el: HTMLElement; txt: string }) => {
+        const m = o.txt.match(/^([^\d]*)([\d,]+(?:\.\d+)?)(.*)$/); if (!m) return;
+        const raw = m[2].replace(/,/g, ''), dec = (raw.split('.')[1] || '').length, end = parseFloat(raw), t0 = performance.now(), D = 1400;
+        const tick = (now: number) => {
+          const u = Math.min(1, (now - t0) / D), e = 1 - Math.pow(2, -10 * u), v = end * e;
+          let n = v.toFixed(dec); if (m[2].includes(',')) n = Number(n).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+          o.el.textContent = u >= 1 ? o.txt : m[1] + n + m[3]; if (u < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      };
+      const stage = document.getElementById('stage');
+      let mt = false;
+      const motion = () => {
+        mt = false;
+        const h = document.documentElement, max = h.scrollHeight - innerHeight; bar.style.setProperty('--p', String(max > 0 ? scrollY / max : 0));
+        for (const el of wipes) if (!el.classList.contains('is-wiped') && el.getBoundingClientRect().top < innerHeight * 0.92 && el.getBoundingClientRect().left < innerWidth) el.classList.add('is-wiped');
+        for (const o of counts) if (!o.done && o.el.getBoundingClientRect().top < innerHeight * 0.9) { o.done = true; countUp(o); }
+        if (stage) stage.style.translate = `0 ${Math.min(120, scrollY * 0.12).toFixed(1)}px`;   // the stage drifts as the page scrolls
+      };
+      const mm = () => { if (!mt) { mt = true; requestAnimationFrame(motion); } };
+      addEventListener('scroll', mm, { passive: true }); addEventListener('resize', mm, { passive: true });
+      document.querySelectorAll('.studio__row').forEach((r) => r.addEventListener('scroll', mm, { passive: true }));
+      motion();
+      // primary buttons lean toward the pointer
+      document.querySelectorAll<HTMLElement>('.btn--primary').forEach((b) => {
+        b.addEventListener('pointermove', (e) => { const r = b.getBoundingClientRect(); b.style.translate = `${((e.clientX - r.left) / r.width - 0.5) * 10}px ${((e.clientY - r.top) / r.height - 0.5) * 8}px`; });
+        b.addEventListener('pointerleave', () => { b.style.translate = ''; });
+      });
+      // studio cards tilt toward the pointer
+      document.querySelectorAll<HTMLElement>('.studio__frame').forEach((f) => {
+        f.addEventListener('pointermove', (e) => { const r = f.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5; f.style.transform = `perspective(900px) rotateY(${x * 10}deg) rotateX(${-y * 8}deg) translateY(-4px)`; });
+        f.addEventListener('pointerleave', () => { f.style.transform = ''; });
+      });
+    }
+
     // Analytics readiness: data-track="event_name" + data-* params → dataLayer (no tags fire here)
     document.addEventListener('click', (ev) => {
       const el = (ev.target as HTMLElement).closest<HTMLElement>('[data-track]');
       if (!el) return;
       (window as any).dataLayer.push({ event: el.dataset.track, cta_id: el.dataset.ctaId, cta_location: el.dataset.ctaLocation, language: document.documentElement.lang, page_type: document.body.dataset.page });
+      // GA4 without GTM: send the same event through gtag (only defined once analytics is on and consented)
+      const g = (window as any).gtag; if (typeof g === 'function') g('event', el.dataset.track, { cta_id: el.dataset.ctaId, cta_location: el.dataset.ctaLocation, language: document.documentElement.lang, page_type: document.body.dataset.page });
     });
   </script>
+  <Consent lang={lang} />
 </body>
 </html>
 

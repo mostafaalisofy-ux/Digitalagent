@@ -1,0 +1,35 @@
+/* SayTamm company profile v5 (2026-12-21): 1920×1080 pages, Dark Editorial Performance. Purple is an accent (≤10% of a page).
+   Type scale (px at 1920): display 150 · h1 96 · h2 64 · h3 34 · lead 32 · body 26 · small 22 (nothing smaller). */
+:root{--ob:#09090D;--gr:#17171E;--g2:#1E1E27;--ln:#2C2C37;--wh:#F5F3FA;--mu:#96939F;--pu:#6C35FF;--pu2:#A88BFF;--f:'Satoshi',ui-sans-serif,system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#050507;color:var(--wh);font-family:var(--f);-webkit-font-smoothing:antialiased}
+.deck{display:flex;flex-direction:column;align-items:center;gap:40px;padding:40px 0}
+.pg{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--ob);flex:none}
+.pad{position:absolute;inset:96px 120px 120px 120px}
+.ar{font-family:'Cairo',sans-serif;font-weight:700}
+/* type */
+.kick{font-size:22px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mu)}
+.disp{font-size:150px;font-weight:900;line-height:.92;letter-spacing:-.045em}
+.h1{font-size:96px;font-weight:900;line-height:1;letter-spacing:-.035em}
+.h2{font-size:64px;font-weight:700;line-height:1.06;letter-spacing:-.03em}
+.h3{font-size:34px;font-weight:700;line-height:1.2;letter-spacing:-.015em}
+.lead{font-size:32px;line-height:1.4;color:#DCD9E4}
+.body{font-size:26px;line-height:1.45;color:#C9C6D2}
+.small{font-size:22px;line-height:1.45;color:var(--mu)}
+.pu{color:var(--pu)} .pu2{color:var(--pu2)} .mu{color:var(--mu)}
+.num{font-weight:900;letter-spacing:-.04em;line-height:.95}
+/* footer */
+.pf{position:absolute;left:120px;right:120px;bottom:44px;display:flex;justify-content:space-between;font-size:20px;color:#6E6B78;letter-spacing:.02em}
+.pf .sec{flex:1;text-align:right;margin-right:40px}
+/* images */
+.ph{position:absolute;overflow:hidden;border-radius:20px;background:var(--gr)}
+.ph img,.ph .im{width:100%;height:100%;object-fit:cover;display:block}
+.cap{font-size:20px;color:var(--mu);line-height:1.35}
+/* brief bubble (as in the film) */
+.bub{display:inline-block;background:var(--wh);color:var(--ob);border-radius:26px 26px 26px 6px;padding:22px 30px;font-size:30px;font-weight:700;line-height:1.3;max-width:100%}
+.done{display:inline-flex;align-items:center;gap:10px;background:var(--pu);color:#fff;border-radius:999px;padding:8px 20px 8px 14px;font-size:22px;font-weight:700;margin-top:18px}
+.done svg{width:22px;height:22px}
+/* cards */
+.card{background:var(--gr);border:1px solid var(--ln);border-radius:22px;padding:34px 36px}
+.rule{height:1px;background:var(--ln)}
+.sym{display:block}

@@ -1,0 +1,15 @@
+[
+ {"id":"r1_phone","file":"stock/P_6898096.mp4","in":0.6,"len":2.0},
+ {"id":"r1_pack","file":"stock/P_7855142.mp4","in":4.6,"len":2.4,"cx":0.42},
+ {"id":"r2_scroll","file":"stock/P_10374888.mp4","in":0.3,"len":3.4},
+ {"id":"r2_mug","file":"stock/P_27938665.mp4","in":12.5,"len":0.3},
+ {"id":"r2_unbox","file":"stock/P_4799936.mp4","in":2.4,"len":5.0,"cx":0.55},
+ {"id":"r3_type","file":"../journey/stock/P_39425751.mp4","in":3.0,"len":3.6,"cx":0.55},
+ {"id":"r3_pour","file":"stock/P_10571186.mp4","in":5.6,"len":6.0},
+ {"id":"r4_sign","file":"stock/P_34719410.mp4","in":1.0,"len":4.0},
+ {"id":"r4_docs","file":"stock/P_7735908.mp4","in":1.0,"len":3.2},
+ {"id":"r4_end","file":"stock/P_7579664.mp4","in":0.0,"len":4.0},
+ {"id":"r5_pour","file":"stock/P_39608286.mp4","in":0.4,"len":3.6},
+ {"id":"r5_desk","file":"stock/P_10374885.mp4","in":1.5,"len":3.6},
+ {"id":"r5_pack","file":"stock/P_7855140.mp4","in":1.5,"len":3.6,"cx":0.45}
+]

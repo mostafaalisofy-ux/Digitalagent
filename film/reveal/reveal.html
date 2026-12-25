@@ -1,0 +1,372 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- SayTamm master brand reveal «One direction. One impact.» (20 s, 25 fps). A grid and a 45° line wake up; the four disciplines
+     arrive one by one; they become structures that turn onto one shared axis (the blade's own route) and collapse into it; then, in
+     silence, the original T is said and the original blade slams up that axis and locks. The symbol is the two original paths of
+     brand/production/logo (never redrawn): the T is revealed through clips, the blade only translates along its own 45° axis.
+     World coordinates are 1920 × 1080; every size scales with the output width. -->
+<style>
+@font-face{font-family:Satoshi;src:url(__SAT__/Satoshi-500.woff2);font-weight:500}
+@font-face{font-family:Satoshi;src:url(__SAT__/Satoshi-700.woff2);font-weight:700}
+@font-face{font-family:Cairo;src:url(__CAIRO__/cairo-arabic-700.woff2);font-weight:700}
+html,body{margin:0;padding:0;background:#09090D;overflow:hidden}canvas{display:block}
+</style></head><body><canvas id="c"></canvas><script>
+const CFG = __CFG__;                    // { w, h, T, name, paths: { t, b }, fills: { t, b } }
+const W = CFG.w, H = CFG.h, T = CFG.T, FPS = T.FPS, SHUTTER = 0.5, Z = W / 1920;
+const cv = document.getElementById('c'); cv.width = W; cv.height = H; cv.style.width = W + 'px'; cv.style.height = H + 'px';
+const main = cv.getContext('2d');
+const off = new OffscreenCanvas(W, H), og = off.getContext('2d', { willReadFrequently: true });
+const meas = new OffscreenCanvas(8, 8).getContext('2d');
+const PT = new Path2D(CFG.paths.t), PB = new Path2D(CFG.paths.b);
+const COL = { white: '#F5F3FA', muted: '#96939F', graphite: '#17171E', purple: CFG.fills.b, tFill: CFG.fills.t };
+const rgba = (hex, a) => `rgba(${parseInt(hex.slice(1, 3), 16)},${parseInt(hex.slice(3, 5), 16)},${parseInt(hex.slice(5, 7), 16)},${a})`;
+
+// ---------- easing ----------
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, u) => a + (b - a) * u;
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const expoOut = (u) => (u <= 0 ? 0 : u >= 1 ? 1 : 1 - Math.pow(2, -10 * u));
+const quartOut = (u) => 1 - Math.pow(1 - clamp(u), 4);
+const quartIn = (u) => Math.pow(clamp(u), 4);
+const smooth = (u) => { u = clamp(u); return u * u * (3 - 2 * u); };
+const cubicIO = (u) => { u = clamp(u); return u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; };
+const quartIO = (u) => { u = clamp(u); return u < 0.5 ? 8 * u * u * u * u : 1 - Math.pow(-2 * u + 2, 4) / 2; };
+let seed = 11; const rnd = () => ((seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff);
+
+// ---------- the symbol (mark units: viewBox 600 × 721; ink box x 5.7–594.5, y 6.25–714.5) ----------
+const SYM0 = 454, SYM1 = 300;                                   // symbol height (world px) in the reveal and on the end card
+const NAMED = CFG.name !== false;
+const END = NAMED ? { top: 285, nameBase: 719, tagBase: 797 } : { top: 343, tagBase: 737 };
+const sym = (t) => { const u = cubicIO(seg(t, T.MOVE[0], T.MOVE[1])); const h = lerp(SYM0, SYM1, u); return { S: h / 708.25, top: lerp(540 - SYM0 / 2, END.top, u), h }; };
+const MX = (s, x) => 960 + (x - 300.1) * s.S, MY = (s, y) => s.top + (y - 6.25) * s.S;
+const S0 = sym(0), P = [MX(S0, 594.3), MY(S0, 291.7)];             // the lock point: where the blade meets the crossbar's right edge
+const U = [Math.SQRT1_2, -Math.SQRT1_2], N = [Math.SQRT1_2, Math.SQRT1_2];   // the blade's axis (45°, rising right) and its normal
+const HIT = T.BLADE + T.T1;
+
+// ---------- camera: a slow push about the lock point (chapters 1–3), a smaller one about the symbol (4), back to rest (5) ----------
+const kick = (t) => (t >= HIT ? 0.011 * (1 - Math.exp(-(t - HIT) / 0.018)) * Math.exp(-(t - HIT) / 0.16) : 0);
+function cam(t) {
+  if (t < 12.1) return { k: 1 + 0.06 * smooth(t / 12), ox: P[0], oy: P[1] };
+  const k4 = 1 + 0.025 * smooth((t - 12.25) / 3.75) + kick(t);
+  if (t < T.MOVE[0]) return { k: k4, ox: 960, oy: 540 };
+  return { k: lerp(k4, 1, cubicIO(seg(t, T.MOVE[0], T.MOVE[1]))), ox: 960, oy: 540 };
+}
+
+// ---------- chapter 1: the grid (12 columns, the brand's editorial grid), its intersections, the 45° line ----------
+const GX = Array.from({ length: 13 }, (_, i) => 96 + 144 * i), GY = Array.from({ length: 7 }, (_, j) => 108 + 144 * j);
+const gridA = (t) => (t < 3 ? 1 : t < 7 ? lerp(1, 0.62, seg(t, 3, 4)) : lerp(0.62, 0, seg(t, 10.8, 11.7)));
+// the visible stretch of the blade's axis inside the frame
+const axisRange = (() => { const ss = []; const add = (s) => { const x = P[0] + s * U[0], y = P[1] + s * U[1]; if (x >= -1 && x <= 1921 && y >= -1 && y <= 1081) ss.push(s); };
+  add((0 - P[0]) / U[0]); add((1920 - P[0]) / U[0]); add((0 - P[1]) / U[1]); add((1080 - P[1]) / U[1]); return [Math.min(...ss), Math.max(...ss)]; })();
+const AX = (s) => [P[0] + s * U[0], P[1] + s * U[1]];
+const FRAG = [   // the four disciplines, glimpsed huge through grid cells (foreshadowing chapter 2)
+  { w: 'STRATEGY', clip: [96, 108, 528, 396], x: 40, y: 340 },
+  { w: 'CREATIVE', clip: [1248, 108, 1824, 252], x: 1190, y: 238 },
+  { w: 'MEDIA', clip: [96, 684, 384, 972], x: -30, y: 930 },
+  { w: 'TECHNOLOGY', clip: [1392, 684, 1824, 828], x: 1250, y: 812 },
+];
+
+// ---------- chapter 2: the four words (glyph layouts are measured once the fonts are in) ----------
+const WF = 168, WBASE = 600, LF = 22, LTRACK = 0.2 * LF;
+const CORNER = [[240, 258, 'l'], [1680, 258, 'r'], [240, 834, 'l'], [1680, 834, 'r']];
+let WL = null;   // per word: { big: [{ch, x, adv}], lab: [{ch, x}], cap, wBig, wLab }
+function layoutWords() {
+  WL = T.words.map((w, k) => {
+    meas.font = `700 ${WF}px Satoshi`; const chs = [...w];
+    const pre = (n) => meas.measureText(chs.slice(0, n).join('')).width, wBig = pre(chs.length);
+    const big = chs.map((ch, i) => ({ ch, x: 960 - wBig / 2 + pre(i), adv: pre(i + 1) - pre(i) }));
+    meas.font = `700 ${LF}px Satoshi`;
+    const pl = (n) => meas.measureText(chs.slice(0, n).join('')).width + n * LTRACK, wLab = pl(chs.length) - LTRACK;
+    const [cx, cy, al] = CORNER[k], x0 = al === 'l' ? cx : cx - wLab;
+    const lab = chs.map((ch, i) => ({ ch, x: x0 + pl(i), y: cy }));
+    seed = 101 + k * 37;
+    const scat = chs.map(() => ({ dx: (rnd() - 0.5) * 560, dy: (rnd() - 0.5) * 380, rot: (rnd() - 0.5) * 1.3 }));
+    return { big, lab, wBig, wLab, scat, x0, cap: WF * 0.70 };
+  });
+}
+// the state of every glyph of word k at time t: [{ch, x, y, size, rot, a, clip?}] plus extra marks (rules, blocks, echoes)
+function word(k, t) {
+  const tS = T.WS[k], tL = tS + T.WLAND, tX = tL + T.WEXIT, tXe = tX + T.WEXD, L = WL[k], n = L.big.length, out = { g: [], marks: [] };
+  if (t < tS) return out;
+  const fade = 1 - seg(t, 10.9, 11.25);                              // labels leave as the structures merge
+  if (fade <= 0) return out;
+  const e = cubicIO(seg(t, tX, tXe));                                // exit: shrink into a corner label
+  L.big.forEach((b, i) => {
+    let x = b.x, y = WBASE, size = WF, rot = 0, a = 1, clip = null, block = null;
+    if (k === 0) {        // STRATEGY: plotted. A baseline rule draws, each letter rises onto it in order and snaps.
+      const u = expoOut(seg(t, tS + 0.05 + (i / (n - 1)) * 0.10, tS + 0.20 + (i / (n - 1)) * 0.10));
+      y = WBASE + (1 - u) * L.cap * 1.08; clip = [b.x - 40, WBASE - L.cap * 1.6, b.x + b.adv + 40, WBASE + 6];
+    } else if (k === 1) { // CREATIVE: composed. Scattered, turned letters are pulled into one form.
+      const s = L.scat[i], u = expoOut(seg(t, tS + 0.012 * (n - 1 - i), tL));
+      x += s.dx * (1 - u); y += s.dy * (1 - u); rot = s.rot * (1 - u); size = WF * lerp(1.5, 1, u); a = clamp(u * 2.5);
+    } else if (k === 2) { // MEDIA: reach. Repeated echoes of the word fold into one.
+      const u = expoOut(seg(t, tS, tL)); a = clamp((t - tS) / 0.06); size = WF * lerp(0.94, 1, u);
+      x = 960 + (b.x - 960) * lerp(0.94, 1, u);
+      if (u < 1) for (const m of [-2, -1, 1, 2]) out.marks.push({ type: 'echo', ch: b.ch, x, y: WBASE + m * 74 * (1 - u), size, a: (0.30 / Math.abs(m)) * (1 - u) * a });
+    } else {              // TECHNOLOGY: rendered. Each letter is a solid cell first, then the cell opens on the glyph.
+      const b0 = tS + i * 0.018, r = quartOut(seg(t, b0 + 0.06, b0 + 0.14)), hgt = quartOut(seg(t, b0, b0 + 0.05));
+      if (t < b0) a = 0;
+      clip = [b.x - 2, WBASE - L.cap * 1.3, b.x + b.adv * r, WBASE + WF * 0.3];
+      if (r < 1 && t >= b0) block = [b.x + b.adv * r, WBASE - L.cap * hgt, b.x + b.adv, WBASE];
+    }
+    if (e > 0) {          // exit to the label: position, size and tracking interpolate; the clip falls away
+      const lb = L.lab[i]; x = lerp(x, lb.x, e); y = lerp(y, lb.y, e); size = lerp(size, LF, e); a *= lerp(1, 0.78, e); clip = e > 0.02 ? null : clip; block = null;
+    }
+    out.g.push({ ch: b.ch, x, y, size, rot, a: a * fade, clip });
+    if (block) out.marks.push({ type: 'block', r: block, a: fade });
+  });
+  if (k === 0 && e < 1) {   // the rule and its column ticks
+    const p = quartOut(seg(t, tS, tS + 0.16)), ra = (1 - seg(t, tL + 0.05, tL + 0.4)) * 0.5;
+    if (ra > 0) out.marks.push({ type: 'rule', x0: L.big[0].x, x1: L.big[0].x + L.wBig * p, y: WBASE + 16, ticks: L.big.map((b) => b.x), a: ra });
+  }
+  return out;
+}
+
+// ---------- chapter 3: the words become structures, go their own ways, then turn onto the one axis and merge into it ----------
+const STR = [   // line start (at the label), direction, length in phase A
+  { s: [240, 280], d: [1, 0], len: 560, ang: 0 },
+  { s: [1680, 280], d: [0, 1], len: 400, ang: Math.PI / 2 },
+  { s: [240, 806], d: [0, -1], len: 400, ang: -Math.PI / 2 },
+  { s: [1680, 848], d: [-1, 0], len: 560, ang: Math.PI },
+];
+const TANG = [Math.PI * 0.75, Math.PI * 0.75, -Math.PI * 1.25, Math.PI * 0.75];   // target angle (pointing down-left along −U), turned four ways
+const OFFS = [-150, -75, 75, 150], TLEN = 760;
+function structure(k, t) {
+  if (t < T.SPLIT) return null;
+  const st = STR[k], tA = T.SPLIT + 0.08 * k;
+  const len = st.len * quartOut(seg(t, tA, tA + 1.4)), dr = 50 * smooth(seg(t, T.SPLIT, T.CONV + 0.4));
+  const a0 = [st.s[0] + st.d[0] * dr, st.s[1] + st.d[1] * dr];
+  const c0 = [a0[0] + st.d[0] * len / 2, a0[1] + st.d[1] * len / 2];
+  const v = quartIO(seg(t, T.CONV + 0.07 * k, T.CONV + 0.07 * k + 1.45));
+  const m = 1 - cubicIO(seg(t, T.MERGE[0], T.MERGE[1]));            // offsets collapse onto the axis
+  const oc = OFFS[k] * m, ta = [P[0] + N[0] * oc - U[0] * 40, P[1] + N[1] * oc - U[1] * 40];   // target: upper end just short of the lock
+  const ang = lerp(st.ang, TANG[k], v), L = lerp(len, TLEN, v);
+  const tc = [ta[0] + Math.cos(TANG[k]) * TLEN / 2, ta[1] + Math.sin(TANG[k]) * TLEN / 2];
+  const c = [lerp(c0[0], tc[0], v), lerp(c0[1], tc[1], v)];
+  const A = [c[0] - Math.cos(ang) * L / 2, c[1] - Math.sin(ang) * L / 2], B = [c[0] + Math.cos(ang) * L / 2, c[1] + Math.sin(ang) * L / 2];
+  const a = 1 - seg(t, T.MERGE[0] + 0.25, T.MERGE[1] + 0.05);
+  return { A, B, a, v, len: L };
+}
+const labelShift = (k, t) => {   // the label rides from its corner to the upper end of its rail
+  const s = structure(k, t); if (!s) return [0, 0];
+  const L = WL[k], [cx, cy, al] = CORNER[k], v = s.v, A = s.A;
+  const home = [al === 'l' ? cx : cx - L.wLab, cy];
+  const st = STR[k], dr = 50 * smooth(seg(t, T.SPLIT, T.CONV + 0.4));
+  const ph = [home[0] + st.d[0] * dr, home[1] + st.d[1] * dr], tgt = [A[0] + 16, A[1] - 10];
+  return [lerp(ph[0], tgt[0], v) - home[0], lerp(ph[1], tgt[1], v) - home[1]];
+};
+
+// ---------- chapter 4: the reveal (the T is said, guides draw the channel, the blade locks) ----------
+const reveal = (t) => {
+  const us = (t - T.SAY) / T.dS, ub = (t - T.SAY - 0.05) / T.dB;
+  return { xs: 237 + (382 - 237) * expoOut(us), xl: 211 - 216 * quartOut(ub), xr: 237 + 365 * quartOut(ub), bar: ub > 0, done: us >= 1 && ub >= 1 };
+};
+const L0 = (() => {   // the blade starts just outside the frame, down-left along its axis
+  const xl = (-60 - 960) / S0.S + 300.1, yb = (1140 - S0.top) / S0.S + 6.25;
+  return Math.min((594.3 - xl) * Math.SQRT2, (yb - 250.6) * Math.SQRT2) + 60;
+})();
+const bladeP = (t) => (t < T.BLADE ? 0 : t < HIT ? 0.97 * (t - T.BLADE) / T.T1 : 1 - 0.03 * Math.exp(-(t - HIT) / 0.05));
+const GA = [402.9 - 1800 * U[0], 482.6 - 1800 * U[1]], GB = [594.3 + 26 * U[0], 291.7 + 26 * U[1]], RET = 0.34;
+const guideA = (t) => (t < T.G0 || t >= HIT + RET ? 0 : t < HIT ? 1 : 1 + 0.6 * Math.exp(-(t - HIT) / 0.05));
+const guideR = (t) => (t < HIT ? 0 : quartOut((t - HIT) / RET));
+const guideP = (t) => quartOut((t - T.G0) / (T.G1 - T.G0));
+const guideV = (t) => quartOut((t - T.G0 - 0.06) / (T.G1 - T.G0 - 0.06));
+
+// ---------- chapter 5: the name and the line ----------
+const NF = 92, TF = 30, AF = 31, NAME = 'SayTamm', EN = 'Say it. Tamm it.', AR = 'قول. تم.';
+let NL = null;
+function layoutName() { meas.font = `700 ${NF}px Satoshi`; const chs = [...NAME], pre = (n) => meas.measureText(chs.slice(0, n).join('')).width, w = pre(chs.length);
+  NL = chs.map((ch, i) => ({ ch, x: 960 - w / 2 + pre(i), adv: pre(i + 1) - pre(i) })); }
+const nameGlyph = (i, t) => { const u = expoOut(seg(t, T.NAME + 0.035 * i, T.NAME + 0.035 * i + 0.55)); return { y: END.nameBase + (1 - u) * 46, a: clamp(u * 1.6) }; };
+
+// ---------- background: Obsidian with a soft lift, dithered once so it never bands ----------
+const BG = (() => {
+  const c = new OffscreenCanvas(W, H), x = c.getContext('2d'), im = x.createImageData(W, H), d = im.data;
+  const c0 = [16, 16, 22], c1 = [8, 8, 11];
+  const R = Math.hypot(W, H) * 0.6, ox = W * 0.55, oy = H * 0.44; let sd = 7;
+  const r = () => ((sd = (sd * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff);
+  for (let y = 0; y < H; y++) for (let X = 0; X < W; X++) {
+    const u = Math.min(1, Math.hypot(X - ox, y - oy) / R), e = u * u * (3 - 2 * u), p = (y * W + X) * 4, n = (r() + r() - 1) * 1.1;
+    d[p] = c0[0] + (c1[0] - c0[0]) * e + n; d[p + 1] = c0[1] + (c1[1] - c0[1]) * e + n; d[p + 2] = c0[2] + (c1[2] - c0[2]) * e + n; d[p + 3] = 255;
+  }
+  x.putImageData(im, 0, 0); return c;
+})();
+
+const glyph = (g, gl, weight = 700) => {
+  if (gl.a <= 0.002) return;
+  g.save();
+  if (gl.clip) { g.beginPath(); g.rect(gl.clip[0], gl.clip[1], gl.clip[2] - gl.clip[0], gl.clip[3] - gl.clip[1]); g.clip(); }
+  g.translate(gl.x, gl.y); if (gl.rot) g.rotate(gl.rot);
+  g.font = `${weight} ${gl.size}px Satoshi`; g.globalAlpha = gl.a; g.fillStyle = COL.white; g.fillText(gl.ch, 0, 0); g.restore();
+};
+const tracked = (g, txt, x, y, size, track, alpha, weight = 500) => {   // tracked caps, left-aligned at x
+  g.font = `${weight} ${size}px Satoshi`; g.fillStyle = rgba('#F5F3FA', alpha); g.letterSpacing = `${track * size}px`; g.fillText(txt, x, y); g.letterSpacing = '0px';
+  return g.measureText(txt).width;
+};
+
+// ---------- one sharp frame ----------
+function scene(t, g) {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(BG, 0, 0);
+  const c = cam(t); g.setTransform(Z * c.k, 0, 0, Z * c.k, Z * (c.ox - c.ox * c.k), Z * (c.oy - c.oy * c.k));
+  g.textBaseline = 'alphabetic'; g.textAlign = 'left'; g.direction = 'ltr'; g.lineCap = 'butt';
+  if (t < 12.1) chapters123(t, g);
+  else symbolScene(t, g);
+}
+
+function chapters123(t, g) {
+  const ga = gridA(t);
+  // fragments (chapter 1)
+  const fa = 0.055 * seg(t, 0.6, 1.4) * (1 - seg(t, 2.5, 3.1));
+  if (fa > 0) for (const f of FRAG) {
+    g.save(); g.beginPath(); g.rect(f.clip[0], f.clip[1], f.clip[2] - f.clip[0], f.clip[3] - f.clip[1]); g.clip();
+    g.font = '700 250px Satoshi'; g.fillStyle = rgba('#F5F3FA', fa); g.fillText(f.w, f.x + 34 * smooth(t / 3.2), f.y); g.restore();
+  }
+  // grid lines
+  if (ga > 0) {
+    g.lineWidth = 1; g.strokeStyle = rgba('#F5F3FA', 0.10 * ga);
+    g.beginPath();
+    GX.forEach((x, i) => { const p = quartOut(seg(t, 0.15 + 0.07 * Math.abs(i - 6), 1.25 + 0.07 * Math.abs(i - 6))) * 432; if (p > 0) { g.moveTo(x, 540 - p); g.lineTo(x, 540 + p); } });
+    GY.forEach((y, j) => { const p = quartOut(seg(t, 0.3 + 0.09 * Math.abs(j - 3), 1.5 + 0.09 * Math.abs(j - 3))) * 864; if (p > 0) { g.moveTo(960 - p, y); g.lineTo(960 + p, y); } });
+    g.stroke();
+    // intersections
+    g.beginPath(); let any = false;
+    GX.forEach((x, i) => GY.forEach((y, j) => { const ap = seg(t, 0.95 + 0.04 * (Math.abs(i - 6) + Math.abs(j - 3)), 1.15 + 0.04 * (Math.abs(i - 6) + Math.abs(j - 3))); if (ap > 0) { any = true; const r = 5 * ap; g.moveTo(x - r, y); g.lineTo(x + r, y); g.moveTo(x, y - r); g.lineTo(x, y + r); } }));
+    if (any) { g.strokeStyle = rgba('#F5F3FA', 0.34 * ga); g.stroke(); }
+  }
+  // the 45° line: the blade's route, drawn once in chapter 1; it turns purple and becomes the anchor in chapter 3
+  const dp = quartOut(seg(t, 1.5, 2.3));
+  const da = (t < 3 ? 0.36 : lerp(0.36, 0.2, seg(t, 3, 4))) * (1 - seg(t, T.ANCHOR[0], T.ANCHOR[1]));
+  if (dp > 0 && da > 0) {
+    const a = AX(axisRange[0]), b = AX(lerp(axisRange[0], axisRange[1], dp));
+    g.strokeStyle = rgba('#96939F', da); g.lineWidth = 1.2; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke();
+  }
+  // NOTHING IS RANDOM
+  if (t > T.NIR[0] && t < T.NIR[1] + 0.4) {
+    g.save(); g.font = '500 24px Satoshi'; g.letterSpacing = `${0.32 * 24}px`; const w = g.measureText('NOTHING IS RANDOM').width;
+    const p = quartOut(seg(t, T.NIR[0], T.NIR[0] + 0.55)), q = quartIn(seg(t, T.NIR[1], T.NIR[1] + 0.3));
+    g.beginPath(); g.rect(240 + w * q, 870, w * (p - q) + 2, 60); g.clip(); g.letterSpacing = '0px';
+    tracked(g, 'NOTHING IS RANDOM', 240, 908, 24, 0.32, 0.92); g.restore();
+  }
+  // structures (chapter 3)
+  for (let k = 0; k < 4; k++) {
+    const s = structure(k, t); if (!s || s.len < 0.5 || s.a <= 0) continue;
+    g.strokeStyle = rgba('#F5F3FA', 0.62 * s.a); g.lineWidth = 1.5; g.beginPath(); g.moveTo(s.A[0], s.A[1]); g.lineTo(s.B[0], s.B[1]); g.stroke();
+    g.fillStyle = rgba('#F5F3FA', 0.9 * s.a);   // three modules ride each structure
+    for (const f of [0, 0.5, 1]) { const x = lerp(s.A[0], s.B[0], f), y = lerp(s.A[1], s.B[1], f); g.fillRect(x - 3.5, y - 3.5, 7, 7); }
+  }
+  // the anchor: the axis, now purple, drawn from the lower left to the lock point; at the end it retracts into that point
+  const ap = quartOut(seg(t, T.ANCHOR[0], T.ANCHOR[1])), rq = cubicIO(seg(t, T.RETRACT[0], T.RETRACT[1]));
+  if (ap > 0 && rq < 1) {
+    const s0 = axisRange[0], a = AX(lerp(s0, 0, rq)), b = AX(lerp(s0, 0, ap));
+    g.strokeStyle = COL.purple; g.lineWidth = 3; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke();
+  }
+  // the four words / labels (chapter 2, riding into chapter 3)
+  for (let k = 0; k < 4; k++) {
+    const wd = word(k, t), sh = labelShift(k, t);
+    for (const m of wd.marks) {
+      if (m.type === 'rule') { g.strokeStyle = rgba('#F5F3FA', m.a); g.lineWidth = 1.5; g.beginPath(); g.moveTo(m.x0, m.y); g.lineTo(m.x1, m.y);
+        m.ticks.forEach((x) => { if (x <= m.x1) { g.moveTo(x, m.y - 6); g.lineTo(x, m.y + 6); } }); g.stroke(); }
+      else if (m.type === 'block') { g.fillStyle = rgba('#F5F3FA', m.a); g.fillRect(m.r[0], m.r[1], m.r[2] - m.r[0], m.r[3] - m.r[1]); }
+      else if (m.type === 'echo') glyph(g, { ch: m.ch, x: m.x, y: m.y, size: m.size, rot: 0, a: m.a });
+    }
+    for (const gl of wd.g) glyph(g, { ...gl, x: gl.x + sh[0], y: gl.y + sh[1] });
+  }
+  // ONE CONNECTED APPROACH
+  if (t > T.ONE[0] && t < T.ONE[1] + 0.4) {
+    g.save(); g.font = '500 24px Satoshi'; g.letterSpacing = `${0.32 * 24}px`; const w = g.measureText('ONE CONNECTED APPROACH').width; g.letterSpacing = '0px';
+    const x0 = 1680 - w, p = quartOut(seg(t, T.ONE[0], T.ONE[0] + 0.55)), q = quartIn(seg(t, T.ONE[1], T.ONE[1] + 0.3));
+    g.beginPath(); g.rect(x0 + w * q, 870, w * (p - q) + 2, 60); g.clip();
+    tracked(g, 'ONE CONNECTED APPROACH', x0, 908, 24, 0.32, 0.92); g.restore();
+  }
+}
+
+function symbolScene(t, g) {
+  const s = sym(t), LW = Math.max(1, SYM0 / 290);
+  // guides
+  const ga = guideA(t);
+  if (ga > 0) {
+    g.save(); g.strokeStyle = 'rgba(150,147,159,0.55)'; g.lineWidth = LW; g.globalAlpha = Math.min(1, ga);
+    const p = guideP(t), q = guideR(t);
+    const fa = [lerp(GA[0], GB[0], q), lerp(GA[1], GB[1], q)], fb = [lerp(GA[0], GB[0], p), lerp(GA[1], GB[1], p)];
+    g.beginPath(); g.moveTo(MX(s, fa[0]), MY(s, fa[1])); g.lineTo(MX(s, fb[0]), MY(s, fb[1])); g.stroke();
+    const v = guideV(t), y0 = lerp(-20, 291.7, q), y1 = lerp(-20 + 360 * v, 291.7, q);
+    g.beginPath(); g.moveTo(MX(s, 594.3), MY(s, y0)); g.lineTo(MX(s, 594.3), MY(s, y1)); g.stroke();
+    g.restore();
+  }
+  // the T: a caret (the left strip of the stem) blinks, widens into the stem, the crossbar extends both ways
+  const r = reveal(t), caret = t >= T.caret[0] && t < T.caret[1];
+  if (t >= T.SAY || caret) {
+    g.save(); g.translate(MX(s, 0), MY(s, 0)); g.scale(s.S, s.S);
+    if (!r.done || t < T.SAY) {
+      const cp = new Path2D(), xs = t < T.SAY ? 237 : r.xs;
+      cp.rect(209, -10, xs - 209, 740); if (t >= T.SAY && r.bar) cp.rect(r.xl, -10, r.xr - r.xl, 182); g.clip(cp);
+    }
+    g.fillStyle = COL.tFill; g.fill(PT, 'evenodd'); g.restore();
+  }
+  // the blade: up its 45° channel, locked under the crossbar's edge, settling its last 3%
+  if (t >= T.BLADE) {
+    const d = (1 - bladeP(t)) * L0;
+    g.save(); g.translate(MX(s, -d * U[0]), MY(s, -d * U[1])); g.scale(s.S, s.S); g.fillStyle = COL.purple; g.fill(PB, 'evenodd'); g.restore();
+  }
+  // the name (a typographic line in Satoshi until the drawn wordmark exists: OQ-05) and the line, EN | AR
+  if (NAMED && t >= T.NAME) {
+    g.save(); g.beginPath(); g.rect(0, 0, 1920, END.nameBase + NF * 0.3); g.clip();
+    NL.forEach((n, i) => { const st = nameGlyph(i, t); glyph(g, { ch: n.ch, x: n.x, y: st.y, size: NF, rot: 0, a: st.a }); });
+    g.restore();
+  }
+  if (t >= T.EN) {
+    const u = expoOut(seg(t, T.EN, T.EN + 0.5));
+    g.save(); g.font = `500 ${TF}px Satoshi`; g.textAlign = 'right'; g.fillStyle = rgba('#F5F3FA', 0.9 * clamp(u * 1.5)); g.fillText(EN, 960 - 30, END.tagBase + (1 - u) * 12); g.restore();
+  }
+  if (t >= T.SEP) {
+    const u = quartOut(seg(t, T.SEP, T.SEP + 0.32)), y0 = END.tagBase - 25, y1 = END.tagBase + 5, ym = (y0 + y1) / 2;
+    g.strokeStyle = rgba('#96939F', 0.8); g.lineWidth = 1.5; g.beginPath(); g.moveTo(960, ym - (ym - y0) * u); g.lineTo(960, ym + (y1 - ym) * u); g.stroke();
+  }
+  if (t >= T.AR) {
+    const u = expoOut(seg(t, T.AR, T.AR + 0.5));
+    g.save(); g.font = `700 ${AF}px Cairo`; g.direction = 'rtl'; g.textAlign = 'left'; g.fillStyle = rgba('#F5F3FA', 0.9 * clamp(u * 1.5)); g.fillText(AR, 960 + 30, END.tagBase + 2 + (1 - u) * 12); g.restore();
+  }
+}
+
+// ---------- motion blur: sub-frames from the fastest moving point (2 output px between samples, at most 64) ----------
+function probe(t) {
+  const v = [], c = cam(t); v.push(c.k * 2000);
+  if (t < 12.1) {
+    for (let k = 0; k < 4; k++) {
+      const wd = word(k, t), sh = labelShift(k, t);
+      wd.g.forEach((gl) => v.push(gl.x + sh[0], gl.y + sh[1], gl.size, gl.rot * gl.size));
+      wd.marks.forEach((m) => { if (m.type === 'echo') v.push(m.y); if (m.type === 'block') v.push(m.r[0], m.r[1]); if (m.type === 'rule') v.push(m.x1); });
+      const s = structure(k, t); if (s) v.push(s.A[0], s.A[1], s.B[0], s.B[1]);
+    }
+    v.push(quartOut(seg(t, T.ANCHOR[0], T.ANCHOR[1])) * 1100, cubicIO(seg(t, T.RETRACT[0], T.RETRACT[1])) * 1100);
+  } else {
+    const s = sym(t), r = reveal(t);
+    v.push(bladeP(t) * L0 * s.S, r.xs * s.S, r.xl * s.S, r.xr * s.S, s.top, s.h, guideP(t) * 1800 * s.S, guideR(t) * 1800 * s.S);
+    if (NAMED) NL.forEach((n, i) => v.push(nameGlyph(i, t).y));
+    v.push(expoOut(seg(t, T.EN, T.EN + 0.5)) * 12, expoOut(seg(t, T.AR, T.AR + 0.5)) * 12);
+  }
+  return v;
+}
+function needK(t) {
+  const dt = SHUTTER / FPS, a = probe(t), b = probe(t + dt), z = Z * cam(t).k;
+  let m = 0; for (let i = 0; i < a.length; i++) m = Math.max(m, Math.abs(b[i] - a[i]));
+  if (t < 12.1 !== t + dt < 12.1) return 1;
+  return Math.max(1, Math.min(64, Math.ceil((m * z) / 2)));
+}
+let ACC = null;
+window.frame = (t) => {
+  const K = needK(t);
+  if (K === 1) { scene(t, main); return 1; }
+  if (!ACC) ACC = new Float32Array(W * H * 4);
+  ACC.fill(0);
+  for (let i = 0; i < K; i++) { scene(t + ((i + 0.5) / K - 0.5) * SHUTTER / FPS, og); const d = og.getImageData(0, 0, W, H).data; for (let p = 0; p < d.length; p++) ACC[p] += d[p]; }
+  const out = main.createImageData(W, H), o = out.data;
+  for (let p = 0; p < o.length; p++) o[p] = ACC[p] / K + 0.5;
+  main.setTransform(1, 0, 0, 1, 0, 0); main.putImageData(out, 0, 0);
+  return K;
+};
+window.DUR = T.DUR; window.HIT = HIT;
+window.ready = (async () => {
+  await Promise.all([document.fonts.load('700 100px Satoshi', 'STRATEGY'), document.fonts.load('500 24px Satoshi', 'NOTHING'), document.fonts.load(`700 ${AF}px Cairo`, AR)]);
+  await document.fonts.ready; layoutWords(); layoutName(); scene(0, main); return true;
+})();
+</script></body></html>
