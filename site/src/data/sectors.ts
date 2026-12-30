@@ -63,8 +63,8 @@ export const SECTORS: Sector[] = [
     desc: { en: 'Marketing for fashion and beauty brands: campaign visuals, product photography, labels, creator content and paid ads, with real client work.', ar: 'تسويق علامات الأزياء والتجميل: تصاميم حملات، وتصوير منتجات، وعبوات، ومحتوى صنّاع، وإعلانات ممولة، مع أعمال لعملائنا ودراسة حالة بطريقة قياسها.' },
     h1: { en: 'A marketing agency for fashion and beauty brands', ar: 'وكالة تسويق لعلامات الأزياء والتجميل' },
     lead: {
-      en: 'SayTamm works with fashion and beauty brands that sell online: campaign ideas, product photography and video, labels, creator content and paid ads, planned around sales. Our published work includes niimee, a fashion store, Celixi, a hair care brand, and Beauty Lab, a natural cosmetics range.',
-      ar: 'تعمل قول تم مع علامات الأزياء والتجميل التي تبيع عبر الإنترنت: أفكار حملات، وتصوير وفيديو للمنتجات، وتصميم عبوات، ومحتوى صنّاع، وإعلانات ممولة مخططة حول المبيعات. ومن أعمالنا المنشورة متجر الأزياء niimee، وعلامة العناية بالشعر Celixi، ومجموعة Beauty Lab للتجميل الطبيعي.',
+      en: 'SayTamm works with fashion and beauty brands that sell online: campaign ideas, product photography and video, labels, creator content and paid ads, planned around sales. Our published work includes niimee, a fashion store, Celixi, a hair and skin care brand, and Beauty Lab, a natural cosmetics range.',
+      ar: 'تعمل قول تم مع علامات الأزياء والتجميل التي تبيع عبر الإنترنت: أفكار حملات، وتصوير وفيديو للمنتجات، وتصميم عبوات، ومحتوى صنّاع، وإعلانات ممولة مخططة حول المبيعات. ومن أعمالنا المنشورة متجر الأزياء niimee، وعلامة العناية بالشعر والبشرة Celixi، ومجموعة Beauty Lab للتجميل الطبيعي.',
     },
     needs: {
       en: [
@@ -81,7 +81,7 @@ export const SECTORS: Sector[] = [
       ],
     },
     services: ['performance-marketing', 'media-production', 'branding', 'influencer-marketing', 'social-media-marketing', 'website-development-cro'],
-    work: ['niimee-your-size', 'celixi-plex-range', 'niimee-posts', 'beauty-lab-packaging'], motion: ['niimee'], quotes: ['Musalli Jewelry'], cases: ['fashion-beauty-scale'],
+    work: ['niimee-your-size', 'celixi-campaign', 'niimee-posts', 'beauty-lab-packaging'], motion: ['niimee'], quotes: ['Musalli Jewelry'], cases: ['fashion-beauty-scale'],
     guides: ['fashion-brand-marketing', 'what-is-ugc-content', 'abandoned-cart-recovery', 'tiktok-ads-for-online-stores', 'perfume-marketing', 'product-photography-for-online-stores'],
     faqs: {
       en: [

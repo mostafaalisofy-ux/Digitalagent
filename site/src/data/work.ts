@@ -120,6 +120,25 @@ export const SAYTAMM_WORK: StWork[] = [
     ] },
   },
   {
+    slug: 'celixi-campaign',
+    client: 'Celixi',
+    sector: { en: 'Cosmetics · Hair and skin care', ar: 'مستحضرات تجميل · عناية بالشعر والبشرة' },
+    title: { en: 'Every post starts with a concern', ar: 'كل منشور يبدأ بمشكلة' },
+    summary: {
+      en: 'Social posts for Celixi’s hair and skin care, each opening on a moment its customer knows: winter, dry or damaged hair, frizz, a new shampoo, oily skin. Then the product that answers it.',
+      ar: 'منشورات لمنصات التواصل لمنتجات Celixi للشعر والبشرة، يبدأ كل منها بموقف يعرفه العميل: الشتاء، أو الشعر الجاف والتالف، أو التطاير، أو تغيير الشامبو، أو البشرة الدهنية، ثم المنتج الذي يناسبه.',
+    },
+    format: { en: 'Social media posts · 4:5', ar: 'منشورات لمنصات التواصل · 4:5' },
+    media: { kind: 'images', images: [
+      { src: '/work/celixi-post-1.webp', w: 800, h: 1000, alt: { en: 'Celixi post: the four Plex bottles in snow beside a telephone with a curl of hair for a cord, headline “Winter is calling”', ar: 'منشور Celixi: عبوات Plex الأربع على الثلج بجوار سماعة هاتف سلكها خصلة شعر، وعنوان «Winter is calling»' } },
+      { src: '/work/celixi-post-2.webp', w: 800, h: 1000, alt: { en: 'Celixi post: the Plex 3 mask with hair turning from tangled to smooth, headline “Your hair’s comeback”', ar: 'منشور Celixi: ماسك Plex 3 وخلفه شعر يتحول من متشابك إلى ناعم، وعنوان «Your hair’s comeback»' } },
+      { src: '/work/celixi-post-3.webp', w: 800, h: 1000, alt: { en: 'Celixi post: a hand holding the Plex 4 shampoo behind a shower curtain, headline “Time to switch your shampoo”', ar: 'منشور Celixi: يد تمسك شامبو Plex 4 خلف ستارة الحمام، وعنوان «Time to switch your shampoo»' } },
+      { src: '/work/celixi-post-4.webp', w: 800, h: 1000, alt: { en: 'Celixi post: the Plex 3 mask and Plex 5 conditioner on a chessboard, headline “Dry or damaged hair?”', ar: 'منشور Celixi: ماسك Plex 3 وبلسم Plex 5 على رقعة شطرنج، وعنوان «Dry or damaged hair?»' } },
+      { src: '/work/celixi-post-5.webp', w: 800, h: 1000, alt: { en: 'Celixi post: a model in the snow holding the Plex 5L mist, headline “Frizz under control”', ar: 'منشور Celixi: موديل على الثلج تمسك بخاخ Plex 5L، وعنوان «Frizz under control»' } },
+      { src: '/work/celixi-post-6.webp', w: 800, h: 1000, alt: { en: 'Celixi post: the Pure balancing serum on an open palm with a model behind it, headline “Oily again?”', ar: 'منشور Celixi: سيروم Pure على كف مفتوحة وخلفه موديل، وعنوان «Oily again?»' } },
+    ] },
+  },
+  {
     slug: 'celixi-plex-range',
     client: 'Celixi',
     sector: { en: 'Cosmetics · Hair care', ar: 'مستحضرات تجميل · عناية بالشعر' },
@@ -508,7 +527,7 @@ export const WORK_TAGS: Record<string, WorkTag[]> = {
   'cleanbasket-identity': ['identity'], 'arhab-app': ['social', 'banner'], 'altopiano-posts': ['social'],
   'mix-events': ['social'], 'alqimma-founding-day': ['social'], 'fatora-plus-posts': ['social'],
   'ks-furniture-offer': ['social'], 'siyaq-post': ['social'], 'exodus-travel-post': ['social'],
-  'niimee-posts': ['social'], 'celixi-plex-range': ['social'], 'niimee-your-size': ['social'], 'bitumat-posts': ['social'], 'dc-block-posts': ['social'], 'niimee-the-dot': ['video'], 'tech-hive-banner': ['banner'], 'tech-hive-gaming': ['social'], 'gig-posts': ['social'], 'xiaomi-wearables': ['social'], 'marriott-posts': ['social'], 'tecspro-posts': ['social'], 'siefco-posts': ['social'], 'zahid-electra-features': ['social'],
+  'niimee-posts': ['social'], 'celixi-campaign': ['social'], 'celixi-plex-range': ['social'], 'niimee-your-size': ['social'], 'bitumat-posts': ['social'], 'dc-block-posts': ['social'], 'niimee-the-dot': ['video'], 'tech-hive-banner': ['banner'], 'tech-hive-gaming': ['social'], 'gig-posts': ['social'], 'xiaomi-wearables': ['social'], 'marriott-posts': ['social'], 'tecspro-posts': ['social'], 'siefco-posts': ['social'], 'zahid-electra-features': ['social'],
 };
 /** Cover image of a project: first image, or the video poster */
 export const coverOf = (w: StWork) => w.media.kind === 'video' ? { src: w.media.poster, w: w.media.w, h: w.media.h } : w.media.images[w.cover ?? 0];
