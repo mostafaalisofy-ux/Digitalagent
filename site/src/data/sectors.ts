@@ -81,7 +81,7 @@ export const SECTORS: Sector[] = [
       ],
     },
     services: ['performance-marketing', 'media-production', 'branding', 'influencer-marketing', 'social-media-marketing', 'website-development-cro'],
-    work: ['niimee-your-size', 'celixi-plex-range', 'niimee-posts', 'beauty-lab-packaging'], gallery: ['celixi-campaign'], motion: ['niimee'], quotes: ['Musalli Jewelry'], cases: ['fashion-beauty-scale'],
+    work: ['niimee-your-size', 'celixi-plex-range', 'niimee-posts', 'beauty-lab-packaging'], gallery: ['celixi-campaign', 'celixi-hair-routine', 'celixi-pure-routine'], motion: ['niimee'], quotes: ['Musalli Jewelry'], cases: ['fashion-beauty-scale'],
     guides: ['fashion-brand-marketing', 'what-is-ugc-content', 'abandoned-cart-recovery', 'tiktok-ads-for-online-stores', 'perfume-marketing', 'product-photography-for-online-stores'],
     faqs: {
       en: [

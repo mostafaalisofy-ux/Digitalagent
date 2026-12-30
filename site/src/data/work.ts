@@ -139,6 +139,44 @@ export const SAYTAMM_WORK: StWork[] = [
     ] },
   },
   {
+    slug: 'celixi-hair-routine',
+    client: 'Celixi',
+    sector: { en: 'Cosmetics · Hair and skin care', ar: 'مستحضرات تجميل · عناية بالشعر والبشرة' },
+    title: { en: 'The Plex range, one question at a time', ar: 'مجموعة Plex، سؤال في كل منشور' },
+    summary: {
+      en: 'Social posts for Celixi’s Plex hair range that help the customer choose: the order of the routine, the difference between two products, what a leave-in is and what the set holds.',
+      ar: 'منشورات لمجموعة Celixi Plex للشعر تساعد العميلة على الاختيار: ترتيب الروتين، والفرق بين منتجين، ومعنى المنتج الذي لا يُشطف، ومحتويات المجموعة.',
+    },
+    format: { en: 'Carousel covers and single posts · 4:5', ar: 'أغلفة كاروسيل ومنشورات مفردة · 4:5' },
+    media: { kind: 'images', images: [
+      { src: '/work/celixi-hair-1.webp', w: 800, h: 1000, alt: { en: 'Celixi post: a model behind the Plex 4, 5 and 5L bottles, headline “Your hair needs a routine, not a random product”', ar: 'منشور Celixi: موديل خلف عبوات Plex 4 و5 و5L، وعنوان «شعرك محتاج روتين… مش منتج عشوائي»' } },
+      { src: '/work/celixi-hair-2.webp', w: 800, h: 1000, alt: { en: 'Celixi post: the four Plex bottles on purple steps, headline “A complete hair care routine”', ar: 'منشور Celixi: عبوات Plex الأربع على منصة بنفسجية، وعنوان «روتين متكامل للعناية بالشعر»' } },
+      { src: '/work/celixi-hair-3.webp', w: 800, h: 1000, alt: { en: 'Celixi post: Plex 3 and Plex 5 in two arches, headline “Plex 3 or Plex 5?”', ar: 'منشور Celixi: عبوتا Plex 3 وPlex 5 داخل قوسين، وعنوان «Plex 3 ولا Plex 5؟»' } },
+      { src: '/work/celixi-hair-4.webp', w: 800, h: 1000, alt: { en: 'Celixi post: the Plex 5L mist in a shower, headline “What does leave-in mean?”', ar: 'منشور Celixi: بخاخ Plex 5L داخل الحمام، وعنوان «Leave-in يعني إيه؟»' } },
+      { src: '/work/celixi-hair-5.webp', w: 800, h: 1000, alt: { en: 'Celixi post: the four Plex bottles in a gift box, headline “Before you choose the set, see what is in it”', ar: 'منشور Celixi: عبوات Plex الأربع في صندوق، وعنوان «قبل ما تختاري المجموعة… شوفي محتوياتها»' } },
+      { src: '/work/celixi-hair-6.webp', w: 800, h: 1000, alt: { en: 'Celixi post: a model behind the four Plex bottles, headline “Choose your routine from Celixi”', ar: 'منشور Celixi: موديل خلف عبوات Plex الأربع، وعنوان «اختاري روتينك من Celixi»' } },
+    ] },
+  },
+  {
+    slug: 'celixi-pure-routine',
+    client: 'Celixi',
+    sector: { en: 'Cosmetics · Hair and skin care', ar: 'مستحضرات تجميل · عناية بالشعر والبشرة' },
+    title: { en: 'Pure: a skincare routine in steps', ar: 'Pure: روتين البشرة خطوة بخطوة' },
+    summary: {
+      en: 'Social posts for Celixi’s Pure skincare range: the four steps, what each product is for and where to start, in the range’s own green.',
+      ar: 'منشورات لمجموعة Celixi Pure للبشرة: الخطوات الأربع، ودور كل منتج، ومن أين تبدأ العميلة، باللون الأخضر الخاص بالمجموعة.',
+    },
+    format: { en: 'Carousel covers and single posts · 4:5', ar: 'أغلفة كاروسيل ومنشورات مفردة · 4:5' },
+    media: { kind: 'images', images: [
+      { src: '/work/celixi-skin-1.webp', w: 800, h: 1000, alt: { en: 'Celixi post: a model and the Pure mattifying hydrator, headline “Oily skin needs moisture too”', ar: 'منشور Celixi: موديل مع مرطب Pure، وعنوان «بشرتك الدهنية محتاجة ترطيب برضه»' } },
+      { src: '/work/celixi-skin-2.webp', w: 800, h: 1000, alt: { en: 'Celixi post: a model holding the four Pure products, headline “Your skin routine in four steps”', ar: 'منشور Celixi: موديل تحمل منتجات Pure الأربعة، وعنوان «روتين بشرتك في أربع خطوات»' } },
+      { src: '/work/celixi-skin-3.webp', w: 800, h: 1000, alt: { en: 'Celixi post: the four Pure products on a tray, headline “Before you choose the set, see what is in it”', ar: 'منشور Celixi: منتجات Pure الأربعة على صينية، وعنوان «قبل ما تختاري المجموعة… شوفي محتوياتها»' } },
+      { src: '/work/celixi-skin-4.webp', w: 800, h: 1000, alt: { en: 'Celixi post: the Pure clarifying cleanser on a stone in water, headline “The first step in your routine?”', ar: 'منشور Celixi: غسول Pure على حجر في الماء، وعنوان «أول خطوة في روتينك؟»' } },
+      { src: '/work/celixi-skin-5.webp', w: 800, h: 1000, alt: { en: 'Celixi post: three Pure products on stepped blocks, headline “Where do you start?”', ar: 'منشور Celixi: ثلاثة من منتجات Pure على مكعبات متدرجة، وعنوان «محتاجة تبدأي منين؟»' } },
+      { src: '/work/celixi-skin-6.webp', w: 800, h: 1000, alt: { en: 'Celixi post: a model behind the four Pure products, headline “Choose your routine from Celixi”', ar: 'منشور Celixi: موديل خلف منتجات Pure الأربعة، وعنوان «اختاري روتينك من Celixi»' } },
+    ] },
+  },
+  {
     slug: 'celixi-plex-range',
     client: 'Celixi',
     sector: { en: 'Cosmetics · Hair care', ar: 'مستحضرات تجميل · عناية بالشعر' },
@@ -527,7 +565,7 @@ export const WORK_TAGS: Record<string, WorkTag[]> = {
   'cleanbasket-identity': ['identity'], 'arhab-app': ['social', 'banner'], 'altopiano-posts': ['social'],
   'mix-events': ['social'], 'alqimma-founding-day': ['social'], 'fatora-plus-posts': ['social'],
   'ks-furniture-offer': ['social'], 'siyaq-post': ['social'], 'exodus-travel-post': ['social'],
-  'niimee-posts': ['social'], 'celixi-campaign': ['social'], 'celixi-plex-range': ['social'], 'niimee-your-size': ['social'], 'bitumat-posts': ['social'], 'dc-block-posts': ['social'], 'niimee-the-dot': ['video'], 'tech-hive-banner': ['banner'], 'tech-hive-gaming': ['social'], 'gig-posts': ['social'], 'xiaomi-wearables': ['social'], 'marriott-posts': ['social'], 'tecspro-posts': ['social'], 'siefco-posts': ['social'], 'zahid-electra-features': ['social'],
+  'niimee-posts': ['social'], 'celixi-campaign': ['social'], 'celixi-hair-routine': ['social'], 'celixi-pure-routine': ['social'], 'celixi-plex-range': ['social'], 'niimee-your-size': ['social'], 'bitumat-posts': ['social'], 'dc-block-posts': ['social'], 'niimee-the-dot': ['video'], 'tech-hive-banner': ['banner'], 'tech-hive-gaming': ['social'], 'gig-posts': ['social'], 'xiaomi-wearables': ['social'], 'marriott-posts': ['social'], 'tecspro-posts': ['social'], 'siefco-posts': ['social'], 'zahid-electra-features': ['social'],
 };
 /** Cover image of a project: first image, or the video poster */
 export const coverOf = (w: StWork) => w.media.kind === 'video' ? { src: w.media.poster, w: w.media.w, h: w.media.h } : w.media.images[w.cover ?? 0];
