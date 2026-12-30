@@ -120,6 +120,22 @@ export const SAYTAMM_WORK: StWork[] = [
     ] },
   },
   {
+    slug: 'celixi-plex-range',
+    client: 'Celixi',
+    sector: { en: 'Cosmetics · Hair care', ar: 'مستحضرات تجميل · عناية بالشعر' },
+    title: { en: 'A four-step hair routine', ar: 'روتين شعر في أربع خطوات' },
+    summary: {
+      en: 'Social posts for Celixi’s Plex hair range: the four products shown as a routine in order, from the pre-shampoo mask to the leave-in mist, in the brand’s purple.',
+      ar: 'منشورات لمنصات التواصل لمجموعة Celixi Plex للعناية بالشعر: المنتجات الأربعة في صورة روتين بالترتيب، من ماسك ما قبل الشامبو إلى البخاخ الذي لا يُشطف، بلون العلامة البنفسجي.',
+    },
+    format: { en: 'Social media posts · 4:5', ar: 'منشورات لمنصات التواصل · 4:5' },
+    media: { kind: 'images', images: [
+      { src: '/work/celixi-plex-1.webp', w: 800, h: 1000, alt: { en: 'Celixi post: the four Plex bottles on purple steps, headline “Your hair routine in 4 steps”', ar: 'منشور Celixi: عبوات Plex الأربع على درجات بنفسجية، وعنوان «روتين شعرك في 4 خطوات»' } },
+      { src: '/work/celixi-plex-2.webp', w: 800, h: 1000, alt: { en: 'Celixi post: the four Plex bottles in a diagonal line, each numbered and named', ar: 'منشور Celixi: عبوات Plex الأربع في خط مائل، لكل منها رقمها واسمها' } },
+      { src: '/work/celixi-plex-3.webp', w: 800, h: 1000, alt: { en: 'Celixi post: the Plex range on a purple plinth, line “Science That Cares. Beauty That Lasts.”', ar: 'منشور Celixi: مجموعة Plex على قاعدة بنفسجية، وعبارة «Science That Cares. Beauty That Lasts.»' } },
+    ] },
+  },
+  {
     slug: 'zahid-electra-appliances',
     client: 'Zahid Electra', clientAr: 'الزاهد إلكترا',
     sector: { en: 'Home appliances', ar: 'أجهزة منزلية' },
@@ -492,7 +508,7 @@ export const WORK_TAGS: Record<string, WorkTag[]> = {
   'cleanbasket-identity': ['identity'], 'arhab-app': ['social', 'banner'], 'altopiano-posts': ['social'],
   'mix-events': ['social'], 'alqimma-founding-day': ['social'], 'fatora-plus-posts': ['social'],
   'ks-furniture-offer': ['social'], 'siyaq-post': ['social'], 'exodus-travel-post': ['social'],
-  'niimee-posts': ['social'], 'niimee-your-size': ['social'], 'bitumat-posts': ['social'], 'dc-block-posts': ['social'], 'niimee-the-dot': ['video'], 'tech-hive-banner': ['banner'], 'tech-hive-gaming': ['social'], 'gig-posts': ['social'], 'xiaomi-wearables': ['social'], 'marriott-posts': ['social'], 'tecspro-posts': ['social'], 'siefco-posts': ['social'], 'zahid-electra-features': ['social'],
+  'niimee-posts': ['social'], 'celixi-plex-range': ['social'], 'niimee-your-size': ['social'], 'bitumat-posts': ['social'], 'dc-block-posts': ['social'], 'niimee-the-dot': ['video'], 'tech-hive-banner': ['banner'], 'tech-hive-gaming': ['social'], 'gig-posts': ['social'], 'xiaomi-wearables': ['social'], 'marriott-posts': ['social'], 'tecspro-posts': ['social'], 'siefco-posts': ['social'], 'zahid-electra-features': ['social'],
 };
 /** Cover image of a project: first image, or the video poster */
 export const coverOf = (w: StWork) => w.media.kind === 'video' ? { src: w.media.poster, w: w.media.w, h: w.media.h } : w.media.images[w.cover ?? 0];
