@@ -49,6 +49,7 @@ export const CLIENTS: Client[] = [
   { name: { en: 'JORA', ar: 'JORA' }, sector: { en: 'Restaurants · Street food', ar: 'مطاعم · أكل شارع' }, logo: { src: '/clients/jora.webp', w: 512, h: 512 }, tile: '#dcd2c3' }, // official logo, owner upload 2026-11-15
   { name: { en: 'Al Bustan', ar: 'البستان' }, sector: { en: 'Food · Nuts', ar: 'أغذية · مكسرات' } }, // logo file pending
   { name: { en: 'niimee', ar: 'niimee' }, sector: { en: 'Fashion', ar: 'أزياء' }, logo: { src: '/clients/niimee.svg', w: 503, h: 132 } },
+  { name: { en: 'Celixi', ar: 'Celixi' }, sector: { en: 'Cosmetics · Hair care', ar: 'مستحضرات تجميل · عناية بالشعر' }, logo: { src: '/clients/celixi.webp', w: 484, h: 156 } }, // official wordmark from the client's brand folder, owner 2026-12-30 (D-073)
   { name: { en: 'K.S Furniture', ar: 'K.S للأثاث' }, sector: { en: 'Furniture · E-commerce', ar: 'أثاث · تجارة إلكترونية' }, logo: { src: '/clients/ks.webp', w: 525, h: 513 } },
   { name: { en: 'Fatora Plus', ar: 'فاتورة بلس' }, sector: { en: 'Invoicing software', ar: 'برامج الفوترة' }, logo: { src: '/clients/fatora.webp', w: 900, h: 264 }, tile: '#052249' },
   { name: { en: 'Siyaq', ar: 'سياق' }, sector: { en: 'Content platform', ar: 'منصة محتوى' }, logo: { src: '/clients/siyaq.webp', w: 900, h: 397 } },
