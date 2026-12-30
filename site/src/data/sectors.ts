@@ -38,7 +38,7 @@ export const SECTORS: Sector[] = [
     },
     services: ['media-production', 'social-media-marketing', 'branding', 'performance-marketing', 'influencer-marketing', 'seo'],
     work: ['altopiano-posts', 'jora-identity'], motion: ['altopiano', 'jora'], quotes: ['ALTOPIANO'], cases: [],
-    guides: ['restaurant-marketing', 'google-business-profile-guide', 'content-ideas-for-reels-and-tiktok', 'ramadan-marketing-plan', 'influencer-advertising-prices', 'click-to-whatsapp-ads'],
+    guides: ['restaurant-marketing', 'google-business-profile-guide', 'content-ideas-for-reels-and-tiktok', 'restaurant-marketing-on-delivery-apps', 'influencer-advertising-prices', 'click-to-whatsapp-ads'],
     faqs: {
       en: [
         { q: 'What does a restaurant marketing agency do?', a: 'It makes people nearby notice, choose and return to the restaurant: food photography and video, social media, local ads, Google Maps, branding and creator visits, measured by orders, bookings and visits.' },
@@ -82,7 +82,7 @@ export const SECTORS: Sector[] = [
     },
     services: ['performance-marketing', 'media-production', 'branding', 'influencer-marketing', 'social-media-marketing', 'website-development-cro'],
     work: ['niimee-your-size', 'niimee-posts', 'beauty-lab-packaging'], motion: ['niimee'], quotes: ['Musalli Jewelry'], cases: ['fashion-beauty-scale'],
-    guides: ['fashion-brand-marketing', 'what-is-ugc-content', 'abandoned-cart-recovery', 'tiktok-ads-for-online-stores', 'how-to-measure-an-influencer-campaign', 'white-friday-black-friday-plan'],
+    guides: ['fashion-brand-marketing', 'what-is-ugc-content', 'abandoned-cart-recovery', 'tiktok-ads-for-online-stores', 'perfume-marketing', 'product-photography-for-online-stores'],
     faqs: {
       en: [
         { q: 'How do you market a clothing brand online?', a: 'Start with one clear promise, show the pieces on real bodies, remove the size doubt, then test several ad openings and move budget toward the ones that sell. Track returns as closely as orders.' },

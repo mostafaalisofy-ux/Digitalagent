@@ -316,7 +316,8 @@ import { DEEPEN3 } from './deepen3';
 import { DEEPEN4 } from './deepen4';
 import { DEEPEN5 } from './deepen5';
 import { DEEPEN6 } from './deepen6';
-const DEEPEN = { ...DEEPEN1, ...DEEPEN2, ...DEEPEN3, ...DEEPEN4, ...DEEPEN5, ...DEEPEN6 };
+import { DEEPEN7 } from './deepen7';
+const DEEPEN = { ...DEEPEN1, ...DEEPEN2, ...DEEPEN3, ...DEEPEN4, ...DEEPEN5, ...DEEPEN6, ...DEEPEN7 };
 for (const a of ARTICLES) {
   const d = DEEPEN[a.slug]; if (!d) continue;
   a.updated = d.updated;
@@ -349,6 +350,8 @@ const OPEN = new Set([
   'clinic-marketing', 'founding-day-marketing-plan', 'eid-marketing-plan', 'how-to-write-ad-copy', 'what-is-ugc-content',
   'furniture-marketing', 'fashion-brand-marketing', 'marketing-report-template', 'youtube-ads-for-beginners', 'brand-identity-design',
   'agency-vs-in-house-vs-freelancer',
+  // Batch 7 (D-072)
+  'product-photography-for-online-stores', 'how-to-write-product-descriptions', 'restaurant-marketing-on-delivery-apps', 'perfume-marketing', 'customer-retention-and-loyalty',
 ]);
 for (const slug of OPEN) if (!ARTICLES.some((a) => a.slug === slug)) throw new Error(`OPEN lists an unknown article: ${slug}`);
 export const isOpen = (a: Article) => OPEN.has(a.slug);
