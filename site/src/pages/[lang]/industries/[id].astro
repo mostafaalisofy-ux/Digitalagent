@@ -21,6 +21,7 @@ const s = sector(id);
 const must = <X,>(x: X | undefined, what: string): X => { if (!x) throw new Error(`sector ${id}: unknown ${what}`); return x; };
 const services = s.services.map((k) => must(SERVICES.find((x) => x.id === k), k));
 const works = s.work.map((k) => must(SAYTAMM_WORK.find((x) => x.slug === k), k));
+const gallery = (s.gallery ?? []).map((k) => must(SAYTAMM_WORK.find((x) => x.slug === k && x.media.kind === 'images'), k));
 const quotes = s.quotes.map((k) => must(QUOTES.find((q) => q.who === k && q.approved), k));
 const cases = s.cases.map((k) => must(CASES.find((c) => c.slug === k), k));
 const guides = s.guides.map((k) => must(ARTICLES.find((a) => a.slug === k), k));
@@ -51,6 +52,12 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'Service', '@id': `
       <h2 class="mk__h2" id="se-w">{L.work}</h2>
       <ul role="list" class="se__work">{works.map((w) => { const c = cover(w)!; return (
         <li><figure><span class="se__mat"><img src={c.src} width={c.w} height={c.h} alt={c.alt[lang]} loading="lazy" decoding="async" /></span><figcaption><h3><bdi>{w.client}</bdi></h3><p>{w.summary[lang]}</p></figcaption></figure></li>); })}</ul>
+      {gallery.map((w) => w.media.kind === 'images' && (
+        <div class="se__gal">
+          <h3><bdi>{w.client}</bdi></h3><p>{w.summary[lang]}</p>
+          <ul role="list">{w.media.images.map((c) => <li><img src={c.src} width={c.w} height={c.h} alt={c.alt[lang]} loading="lazy" decoding="async" /></li>)}</ul>
+        </div>
+      ))}
     </div>
   </section>
   <section class="section mk__notes" aria-labelledby="se-n">
@@ -130,7 +137,12 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'Service', '@id': `
   .se__mat { position: relative; display: block; aspect-ratio: 1; background: var(--surface); border-radius: 14px; overflow: hidden; }
   .se__mat img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; } /* client work is never cropped */
   .se__work figcaption { display: grid; gap: var(--s-2); }
-  .se__work h3 { font-size: var(--fs-h3); }
+  .se__work h3, .se__gal h3 { font-size: var(--fs-h3); }
+  .se__gal { display: grid; gap: var(--s-3); margin-top: var(--s-7); }
+  .se__gal p { color: var(--text); line-height: 1.6; max-width: 70ch; }
+  .se__gal ul { margin: var(--s-3) 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); }
+  .se__gal img { display: block; width: 100%; height: auto; border-radius: 14px; } /* own aspect: never cropped */
+  @media (min-width: 768px) { .se__gal ul { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); } }
   .se__work p { color: var(--text); line-height: 1.6; }
   .se__q { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--s-5); }
   .se__q blockquote { margin: 0; border-inline-start: 4px solid var(--accent); padding-inline-start: var(--s-4); font-size: var(--fs-lead); line-height: 1.65; color: var(--text-strong); }

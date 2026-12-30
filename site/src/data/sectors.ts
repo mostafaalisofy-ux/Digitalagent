@@ -8,7 +8,7 @@ type L<X> = Record<Lang, X[]>;
 export interface Sector {
   id: string; name: T; title: T; desc: T; h1: T; lead: T;
   needs: L<{ h: string; p: string }>;
-  services: string[]; work: string[]; motion?: string[]; quotes: string[]; cases: string[]; guides: string[];
+  services: string[]; work: string[]; motion?: string[]; /** image work shown with every piece, not one cover */ gallery?: string[]; quotes: string[]; cases: string[]; guides: string[];
   faqs: L<Faq>;
 }
 export const SECTORS: Sector[] = [
@@ -81,7 +81,7 @@ export const SECTORS: Sector[] = [
       ],
     },
     services: ['performance-marketing', 'media-production', 'branding', 'influencer-marketing', 'social-media-marketing', 'website-development-cro'],
-    work: ['niimee-your-size', 'celixi-campaign', 'niimee-posts', 'beauty-lab-packaging'], motion: ['niimee'], quotes: ['Musalli Jewelry'], cases: ['fashion-beauty-scale'],
+    work: ['niimee-your-size', 'celixi-plex-range', 'niimee-posts', 'beauty-lab-packaging'], gallery: ['celixi-campaign'], motion: ['niimee'], quotes: ['Musalli Jewelry'], cases: ['fashion-beauty-scale'],
     guides: ['fashion-brand-marketing', 'what-is-ugc-content', 'abandoned-cart-recovery', 'tiktok-ads-for-online-stores', 'perfume-marketing', 'product-photography-for-online-stores'],
     faqs: {
       en: [
