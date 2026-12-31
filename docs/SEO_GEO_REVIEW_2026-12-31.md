@@ -11,7 +11,7 @@ Live site, 10 days after launch. Rankings are one-off readings (Google web resul
 - Google, non-brand: not in the top 30 or so for «وكالة تسويق متاجر سلة وزد», «شركة تسويق مطاعم», «تكلفة إعلانات سناب شات في السعودية».
 - Outside mentions found: Sortlist (5/5, 3 reviews), YouTube, one Saudi agency directory.
 
-## Fixed on branch `claude/seo-review-fixes` (not live)
+## Fixed (live 2026-12-31, owner approved)
 1. Two-line headings had no space between the lines, and Google shows "aboutthe project", "agencybuilt". `check-seo.py` now fails on this.
 2. The home h1 did not name the brand (Google rewrote the English title without "SayTamm"): name added for search engines and screen readers.
 3. Cloudflare replaced the email with "[email protected]" for readers without JavaScript: switched off around the content.
