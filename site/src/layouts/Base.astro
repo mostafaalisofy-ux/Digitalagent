@@ -33,7 +33,7 @@ const ORG_ID = `${SITE.url}/#organization`, SITE_ID = `${SITE.url}/#website`;
 const jsonLd = [{
   '@context': 'https://schema.org',
   '@type': 'WebSite', '@id': SITE_ID,
-  name: SITE.name, alternateName: SITE.nameAr,
+  name: SITE.name, alternateName: [SITE.nameAr, 'Say Tamm', 'saytamm.com'],
   url: SITE.url,
   inLanguage: ['en', 'ar'],
   publisher: { '@id': ORG_ID },
@@ -112,7 +112,8 @@ const jsonLd = [{
   <a class="skip-link" href="#main">{lang === 'ar' ? 'تخطَّ إلى المحتوى' : 'Skip to content'}</a>
   {SITE.preview && <div class="preview-bar" role="note"><span class="preview-bar__dot" aria-hidden="true"></span>{d.preview}</div>}
   <Header lang={lang} page={page} altHref={path(other(lang))} minimal={minimal} />
-  <main id="main"><slot /></main>
+  <!-- email_off: Cloudflare rewrote the address to "[email protected]", which AI crawlers (no JavaScript) read as is. -->
+  <!--email_off--><main id="main"><slot /></main><!--/email_off-->
   <Footer lang={lang} page={page} altHref={path(other(lang))} minimal={minimal} />
   <WhatsApp lang={lang} variant="float" location="floating" topic={waTopic} />
 

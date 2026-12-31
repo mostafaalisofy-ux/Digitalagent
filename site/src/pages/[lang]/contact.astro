@@ -17,7 +17,7 @@ const c = d.contact;
     <div class="container contact__grid">
       <div class="contact__intro">
         <p class="eyebrow" data-reveal><span class="t-rule" aria-hidden="true"></span>{c.eyebrow}</p>
-        <h1 class="contact__title" data-reveal-group>{c.title.map((l, i) => <span class="line" style={`--delay:${i * 100}ms`}><span>{l}</span></span>)}</h1>
+        <h1 class="contact__title" data-reveal-group>{c.title.map((l, i) => <>{i > 0 && " "}<span class="line" style={`--delay:${i * 100}ms`}><span>{l}</span></span></>)}</h1>
         <p class="lead" data-reveal style="--delay:200ms">{c.intro}</p>
         <div class="contact__direct" data-reveal style="--delay:300ms">
           <p class="eyebrow">{c.direct}</p>

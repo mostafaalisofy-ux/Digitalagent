@@ -17,9 +17,9 @@ const have = (ch: string, slug: string) => fs.existsSync(path.join(process.cwd()
 const chapters = CHAPTERS.map((ch) => ({ ...ch, groups: ch.groups.map((g) => ({ ...g, clips: g.clips.filter((x) => have(ch.id, x.slug)) })).filter((g) => g.clips.length) })).filter((ch) => ch.groups.length);
 const total = chapters.reduce((a, ch) => a + ch.groups.reduce((b, g) => b + g.clips.length, 0), 0);
 const T = {
-  en: { title: 'Work in motion — SayTamm', desc: 'Client video work by SayTamm: restaurant films, ads, reels, motion posts and logo animation.', eyebrow: 'Work in motion', h1: ['Made to be', 'watched.'],
+  en: { title: 'Video Work: Ads, Reels & Restaurant Films | SayTamm', desc: 'Client video work by SayTamm: restaurant films, ads, reels, motion posts and logo animation.', eyebrow: 'Work in motion', h1: ['Made to be', 'watched.'],
     intro: 'Films, ads, reels and motion we made for our clients, shot, cut and animated for the platforms they run on.', clips: 'videos', clients: 'clients', sound: 'Sound on', mute: 'Sound off', cta: 'Start a project', end: 'Your brand, in motion.', endBody: 'Tell us what you need to move: a launch, an offer, a season. We will tell you what to film.' },
-  ar: { title: 'أعمالنا بالفيديو — قول تم', desc: 'أعمال فيديو لعملاء قول تم: أفلام مطاعم، وإعلانات، وريلز، ومنشورات متحركة، وتحريك شعارات.', eyebrow: 'أعمالنا بالفيديو', h1: ['صُنعت', 'لتُشاهَد.'],
+  ar: { title: 'أعمال الفيديو: إعلانات وريلز وأفلام مطاعم | قول تم', desc: 'أعمال فيديو لعملاء قول تم: أفلام مطاعم، وإعلانات، وريلز، ومنشورات متحركة، وتحريك شعارات.', eyebrow: 'أعمالنا بالفيديو', h1: ['صُنعت', 'لتُشاهَد.'],
     intro: 'أفلام وإعلانات وريلز وموشن صنعناها لعملائنا، صُوّرت وقُطّعت وحُرّكت للمنصات التي تُعرض عليها.', clips: 'فيديو', clients: 'عملاء', sound: 'شغّل الصوت', mute: 'اكتم الصوت', cta: 'ابدأ مشروعك', end: 'علامتك، بالحركة.', endBody: 'أخبرنا بما تريد تحريكه: إطلاق، أو عرض، أو موسم. ونخبرك بما نصوّره.' },
 }[lang];
 // Up to three clips of each client as VideoObject (D-069). uploadDate = the day the page went live (D-050).
@@ -33,7 +33,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: T
   <section class="mh">
     <div class="container">
       <p class="eyebrow" data-reveal><span class="t-rule" aria-hidden="true"></span>{T.eyebrow}</p>
-      <h1 class="mh__t" data-reveal>{T.h1[0]}<br /><em>{T.h1[1]}</em></h1>
+      <h1 class="mh__t" data-reveal>{T.h1[0]}{" "}<br /><em>{T.h1[1]}</em></h1>
       <p class="mh__p" data-reveal>{T.intro}</p>
       <p class="mh__n" data-reveal><b class="num latin"><bdi>{total}</bdi></b> {T.clips} · <b class="num latin"><bdi>{chapters.length}</bdi></b> {T.clients}</p>
     </div>

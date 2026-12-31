@@ -28,7 +28,7 @@ const BLANK = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAA
   <div class="container vh__grid">
     <div class="vh__copy">
       <!-- The h1 holds the descriptor and the tagline, so the page's main heading says what SayTamm is (SEO, 2026-12-21). Same look. -->
-      <h1 class="vh__h1" id="vh-title"><span class="eyebrow"><span class="t-rule" aria-hidden="true"></span>{d.eyebrow}</span>{' '}
+      <h1 class="vh__h1" id="vh-title"><span class="eyebrow"><span class="t-rule" aria-hidden="true"></span><span class="sr-only">{lang === 'ar' ? 'قول تم، ' : 'SayTamm, '}</span>{d.eyebrow}</span>{' '}
       <span class="vh__title" data-reveal-group>
         <span class="line" style="--delay:160ms"><span><span class="vh__typed" id="vhTyped">{d.l1}</span><i class="vh__caret" id="vhCaret" aria-hidden="true"></i><span class="vh__rest" id="vhRest" aria-hidden="true"></span></span></span>
         <span class="line vh__accent" id="vhL2" style="--delay:280ms"><span>{d.l2}</span></span>

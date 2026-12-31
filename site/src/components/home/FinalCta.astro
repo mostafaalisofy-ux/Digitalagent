@@ -13,7 +13,7 @@ const cta = lang === 'ar' ? 'cta-brief-left' : 'cta-brief-right';
   <div class="final__img" aria-hidden="true"><img src={`/visuals/${cta}.webp`} srcset={`/visuals/${cta}-1200.webp 1200w, /visuals/${cta}.webp 1536w`} sizes="100vw" width="1536" height="1024" alt="" loading="lazy" decoding="async" /></div>
   <div class="container final__in">
     <p class="eyebrow" data-reveal><span class="t-rule" aria-hidden="true"></span><span>{d.eyebrow}</span></p>
-    <h2 class="final__title" id="final-title" data-reveal-group>{d.title.map((l, i) => <span class="line" style={`--delay:${i * 100}ms`}><span>{l}</span></span>)}</h2>
+    <h2 class="final__title" id="final-title" data-reveal-group>{d.title.map((l, i) => <>{i > 0 && " "}<span class="line" style={`--delay:${i * 100}ms`}><span>{l}</span></span></>)}</h2>
     <p class="final__body" data-reveal style="--delay:150ms">{d.body}</p>
     <div class="final__ctas" data-reveal style="--delay:250ms">
       <a class="btn btn--primary" href={href(lang, 'contact')} data-track="cta_click" data-cta-id="start_project" data-cta-location="final">{d.cta}<span class="arrow" aria-hidden="true"></span></a>

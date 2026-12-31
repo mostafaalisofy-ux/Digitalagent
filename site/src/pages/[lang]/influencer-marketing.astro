@@ -29,7 +29,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'Service', name: c.
     </div>
     <div class="container ih__in">
       <p class="eyebrow"><span class="t-rule" aria-hidden="true"></span>{c.eyebrow}</p>
-      <h1 class="ih__title" id="ih-title">{c.h1[0]}<br /><em>{c.h1[1]}</em></h1>
+      <h1 class="ih__title" id="ih-title">{c.h1[0]}{" "}<br /><em>{c.h1[1]}</em></h1>
       <p class="ih__intro">{c.intro}</p>
       <div class="ih__ctas">
         <a class="btn btn--primary" href={`${href(lang, 'contact')}?service=creative`} data-track="cta_click" data-cta-id="influencers_hero" data-cta-location="influencers">{c.cta}</a>

@@ -11,7 +11,7 @@ const lines = Array.isArray(title) ? title : [title];
     <span>{eyebrow}</span>
   </p>
   <Tag class:list={['sh__title', `sh__title--${size}`]} id={id}>
-    {lines.map((l, i) => <span class="line" style={`--delay:${i * 90}ms`}><span>{l}</span></span>)}
+    {lines.map((l, i) => <>{i > 0 && " "}<span class="line" style={`--delay:${i * 90}ms`}><span>{l}</span></span></>)}
   </Tag>
 </div>
 <style>

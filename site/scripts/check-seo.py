@@ -46,6 +46,9 @@ for p, t in sorted(pages.items()):
     if not m or m.group(1) != lang or m.group(2) != ('rtl' if lang == 'ar' else 'ltr'): err(p, f'html lang/dir {m.groups() if m else None}')
     if len(re.findall(r'<title>', t)) != 1: err(p, 'title count')
     if len(re.findall(r'<h1[\s>]', t)) != 1: err(p, f'h1 count {len(re.findall(r"<h1[\s>]", t))}')
+    # heading lines must keep a space between them, or search results read "aboutthe project" (2026-12-31)
+    for h in re.findall(r'<h[1-3][\s>].*?</h[1-3]>', t, re.S):
+        if re.search(r'[^\s>](</[a-z]+>)*(<br\s*/?>|<span class="line")(<[^>]+>)*[^\s<]', h): err(p, 'glued heading: ' + re.sub('<[^>]+>', '', h)[:60])
     d = attr(t, r'<meta name="description" content="([^"]*)"')
     if len(d) != 1 or not d[0].strip(): err(p, 'description missing')
     elif len(d[0]) > 160: err(p, f'description {len(d[0])} chars')

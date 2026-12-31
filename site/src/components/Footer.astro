@@ -27,7 +27,7 @@ const markets: [PageKey, string][] = [['ecommerce', AR ? 'تسويق المتا�
       </div>
       <div class="ftr__col ftr__contact">
         <h2 class="ftr__h">{d.footer.contact}</h2>
-        <a class="link-diag latin ftr__mail" href={`mailto:${SITE.email}`} data-track="email_click" data-cta-location="footer">{SITE.email}</a>
+        <Fragment set:html="<!--email_off-->" /><a class="link-diag latin ftr__mail" href={`mailto:${SITE.email}`} data-track="email_click" data-cta-location="footer">{SITE.email}</a><Fragment set:html="<!--/email_off-->" />
         <WhatsApp lang={lang} variant="list" location="footer" />
         {SITE.social.length > 0 && <ul class="ftr__social" role="list" aria-label={lang === 'ar' ? 'حساباتنا على منصات التواصل' : 'SayTamm on social media'}>
           {SITE.social.map((x) => <li><a href={x.href} rel="me noopener" target="_blank" data-track="social_click" data-cta-location="footer"><bdi class="latin">{x.label}</bdi><span class="sr-only">{lang === 'ar' ? ' (تفتح في نافذة جديدة)' : ' (opens in a new tab)'}</span></a></li>)}
