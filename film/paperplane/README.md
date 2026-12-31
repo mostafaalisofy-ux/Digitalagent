@@ -23,9 +23,9 @@ Sources in `handover/launch-film/paperplane/src/`: `g1.mp4`, `g2.mp4`, `m33.mp3`
 
 Instagram feed cut (4:5, 1080×1350): the same steps 3 and 4 with `--feed`. The picture is a moving window over the 9:16 frame; type, sheet, logo and Tamm have their own 4:5 positions (`L(tall, feed)` in `film.js`).
 
-Output: `handover/launch-film/paperplane/`. Not published; the owner approves.
+Output: `handover/launch-film/paperplane/`. Approved for publishing by the owner on 1 January 2027 (D-078).
 
-## TikTok caption (draft, 31 December 2026)
+## Caption (TikTok and Instagram; approved with the film, D-078)
 
 كل يناير نفس الأمنية: «السنة دي هنبيع أكتر». بس الأمنية مش خطة تسويق.
 لو عايز تزود مبيعاتك في 2027، ابدأ بأربع حاجات: هدف واضح، جمهور محدد، عرض يتفهم، ورقم تقيسه.
