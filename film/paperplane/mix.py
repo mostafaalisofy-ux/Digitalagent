@@ -8,9 +8,9 @@ def add(t, a, g=1., pan=0.):
     i = int(t * SR); a = a[:len(fx) - i]; a = a if a.ndim == 2 else np.stack([a * min(1, 1 - pan), a * min(1, 1 + pan)], 1); fx[i:i + len(a)] += a * g
 def band(n, lo, hi):
     X = np.fft.rfft(rng.standard_normal(n)); f = np.fft.rfftfreq(n, 1 / SR); X *= 1 / (1 + (lo / np.maximum(f, 1)) ** 4) / (1 + (f / hi) ** 4); x = np.fft.irfft(X, n); return x / np.abs(x).max()
-def whoosh(dur=.6, lo=300, hi=2600, pk=.6):
+def whoosh(dur=0.6, lo=300, hi=2600, pk=0.6):
     n = int(SR * dur); t = np.linspace(0, 1, n); e = np.where(t < pk, (t / pk) ** 2.4, ((1 - t) / (1 - pk)) ** 1.6); x = band(n, lo, hi) * e; k = np.linspace(-.5, .5, n); return np.stack([x * (1 - k) * .7, x * (1 + k) * .7], 1)
-def hit(f=58, dur=1.1, tr=.25):
+def hit(f=58, dur=1.1, tr=0.25):
     t = np.arange(int(SR * dur)) / SR; return np.sin(2 * np.pi * (f * t + 26 * (1 - np.exp(-t * 20)) / 20)) * np.exp(-t * 4.6) * .8 + band(len(t), 800, 7000) * np.exp(-t * 70) * tr
 def fold():  # the slide of the crease, then its crisp edge
     n = int(SR * .5); t = np.arange(n) / SR; c = .4; s = band(n, 1500, 7500) * np.exp(-((t - c + .13) / .1) ** 2) * (.7 + .3 * np.sign(np.sin(2 * np.pi * 47 * t + 3 * np.sin(31 * t)))) * .35
@@ -26,9 +26,9 @@ add(24.45, band(int(SR * .25), 700, 5000) * np.exp(-np.arange(int(SR * .25)) / S
 with wave.open(f'{H}/work/fx.wav', 'wb') as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(fx, -1, 1) * 32767).astype('<i2').tobytes())
 parts = sorted(glob.glob(f'{H}/_part_*.mp4')); open(f'{H}/parts.txt', 'w').write(''.join(f"file '{os.path.basename(p)}'\n" for p in parts))
-fc = ('[1:a]atrim=0.12:32.12,asetpts=PTS-STARTPTS,volume=\'if(lt(t,8),0.62,if(lt(t,12),0.8,1))\':eval=frame,afade=t=in:d=.25,afade=t=out:st=29.9:d=2.1[m];'
-      '[2:a]asplit=3[a1][a2][a3];[a1]atrim=.35:4.95,asetpts=PTS-STARTPTS[x1];[a2]atrim=4.95:9.96,asetpts=PTS-STARTPTS,atempo=1.47,afade=t=out:st=3:d=.45[x2];[a3]anullsink;[x1][x2]concat=n=2:v=0:a=1,volume=1.5,apad[g1];'
-      '[3:a]asplit=2[b1][b2];[b1]atrim=.35:4.35,asetpts=PTS-STARTPTS,afade=t=in:d=.1,afade=t=out:st=3.6:d=.4,adelay=18000|18000[y1];[b2]atrim=5.3:9.3,asetpts=PTS-STARTPTS,afade=t=in:d=.2,afade=t=out:st=3.5:d=.5,adelay=22000|22000[y2];[y1][y2]amix=inputs=2:normalize=0,volume=.6,apad[g2];'
-      '[4:a]volume=.9[f];[m][g1][g2][f]amix=inputs=4:normalize=0:duration=shortest,atrim=0:32,loudnorm=I=-14:TP=-2:LRA=14,aresample=192000,alimiter=limit=0.8:level=false,aresample=48000[a]')
+fc = ('[1:a]atrim=0.12:32.12,asetpts=PTS-STARTPTS,volume=\'if(lt(t,8),0.62,if(lt(t,12),0.8,1))\':eval=frame,afade=t=in:d=0.25,afade=t=out:st=29.9:d=2.1[m];'
+      '[2:a]asplit=3[a1][a2][a3];[a1]atrim=0.35:4.95,asetpts=PTS-STARTPTS[x1];[a2]atrim=4.95:9.96,asetpts=PTS-STARTPTS,atempo=1.47,afade=t=out:st=3:d=0.45[x2];[a3]anullsink;[x1][x2]concat=n=2:v=0:a=1,volume=1.5,apad[g1];'
+      '[3:a]asplit=2[b1][b2];[b1]atrim=0.35:4.35,asetpts=PTS-STARTPTS,afade=t=in:d=0.1,afade=t=out:st=3.6:d=0.4,adelay=18000|18000[y1];[b2]atrim=5.3:9.3,asetpts=PTS-STARTPTS,afade=t=in:d=0.2,afade=t=out:st=3.5:d=0.5,adelay=22000|22000[y2];[y1][y2]amix=inputs=2:normalize=0,volume=0.6,apad[g2];'
+      '[4:a]volume=0.9[f];[m][g1][g2][f]amix=inputs=4:normalize=0:duration=shortest,atrim=0:32,loudnorm=I=-15:TP=-2:LRA=14,aresample=192000,alimiter=limit=0.8:level=false,aresample=48000[a]')
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', f'{H}/parts.txt', '-i', f'{H}/src/m33.mp3', '-i', f'{H}/src/g1.mp4', '-i', f'{H}/src/g2.mp4', '-i', f'{H}/work/fx.wav', '-filter_complex', fc,
     '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', '-t', str(D), '-movflags', '+faststart', f'{H}/SayTamm_PaperPlane_2027_AR_9x16.mp4'], check=True)

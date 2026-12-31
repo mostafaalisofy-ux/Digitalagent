@@ -22,3 +22,12 @@ Sources in `handover/launch-film/paperplane/src/`: `g1.mp4`, `g2.mp4`, `m33.mp3`
 4. `python3 film/paperplane/mix.py`
 
 Output: `handover/launch-film/paperplane/`. Not published; the owner approves.
+
+## TikTok caption (draft, 31 December 2026)
+
+كل يناير نفس الأمنية: «السنة دي هنبيع أكتر». بس الأمنية مش خطة تسويق.
+لو عايز تزود مبيعاتك في 2027، ابدأ بأربع حاجات: هدف واضح، جمهور محدد، عرض يتفهم، ورقم تقيسه.
+هدفك إيه في 2027؟ اكتبه في كومنت بالرقم.
+#تسويق #تسويق_الكتروني #خطة_تسويقية #بيزنس #2027
+
+Keywords: Google Ads volumes for Egypt (DataForSEO) and the wording of high-view TikTok videos; TikTok's own search volumes were not available.
