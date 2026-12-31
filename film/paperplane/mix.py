@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Sound: Mixkit «Motivating Mornings» (33, Stock Music Free License, 120 bpm; its drop at 12.12 s falls on the launch at 12.0), the room and
 paper sound of the Gemini clips following the same time map as the picture, and synthesised folds, whooshes and hits. -14 LUFS, then joins the parts."""
-import glob, os, subprocess, wave
+import glob, os, subprocess, sys, wave
 import numpy as np
 H = os.path.abspath(os.path.join(os.path.dirname(__file__), '../../handover/launch-film/paperplane')); SR = 48000; D = 32.0; rng = np.random.default_rng(27); fx = np.zeros((int(SR * (D + 2)), 2))
 def add(t, a, g=1., pan=0.):
@@ -25,10 +25,11 @@ for t in (22, 26): add(t - .33, whoosh(.6, 250, 3200, .55), .62)
 add(24.45, band(int(SR * .25), 700, 5000) * np.exp(-np.arange(int(SR * .25)) / SR * 30), .2); add(26.3, whoosh(.78, 400, 3800, .88), .75); add(27, hit(55, 1.6, .5), .95); add(28.0, hit(80, .5, .1), .3); add(28.22, hit(70, .6, .1), .4)
 with wave.open(f'{H}/work/fx.wav', 'wb') as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(fx, -1, 1) * 32767).astype('<i2').tobytes())
-parts = sorted(glob.glob(f'{H}/_part_*.mp4')); open(f'{H}/parts.txt', 'w').write(''.join(f"file '{os.path.basename(p)}'\n" for p in parts))
+TAG = '45' if '--feed' in sys.argv else ''  # the 4:5 cut
+parts = sorted(glob.glob(f'{H}/_part{TAG}_*.mp4')); open(f'{H}/parts.txt', 'w').write(''.join(f"file '{os.path.basename(p)}'\n" for p in parts))
 fc = ('[1:a]atrim=0.12:32.12,asetpts=PTS-STARTPTS,volume=\'if(lt(t,8),0.62,if(lt(t,12),0.8,1))\':eval=frame,afade=t=in:d=0.25,afade=t=out:st=29.9:d=2.1[m];'
       '[2:a]asplit=3[a1][a2][a3];[a1]atrim=0.35:4.95,asetpts=PTS-STARTPTS[x1];[a2]atrim=4.95:9.96,asetpts=PTS-STARTPTS,atempo=1.47,afade=t=out:st=3:d=0.45[x2];[a3]anullsink;[x1][x2]concat=n=2:v=0:a=1,volume=1.5,apad[g1];'
       '[3:a]asplit=2[b1][b2];[b1]atrim=0.35:4.35,asetpts=PTS-STARTPTS,afade=t=in:d=0.1,afade=t=out:st=3.6:d=0.4,adelay=18000|18000[y1];[b2]atrim=5.3:9.3,asetpts=PTS-STARTPTS,afade=t=in:d=0.2,afade=t=out:st=3.5:d=0.5,adelay=22000|22000[y2];[y1][y2]amix=inputs=2:normalize=0,volume=0.6,apad[g2];'
       '[4:a]volume=0.9[f];[m][g1][g2][f]amix=inputs=4:normalize=0:duration=shortest,atrim=0:32,loudnorm=I=-15:TP=-2:LRA=14,aresample=192000,alimiter=limit=0.8:level=false,aresample=48000[a]')
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', f'{H}/parts.txt', '-i', f'{H}/src/m33.mp3', '-i', f'{H}/src/g1.mp4', '-i', f'{H}/src/g2.mp4', '-i', f'{H}/work/fx.wav', '-filter_complex', fc,
-    '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', '-t', str(D), '-movflags', '+faststart', f'{H}/SayTamm_PaperPlane_2027_AR_9x16.mp4'], check=True)
+    '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', '-t', str(D), '-movflags', '+faststart', f'{H}/SayTamm_PaperPlane_2027_AR_{"4x5" if TAG else "9x16"}.mp4'], check=True)

@@ -21,6 +21,8 @@ Sources in `handover/launch-film/paperplane/src/`: `g1.mp4`, `g2.mp4`, `m33.mp3`
 3. `MODS=… node film/paperplane/render.mjs --part k --parts 4` for k = 0..3 (`--frames 8.6,12` for spot frames)
 4. `python3 film/paperplane/mix.py`
 
+Instagram feed cut (4:5, 1080×1350): the same steps 3 and 4 with `--feed`. The picture is a moving window over the 9:16 frame; type, sheet, logo and Tamm have their own 4:5 positions (`L(tall, feed)` in `film.js`).
+
 Output: `handover/launch-film/paperplane/`. Not published; the owner approves.
 
 ## TikTok caption (draft, 31 December 2026)
