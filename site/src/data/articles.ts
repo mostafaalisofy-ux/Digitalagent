@@ -21,7 +21,7 @@ export interface Article {
 const BASE: Article[] = [
   {
     slug: 'how-to-choose-a-digital-marketing-agency',
-    published: '2026-12-03', updated: '2026-12-03',
+    published: '2026-12-22', updated: '2026-12-22',
     topic: { en: 'Choosing an agency', ar: 'اختيار الوكالة' },
     title: { en: 'How to Choose a Digital Marketing Agency: 10 Questions | SayTamm', ar: 'كيف تختار شركة تسويق إلكتروني؟ 10 أسئلة قبل التوقيع | قول تم' },
     desc: { en: 'Ten questions to ask a digital marketing agency in Saudi Arabia or Egypt before you sign: goals, measurement, account ownership, content and reporting.', ar: 'عشرة أسئلة تسألها لأي شركة تسويق إلكتروني في السعودية أو مصر قبل التوقيع: الهدف، والقياس، وملكية الحسابات، والمحتوى العربي، والتقارير، والعقد.' },
@@ -84,7 +84,7 @@ const BASE: Article[] = [
   },
   {
     slug: 'what-is-roas',
-    published: '2026-12-03', updated: '2026-12-03',
+    published: '2026-12-22', updated: '2026-12-22',
     topic: { en: 'Measurement', ar: 'القياس' },
     title: { en: 'ROAS: How to Calculate It and Why It Is Not Profit | SayTamm', ar: 'ما هو ROAS وكيف تحسبه؟ ولماذا ليس ربحاً | قول تم' },
     desc: { en: 'ROAS is revenue divided by ad spend. How to calculate it, a worked example, break-even ROAS, and why a high ROAS can still lose money.', ar: 'العائد على الإنفاق الإعلاني هو الإيراد مقسوماً على الإنفاق الإعلاني. طريقة حسابه بمثال، وعائد التعادل، ولماذا قد يخسر عائد مرتفع المال.' },
@@ -127,7 +127,7 @@ const BASE: Article[] = [
   },
   {
     slug: 'what-is-performance-marketing',
-    published: '2026-12-03', updated: '2026-12-03',
+    published: '2026-12-22', updated: '2026-12-22',
     topic: { en: 'Paid media', ar: 'الإعلانات' },
     title: { en: 'What Is Performance Marketing? A Practical Guide | SayTamm', ar: 'ما هو التسويق بالأداء؟ دليل للعلامات في السعودية ومصر | قول تم' },
     desc: { en: 'Performance marketing is advertising managed against a business result. How it works, which platforms it uses in Saudi Arabia and Egypt, and how to judge it.', ar: 'التسويق بالأداء هو إعلانات تُدار وفق نتيجة تجارية. كيف يعمل، وأي المنصات يستخدم في السعودية ومصر، وكيف تحكم عليه.' },
@@ -168,7 +168,7 @@ const BASE: Article[] = [
   },
   {
     slug: 'why-ad-platforms-and-your-store-disagree',
-    published: '2026-12-03', updated: '2026-12-03',
+    published: '2026-12-22', updated: '2026-12-22',
     topic: { en: 'Measurement', ar: 'القياس' },
     title: { en: 'Why Ad Platforms Report More Sales Than Your Store | SayTamm', ar: 'لماذا تُظهر منصات الإعلانات مبيعات أكثر مما سجله متجرك؟ | قول تم' },
     desc: { en: 'Ad platforms each claim the same sale. Why platform figures and store figures differ, and how to read them together before you move budget.', ar: 'كل منصة إعلانية تنسب البيعة نفسها لنفسها. لماذا تختلف أرقام المنصات عن أرقام المتجر، وكيف تقرؤها معاً قبل تحريك الميزانية.' },
@@ -205,7 +205,7 @@ const BASE: Article[] = [
   },
   {
     slug: 'how-to-appear-in-chatgpt-and-ai-answers',
-    published: '2026-12-03', updated: '2026-12-03',
+    published: '2026-12-22', updated: '2026-12-22',
     topic: { en: 'Search and AI', ar: 'البحث والذكاء الاصطناعي' },
     title: { en: 'How to Appear in ChatGPT and AI Answers: a GEO Guide | SayTamm', ar: 'كيف تظهر في إجابات ChatGPT والذكاء الاصطناعي؟ دليل GEO | قول تم' },
     desc: { en: 'Generative engine optimisation (GEO) in plain words: what makes AI assistants understand, trust and cite a brand, and what businesses in the region can do.', ar: 'تحسين الظهور في محركات الذكاء الاصطناعي GEO ببساطة: ما الذي يجعل هذه الأدوات تفهم العلامة وتثق بها وتستشهد بها، وخطوات عملية للشركات في السعودية ومصر.' },
@@ -262,7 +262,7 @@ const BASE: Article[] = [
   },
   {
     slug: 'ramadan-marketing-plan',
-    published: '2026-12-03', updated: '2026-12-03',
+    published: '2026-12-22', updated: '2026-12-22',
     topic: { en: 'Seasons', ar: 'المواسم' },
     title: { en: 'Ramadan Marketing Plan: What to Prepare and When | SayTamm', ar: 'خطة تسويق رمضان: ماذا تجهّز ومتى؟ (السعودية ومصر) | قول تم' },
     desc: { en: 'A practical Ramadan marketing plan for brands in Saudi Arabia and Egypt: when to start, what to prepare, how content and ads change, and how to measure it.', ar: 'خطة عملية لتسويق رمضان للعلامات في السعودية ومصر: متى تبدأ، وماذا تجهّز، وكيف يتغير المحتوى والإعلانات خلال الشهر، وكيف تقيس النتائج.' },

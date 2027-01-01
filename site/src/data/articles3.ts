@@ -2,12 +2,13 @@
 // actually type, for each service area. Regulatory statements come only from the regulator's own page (see `sources`) and say that
 // they are general information, not legal advice. No prices, no market statistics.
 import type { Article } from './articles';
-const D = '2026-12-03';
+const D = '2026-12-03'; // the day the sources were read
+const LIVE = '2026-12-22'; // the day the site went live: published and updated dates
 
 export const BATCH3: Article[] = [
   {
     slug: 'what-is-digital-marketing',
-    published: D, updated: D,
+    published: LIVE, updated: LIVE,
     topic: { en: 'Basics', ar: 'أساسيات' },
     title: { en: 'What Is Digital Marketing? A Practical Guide | SayTamm', ar: 'ما هو التسويق الرقمي؟ دليل عملي للشركات في السعودية ومصر | قول تم' },
     desc: { en: 'Digital marketing in plain words: the channels, how it differs from traditional marketing, how to start, what it costs to run and the mistakes to avoid.', ar: 'التسويق الرقمي بكلمات بسيطة: قنواته، والفرق بينه وبين التسويق التقليدي، وكيف تبدأ، ومما تتكون تكلفته، والأخطاء التي يجب تجنبها.' },
@@ -46,7 +47,7 @@ export const BATCH3: Article[] = [
   },
   {
     slug: 'facebook-instagram-sponsored-ads',
-    published: D, updated: D,
+    published: LIVE, updated: LIVE,
     topic: { en: 'Paid media', ar: 'الإعلانات' },
     title: { en: 'How to Run Sponsored Ads on Facebook and Instagram | SayTamm', ar: 'كيف تعمل إعلان ممول على فيسبوك وإنستغرام؟ خطوة بخطوة | قول تم' },
     desc: { en: 'How to create sponsored ads on Facebook and Instagram in Meta Ads Manager: account set-up, the pixel, objective, audiences, creative and reading results.', ar: 'كيف تنشئ إعلاناً ممولاً على فيسبوك وإنستغرام من مدير إعلانات ميتا: إعداد الحساب، والبكسل، واختيار الهدف، والجمهور، والمحتوى، وقراءة النتائج.' },
@@ -83,7 +84,7 @@ export const BATCH3: Article[] = [
   },
   {
     slug: 'google-ads-for-beginners',
-    published: D, updated: D,
+    published: LIVE, updated: LIVE,
     topic: { en: 'Paid media', ar: 'الإعلانات' },
     title: { en: 'Google Ads for Beginners: Start Without Wasted Budget | SayTamm', ar: 'إعلانات جوجل للمبتدئين: كيف تبدأ دون إهدار الميزانية؟ | قول تم' },
     desc: { en: 'How Google Ads works, which campaign type to start with, Arabic keyword tips, match types and conversion tracking, explained simply.', ar: 'كيف تعمل إعلانات جوجل، وبأي نوع حملة تبدأ، ونصائح الكلمات المفتاحية العربية، وأنواع المطابقة، وتتبع التحويلات، بشرح بسيط.' },
@@ -120,7 +121,7 @@ export const BATCH3: Article[] = [
   },
   {
     slug: 'marketing-salla-zid-store',
-    published: D, updated: D,
+    published: LIVE, updated: LIVE,
     topic: { en: 'E-commerce', ar: 'التجارة الإلكترونية' },
     title: { en: 'How to Market a Salla or Zid Store and Increase Sales | SayTamm', ar: 'كيف تسوّق متجرك على سلة أو زد وتزيد مبيعاته؟ | قول تم' },
     desc: { en: 'A practical marketing plan for online stores on Salla or Zid in Saudi Arabia: product pages, tracking, ads, abandoned carts, WhatsApp and SEO.', ar: 'خطة تسويق عملية للمتاجر على سلة أو زد في السعودية: صفحات المنتجات، والقياس، والإعلانات، والسلات المتروكة، وواتساب، وتحسين محركات البحث.' },
@@ -159,7 +160,7 @@ export const BATCH3: Article[] = [
   },
   {
     slug: 'increase-online-store-sales',
-    published: D, updated: D,
+    published: LIVE, updated: LIVE,
     topic: { en: 'E-commerce', ar: 'التجارة الإلكترونية' },
     title: { en: 'How to Increase Online Store Sales: 12 Practical Fixes | SayTamm', ar: 'كيف تزيد مبيعات متجرك الإلكتروني؟ 12 خطوة عملية | قول تم' },
     desc: { en: 'Twelve practical changes that increase online store sales in Saudi Arabia and Egypt: traffic, conversion rate, order value and repeat purchases.', ar: 'اثنتا عشرة خطوة عملية لزيادة مبيعات المتجر الإلكتروني في السعودية ومصر: الزيارات، ومعدل التحويل، وقيمة الطلب، وتكرار الشراء.' },
@@ -198,7 +199,7 @@ export const BATCH3: Article[] = [
   },
   {
     slug: 'restaurant-marketing',
-    published: D, updated: D,
+    published: LIVE, updated: LIVE,
     topic: { en: 'Sectors', ar: 'القطاعات' },
     title: { en: 'Restaurant Marketing: Ideas That Bring Orders | SayTamm', ar: 'تسويق المطاعم: أفكار تجلب الطلبات والزيارات | قول تم' },
     desc: { en: 'Restaurant and café marketing ideas that work in Saudi Arabia and Egypt: food video, maps, creators, delivery, offers by time of day and measuring what moves.', ar: 'أفكار تسويق للمطاعم والمقاهي تنجح في السعودية ومصر: فيديو الأكل، والخرائط، وصنّاع المحتوى، والتوصيل، والعروض حسب وقت اليوم، وقياس ما يتحرك.' },
@@ -235,7 +236,7 @@ export const BATCH3: Article[] = [
   },
   {
     slug: 'clinic-marketing',
-    published: D, updated: D,
+    published: LIVE, updated: LIVE,
     topic: { en: 'Sectors', ar: 'القطاعات' },
     title: { en: 'Clinic Marketing: Dental and Cosmetic Clinics | SayTamm', ar: 'تسويق العيادات: عيادات الأسنان والتجميل | قول تم' },
     desc: { en: 'How dental and cosmetic clinics can win bookings through search, maps, content and ads, while respecting health advertising rules and patient privacy.', ar: 'كيف تكسب عيادات الأسنان والتجميل حجوزات عبر البحث والخرائط والمحتوى والإعلانات، مع احترام ضوابط الإعلان الصحي وخصوصية المرضى.' },
@@ -272,7 +273,7 @@ export const BATCH3: Article[] = [
   },
   {
     slug: 'real-estate-marketing',
-    published: D, updated: D,
+    published: LIVE, updated: LIVE,
     topic: { en: 'Sectors', ar: 'القطاعات' },
     title: { en: 'Real Estate Marketing: How to Get Qualified Leads | SayTamm', ar: 'التسويق العقاري: كيف تجلب عملاء مؤهلين؟ | قول تم' },
     desc: { en: 'How developers and brokers in Saudi Arabia and Egypt get qualified property leads: project pages, lead forms, fast follow-up and the Saudi ad licence.', ar: 'كيف يحصل المطورون والوسطاء في السعودية ومصر على عملاء عقاريين مؤهلين: صفحات المشاريع، ونماذج العملاء، والمتابعة السريعة، وترخيص الإعلان العقاري في السعودية.' },
@@ -310,7 +311,7 @@ export const BATCH3: Article[] = [
   },
   {
     slug: 'whatsapp-business-for-sales',
-    published: D, updated: D,
+    published: LIVE, updated: LIVE,
     topic: { en: 'Sales', ar: 'المبيعات' },
     title: { en: 'WhatsApp Business for Sales: App or Platform (API)? | SayTamm', ar: 'واتساب بزنس للمبيعات: التطبيق أم المنصة؟ وكيف تبيع أكثر | قول تم' },
     desc: { en: 'How businesses in Saudi Arabia and Egypt sell on WhatsApp: the Business app versus the Business Platform (API), click-to-WhatsApp ads and measurement.', ar: 'كيف تبيع الأنشطة في السعودية ومصر عبر واتساب: تطبيق واتساب بزنس مقابل منصة الأعمال (API)، وإعلانات النقر إلى واتساب، والردود، والقياس.' },
@@ -347,7 +348,7 @@ export const BATCH3: Article[] = [
   },
   {
     slug: 'one-page-marketing-plan',
-    published: D, updated: D,
+    published: LIVE, updated: LIVE,
     topic: { en: 'Planning', ar: 'التخطيط' },
     title: { en: 'A Ready One-Page Marketing Plan (Template) | SayTamm', ar: 'خطة تسويقية جاهزة في صفحة واحدة (نموذج) | قول تم' },
     desc: { en: 'A one-page marketing plan template for a product, a restaurant or a company: objective, audience, offer, channels, budget split, calendar and KPIs.', ar: 'نموذج خطة تسويقية في صفحة واحدة لمنتج أو مطعم أو شركة: الهدف، والجمهور، والعرض، والقنوات، وتوزيع الميزانية، والتقويم، ومؤشرات الأداء.' },
@@ -384,7 +385,7 @@ export const BATCH3: Article[] = [
   },
   {
     slug: 'white-friday-black-friday-plan',
-    published: D, updated: D,
+    published: LIVE, updated: LIVE,
     topic: { en: 'Seasons', ar: 'المواسم' },
     title: { en: 'White Friday & Black Friday Plan for Online Stores | SayTamm', ar: 'خطة الجمعة البيضاء والبلاك فرايداي للمتاجر | قول تم' },
     desc: { en: 'When White Friday falls, what to prepare, how to run ads and messages through the week, and how to avoid offers that hurt margin or trust.', ar: 'متى تكون الجمعة البيضاء، وماذا تجهّز، وكيف تدير الإعلانات والرسائل خلال الأسبوع، وكيف تتجنب العروض التي تضر بالهامش أو الثقة.' },
@@ -421,7 +422,7 @@ export const BATCH3: Article[] = [
   },
   {
     slug: 'mawthooq-licence-influencer-campaigns',
-    published: D, updated: D,
+    published: LIVE, updated: LIVE,
     topic: { en: 'Creators', ar: 'صنّاع المحتوى' },
     title: { en: 'Mawthooq Licence: A Guide for Saudi Influencer Ads | SayTamm', ar: 'ترخيص موثوق: ما تحتاج معرفته قبل حملة مؤثرين في السعودية | قول تم' },
     desc: { en: 'What the Mawthooq licence is, who issues it, and the checks a brand should run before paying a creator to advertise in Saudi Arabia.', ar: 'ما هو ترخيص موثوق، ومن يصدره، وما الذي يجب أن تتحقق منه العلامة قبل الدفع لصانع محتوى ليعلن عنها في السعودية.' },
@@ -462,7 +463,7 @@ export const BATCH3: Article[] = [
   },
   {
     slug: 'ai-content-writing-arabic',
-    published: D, updated: D,
+    published: LIVE, updated: LIVE,
     topic: { en: 'Content', ar: 'المحتوى' },
     title: { en: 'Arabic Content Writing with AI: When It Helps or Hurts | SayTamm', ar: 'الكتابة بالذكاء الاصطناعي بالعربي: متى تفيد ومتى تضر؟ | قول تم' },
     desc: { en: 'How to use AI for Arabic marketing content without sounding translated or generic: what to delegate, what to keep human, and how to check facts.', ar: 'كيف تستخدم الذكاء الاصطناعي في المحتوى التسويقي العربي دون أن يبدو مترجماً أو عاماً: ماذا تفوّض، وماذا تُبقي للإنسان، وكيف تتحقق من المعلومات.' },
@@ -499,7 +500,7 @@ export const BATCH3: Article[] = [
   },
   {
     slug: 'social-media-management-what-to-expect',
-    published: D, updated: D,
+    published: LIVE, updated: LIVE,
     topic: { en: 'Social media', ar: 'السوشيال ميديا' },
     title: { en: 'Social Media Management: What It Includes | SayTamm', ar: 'إدارة حسابات السوشيال ميديا: ماذا تشمل وكيف تقيّمها؟ | قول تم' },
     desc: { en: 'What social media account management should include, the deliverables to expect each month, red flags, and how to measure it in Saudi Arabia and Egypt.', ar: 'ماذا يجب أن تشمل إدارة حسابات التواصل الاجتماعي، والمخرجات المتوقعة كل شهر، وعلامات التحذير، وكيف تقيسها في السعودية ومصر.' },
@@ -536,7 +537,7 @@ export const BATCH3: Article[] = [
   },
   {
     slug: 'seo-for-online-stores',
-    published: D, updated: D,
+    published: LIVE, updated: LIVE,
     topic: { en: 'Search and AI', ar: 'البحث والذكاء الاصطناعي' },
     title: { en: 'SEO for Online Stores in Arabic: a Practical Checklist | SayTamm', ar: 'تحسين محركات البحث للمتاجر الإلكترونية: قائمة عملية | قول تم' },
     desc: { en: 'How to make an online store rank on Google in Arabic and English: product and category pages, titles, unique descriptions, structured data and speed.', ar: 'كيف يظهر متجرك الإلكتروني في جوجل بالعربية والإنجليزية: صفحات المنتجات والأقسام، والعناوين، والأوصاف الأصلية، والبيانات المنظمة، والسرعة، والروابط الداخلية.' },

@@ -76,6 +76,10 @@ const T = lang === 'ar' ? {
   .bfilm__card figcaption p { grid-column: 1 / -1; color: var(--text-muted); font-size: var(--fs-small); max-width: 52ch; }
   @media (max-width: 767px) {
     .bfilm__grid { grid-template-columns: 1fr; gap: var(--s-7); }
-    .bfilm__film { clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 0 100%); border-radius: 12px; }
+    /* the film is too small to carry the button, so it sits under the picture instead of covering it */
+    .bfilm__film { aspect-ratio: auto; background: none; overflow: visible; clip-path: none; border-radius: 0; }
+    .bfilm__film video { height: auto; aspect-ratio: 16 / 9; background: #000; border-radius: 12px;
+      clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 0 100%); }
+    .bfilm__sound { position: static; margin-top: var(--s-4); }
   }
 </style>

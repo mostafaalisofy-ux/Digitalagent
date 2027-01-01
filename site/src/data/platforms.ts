@@ -323,7 +323,7 @@ export const PLATFORMS: Platform[] = [
         { h: 'Fix what Meta sees', p: 'Pixel and Conversions API, duplicate events removed, and purchase values matching the store. Automated campaigns can only be as good as this data.' },
         { h: 'Pick the goal you will be judged by', p: 'A campaign asked for messages brings messages, and one asked for engagement brings likes. If the target is orders, that is what we ask for from day one.' },
         { h: 'Test on a small budget', p: 'Different offers and formats run side by side: a customer’s words, a product close-up, a price comparison. Budget rises only for what brought orders.' },
-        { h: 'Scale in steps', p: 'We raise budget gradually and watch cost per order at each step. If it rises faster than sales, we return to new creative instead of pushing harder.' },
+        { h: 'Scale gradually', p: 'We raise budget a little at a time and watch cost per order after each increase. If it rises faster than sales, we return to new creative instead of pushing harder.' },
       ],
       ar: [
         { h: 'نصلح ما تراه ميتا', p: 'البكسل وواجهة التحويلات، بلا أحداث مكررة، وبقيم شراء تطابق المتجر. الحملات الآلية لا تكون أفضل من هذه البيانات.' },

@@ -1,12 +1,13 @@
 // Insights, batch 2 (2026-12-03, D-032): the next six articles from the calendar in docs/SEO_GEO_PLAN.md. Platform figures and dates
 // come only from the platform's or the government's own published pages, listed in `sources` with the date they were read.
 import type { Article } from './articles';
-const READ = '2026-12-03';
+const READ = '2026-12-03'; // the day the sources were read
+const LIVE = '2026-12-22'; // the day the site went live: published and updated dates
 
 export const BATCH2: Article[] = [
   {
     slug: 'snapchat-ads-cost-saudi-arabia',
-    published: READ, updated: READ,
+    published: LIVE, updated: LIVE,
     topic: { en: 'Paid media', ar: 'الإعلانات' },
     title: { en: 'Snapchat Ads Cost in Saudi Arabia: What You Pay For | SayTamm', ar: 'كم تكلفة إعلانات سناب شات في السعودية؟ وعلى ماذا تدفع | قول تم' },
     desc: { en: 'Snapchat’s own minimum and recommended daily budgets, what else a Snapchat campaign costs, and how to set a budget from the result you need.', ar: 'الحد الأدنى والميزانية اليومية التي توصي بها سناب شات نفسها، وما الذي تشمله تكلفة الحملة غير الإعلان، وكيف تحدد ميزانيتك من النتيجة التي تريدها.' },
@@ -49,7 +50,7 @@ export const BATCH2: Article[] = [
   },
   {
     slug: 'tiktok-ads-for-online-stores',
-    published: READ, updated: READ,
+    published: LIVE, updated: LIVE,
     topic: { en: 'Paid media', ar: 'الإعلانات' },
     title: { en: 'TikTok Ads for Online Stores: How to Start Right | SayTamm', ar: 'إعلانات تيك توك للمتاجر الإلكترونية: كيف تبدأ صح؟ | قول تم' },
     desc: { en: 'How to run a TikTok ad campaign for an online store in Saudi Arabia or Egypt: TikTok’s minimum budgets, tracking, creative that fits the feed and how to test.', ar: 'كيف تطلق حملة إعلانات تيك توك لمتجر إلكتروني في السعودية أو مصر: الحد الأدنى لميزانيات تيك توك، والقياس، والمحتوى المناسب للمنصة، وطريقة الاختبار.' },
@@ -91,7 +92,7 @@ export const BATCH2: Article[] = [
   },
   {
     slug: 'founding-day-marketing-plan',
-    published: READ, updated: READ,
+    published: LIVE, updated: LIVE,
     topic: { en: 'Seasons', ar: 'المواسم' },
     title: { en: 'Saudi Founding Day Marketing Plan (22 February) | SayTamm', ar: 'خطة تسويق يوم التأسيس السعودي (22 فبراير) | قول تم' },
     desc: { en: 'How brands can plan Founding Day campaigns in Saudi Arabia: the date, a timeline, content that respects the occasion, and offers that fit.', ar: 'كيف تخطط العلامات لحملات يوم التأسيس في السعودية: التاريخ، والجدول الزمني، ومحتوى يحترم المناسبة، والعروض المناسبة لها.' },
@@ -131,7 +132,7 @@ export const BATCH2: Article[] = [
   },
   {
     slug: 'landing-page-that-converts',
-    published: READ, updated: READ,
+    published: LIVE, updated: LIVE,
     topic: { en: 'Websites', ar: 'المواقع' },
     title: { en: 'How to Build a Landing Page That Sells: a Checklist | SayTamm', ar: 'كيف تبني صفحة هبوط تبيع؟ قائمة تحقق عملية | قول تم' },
     desc: { en: 'A practical checklist for landing pages that turn ad clicks into orders and leads: one offer, one action, speed, proof, Arabic and English, and tracking.', ar: 'قائمة تحقق عملية لصفحات هبوط تحوّل نقرات الإعلانات إلى طلبات وعملاء: عرض واحد، وفعل واحد، وسرعة، ودليل، وعربي وإنجليزي، وقياس.' },
@@ -168,7 +169,7 @@ export const BATCH2: Article[] = [
   },
   {
     slug: 'how-to-write-a-marketing-brief',
-    published: READ, updated: READ,
+    published: LIVE, updated: LIVE,
     topic: { en: 'Working with an agency', ar: 'العمل مع وكالة' },
     title: { en: 'How to Write a Marketing Brief (with a Template) | SayTamm', ar: 'كيف تكتب بريف تسويقي لوكالة؟ (مع نموذج جاهز) | قول تم' },
     desc: { en: 'What a good marketing brief includes, a one-page template you can copy, and the mistakes that make agencies guess.', ar: 'ماذا يتضمن البريف التسويقي الجيد، ونموذج من صفحة واحدة يمكنك نسخه، والأخطاء التي تجعل الوكالة تخمّن.' },
@@ -205,7 +206,7 @@ export const BATCH2: Article[] = [
   },
   {
     slug: 'cac-vs-ltv',
-    published: READ, updated: READ,
+    published: LIVE, updated: LIVE,
     topic: { en: 'Measurement', ar: 'القياس' },
     title: { en: 'CAC vs LTV: How Much Can You Pay for a Customer? | SayTamm', ar: 'تكلفة اكتساب العميل مقابل قيمته: كم تدفع لتكسب عميلاً؟ | قول تم' },
     desc: { en: 'Customer acquisition cost (CAC) and lifetime value (LTV) explained with a worked example, and how to use them to set ad budgets.', ar: 'شرح تكلفة اكتساب العميل CAC والقيمة الدائمة للعميل LTV بمثال محسوب، وكيف تستخدمهما لتحديد ميزانية الإعلانات.' },
