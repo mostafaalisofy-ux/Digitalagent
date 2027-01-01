@@ -20,7 +20,7 @@ export const SITE = {
   legalReviewed: true,
   /** Official accounts (owner, 2026-12-22, D-053; YouTube 2026-12-24, D-067). Footer links + Organization `sameAs`. */
   social: [
-    { label: 'Instagram', href: 'https://www.instagram.com/tammagency/' },
+    { label: 'Instagram', href: 'https://www.instagram.com/saytammagency/' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/company/saytamm' },
     { label: 'Facebook', href: 'https://www.facebook.com/saytammagency/' },
     { label: 'TikTok', href: 'https://www.tiktok.com/@say.tamm' },
