@@ -36,3 +36,33 @@ Mixkit «Aerobic Fashion» (129, Mixkit Stock Music Free License, 120 bpm), cut 
 ## Rules kept
 
 Logo geometry from `brand/production/logo/SayTamm_Symbol_Signature_White-Purple.svg`: the blade only slides on its axis, and the last frames are the flat original. The 3D depth is there only while the camera turns. Palette only, no glow, no particles. Client pieces are never cropped inside their card; at the end of "Launch it." the camera passes them. Satoshi for English, Cairo for Arabic. No claims, no numbers.
+
+## Captions
+
+Arabic (TikTok, Reels, Facebook):
+
+```
+موشن جرافيك في 25 ثانية، والبطل نقطة واحدة.
+
+امشي ورا النقطة البنفسجي من أول ثانية: هتعدّي على حروف بتتشكّل، وقطع بتتجمّع، وأعمال من شغل فريقنا، وكلمة بقت رسم بياني. وفي الآخر هتعرف كانت رايحة فين.
+
+النقطة بقت إيه في الآخر؟ اكتبها في كومنت 👇
+
+قولها… تمّت.
+قول تم، وكالة تسويق رقمي وأداء.
+
+#موشن_جرافيك #motiongraphics #جرافيك_ديزاين #تسويق #قول_تم
+```
+
+English (LinkedIn, YouTube):
+
+```
+Follow the purple full stop.
+
+In 25 seconds it watches "Shape it" take shape, "Build it" come together from loose pieces, and "Measure it" turn its own letters into a chart. Then it shows you where it was heading all along.
+
+Say it. Tamm it.
+SayTamm, a digital marketing & performance agency.
+
+#MotionGraphics #MotionDesign #Branding
+```
