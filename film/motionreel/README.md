@@ -10,7 +10,7 @@
 | 2.5–6.5 | Shape it. | The stop drops and bounces; seven simple shapes pop, turn and become the letters. The flat picture turns out to be 3D: the letters extrude from the wall and the camera dives into the black face of the "h" |
 | 6.5–10.5 | Build it. | The letters, cut along 45° lines, float in depth. They only read from one point in space: the camera arcs to it and everything locks on the beat (an anamorphosis). The stop lands last |
 | 10.5–14.5 | Launch it. | Two counter-rotating rings of real client work (24 stills, 5 clips; whole pieces, own aspect) around the words, then a whip pan |
-| 14.5–18.5 | Measure it. | The letters are the bars of a chart. They bounce on the beat, then sort into a climb, and the stop draws the line over the tops. No numbers are shown or implied |
+| 14.5–18.5 | Measure it. | The letters are the bars of a chart. They bounce on the beat, then sort into a climb, the stop draws the line over the tops and the camera rushes after it. No numbers are shown or implied |
 | 18.5–20.5 | the wall | About 1,300 tiles flip in waves: «قولها.», Tamm (whole figure), then black with one purple dot |
 | 20.5–25.0 | Tamm it. | Half a beat of silence. The dot becomes the blade, draws back along its own 45° axis and locks; the T lights up from the blade. The camera settles to the exact original artwork, then tagline, descriptor and website |
 

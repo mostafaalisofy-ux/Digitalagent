@@ -59,7 +59,7 @@ add(18.5, hit(50, 1.0, .5), .85); add(19.0, thump(80), .5); add(19.75, thump(74)
 # 7 Tamm it: silence, a breath, the lock
 add(20.5, blip(440, .5), .16); add(20.5, whoosh(.5, 200, 1300, .8, -1), .3); add(20.86, whoosh(.16, 600, 6000, .9), .7)
 t = T(2.6); ch = sum(np.sin(2 * np.pi * f * t + i) * np.exp(-t * (1.5 + .25 * i)) for i, f in enumerate((146.8, 220, 293.7, 370, 440, 659.3))) * (1 - np.exp(-t * 400)); add(21, hit(44, 2.0, .7), 1.25); add(21, ch, .11); add(21, slice_(.9), .5); add(21, thump(60, .5), .7)
-add(21.9, whoosh(.6, 300, 2400, .5), .22); add(22.0, tick(1500), .26); add(22.0, thump(100), .34); add(22.5, tick(1900), .28); add(22.5, hit(62, .9, .2), .5); add(23.0, tick(2300), .16); add(23.22, tick(2500), .14)
+add(21.6, whoosh(.6, 300, 2400, .5), .22); add(22.0, tick(1500), .26); add(22.0, thump(100), .34); add(22.5, tick(1900), .28); add(22.5, hit(62, .9, .2), .5); add(23.0, tick(2300), .16); add(23.22, tick(2500), .14)
 # music
 mus = np.zeros((N, 2))
 def put(t, a, b, g=1., fi=.004, fo=.01):
