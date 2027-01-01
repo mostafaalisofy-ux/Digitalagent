@@ -1,0 +1,257 @@
+[
+ {
+  "slug": "fashion-beauty-scale",
+  "tier": 1,
+  "client": "Fashion & beauty e‑commerce brands",
+  "sector": "E-commerce · Fashion & beauty",
+  "market": "Egypt",
+  "period": "10 Mar – 30 May 2022",
+  "channels": [
+   "Meta"
+  ],
+  "services": [
+   "performance-marketing"
+  ],
+  "headline": "Two online stores grew purchase volume in a single quarter while keeping return on ad spend high.",
+  "context": "Two fashion and beauty brands selling through their own online stores in Egypt, with Meta as the paid channel for the campaign period.",
+  "objective": "Grow online purchase volume quickly for both stores without letting return on ad spend fall as budgets rose.",
+  "challenge": "Scaling spend quickly usually lowers the return on each additional pound. The plan had to grow volume without that drop.",
+  "strategy": "Concentrate budget on middle- and bottom-of-funnel audiences with purchase intent, and build creative to be tested rather than simply published.",
+  "execution": "Twelve Meta campaigns on the larger account. Budget was moved daily toward the ad sets producing purchases and away from those that were not.",
+  "outcome": "Account A returned 13.84× on EGP 535K of spend across 82 days; account B returned 8.91×.",
+  "kpis": [
+   {
+    "value": "13.84×",
+    "label": "ROAS · account A",
+    "accent": true
+   },
+   {
+    "value": "27,703",
+    "label": "Purchases · account A"
+   },
+   {
+    "value": "8.91×",
+    "label": "ROAS · account B"
+   },
+   {
+    "value": "6,930",
+    "label": "Purchases · account B"
+   }
+  ],
+  "bar": {
+   "spend": 534833,
+   "result": 7403781,
+   "unit": {
+    "en": "EGP",
+    "ar": "جنيه"
+   },
+   "spendLabel": {
+    "en": "Ad spend · A",
+    "ar": "الإنفاق · A"
+   },
+   "resultLabel": {
+    "en": "Purchase value · A",
+    "ar": "قيمة المشتريات · A"
+   }
+  },
+  "note": "ROAS and purchase value are Meta-attributed.",
+  "visual": {
+   "kind": "photo",
+   "caption": {
+    "en": "Product and lifestyle photography from the team’s fashion e-commerce work.",
+    "ar": "تصوير منتجات وأسلوب حياة من أعمال الفريق في تجارة الأزياء الإلكترونية."
+   },
+   "images": [
+    {
+     "src": "/work/fashion-01.webp",
+     "w": 641,
+     "h": 963,
+     "alt": {
+      "en": "Fashion campaign photography: model in a sports jacket outdoors",
+      "ar": "تصوير حملة أزياء: عارضة بسترة رياضية في الخارج"
+     }
+    },
+    {
+     "src": "/work/fashion-02.webp",
+     "w": 549,
+     "h": 824,
+     "alt": {
+      "en": "Product photography: lacing white sneakers at sunset",
+      "ar": "تصوير منتج: ربط حذاء رياضي أبيض وقت الغروب"
+     }
+    },
+    {
+     "src": "/work/fashion-03.webp",
+     "w": 548,
+     "h": 824,
+     "alt": {
+      "en": "Lifestyle photography: sportswear towel on a wooden chair",
+      "ar": "تصوير أسلوب حياة: منشفة رياضية على كرسي خشبي"
+     }
+    },
+    {
+     "src": "/work/fashion-04.webp",
+     "w": 549,
+     "h": 400,
+     "alt": {
+      "en": "Studio photography: model in a light-blue shirt and headscarf",
+      "ar": "تصوير استوديو: عارضة بقميص أزرق فاتح وحجاب"
+     }
+    },
+    {
+     "src": "/work/fashion-05.webp",
+     "w": 549,
+     "h": 381,
+     "alt": {
+      "en": "Product photography: running shoe mid-stride outdoors",
+      "ar": "تصوير منتج: حذاء جري أثناء الحركة في الخارج"
+     }
+    }
+   ]
+  },
+  "evidence": {
+   "source": {
+    "en": "Meta Ads Manager report in the campaign deck",
+    "ar": "تقرير Meta Ads Manager في ملف الحملة"
+   },
+   "status": "pending",
+   "measured": {
+    "en": "Return on ad spend = Meta-attributed purchase value ÷ ad spend, per ad account.",
+    "ar": "العائد على الإنفاق = قيمة المشتريات المنسوبة من Meta ÷ الإنفاق الإعلاني، لكل حساب."
+   },
+   "open": {
+    "en": "Original Ads Manager exports (the deck screenshots are not clean evidence); client approval to publish.",
+    "ar": "ملفات Ads Manager الأصلية (لقطات الشاشة في الملف ليست دليلاً كافياً)؛ وموافقة العميل على النشر."
+   }
+  }
+ },
+ {
+  "slug": "ks-furniture",
+  "tier": 1,
+  "client": "K.S Furniture",
+  "sector": "E-commerce · Furniture & décor",
+  "market": "Saudi Arabia",
+  "period": "Aug – early Oct 2024 · Saudi National Day",
+  "channels": [
+   "Google",
+   "Instagram",
+   "Snapchat"
+  ],
+  "services": [
+   "performance-marketing",
+   "digital-marketing-strategy"
+  ],
+  "headline": "A crowded national season, driven by product offers rather than deep discounts.",
+  "context": "A Saudi furniture and décor retailer selling online, going into Saudi National Day, one of the busiest and most discount-heavy retail periods of the year.",
+  "objective": "Raise return on ad spend from 4 to 7 over the National Day season, without relying on deep discounts.",
+  "challenge": "Competitors were running much larger discounts, and the plan ruled out both heavy discounting and influencers, keeping the budget for the ad platforms themselves.",
+  "strategy": "Win on product, not price: introduce new hero products, rearrange the online store around high-demand items, and pair high-value pieces with complementary lower-priced ones to raise basket value. Discounts stayed under 20%, and the budget was weighted 90/10 toward conversion over awareness.",
+  "execution": "Campaigns started in August, ahead of the season, across Google, Instagram and Snapchat, with targeted abandoned-cart retargeting. Daily monitoring and adjustments kept campaigns out of the learning phase through National Day and into early October.",
+  "outcome": "Return on ad spend rose from 4 to 10, against a target of 7. The store recorded SAR 1.09M in sales over the period from a SAR 100K media budget (Google 40K, Instagram 40K, Snapchat 20K): 507 orders, 15–20 a day, with 446 first-time customers.",
+  "kpis": [
+   {
+    "value": "4× → 10×",
+    "label": "ROAS, start → result (target 7×)",
+    "accent": true
+   },
+   {
+    "value": "507",
+    "label": "Orders"
+   },
+   {
+    "value": "15–20",
+    "label": "Orders a day"
+   },
+   {
+    "value": "446",
+    "label": "First-time customers"
+   }
+  ],
+  "bar": {
+   "spend": 100000,
+   "result": 1086534,
+   "unit": {
+    "en": "SAR",
+    "ar": "ريال"
+   },
+   "spendLabel": {
+    "en": "Media budget",
+    "ar": "الميزانية الإعلانية"
+   },
+   "resultLabel": {
+    "en": "Total store sales",
+    "ar": "إجمالي مبيعات المتجر"
+   }
+  },
+  "note": "Store sales are total sales for the period from the store platform, not only sales attributed to ads.",
+  "visual": null,
+  "evidence": {
+   "source": {
+    "en": "Agency case study, with the store platform’s sales dashboard for the period",
+    "ar": "دراسة حالة من الوكالة، مع لوحة مبيعات منصة المتجر للفترة"
+   },
+   "status": "pending",
+   "measured": {
+    "en": "ROAS as reported in the case study (4 at the start, 10 at the end, against a target of 7). Total store sales, orders and new customers from the store platform’s dashboard, set against the total media budget.",
+    "ar": "العائد كما ورد في دراسة الحالة (4 في البداية و10 في النهاية مقابل مستهدف 7). وإجمالي مبيعات المتجر والطلبات والعملاء الجدد من لوحة منصة المتجر، مقابل إجمالي الميزانية الإعلانية."
+   },
+   "open": {
+    "en": "Client approval to publish; the ad-platform export confirming ROAS; confirmation of the 2024 campaign year.",
+    "ar": "موافقة العميل على النشر؛ وملف المنصات الإعلانية الذي يؤكد العائد؛ وتأكيد أن الحملة كانت في 2024."
+   }
+  }
+ },
+ {
+  "slug": "electronics-q4",
+  "tier": 1,
+  "client": "Electronics e‑commerce brand",
+  "sector": "E-commerce · Electronics",
+  "market": "Egypt",
+  "period": "1 Oct 2021 – 18 Jan 2022",
+  "channels": [
+   "Meta"
+  ],
+  "services": [
+   "performance-marketing"
+  ],
+  "headline": "A high-ticket peak season built on purchase intent, not volume.",
+  "context": "An Egyptian online retailer of high-ticket electronics, going into the fourth-quarter peak season.",
+  "objective": "Grow high-value orders through the Q4 peak season.",
+  "challenge": "High-ticket products, a minimal budget and the busiest season of the year.",
+  "strategy": "Spend only where purchase intent was already visible: middle- and bottom-of-funnel audiences.",
+  "execution": "Meta campaigns focused on middle- and bottom-of-funnel audiences throughout the season.",
+  "outcome": "$897K in Meta-attributed purchase value from 747 orders, at $1,201 per order.",
+  "kpis": [
+   {
+    "value": "$897K",
+    "label": "Purchase value",
+    "accent": true
+   },
+   {
+    "value": "747",
+    "label": "Orders"
+   },
+   {
+    "value": "$1,201",
+    "label": "Average order value"
+   }
+  ],
+  "note": "Meta-attributed. The platform-reported ROAS for this period is not shown until it is confirmed from the original export.",
+  "visual": null,
+  "evidence": {
+   "source": {
+    "en": "Meta Ads Manager report in the campaign deck",
+    "ar": "تقرير Meta Ads Manager في ملف الحملة"
+   },
+   "status": "pending",
+   "measured": {
+    "en": "Meta-attributed purchase value and purchases; average order value = value ÷ purchases.",
+    "ar": "قيمة المشتريات وعددها كما تنسبها Meta؛ متوسط الطلب = القيمة ÷ عدد المشتريات."
+   },
+   "open": {
+    "en": "Original Ads Manager export; client approval.",
+    "ar": "ملف Ads Manager الأصلي؛ وموافقة العميل."
+   }
+  }
+ }
+]

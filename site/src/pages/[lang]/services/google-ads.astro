@@ -1,0 +1,8 @@
+---
+import PlatformPage from '../../../components/seo/PlatformPage.astro';
+import { staticLangPaths } from '../../../i18n/paths';
+import type { Lang } from '../../../config/site';
+export const getStaticPaths = staticLangPaths;
+const lang = Astro.params.lang as Lang;
+---
+<PlatformPage lang={lang} id="google-ads" />

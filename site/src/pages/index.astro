@@ -1,16 +1,16 @@
 ---
-// Root: send visitors to the English home without IP/language sniffing (SEO_STRATEGY.md).
-// x-default = /en/ (OQ-06 pending). A server-level 301 replaces this at deploy time.
+// Root: send visitors to the Arabic home without IP/language sniffing (SEO_STRATEGY.md). Arabic is the default language
+// (owner audit 2026-12-22, main market Saudi Arabia): x-default = /ar/. A server-level 301 (public/_redirects) does this at deploy.
 ---
 <!doctype html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="utf-8" />
   <title>SayTamm · قول تم</title>
   <meta name="robots" content="noindex" />
-  <link rel="canonical" href="https://www.saytamm.com/en/" />
-  <meta http-equiv="refresh" content="0; url=/en/" />
+  <link rel="canonical" href="https://www.saytamm.com/ar/" />
+  <meta http-equiv="refresh" content="0; url=/ar/" />
   <style>body{margin:0;background:#09090D;color:#F5F3FA;font:16px system-ui;display:grid;place-items:center;min-height:100vh}a{color:#A78BFA}</style>
 </head>
-<body><p><a href="/en/">SayTamm — English</a> · <a href="/ar/" lang="ar">قول تم — العربية</a></p></body>
+<body><p><a href="/ar/">قول تم — العربية</a> · <a href="/en/" lang="en">SayTamm — English</a></p></body>
 </html>

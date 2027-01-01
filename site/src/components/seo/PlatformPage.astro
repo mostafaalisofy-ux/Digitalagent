@@ -1,0 +1,193 @@
+---
+// Ad platform page (SEO, 2026-12-21): answer first, campaign types, when the platform fits and when it does not yet, how we run
+// it, what must be ready, the numbers that decide, cases that used the platform, FAQs and the official sources behind the facts.
+// Schema: Service (provider = the site Organization node), FAQPage and BreadcrumbList.
+import Base from '../../layouts/Base.astro';
+import Crumbs from './Crumbs.astro';
+import Faq from './Faq.astro';
+import PlatformLinks from './PlatformLinks.astro';
+import FinalCta from '../home/FinalCta.astro';
+import { getPlatform, PLATFORM_SERVICE, PLATFORM_HUB, SOURCES_READ } from '../../data/platforms';
+import { SERVICES } from '../../data/services';
+import { getArticle } from '../../data/articles';
+import { getCase, showFigures } from '../../data/cases';
+import { href, serviceHref, caseHref, articleHref } from '../../i18n/paths';
+import { t } from '../../i18n/ui';
+import type { Lang } from '../../config/site';
+import { ORG, abs, faqSchema, AREA } from '../../data/seo';
+interface Props { lang: Lang; id: string }
+const { lang, id } = Astro.props;
+const AR = lang === 'ar';
+const p = getPlatform(id)!;
+const svc = SERVICES.find((s) => s.id === PLATFORM_SERVICE)!;
+const paths = { en: serviceHref('en', id), ar: serviceHref('ar', id) };
+const cases = p.cases.map(getCase);
+const guides = p.guides.map((slug) => getArticle(slug)!);
+const read = new Date(SOURCES_READ).toLocaleDateString(AR ? 'ar-EG-u-nu-latn' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const L = AR ? {
+  inShort: 'باختصار', types: 'أنواع الحملات ومتى نستخدمها', when: 'هل هي المنصة المناسبة الآن؟', fit: 'ابدأ بها إذا', wait: 'انتظر أو ابدأ بغيرها إذا',
+  how: 'كيف ندير الحملات', need: 'ما نجهزه قبل الإطلاق', watch: 'الأرقام التي نبني عليها القرار', cases: 'من أعمال الفريق', read: 'اقرأ دراسة الحالة',
+  channels: 'القنوات', and: '، ', measured: 'طريقة القياس', guides: 'أدلة عن المنصة', all: 'كل المقالات', faq: 'أسئلة شائعة', other: 'منصات أخرى نديرها',
+  cta: 'ناقش حملتك', hub: 'كل خدمات الإعلانات الممولة', src: 'المصادر الرسمية', srcNote: `اطّلعنا عليها في ${read}. المنصات تغيّر قواعدها وحدودها الدنيا؛ راجع المصدر قبل القرار.`,
+  facts: ['بالعربية والإنجليزية', 'الحساب الإعلاني باسمك'], track: 'مشاريع قادها أعضاء من فريق قول تم، ومنها أعمال نُفّذت في وكالات أخرى.',
+} : {
+  inShort: 'In short', types: 'Campaign types and when we use them', when: 'Is it the right platform now?', fit: 'Start here if', wait: 'Wait, or start elsewhere, if',
+  how: 'How we run the campaigns', need: 'What we prepare before launch', watch: 'The numbers that decide', cases: 'From the team’s work', read: 'Read the case study',
+  channels: 'Channels', and: ', ', measured: 'How it was measured', guides: 'Guides on this platform', all: 'All insights', faq: 'Frequently asked questions', other: 'Other platforms we manage',
+  cta: 'Discuss your campaign', hub: 'All paid advertising services', src: 'Official sources', srcNote: `Read on ${read}. Platforms change their rules and minimums; check the source before you decide.`,
+  facts: ['In Arabic and English', 'The ad account stays in your name'], track: 'Results from projects led by members of the SayTamm team, including work delivered at other agencies.',
+};
+const crumbs = [{ name: t(lang).nav.services, path: href(lang, 'services') }, { name: PLATFORM_HUB[lang], path: serviceHref(lang, PLATFORM_SERVICE) }, { name: p.name[lang], path: paths[lang] }];
+const schema = [{
+  '@context': 'https://schema.org', '@type': 'Service', '@id': `${abs(paths[lang])}#service`,
+  name: p.h1[lang], alternateName: p.h1[AR ? 'en' : 'ar'], serviceType: p.h1.en, description: p.lead[lang],
+  url: abs(paths[lang]), inLanguage: lang, provider: ORG, areaServed: AREA, availableLanguage: ['ar', 'en'], category: svc.name[lang],
+  isRelatedTo: { '@type': 'Service', '@id': `${abs(serviceHref(lang, PLATFORM_SERVICE))}#service`, name: svc.name[lang], url: abs(serviceHref(lang, PLATFORM_SERVICE)) },
+  hasOfferCatalog: { '@type': 'OfferCatalog', name: L.types, itemListElement: p.types[lang].map((x) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: x.h, description: x.p } })) },
+}, faqSchema(p.faqs[lang])];
+---
+<Base lang={lang} page="services" title={p.title[lang]} description={p.desc[lang]} paths={paths} schema={schema} crumbs={crumbs}>
+  <article class="pf">
+    <header class="section pf__hero">
+      <div class="container pf__heroin">
+        <Crumbs lang={lang} items={crumbs} />
+        <h1 class="pf__h1">{p.h1[lang]}</h1>
+        <div class="pf__short"><p class="pf__k">{L.inShort}</p><p class="pf__lead">{p.lead[lang]}</p></div>
+        <ul role="list" class="pf__facts">{L.facts.map((x) => <li>{x}</li>)}</ul>
+        <div class="pf__ctas">
+          <a class="btn btn--primary" href={`${href(lang, 'contact')}?service=${svc.discipline.id}`} data-track="cta_click" data-cta-id={`platform_${id}`} data-cta-location="platform_page">{L.cta}<span class="arrow" aria-hidden="true"></span></a>
+          <a class="link-diag" href={serviceHref(lang, PLATFORM_SERVICE)}>{L.hub}</a>
+        </div>
+      </div>
+    </header>
+
+    <section class="section pf__block" aria-labelledby="pf-t">
+      <div class="container pf__two">
+        <h2 class="pf__h2" id="pf-t">{L.types}</h2>
+        <div class="pf__grid">{p.types[lang].map((x) => <div class="pf__item"><h3>{x.h}</h3><p>{x.p}</p></div>)}</div>
+      </div>
+    </section>
+
+    <section class="section pf__block pf__alt" aria-labelledby="pf-w">
+      <div class="container pf__two">
+        <h2 class="pf__h2" id="pf-w">{L.when}</h2>
+        <div class="pf__when">
+          <div class="pf__card pf__card--yes"><h3>{L.fit}</h3><ul role="list" class="pf__list">{p.fit[lang].map((x) => <li>{x}</li>)}</ul></div>
+          <div class="pf__card"><h3>{L.wait}</h3><ul role="list" class="pf__list">{p.wait[lang].map((x) => <li>{x}</li>)}</ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section pf__block" aria-labelledby="pf-h">
+      <div class="container pf__two">
+        <h2 class="pf__h2" id="pf-h">{L.how}</h2>
+        <ol role="list" class="pf__grid">{p.steps[lang].map((x, i) => <li class="pf__item"><span class="num latin">{String(i + 1).padStart(2, '0')}</span><h3>{x.h}</h3><p>{x.p}</p></li>)}</ol>
+      </div>
+    </section>
+
+    <section class="section pf__block pf__alt" aria-labelledby="pf-n">
+      <div class="container pf__two">
+        <h2 class="pf__h2" id="pf-n">{L.need}</h2>
+        <ul role="list" class="pf__list pf__list--lead">{p.need[lang].map((x) => <li>{x}</li>)}</ul>
+      </div>
+    </section>
+
+    <section class="section pf__block" aria-labelledby="pf-m">
+      <div class="container pf__two">
+        <h2 class="pf__h2" id="pf-m">{L.watch}</h2>
+        <div class="pf__stack">{p.watch[lang].map((x) => <div class="pf__item"><h3>{x.h}</h3><p>{x.p}</p></div>)}</div>
+      </div>
+    </section>
+
+    {cases.length > 0 && (
+      <section class="section pf__block pf__alt" aria-labelledby="pf-c">
+        <div class="container pf__two">
+          <div><h2 class="pf__h2" id="pf-c">{L.cases}</h2><p class="pf__note">{L.track}</p></div>
+          <ul role="list" class="pf__cases">
+            {cases.map((c) => { const k = c.kpis.find((x) => x.accent) ?? c.kpis[0]; return (
+              <li><a href={caseHref(lang, c.slug)}>
+                <span class="pf__cc">{c.sector[lang]}{c.market ? ` · ${c.market[lang]}` : ''}</span>
+                {showFigures(c) && <span class="pf__cv latin"><bdi>{k.value}</bdi></span>}
+                {showFigures(c) && <span class="pf__cs">{k.label[lang]}</span>}
+                <span class="pf__ch">{c.headline[lang]}</span>
+                <span class="pf__cs">{L.channels}: {c.channels.join(L.and)}</span>
+                {showFigures(c) && <span class="pf__cs">{L.measured}: {c.evidence.measured[lang]}</span>}
+                <span class="pf__cr">{L.read}<span class="arrow" aria-hidden="true"></span></span>
+              </a></li>); })}
+          </ul>
+        </div>
+      </section>
+    )}
+
+    <Faq title={L.faq} items={p.faqs[lang]} />
+
+    <section class="section pf__block" aria-labelledby="pf-g">
+      <div class="container pf__two">
+        <div><h2 class="pf__h2" id="pf-g">{L.guides}</h2><p class="pf__note"><a class="link-diag" href={href(lang, 'insights')}>{L.all}</a></p></div>
+        <ul role="list" class="pf__rel">{guides.map((a) => <li><a href={articleHref(lang, a.slug)}>{a.h1[lang]}</a></li>)}</ul>
+      </div>
+    </section>
+
+    <section class="section pf__block pf__alt" aria-labelledby="pf-o">
+      <div class="container pf__two">
+        <h2 class="pf__h2" id="pf-o">{L.other}</h2>
+        <PlatformLinks lang={lang} variant="cards" skip={id} />
+      </div>
+    </section>
+
+    <aside class="container pf__src" aria-label={L.src}>
+      <p class="pf__k">{L.src}</p>
+      <ul role="list">{p.sources.map((x) => <li><a href={x.url} rel="noopener" target="_blank">{x.label[lang]}</a></li>)}</ul>
+      <p>{L.srcNote}</p>
+    </aside>
+  </article>
+  <FinalCta lang={lang} />
+</Base>
+
+<style>
+  .pf__hero { padding-top: var(--s-7); border-bottom: 1px solid var(--line); }
+  .pf__heroin { display: grid; gap: var(--s-4); }
+  .pf__h1 { font-size: var(--fs-display); line-height: var(--lh-tight); letter-spacing: var(--track-tight); max-width: 16ch; }
+  :global([dir='rtl']) .pf__h1 { letter-spacing: 0; line-height: 1.2; }
+  .pf__short { border-inline-start: 4px solid var(--accent); padding-inline-start: var(--s-4); max-width: 72ch; display: grid; gap: var(--s-2); }
+  .pf__k { font-size: var(--fs-caption); font-weight: 700; color: var(--accent-text); letter-spacing: .08em; text-transform: uppercase; }
+  :global([dir='rtl']) .pf__k { letter-spacing: 0; }
+  .pf__lead { font-size: var(--fs-lead); line-height: 1.65; color: var(--text-strong); }
+  .pf__facts { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); margin: 0; padding: 0; list-style: none; font-size: var(--fs-small); color: var(--text-muted); }
+  .pf__facts li::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-inline-end: 10px; background: var(--accent); transform: rotate(45deg); }
+  .pf__ctas { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4) var(--s-6); margin-top: var(--s-2); }
+  .pf__block { border-bottom: 1px solid var(--line); }
+  .pf__alt { background: var(--surface); }
+  .pf__two { display: grid; gap: var(--s-6); }
+  .pf__h2 { font-size: var(--fs-h1); letter-spacing: var(--track-tight); line-height: 1.1; }
+  :global([dir='rtl']) .pf__h2 { letter-spacing: 0; line-height: 1.3; }
+  .pf__grid, .pf__stack { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--s-5); }
+  .pf__item { display: grid; align-content: start; gap: var(--s-2); border-top: 1px solid var(--line-strong); padding-top: var(--s-3); }
+  .pf__item .num { color: var(--accent-text); font-weight: 700; font-size: var(--fs-small); }
+  .pf__item h3, .pf__card h3 { font-size: var(--fs-h3); }
+  .pf__item p { color: var(--text-muted); line-height: 1.65; }
+  .pf__when { display: grid; gap: var(--s-3); }
+  .pf__card { display: grid; align-content: start; gap: var(--s-4); padding: var(--s-5); background: var(--bg); border: 1px solid var(--line); border-radius: 14px; }
+  .pf__card--yes { border-color: var(--accent); }
+  .pf__list { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--s-3); }
+  .pf__list li { position: relative; padding-inline-start: var(--s-6); line-height: 1.55; color: var(--text); }
+  .pf__list li::before { content: ''; position: absolute; inset-inline-start: 0; top: .7em; width: 16px; height: 3px; background: var(--accent); transform: skewX(-45deg); }
+  .pf__list--lead li { font-size: var(--fs-lead); }
+  .pf__note { margin-top: var(--s-3); font-size: var(--fs-small); color: var(--text-muted); max-width: 40ch; }
+  .pf__cases { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--s-3); }
+  .pf__cases a { display: grid; gap: 8px; background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: var(--s-5); text-decoration: none; color: inherit; transition: border-color var(--d-2); }
+  .pf__cases a:hover { border-color: var(--accent); }
+  .pf__cc { font-size: var(--fs-caption); color: var(--text-muted); font-weight: 700; }
+  .pf__cv { font-size: var(--fs-h1); font-weight: 700; line-height: 1; color: var(--accent-text); }
+  .pf__cs { font-size: var(--fs-small); color: var(--text-muted); line-height: 1.55; }
+  .pf__ch { color: var(--text-strong); line-height: 1.5; }
+  .pf__cr { font-size: var(--fs-small); font-weight: 700; color: var(--text-strong); display: inline-flex; gap: var(--s-2); align-items: center; }
+  .pf__rel { margin: 0; padding: 0; list-style: none; display: grid; }
+  .pf__rel a { display: block; padding: var(--s-4) 0; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--text-strong); font-weight: 700; font-size: var(--fs-h3); line-height: 1.4; }
+  .pf__rel a:hover { color: var(--accent-text); }
+  .pf__src { padding-block: var(--s-7); display: grid; gap: var(--s-3); font-size: var(--fs-small); color: var(--text-muted); }
+  .pf__src ul { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--s-2); }
+  .pf__src a { color: var(--text-strong); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--accent); }
+  @media (min-width: 768px) { .pf__grid, .pf__when { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1024px) { .pf__two { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: var(--gutter); align-items: start; } }
+</style>

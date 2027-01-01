@@ -8,22 +8,28 @@ import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import Facts from '../../components/Facts.astro';
 import Clients from '../../components/home/Clients.astro';
+import Journey from '../../components/v1/Journey.astro';   // moved from the home page (owner audit 2026-12-22)
 import Logo from '../../components/Logo.astro';
+import Skyline from '../../components/v1/Skyline.astro';
+import ProfileCta from '../../components/ProfileCta.astro';
+import Faq from '../../components/seo/Faq.astro';
+import { BRAND_FAQ } from '../../data/brandFaq';
 import { DISCIPLINES } from '../../data/services';
 import { staticLangPaths, href } from '../../i18n/paths';
 import { t } from '../../i18n/ui';
 import { h } from '../../i18n/home';
-import { SITE, type Lang } from '../../config/site';
+import { type Lang } from '../../config/site';
+import { ORG, faqSchema } from '../../data/seo';
 export const getStaticPaths = staticLangPaths;
 const lang = Astro.params.lang as Lang;
 const d = t(lang);
 const a = h(lang).aboutPage;
+// The two markets with a page of their own are linked from the markets list.
+const MARKET_PAGE: Record<string, 'saudi' | 'egypt' | undefined> = { 'Saudi Arabia': 'saudi', 'السعودية': 'saudi', Egypt: 'egypt', 'مصر': 'egypt' };
 const schema = [{
   '@context': 'https://schema.org', '@type': 'AboutPage', inLanguage: lang,
-  mainEntity: { '@type': 'Organization', name: SITE.name, url: SITE.url, foundingDate: '2021',
-    description: 'A digital marketing and performance agency that brings strategy, creative, media and technology together under one connected approach to growth.',
-    founder: { '@type': 'Person', name: a.founderName, jobTitle: 'Founder', image: new URL('/team/mostafa-sofy.webp', SITE.url).href } },
-}];
+  mainEntity: ORG, // the full Organization node is in Base.astro
+}, faqSchema(BRAND_FAQ[lang])];
 ---
 <Base lang={lang} page="about" title={d.meta.aboutTitle} description={d.meta.aboutDesc} schema={schema}>
   <PageHero eyebrow={a.eyebrow} title={a.title} intro={a.intro} />
@@ -57,9 +63,10 @@ const schema = [{
       <div class="ab__body">
         {a.regional.body.map((p, i) => <p class:list={['ab__p', { 'ab__p--lead': i === 0 }]} data-reveal>{p}</p>)}
         <div class="mk" data-reveal>
-          <ul role="list" class="mk__list">{a.regional.markets.map((m) => <li>{m}</li>)}</ul>
+          <ul role="list" class="mk__list">{a.regional.markets.map((m) => <li>{MARKET_PAGE[m] ? <a href={href(lang, MARKET_PAGE[m])}>{m}</a> : m}</li>)}</ul>
           <p class="mk__note">{a.regional.marketsNote}</p>
         </div>
+        <div class="ab__sky" data-reveal-group><Skyline /></div>
       </div>
     </div>
   </section>
@@ -102,31 +109,12 @@ const schema = [{
     </div>
   </section>
 
-  <!-- Leadership: the experience behind the agency (owner-supplied facts, D-015) -->
-  <section class="section lead-sec" aria-labelledby="lead-title">
-    <div class="container ab__grid">
-      <header class="ab__head"><h2 id="lead-title" class="ab__h" data-reveal>{a.founderTitle}</h2></header>
-      <div class="person">
-        <figure class="person__fig" data-reveal>
-          <div class="person__photo"><img src="/team/mostafa-sofy.webp" width="900" height="900" alt={a.photoAlt} loading="lazy" decoding="async" /></div>
-          <figcaption class="person__text">
-            <Logo variant="signature" height={28} decorative />
-            <p class="person__name">{a.founderName}</p>
-            <p class="person__role">{a.founderRole}</p>
-          </figcaption>
-        </figure>
-        <div class="person__bio" data-reveal style="--delay:120ms">
-          {a.bio.map((p) => <p>{p}</p>)}
-          <h3 class="person__k">{a.expertiseTitle}</h3>
-          <ul role="list" class="person__tags">{a.expertise.map((x) => <li>{x}</li>)}</ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
+  <Journey lang={lang} />
   <Clients lang={lang} />
 
   <!-- 06 Closing -->
+  <Faq title={lang === 'ar' ? 'أسئلة عن قول تم' : 'Questions about SayTamm'} items={BRAND_FAQ[lang]} />
+  <ProfileCta lang={lang} location="about" />
   <section class="section close" aria-labelledby="ab-close">
     <div class="container close__in">
       <h2 class="close__h" id="ab-close" data-reveal>{a.closing.title.map((l, i) => <span class="ab__line">{i === 1 ? <>{l.replace(/\.$/, '')}<span class="close__dot">.</span></> : l}</span>)}</h2>
@@ -207,5 +195,33 @@ const schema = [{
     .dx__n { grid-row: auto; }
     .close__h { grid-column: 1 / span 6; }
     .close__body { grid-column: 8 / -1; }
+  }
+  .ab__sky { margin-top: var(--s-6); }
+  /* one screen per section (owner 2026-12-02) */
+  @media (min-width: 1024px) and (min-height: 520px) {
+    .atmo img { aspect-ratio: auto; height: min(var(--fit), calc(100vw * 1100 / 2560)); }
+    .ab { min-height: var(--fit); padding-block: var(--section); display: flex; flex-direction: column; justify-content: center; }
+    .ab__body { gap: var(--s-3); }
+    .ab__h { font-size: min(var(--fs-h1), 5.4svh); }
+    .ab__p { font-size: var(--fs-body); line-height: 1.6; }
+    .ab__p--lead { font-size: var(--fs-lead); line-height: 1.5; }
+    .ab__origin { margin-top: 0; padding-top: var(--s-3); line-height: 1.55; }
+    .ab__facts { margin-top: min(var(--s-7), 5svh); }
+    .mk { margin-top: 0; }
+    .mk__list li { padding-block: var(--s-3); }
+    .ab__sky { margin-top: var(--s-3); max-width: min(100%, calc((var(--fit) - 2 * var(--section) - 460px) * 4.05)); }
+    .dx { margin-top: min(var(--s-6), 4svh); grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); border-top: 0; }
+    .dx__item { grid-template-columns: auto minmax(0, 1fr); padding-block: min(var(--s-5), 3svh); border-top: 1px solid var(--line-strong); border-bottom: 0; align-items: baseline; }
+    .dx__n { grid-row: span 2; }
+    .dx__t { font-size: min(var(--fs-h2), 4.4svh); }
+    .dx__d { font-size: var(--fs-small); line-height: 1.5; grid-column: 2; }
+    .ab__more { margin-top: var(--s-3); }
+    .ph5__h { font-size: min(var(--fs-display), 11svh); }
+    .close { min-height: var(--fit); display: flex; flex-direction: column; justify-content: center; }
+    .close__h { font-size: min(var(--fs-display), 12svh); }
+  }
+  @media (min-width: 1024px) and (min-height: 520px) and (max-height: 720px) {
+    .ab__p { font-size: var(--fs-small); }
+    .ab__p--lead { font-size: var(--fs-body); }
   }
 </style>

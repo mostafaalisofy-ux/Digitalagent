@@ -1,16 +1,24 @@
 ---
-// Homepage (final redesign brief): Hero → Selected work → Clients who trusted the SayTamm team (one list, owner 2026-11-05) → Services → How we work →
-// Results → About → Final CTA. Each section answers one question in the buyer's decision.
+// Homepage v1.0 (D-026, docs/WEBSITE_V1_PLAN.md): follows the 2026 company profile.
+// v1.1 (owner 2026-11-26, mix with the motion version): live hero stage, showreel band, services film, studio carousel, logo drift.
+// Owner order (2026-11-26): hero → who we are (mission, vision) → services → case studies → working with us →
+// clients and their logos → brief. Work by industry lives on /work.
+// 2026-12-21: the two brand films (reveal, Beyond the Mark) sit under the showreel.
+// 2026-12-22 (owner: a shorter home, proof nearer the top): 15 sections → 11. The studio carousel moved to «Work in motion»;
+// the creators band, the work-in-motion strip and the ticker are gone (their pages are one click away in Services and the nav).
+// 2026-12-22 (owner audit): hero → Tamm Sprint → services → cases → clients → testimonials → profile → final CTA. The showreel
+// and brand films moved to «Work in motion»; «Who we are» lives on About (with the journey).
 import Base from '../../layouts/Base.astro';
-import Hero from '../../components/home/Hero.astro';
-import SelectedWork from '../../components/home/SelectedWork.astro';
-import Clients from '../../components/home/Clients.astro';
-import WorkMarquee from '../../components/home/WorkMarquee.astro';
+import Hero from '../../components/v1/Hero.astro';
+import Cases from '../../components/v1/Cases.astro';
+import Journey from '../../components/v1/Journey.astro';
+import { SPRINT } from '../../data/sprint';
+import { href } from '../../i18n/paths';
 import HomeServices from '../../components/home/HomeServices.astro';
-import Approach from '../../components/home/Approach.astro';
-import Results from '../../components/home/Results.astro';
-import HomeAbout from '../../components/home/HomeAbout.astro';
-import FinalCta from '../../components/home/FinalCta.astro';
+import Clients from '../../components/home/Clients.astro';
+import End from '../../components/v1/End.astro';
+import Quotes from '../../components/v1/Quotes.astro';
+import ProfileCta from '../../components/ProfileCta.astro';
 import { staticLangPaths } from '../../i18n/paths';
 import { t } from '../../i18n/ui';
 import type { Lang } from '../../config/site';
@@ -20,14 +28,12 @@ const d = t(lang);
 ---
 <Base lang={lang} page="home" title={d.meta.homeTitle} description={d.meta.homeDesc}>
   <Hero lang={lang} />
-  {/* Story order (Sprint 3 brief): what SayTamm is → the work → capabilities → operating model →
-      evidence (direct clients, team experience, results) → about → contact */}
-  <SelectedWork lang={lang} />
-  <WorkMarquee lang={lang} />
+  <Journey lang={lang} id="sprint" items={SPRINT.steps.items} eyebrow={SPRINT.nav[lang]} title={SPRINT.steps.homeTitle[lang]}
+    cta={{ label: SPRINT.cta[lang], href: href(lang, 'sprint'), id: 'sprint_home', second: { label: t(lang).nav.cta, href: href(lang, 'contact') } }} />
   <HomeServices lang={lang} />
-  <Approach lang={lang} />
+  <Cases lang={lang} />
   <Clients lang={lang} />
-  <Results lang={lang} />
-  <HomeAbout lang={lang} />
-  <FinalCta lang={lang} />
+  <Quotes lang={lang} />
+  <ProfileCta lang={lang} location="home" />
+  <End lang={lang} />
 </Base>

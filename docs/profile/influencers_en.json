@@ -1,0 +1,217 @@
+{
+ "t": {
+  "campaigns": 21,
+  "creators": 16250,
+  "followers": 331206757,
+  "followerCampaigns": 7
+ },
+ "cases": [
+  {
+   "name": "Tim Hortons",
+   "logo": "tim-hortons",
+   "clip": "tim-hortons",
+   "creators": 1000,
+   "plus": false,
+   "featured": true,
+   "goal": "Relaunch in Kuwait",
+   "market": "Kuwait",
+   "dur": "2 days"
+  },
+  {
+   "name": "Dabdoob",
+   "logo": "dabdoob",
+   "clip": "dabdoob",
+   "creators": 750,
+   "plus": false,
+   "featured": true,
+   "goal": "Awareness and buzz",
+   "market": "Saudi Arabia",
+   "dur": "4 days"
+  },
+  {
+   "name": "Burger Boutique",
+   "logo": "burger-boutique",
+   "clip": "burger-boutique",
+   "creators": 3000,
+   "plus": true,
+   "featured": true,
+   "goal": "Keeping the momentum",
+   "dur": "2 weeks"
+  },
+  {
+   "name": "McDonald’s",
+   "logo": "mcdonalds",
+   "clip": "mcdonalds",
+   "creators": 450,
+   "plus": false,
+   "featured": true,
+   "goal": "Buzz",
+   "dur": "1 month"
+  },
+  {
+   "name": "Bath & Body Works",
+   "logo": "bath-body-works",
+   "clip": "bath-body-works",
+   "creators": 1000,
+   "plus": false,
+   "featured": true,
+   "goal": "New line launch",
+   "dur": "1 month"
+  },
+  {
+   "name": "Talabat",
+   "logo": "talabat",
+   "clip": "talabat",
+   "creators": 1000,
+   "plus": true,
+   "featured": true,
+   "goal": "Always-on awareness",
+   "dur": "1 year, ongoing"
+  },
+  {
+   "name": "Domino’s Pizza",
+   "logo": "dominos",
+   "clip": "dominos",
+   "creators": 1900,
+   "plus": false,
+   "featured": false,
+   "goal": "Buzz",
+   "dur": "12 days"
+  },
+  {
+   "name": "Solia",
+   "logo": "solia",
+   "creators": 1500,
+   "plus": false,
+   "featured": false,
+   "goal": "Riyadh launch",
+   "market": "Saudi Arabia",
+   "dur": "6 months"
+  },
+  {
+   "name": "Brands For Less",
+   "logo": "brands-for-less",
+   "creators": 2000,
+   "plus": true,
+   "featured": false,
+   "goal": "New branches and lasting buzz",
+   "market": "GCC",
+   "dur": "Ongoing"
+  },
+  {
+   "name": "Pottery Barn",
+   "logo": "pottery-barn",
+   "clip": "pottery-barn",
+   "creators": 500,
+   "plus": false,
+   "featured": false,
+   "goal": "New branch opening",
+   "market": "Saudi Arabia",
+   "dur": "1 day, 3-hour activation"
+  },
+  {
+   "name": "R&B",
+   "logo": "rb",
+   "creators": 500,
+   "plus": false,
+   "featured": false,
+   "goal": "New branch opening",
+   "dur": "1 day, 2-hour activation"
+  },
+  {
+   "name": "½M",
+   "logo": "half-million",
+   "creators": 500,
+   "plus": false,
+   "featured": false,
+   "goal": "New branch opening",
+   "market": "Saudi Arabia",
+   "dur": "3 days"
+  },
+  {
+   "name": "Mycolors",
+   "logo": "mycolors",
+   "creators": 500,
+   "plus": false,
+   "featured": false,
+   "goal": "Rebrand: Jothen to Mycolors",
+   "dur": "5 days"
+  },
+  {
+   "name": "Health House",
+   "logo": "health-house",
+   "clip": "health-house",
+   "creators": 300,
+   "plus": false,
+   "featured": false,
+   "goal": "New branch opening",
+   "dur": "1 day, 2-hour activation"
+  },
+  {
+   "name": "West Elm",
+   "logo": "west-elm",
+   "creators": 300,
+   "plus": false,
+   "featured": false,
+   "goal": "New branch opening",
+   "market": "Saudi Arabia",
+   "dur": "1 day, 3-hour activation"
+  },
+  {
+   "name": "Mishmash",
+   "logo": "mishmash",
+   "creators": 300,
+   "plus": false,
+   "featured": false,
+   "goal": "Event",
+   "dur": "1 day, 3-hour activation"
+  },
+  {
+   "name": "Izil",
+   "logo": "izil",
+   "creators": 300,
+   "plus": false,
+   "featured": false,
+   "goal": "Awareness",
+   "market": "UAE",
+   "dur": "1 month"
+  },
+  {
+   "name": "Debenhams",
+   "logo": "debenhams",
+   "creators": 100,
+   "plus": false,
+   "featured": false,
+   "goal": "Awareness",
+   "dur": "5 days"
+  },
+  {
+   "name": "Nessa Beauty",
+   "logo": "nessa",
+   "clip": "nessa",
+   "creators": 100,
+   "plus": false,
+   "featured": false,
+   "goal": "Awareness",
+   "dur": "1 week"
+  },
+  {
+   "name": "Mazaya",
+   "logo": "mazaya",
+   "creators": 50,
+   "plus": false,
+   "featured": false,
+   "goal": "Awareness",
+   "dur": "5 days"
+  },
+  {
+   "name": "Nomad",
+   "logo": "nomad",
+   "creators": 200,
+   "plus": false,
+   "featured": false,
+   "goal": "New location",
+   "dur": "3 days"
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+---
+// Frequently asked questions: native <details>, every answer readable on its own (it may be quoted without the page).
+// The FAQPage schema is built by the page from the same data (faqSchema below).
+interface Props { title: string; items: { q: string; a: string }[]; id?: string }
+const { title, items, id = 'faq' } = Astro.props;
+---
+<section class="section faq" aria-labelledby={`${id}-h`}>
+  <div class="container faq__in">
+    <h2 class="faq__h" id={`${id}-h`}>{title}</h2>
+    <div class="faq__list">
+      {items.map((x, i) => (
+        <details class="faq__item" open={i === 0}>
+          <summary><h3>{x.q}</h3><span class="faq__ico" aria-hidden="true"></span></summary>
+          <p>{x.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .faq { border-top: 1px solid var(--line); }
+  .faq__in { display: grid; gap: var(--s-6); }
+  .faq__h { font-size: var(--fs-h1); letter-spacing: var(--track-tight); line-height: 1.1; }
+  .faq__list { border-top: 1px solid var(--line-strong); }
+  .faq__item { border-bottom: 1px solid var(--line); }
+  .faq__item summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); padding-block: var(--s-4); cursor: pointer; }
+  .faq__item summary::-webkit-details-marker { display: none; }
+  .faq__item h3 { font-size: var(--fs-h3); line-height: 1.35; font-weight: 700; margin: 0; }
+  .faq__ico { flex: none; width: 14px; height: 14px; position: relative; }
+  .faq__ico::before, .faq__ico::after { content: ''; position: absolute; inset: 6px 0 auto; height: 2px; background: var(--accent); transition: transform var(--d-2) var(--ease-out); }
+  .faq__ico::after { transform: rotate(90deg); }
+  .faq__item[open] .faq__ico::after { transform: rotate(0); }
+  .faq__item p { padding-bottom: var(--s-5); color: var(--text); line-height: 1.7; max-width: 70ch; }
+  @media (min-width: 1024px) { .faq__in { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: var(--gutter); } }
+</style>

@@ -1,0 +1,10 @@
+{
+  "_note": "Seconds, 25 fps, 500 frames. One timing source for the picture (reveal.html) and the sound (sound.py). WS = word entrance starts, each word lands (impact) 0.30 s later.",
+  "FPS": 25, "DUR": 20.0,
+  "NIR": [1.0, 2.55],
+  "WS": [3.0, 4.0, 5.0, 6.0], "WLAND": 0.30, "WEXIT": 0.42, "WEXD": 0.36,
+  "words": ["STRATEGY", "CREATIVE", "MEDIA", "TECHNOLOGY"],
+  "SPLIT": 7.0, "CONV": 8.8, "ANCHOR": [9.5, 10.1], "ONE": [10.3, 11.45], "MERGE": [11.0, 11.55], "RETRACT": [11.45, 11.85],
+  "caret": [12.25, 12.55], "SAY": 12.55, "dS": 0.42, "dB": 0.55, "G0": 13.2, "G1": 13.8, "BLADE": 13.98, "T1": 0.22,
+  "MOVE": [16.0, 16.9], "NAME": 16.75, "EN": 17.55, "SEP": 17.75, "AR": 18.0, "STATIC": 18.5
+}

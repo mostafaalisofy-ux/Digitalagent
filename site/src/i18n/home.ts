@@ -1,7 +1,7 @@
 // Homepage, About and case-page copy (final redesign brief).
 // Homepage order: Hero → Selected work → Brands → Services → How we work → Results → About → CTA.
-// English and Arabic are written separately, not translated line by line. Arabic is pending native
-// review (OQ-25). Facts only from approved material; unconfirmed facts are omitted or tagged.
+// English and Arabic are written separately, not translated line by line. Arabic was reviewed
+// for Modern Standard Arabic and Saudi business usage on 2026-11-07. Facts only from approved material; unconfirmed facts are omitted or tagged.
 import type { Lang } from '../config/site';
 
 export const HOME = {
@@ -9,7 +9,6 @@ export const HOME = {
     selected: {
       eyebrow: 'Selected work', title: 'Work that moved the number.',
       intro: 'Selected projects that bring strategy, creative execution and measurable results together.',
-      label: 'Team track record: projects led by members of the SayTamm team, including work delivered at other agencies.',
       all: 'Explore all work', read: 'Read the full case',
       f: { client: 'Client', industry: 'Industry', market: 'Market', period: 'Period', context: 'Context', objective: 'Objective', challenge: 'Challenge', strategy: 'Approach', execution: 'Execution', outcome: 'Outcome', channels: 'Channels', services: 'Services' },
       dataCaption: 'Media budget against reported sales revenue, drawn to scale.',
@@ -35,7 +34,7 @@ export const HOME = {
       permission: 'Display permission pending',
     },
     services: {
-      eyebrow: 'Services', title: 'Nine services. One objective.',
+      eyebrow: 'Services', title: 'Ten services. One objective.',
       intro: 'Organised in four disciplines. Hire us for one service or for the full plan — either way, the work is planned around your business objective.',
       cta: 'Explore all services',
     },
@@ -68,10 +67,11 @@ export const HOME = {
       nameTitle: 'Why “SayTamm”?',
       name: 'In everyday Gulf Arabic, “قول تم” is what you hear when a request is as good as done. You tell us the goal; we take responsibility for getting there.',
       facts: [
-        { v: '2021', k: 'SayTamm founded' },
-        { v: '30', k: 'People on the SayTamm team' },
-        { v: '15+', k: 'Years of digital marketing leadership, led by our founder' },
+        // owner audit 2026-12-22: the team's experience, not the company's age (approved facts only)
+        { v: '20+', k: 'Industries in the team’s track record' },
         { v: '5', k: 'Markets in the team’s track record: Saudi Arabia, UAE, Kuwait, Oman, Egypt' },
+        { v: '200+', k: 'Brands in the founder’s track record' },
+        { v: '15+', k: 'Years of founder leadership in digital marketing' },
       ],
       more: 'More about us',
     },
@@ -97,7 +97,7 @@ export const HOME = {
           'That experience informs how we work today: commercially minded, creatively ambitious and accountable to outcomes.',
           'We don’t believe in marketing for the sake of activity. We believe in clear thinking, purposeful execution and continuous improvement.',
         ],
-        origin: 'SayTamm was founded in 2021 to close a gap many businesses know well: the distance between what a client needs and what their agency delivers, made worse by slow communication and by marketing that is not tied to a clear goal. The experience behind it is older: our founder has led digital marketing work for more than 15 years.',
+        origin: 'SayTamm was founded in 2021 to close a gap many businesses know well: the distance between what a client needs and what their agency delivers, made worse by slow communication and by marketing that is not tied to a clear goal.',
         factsLabel: 'SayTamm in numbers',
       },
       regional: {
@@ -123,7 +123,7 @@ export const HOME = {
           'We plan, activate and optimise campaigns around the right audiences, platforms and commercial objectives, so every investment works harder.',
           'We connect the platforms, digital experiences, tracking and analytics that help marketing perform as one measurable system.',
         ],
-        servicesLink: 'See the nine services',
+        servicesLink: 'See the ten services',
       },
       philosophy: {
         eyebrow: 'Our philosophy', title: ['Marketing should move', 'business forward.'],
@@ -158,7 +158,6 @@ export const HOME = {
       source: 'Source', measured: 'What was measured', status: 'Status', open: 'Still to confirm',
       statusPending: 'Pending confirmation against original data', statusApproved: 'Confirmed',
       channels: 'Channels', services: 'Services involved',
-      attribution: 'Led by members of the SayTamm team, including work delivered at other agencies. Shown as the team’s track record.',
       next: 'Next case', withheld: 'Results for this project will be published once confirmed against the original platform data.',
     },
   },
@@ -166,7 +165,6 @@ export const HOME = {
     selected: {
       eyebrow: 'أعمال مختارة', title: 'أعمال صنعت فرقاً.',
       intro: 'مشاريع تعكس كيف تتحول الاستراتيجية والتنفيذ الإبداعي إلى نتائج يمكن قياسها.',
-      label: 'سجل إنجاز الفريق: مشاريع قادها أعضاء من فريق قول تم، ومنها أعمال نُفّذت في وكالات أخرى.',
       all: 'استكشف كل الأعمال', read: 'اقرأ دراسة الحالة كاملة',
       f: { client: 'العميل', industry: 'القطاع', market: 'السوق', period: 'الفترة', context: 'السياق', objective: 'الهدف', challenge: 'التحدي', strategy: 'المنهج', execution: 'التنفيذ', outcome: 'النتيجة', channels: 'القنوات', services: 'الخدمات' },
       dataCaption: 'الميزانية الإعلانية مقابل الإيرادات المُبلّغ عنها، بمقياسها الحقيقي.',
@@ -192,7 +190,7 @@ export const HOME = {
       permission: 'بانتظار إذن العرض',
     },
     services: {
-      eyebrow: 'خدماتنا', title: 'تسع خدمات. هدف واحد.',
+      eyebrow: 'خدماتنا', title: 'عشر خدمات. هدف واحد.',
       intro: 'في أربعة تخصصات. اطلب خدمة واحدة أو الخطة كاملة، ففي الحالتين يُخطَّط العمل حول هدفك التجاري.',
       cta: 'استكشف كل الخدمات',
     },
@@ -225,10 +223,10 @@ export const HOME = {
       nameTitle: 'لماذا «قول تم»؟',
       name: '«قول تم» عبارة نقولها حين يكون الطلب في حكم المُنجَز. أنت تحدد الهدف، ونحن نتحمل مسؤولية الوصول إليه.',
       facts: [
-        { v: '2021', k: 'سنة تأسيس قول تم' },
-        { v: '30', k: 'عضواً في فريق قول تم' },
-        { v: '+15', k: 'عاماً من قيادة التسويق الرقمي لدى مؤسس الوكالة' },
+        { v: '+20', k: 'قطاعاً في سجل الفريق' },
         { v: '5', k: 'أسواق في سجل الفريق: السعودية، الإمارات، الكويت، عُمان، مصر' },
+        { v: '+200', k: 'علامة في سجل المؤسس' },
+        { v: '+15', k: 'عاماً من قيادة المؤسس للتسويق الرقمي' },
       ],
       more: 'المزيد عنّا',
     },
@@ -252,7 +250,7 @@ export const HOME = {
           'وهذه الخبرة هي ما يوجّه طريقة عملنا اليوم: تفكير تجاري، وطموح إبداعي، ومسؤولية عن النتائج.',
           'لا نؤمن بالتسويق لمجرد النشاط، بل بالتفكير الواضح والتنفيذ الهادف والتحسين المستمر.',
         ],
-        origin: 'تأسست قول تم عام 2021 لسد فجوة تعرفها شركات كثيرة: المسافة بين ما يحتاجه العميل وما تقدمه له الوكالة، ويزيدها بطء التواصل وتسويق لا يرتبط بهدف واضح. أما الخبرة التي تقف خلفها فأقدم من ذلك: يقود مؤسسها أعمال التسويق الرقمي منذ أكثر من 15 عاماً.',
+        origin: 'تأسست قول تم عام 2021 لسد فجوة تعرفها شركات كثيرة: المسافة بين ما يحتاجه العميل وما تقدمه له الوكالة، ويزيدها بطء التواصل وتسويق لا يرتبط بهدف واضح.',
         factsLabel: 'قول تم بالأرقام',
       },
       regional: {
@@ -278,7 +276,7 @@ export const HOME = {
           'نخطط الحملات ونطلقها ونحسّنها حول الجمهور والمنصات والأهداف التجارية المناسبة، لتعمل كل ميزانية بكفاءة أعلى.',
           'نربط المنصات والتجارب الرقمية والقياس والتحليلات، ليعمل التسويق كمنظومة واحدة يمكن قياسها.',
         ],
-        servicesLink: 'تعرّف على الخدمات التسع',
+        servicesLink: 'تعرّف على الخدمات العشر',
       },
       philosophy: {
         eyebrow: 'فلسفتنا', title: ['التسويق يجب أن يدفع', 'العمل إلى الأمام.'],
@@ -310,7 +308,6 @@ export const HOME = {
       source: 'المصدر', measured: 'ما الذي قيس', status: 'الحالة', open: 'ما يلزم تأكيده',
       statusPending: 'بانتظار التأكيد من البيانات الأصلية', statusApproved: 'مؤكد',
       channels: 'القنوات', services: 'الخدمات',
-      attribution: 'قادها أعضاء من فريق قول تم، ومنها أعمال نُفّذت في وكالات أخرى، وتُعرض بوصفها سجل إنجاز الفريق.',
       next: 'الحالة التالية', withheld: 'تُنشر نتائج هذا المشروع بعد تأكيدها من بيانات المنصات الأصلية.',
     },
   },

@@ -12,6 +12,8 @@ Internal record — categories:
 | **B — Team experience** | Brands the founder and team worked on in previous roles, including at other agencies | Home and About: «علامات عملنا معها / Brands we've worked with» (names as text); Work: team track record case studies | "Professional experience of the team, not SayTamm clients"; cases: "led by members of the SayTamm team, including work delivered at other agencies" |
 | **C — Illustrative examples** | Brands used only to illustrate | **None used on the site** | — |
 
+> **2026-12-20 (D-041):** the owner confirms he holds the clients' permission to show their names, logos and work («العملاء معايا اذن منهم»). The permissions are held by the owner; copies are not in this repository. Government bodies are not covered by this statement and stay hidden in production until their display permission is documented.
+
 ## Status definitions
 
 - **Relationship:** *Owner-confirmed* = the owner stated it in this project (date given). No contract or client letter is on file for any brand.
@@ -94,3 +96,21 @@ The owner stated (2026-11-05) that SayTamm has the legal right to use the client
 ## Pre-launch check (owner)
 
 For each category A and B brand: confirm in writing (an email from the client is enough) that the logo or name may be shown. This is **recommended before public launch**; it is not something this project can mark as obtained.
+
+## 2026-11-15 — Logo archive from the owner ("Client-Logos-from-Mac.zip")
+
+Owner instruction: use every logo in the archive and fill missing logos from it. Added to the client list (site + company profiles):
+
+The Chedi Hegra, Qassim Cement, Saudi Paper Group, UNIMAC, UNIMINE, Musalli Jewelry, AD-DARAH, Aleter The Perfume, Kitchen Haus, Beans Hub, Banaja Consulting, GLOBIX Industries, MACC, MELAS, Maheer, A&SUZ, iSelfie, wtrBoost, QEC, S&P Industries.
+
+Replaced with the official files: JORA (was name only), ALTOPIANO (bilingual logo replaces the extracted one), BITUMAT (main logo), niimee (SVG). MIX, Tech Hive and Tech Craft kept their existing files.
+
+**Risk to confirm:** the archive's own index calls it "Client and pitch logos". Most of the new logos were taken from proposals (several prepared under Infinity Corp, one under Steps for UNIMAC). A proposal is not proof of a client relationship. The owner should confirm that each of these brands actually worked with the SayTamm team before launch; any that were only pitched should be removed. S&P Industries came as a 100 × 60 px file and is shown upscaled; an original file is needed. Sectors are given only where the logo or file name states them.
+
+## 2026-11-15 (2) — DC BLOCK, Exodus, wall archive, S&P removed
+
+- DC BLOCK and Exodus Travel: official logos supplied by the owner in chat; now shown as logos.
+- S&P Industries: removed at the owner's request.
+- Client wall rebuilt from the owner's archive "Steps Client Logos - Website Collection" (official white versions, higher resolution). Existing wall logos replaced where the archive had them; added: illy, Ceramica Cleopatra, EIPICO, Air Arabia, Edita, Costa Coffee, Saudi Falcons Club, Baheya, Dar Al Fouad Hospitals, Sun Capital, AMEX, Abu Qamar, Maggadit, MSA University, Neuro Espitalia, Genena Mall, Kabbani Furniture, Bluebell, Five Little Monkeys, Zara. Air Arabia, Edita and Costa moved from name-only to logos.
+- Government or state-owned bodies added with `permission: 'pending'` (staging only, hidden in production): Ministry of Education, Ministry of Public Works, KIPIC.
+- Production totals: 45 main clients + 67 on the wall (60 logos, 7 names). Same risk note as above: these logos come from the Steps collection; the owner confirmed in D-021/D-022 that they are shown as clients of the SayTamm team.

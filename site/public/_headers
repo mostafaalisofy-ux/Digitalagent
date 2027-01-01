@@ -1,12 +1,16 @@
 # Cloudflare Pages headers. Rules are matched by path; the most specific rules add to the general one.
 
+# Microsoft hosts (*.clarity.ms, c.bing.com) are for Clarity, loaded only after the same consent (D-064).
+# Google hosts in the CSP are for GA4/GTM: nothing loads from them unless analytics is switched on
+# (production build + PUBLIC_GA4_ID/PUBLIC_GTM_ID) and the visitor accepts the cookie banner.
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
   Cross-Origin-Opener-Policy: same-origin
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com https://*.clarity.ms https://c.bing.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://*.clarity.ms https://c.bing.com; font-src 'self' data:; media-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://cloudflareinsights.com https://*.clarity.ms https://c.bing.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
 
 # Never let the *.pages.dev copies (production alias and every preview deployment) be indexed:
 # only www.saytamm.com should appear in search.
@@ -35,4 +39,8 @@ https://:version.:project.pages.dev/*
 /team/*
   Cache-Control: public, max-age=604800
 /og/*
+  Cache-Control: public, max-age=604800
+/v1/*
+  Cache-Control: public, max-age=604800
+/media/*
   Cache-Control: public, max-age=604800

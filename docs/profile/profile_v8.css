@@ -1,0 +1,43 @@
+/* SayTamm company profile v8 (2026-12-21): Light Editorial. Built from scratch on a light ground.
+   Soft White page, white cards, Obsidian type, Electric Purple as the accent (≤10% of a page), the 45° blade as the one recurring device.
+   Type scale (px at 1920): display 168 · h1 104 · h2 68 · h3 34 · lead 32 · body 25 · small 21 (nothing smaller). */
+:root{--bg:#F5F3FA;--paper:#FFFFFF;--ink:#09090D;--ink2:#25232E;--body:#4C4957;--mu:#77748A;--ln:#E2DFEA;--pu:#6C35FF;--pud:#5A26E8;--gr:#17171E;--f:'Satoshi',ui-sans-serif,system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#D9D6E0;color:var(--ink);font-family:var(--f);-webkit-font-smoothing:antialiased}
+.deck{display:flex;flex-direction:column;align-items:center;gap:40px;padding:40px 0}
+.pg{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--bg);flex:none}
+.pg.white{background:var(--paper)}
+.pg.ink{background:var(--gr);color:#F5F3FA}
+/* type */
+.kick{font-size:20px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--mu);display:flex;align-items:center;gap:18px}
+.kick::before{content:"";width:40px;height:4px;border-radius:2px;background:var(--pu);flex:none}
+.kick.nd::before{display:none}
+.disp{font-size:168px;font-weight:900;line-height:.9;letter-spacing:-.05em}
+.h1{font-size:104px;font-weight:900;line-height:.96;letter-spacing:-.045em}
+.h2{font-size:68px;font-weight:800;line-height:1.02;letter-spacing:-.035em}
+.h3{font-size:34px;font-weight:700;line-height:1.18;letter-spacing:-.02em}
+.lead{font-size:32px;line-height:1.38;color:var(--ink2);font-weight:500;letter-spacing:-.01em}
+.body{font-size:25px;line-height:1.5;color:var(--body)}
+.small{font-size:21px;line-height:1.45;color:var(--mu)}
+.pu{color:var(--pu)} .ink{color:var(--ink)}
+.num{font-weight:900;letter-spacing:-.05em;line-height:.9}
+.outline{color:transparent;-webkit-text-stroke:3px var(--ink)}
+.q{font-size:34px;line-height:1.3;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.q::before{content:"“";color:var(--pu)} .q::after{content:"”";color:var(--pu)}
+/* footer */
+.pf{position:absolute;left:120px;right:120px;bottom:42px;display:flex;justify-content:space-between;font-size:19px;color:#8E8B9B;letter-spacing:.02em}
+.pf .sec{flex:1;text-align:right;margin-right:36px}
+/* images */
+.ph{position:absolute;overflow:hidden;background:#E9E6EF}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.sh{box-shadow:0 30px 70px -28px rgba(9,9,13,.38),0 6px 18px -8px rgba(9,9,13,.12)}
+.cap{font-size:19px;color:var(--mu);line-height:1.35}
+/* cards */
+.card{background:var(--paper);border-radius:22px;padding:34px 36px;box-shadow:0 1px 0 rgba(9,9,13,.04),0 18px 40px -26px rgba(9,9,13,.22)}
+.rule{height:2px;background:var(--ln)}
+/* the blade: the logo's 45° diagonal, as a corner band */
+.blade{position:absolute;right:-40px;bottom:-40px;width:300px;height:300px;pointer-events:none}
+.blade::before{content:"";position:absolute;inset:0;background:var(--pu);clip-path:polygon(62% 100%,100% 62%,100% 76%,76% 100%)}
+.sym{display:block}
+.qr{display:block;border-radius:14px;overflow:hidden;background:#fff;padding:0} .qr svg{display:block;width:100%;height:100%}
+a{color:inherit}

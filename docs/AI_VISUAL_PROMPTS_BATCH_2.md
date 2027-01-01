@@ -132,3 +132,14 @@ PROMPT END
 - [ ] No thin white or light line along any edge, no frame or border
 - [ ] Looks like a photograph, not a 3D render or illustration
 - [ ] At least 2400 px wide (video: 1920×1080, seamless loop, no audio)
+
+## 7. Batch 3 in use (2026-12-02, D-031)
+Owner-supplied, generated in ChatGPT from prompts written in this session; the owner confirms the licence allows commercial use.
+| File | Scene | Where |
+|---|---|---|
+| `services-strategy-card.webp` / `-wide` | paper landscape, purple path, steel arrow | Services: Strategy & Consulting |
+| `services-creative-card.webp` / `-wide` | lens hood, printed photo grid, purple film | Services: Creative & Content |
+| `services-media-card.webp` / `-wide` | dark spheres in a steel track | Services: Media & Performance |
+| `services-digital-card.webp` / `-wide` | three glass panes on one purple thread | Services: Digital & Technology |
+| `cta-brief-right.webp` / `cta-brief-left.webp` | blank sheet, steel pen, purple ribbon on stone | Closing band (English / Arabic composition) |
+Card files are 1024×1536 (subject in the top 60%, dark below for text); wide files are 16:9 crops for phones.

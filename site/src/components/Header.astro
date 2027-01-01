@@ -3,12 +3,17 @@ import Logo from './Logo.astro';
 import { type Lang } from '../config/site';
 import { href, other, type PageKey } from '../i18n/paths';
 import { t } from '../i18n/ui';
-interface Props { lang: Lang; page: PageKey; altHref?: string }
-const { lang, page, altHref } = Astro.props;
+import { SPRINT, SPRINT_SERVICE } from '../data/sprint';
+// minimal (Tamm Sprint landing page, 2026-12-22): no navigation links or menu, one call to action, so an ad visitor has one path.
+interface Props { lang: Lang; page: PageKey; altHref?: string; minimal?: boolean }
+const { lang, page, altHref, minimal = false } = Astro.props;
 const d = t(lang);
 const links: { key: PageKey; label: string; to: string }[] = [
+  { key: 'sprint', label: SPRINT.nav[lang], to: href(lang, 'sprint') },
   { key: 'work', label: d.nav.work, to: href(lang, 'work') },
+  { key: 'motion', label: d.nav.motion, to: href(lang, 'motion') },
   { key: 'services', label: d.nav.services, to: href(lang, 'services') },
+  { key: 'insights', label: lang === 'ar' ? 'مقالات' : 'Insights', to: href(lang, 'insights') },
   { key: 'about', label: d.nav.about, to: href(lang, 'about') },
   { key: 'contact', label: d.nav.contact, to: href(lang, 'contact') },
 ];
@@ -20,25 +25,33 @@ const alt = other(lang);
       <!-- Symbol only: no lockup until the drawn "SayTamm" wordmark exists (D-008, OQ-05) -->
       <Logo variant="signature" height={34} decorative />
     </a>
-    <nav class="hdr__nav" aria-label={lang === 'ar' ? 'الرئيسية' : 'Primary'}>
+    {!minimal && <nav class="hdr__nav" aria-label={lang === 'ar' ? 'الرئيسية' : 'Primary'}>
       <ul role="list">
         {links.map((l) => (
           <li><a class="hdr__link" href={l.to} aria-current={l.key === page ? 'page' : undefined}>{l.label}</a></li>
         ))}
       </ul>
-    </nav>
+    </nav>}
     <div class="hdr__actions">
-      <a class="hdr__lang" href={altHref ?? href(alt, page)} hreflang={alt} lang={alt} data-track="language_switch">{d.nav.switch}<span class="sr-only" lang={lang}> — {d.nav.switchLabel}</span></a>
-      <a class="btn btn--primary hdr__cta" href={href(lang, 'contact')} data-track="cta_click" data-cta-id="start_project" data-cta-location="header">{d.nav.cta}</a>
-      <button class="hdr__burger" type="button" aria-expanded="false" aria-controls="menu" data-menu-open>
-        <span class="visually-hidden">{d.nav.menu}</span><span class="bars" aria-hidden="true"></span>
+      <button class="hdr__theme" type="button" data-theme-toggle data-track="theme_switch"
+        data-l-light={lang === 'ar' ? 'التبديل إلى الوضع الفاتح' : 'Switch to light mode'} data-l-dark={lang === 'ar' ? 'التبديل إلى الوضع الداكن' : 'Switch to dark mode'}
+        aria-label={lang === 'ar' ? 'التبديل إلى الوضع الفاتح' : 'Switch to light mode'}>
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
       </button>
+      <a class="hdr__lang" href={altHref ?? href(alt, page)} hreflang={alt} lang={alt} data-track="language_switch">{d.nav.switch}<span class="sr-only" lang={lang}> — {d.nav.switchLabel}</span></a>
+      {minimal
+        ? <a class="btn btn--primary hdr__cta" href={`${href(lang, 'contact')}?service=${SPRINT_SERVICE}`} data-track="cta_click" data-cta-id="sprint_start" data-cta-location="header">{SPRINT.cta[lang]}</a>
+        : <a class="btn btn--primary hdr__cta" href={href(lang, 'contact')} data-track="cta_click" data-cta-id="start_project" data-cta-location="header">{d.nav.cta}</a>}
+      {!minimal && <button class="hdr__burger" type="button" aria-expanded="false" aria-controls="menu" data-menu-open>
+        <span class="visually-hidden">{d.nav.menu}</span><span class="bars" aria-hidden="true"></span>
+      </button>}
     </div>
   </div>
 
 </header>
 <!-- Sibling of <header>: the header's backdrop-filter would otherwise become the containing block for position:fixed -->
-  <div class="menu" id="menu" hidden data-menu>
+  {!minimal && <div class="menu" id="menu" hidden data-menu>
   <div class="container menu__in">
     <ol role="list" class="menu__list">
       {links.map((l, i) => (
@@ -50,9 +63,42 @@ const alt = other(lang);
       <a class="link-diag" href={altHref ?? href(alt, page)} hreflang={alt} lang={alt}>{d.nav.switch}</a>
     </div>
   </div>
-</div>
+</div>}
+
+<script>
+  // Remember a language the visitor picks with the language switch (header, menu or footer), so the root URL opens in it
+  // next time (functions/index.ts, D-051). Only an explicit switch sets it; arriving on a page in a language does not.
+  document.addEventListener('click', (e) => {
+    const a = (e.target as Element | null)?.closest?.('a[hreflang][lang]') as HTMLAnchorElement | null;
+    const l = a?.getAttribute('hreflang');
+    if (l === 'ar' || l === 'en') document.cookie = `lang=${l}; path=/; max-age=31536000; samesite=lax; secure`;
+  });
+</script>
+
+<script>
+  // Light / dark switch: flips the root attribute the whole theme hangs on (styles/motion.css) and remembers it in this browser.
+  const root = document.documentElement;
+  const sync = () => {
+    const light = root.getAttribute('data-st-theme') === 'light';
+    document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((b) => b.setAttribute('aria-label', (light ? b.dataset.lDark : b.dataset.lLight) || ''));
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', light ? '#F5F3FA' : '#09090D');
+  };
+  document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((b) => b.addEventListener('click', () => {
+    const next = root.getAttribute('data-st-theme') === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-st-theme', next);
+    try { localStorage.setItem('st-theme', next); } catch { /* private mode: the switch still works for this page */ }
+    sync();
+  }));
+  sync();
+</script>
 
 <style>
+  .hdr__theme { display: inline-grid; place-items: center; width: 44px; height: 44px; background: none; border: 1px solid var(--line-strong); color: var(--text-strong); cursor: pointer; border-radius: 50%; transition: border-color var(--d-2) var(--ease-out); }
+  .hdr__theme:hover { border-color: var(--accent); }
+  .hdr__theme svg { width: 20px; height: 20px; }
+  .hdr__theme .i-moon { display: none; }
+  :global(:root[data-st-theme='light']) .hdr__theme .i-sun { display: none; }
+  :global(:root[data-st-theme='light']) .hdr__theme .i-moon { display: block; }
   .hdr { position: sticky; top: 0; z-index: var(--z-header); transition: background-color var(--d-3) var(--ease-out), border-color var(--d-3) var(--ease-out); border-bottom: 1px solid transparent; }
   .hdr.is-solid { background: rgb(10 10 13 / 0.92); border-color: var(--line); backdrop-filter: saturate(140%) blur(10px); }
   .hdr__in { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); height: 76px; }
@@ -92,18 +138,23 @@ const alt = other(lang);
 
 <script>
   const hdr = document.querySelector<HTMLElement>('[data-header]')!;
+  // One screen per section: sections size themselves to the screen minus this sticky header (styles/global.css, --fit).
+  const setHdr = () => document.documentElement.style.setProperty('--hdr', `${Math.round(hdr.getBoundingClientRect().height)}px`);
+  setHdr(); addEventListener('resize', setHdr, { passive: true });
   const onScroll = () => hdr.classList.toggle('is-solid', window.scrollY > 12);
   onScroll(); addEventListener('scroll', onScroll, { passive: true });
 
-  const btn = document.querySelector<HTMLButtonElement>('[data-menu-open]')!;
-  const menu = document.querySelector<HTMLElement>('[data-menu]')!;
-  const setOpen = (open: boolean) => {
-    btn.setAttribute('aria-expanded', String(open));
-    document.documentElement.style.overflow = open ? 'hidden' : '';
-    if (open) { menu.hidden = false; requestAnimationFrame(() => menu.classList.add('is-open')); hdr.classList.add('is-solid'); }
-    else { menu.classList.remove('is-open'); menu.hidden = true; onScroll(); }
-  };
-  btn.addEventListener('click', () => setOpen(btn.getAttribute('aria-expanded') !== 'true'));
-  menu.querySelectorAll('[data-menu-link]').forEach((a) => a.addEventListener('click', () => setOpen(false)));
-  addEventListener('keydown', (e) => { if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { setOpen(false); btn.focus(); } });
+  const btn = document.querySelector<HTMLButtonElement>('[data-menu-open]');
+  const menu = document.querySelector<HTMLElement>('[data-menu]');
+  if (btn && menu) {   // the minimal header (Tamm Sprint landing) has no menu
+    const setOpen = (open: boolean) => {
+      btn.setAttribute('aria-expanded', String(open));
+      document.documentElement.style.overflow = open ? 'hidden' : '';
+      if (open) { menu.hidden = false; requestAnimationFrame(() => menu.classList.add('is-open')); hdr.classList.add('is-solid'); }
+      else { menu.classList.remove('is-open'); menu.hidden = true; onScroll(); }
+    };
+    btn.addEventListener('click', () => setOpen(btn.getAttribute('aria-expanded') !== 'true'));
+    menu.querySelectorAll('[data-menu-link]').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { setOpen(false); btn.focus(); } });
+  }
 </script>

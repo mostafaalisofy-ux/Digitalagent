@@ -1,0 +1,61 @@
+---
+// Tamm Sprint landing page (owner audit 2026-12-22), for ads: one path, no navigation menu (minimal header and footer).
+// Built from existing components only: PageHero → Journey (week by week) → who it is for → Cases (the three published case
+// studies) → Quotes (shown only once each client approves the wording) → Faq → End (CTA). Copy: src/data/sprint.ts.
+// No price until the founders approve one (PRICE in data/sprint.ts).
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Journey from '../../components/v1/Journey.astro';
+import Cases from '../../components/v1/Cases.astro';
+import Quotes from '../../components/v1/Quotes.astro';
+import Faq from '../../components/seo/Faq.astro';
+import End from '../../components/v1/End.astro';
+import { SPRINT, SPRINT_SERVICE } from '../../data/sprint';
+import { ORG, abs, faqSchema, AREA } from '../../data/seo';
+import { staticLangPaths, href } from '../../i18n/paths';
+import { t } from '../../i18n/ui';
+import { type Lang } from '../../config/site';
+export const getStaticPaths = staticLangPaths;
+const lang = Astro.params.lang as Lang;
+const S = SPRINT;
+const start = `${href(lang, 'contact')}?service=${SPRINT_SERVICE}`;
+const faq = S.faq.items[lang];
+const schema = [{
+  '@context': 'https://schema.org', '@type': 'Service', '@id': `${abs(href(lang, 'sprint'))}#service`,
+  name: 'Tamm Sprint', description: S.meta.desc[lang], url: abs(href(lang, 'sprint')), inLanguage: lang,
+  provider: ORG, areaServed: AREA, availableLanguage: ['ar', 'en'], serviceType: 'Performance marketing for online stores',
+}, faqSchema(faq)];
+---
+<Base lang={lang} page="sprint" title={S.meta.title[lang]} description={S.meta.desc[lang]} schema={schema} minimal>
+  <PageHero eyebrow={S.hero.eyebrow[lang]} title={S.hero.title[lang]} intro={S.hero.intro[lang]} />
+  <div class="container sp__ctas" data-reveal>
+    <a class="btn btn--primary" href={start} data-track="cta_click" data-cta-id="sprint_start" data-cta-location="sprint_hero">{S.cta[lang]}<span class="arrow" aria-hidden="true"></span></a>
+    <a class="link-diag" href="#sp-steps-title">{S.steps.eyebrow[lang]}</a>
+  </div>
+
+  <Journey lang={lang} id="sp-steps" items={S.steps.items} eyebrow={S.steps.eyebrow[lang]} title={S.steps.title[lang]} />
+
+  <section class="section sp-fit" aria-labelledby="sp-fit-title">
+    <div class="container sp-fit__in">
+      <p class="eyebrow" data-reveal><span class="t-rule" aria-hidden="true"></span>{S.fit.eyebrow[lang]}</p>
+      <h2 class="sp-fit__title" id="sp-fit-title" data-reveal>{S.fit.title[lang]}</h2>
+      <ul class="sp-fit__pts" role="list" data-reveal>{S.fit.yes[lang].map((x) => <li>{x}</li>)}</ul>
+    </div>
+  </section>
+
+  <Cases lang={lang} />
+  <Quotes lang={lang} />
+  <Faq title={S.faq.title[lang]} items={faq} id="sprint-faq" />
+  <End lang={lang} cta={{ label: S.cta[lang], href: start, id: 'sprint_start' }} />
+</Base>
+
+<style>
+  .sp__ctas { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-6); padding-bottom: var(--s-8); }
+  .sp-fit .eyebrow .t-rule { color: var(--accent); width: 32px; height: 4px; }
+  .sp-fit__title { font-size: var(--fs-h1); line-height: 1.05; letter-spacing: var(--track-tight); margin-top: var(--s-3); max-width: 22ch; }
+  :global([dir='rtl']) .sp-fit__title { letter-spacing: 0; line-height: 1.25; }
+  /* the same diamond-bullet list as the profile band (ProfileCta) */
+  .sp-fit__pts { list-style: none; margin: var(--s-6) 0 0; padding: 0; display: grid; gap: var(--s-3); max-width: 60ch; }
+  .sp-fit__pts li { position: relative; padding-inline-start: var(--s-5); font-size: var(--fs-lead); color: var(--text); line-height: 1.45; }
+  .sp-fit__pts li::before { content: ''; position: absolute; inset-inline-start: 2px; top: .5em; width: 10px; height: 10px; border-radius: 2px; background: var(--accent); transform: rotate(45deg); }
+</style>
