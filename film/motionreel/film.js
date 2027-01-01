@@ -144,7 +144,7 @@ function tamm(t, s) { clear(OB); const v0 = 2 * d7 * Math.tan(14 * D2) / H, hit 
   lines7.forEach((o, i) => { const q = expo(p(t, 23.0 + i * .22, .6)); o.m.visible = q > 0; o.m.material.opacity = q; o.m.position.set(0, by - o.dy - (1 - q) * .03, .001); });
   rig7(s, V(0, 0, 0), V(-2.4, 3.4, 4), { soft: .25 }); R.render(s7, cam); }
 // ---------- clock ----------
-const shutter = .55 / 60;
+const shutter = A.still ? 0 : .55 / 60;
 function scene(t, s) { if (t < 2.5) drawSay(t, s); else if (t < 6.5) { shape(t, s); if (t < 3.02) drawSay(t, s); } else if (t < 10.5) build(t, s); else if (t < 14.5) launch(t, s); else if (t < 18.5) measure(t, s); else if (t < 20.45) wallDraw(t, s); else tamm(t, s); }
 const count = (t) => (A.n ? A.n : t < 2.5 ? 16 : t < 4.5 ? 14 : t < 6.5 ? (t > 6.05 ? 40 : 26) : t < 8.5 ? 36 : t < 10 ? 24 : t < 10.5 ? 40 : t < 13.6 ? 24 : t < 15.1 ? 56 : t < 18.5 ? 28 : t < 20.45 ? 16 : t < 21 ? 24 : t < 22.6 ? 28 : 12);
 function accumulate(t, N, draw) { R.setRenderTarget(rtA); R.setClearColor(0, 1); R.clear(); for (let i = 0; i < N; i++) { const s = { px: r2(i, 0), py: r2(i, 1), a1: r2(i, 2), a2: r2(i, 3), d1: r2(i, 4), d2: (i + .5) / N, l1: r2(i, 6), l2: r2(i, 7) }; R.setRenderTarget(rtS); draw(t + shutter * (((i * 7 + 3) % N + .5) / N) * (N > 1 ? 1 : 0), s); addM.uniforms.w.value = 1 / N; R.setRenderTarget(rtA); R.render(addS, qCam); } }
